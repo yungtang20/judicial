@@ -84,9 +84,10 @@ public sealed class AiGatewayTests
     }
 
     [Fact]
-    public async Task RealCaseStanceWithInForceBaselinePassesPolicyGate()
+    public async Task RealCaseStanceWithFormalBaselinePassesPolicyGate()
     {
-        var baseline = ApprovalBaseline.AgencyApprovedSkeleton(DateOnly.FromDateTime(DateTime.Today.AddDays(30)));
+        // T01 合法核准態：欄位齊全（Formal）＋允許類別非空＋未過期
+        var baseline = new ApprovalBaseline("核准-001", "主管", new HashSet<string> { "姓名", "案情" }, "v1", "hash", DateOnly.FromDateTime(DateTime.Today.AddDays(30)), "日誌一年");
         var (gateway, client, _, _) = Fixture(baseline, syntheticOnly: false);
         var draft = await gateway.GenerateAnalysisAsync("test-model", CaseText, Hints, "指令");
         Assert.Equal(1, client.Calls);

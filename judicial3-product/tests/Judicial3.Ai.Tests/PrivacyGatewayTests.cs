@@ -19,6 +19,33 @@ public sealed class PrivacyGatewayTests
     private static PrivacyGateway Gateway(ApprovalBaseline? baseline = null) =>
         new(Guid.NewGuid(), baseline);
 
+    /// <summary>核准完整、欄位齊全、未過期的 baseline（T01 合法核准態）。</summary>
+    private static ApprovalBaseline FormalBaseline(DateOnly expiresOn, IReadOnlySet<string> dataClasses) =>
+        new("核准-001", "主管", dataClasses, "v1", "hash", expiresOn, "日誌保留一年");
+
+    private static SanitizedPayload AnyPayload() =>
+        new Pseudonymizer(Guid.NewGuid()).Sanitize("測試", []);
+
+    [Fact]
+    public void T01RealCasePolicyStates()
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        // ① 無核准
+        Assert.Equal(PolicyDecision.Block, PolicyEngine.Decide(null, false, AnyPayload(), today));
+        // ② 待補欄位（FormalPendingFields）＝未核准，不可出站
+        var pending = ApprovalBaseline.AgencyApprovedSkeleton(today.AddDays(30));
+        Assert.Equal(PolicyDecision.Block, PolicyEngine.Decide(pending, false, AnyPayload(), today));
+        // ③ 核准完整但無允許資料類別
+        var emptyClass = FormalBaseline(today.AddDays(30), new HashSet<string>(StringComparer.Ordinal));
+        Assert.Equal(PolicyDecision.Block, PolicyEngine.Decide(emptyClass, false, AnyPayload(), today));
+        // ④ 正式核准（欄位齊全＋類別非空＋未過期）
+        var formal = FormalBaseline(today.AddDays(30), new HashSet<string> { "姓名", "案情" });
+        Assert.Equal(PolicyDecision.AllowApproved, PolicyEngine.Decide(formal, false, AnyPayload(), today));
+        // ⑤ 過期（即使欄位齊全）
+        var expired = FormalBaseline(today.AddDays(-1), new HashSet<string> { "姓名" });
+        Assert.Equal(PolicyDecision.Block, PolicyEngine.Decide(expired, false, AnyPayload(), today));
+    }
+
     [Fact]
     public void BuildPayloadPseudonymizesAllParticipants()
     {
@@ -61,9 +88,9 @@ public sealed class PrivacyGatewayTests
     }
 
     [Fact]
-    public void CheckPolicyAllowsRealCaseWithInForceBaseline()
+    public void CheckPolicyAllowsRealCaseWithFormalBaseline()
     {
-        var baseline = ApprovalBaseline.AgencyApprovedSkeleton(DateOnly.FromDateTime(DateTime.Today.AddDays(30)));
+        var baseline = FormalBaseline(DateOnly.FromDateTime(DateTime.Today.AddDays(30)), new HashSet<string> { "姓名" });
         var gateway = Gateway(baseline);
         var (payload, _) = gateway.BuildPayload(CaseText, Hints);
         Assert.Equal(PolicyDecision.AllowApproved, gateway.CheckPolicy(payload, isSynthetic: false));
@@ -72,7 +99,7 @@ public sealed class PrivacyGatewayTests
     [Fact]
     public void CheckPolicyBlocksExpiredBaseline()
     {
-        var baseline = ApprovalBaseline.AgencyApprovedSkeleton(DateOnly.FromDateTime(DateTime.Today.AddDays(-1)));
+        var baseline = FormalBaseline(DateOnly.FromDateTime(DateTime.Today.AddDays(-1)), new HashSet<string> { "姓名" });
         var gateway = Gateway(baseline);
         var (payload, _) = gateway.BuildPayload(CaseText, Hints);
         Assert.Equal(PolicyDecision.Block, gateway.CheckPolicy(payload, isSynthetic: false));

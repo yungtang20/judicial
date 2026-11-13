@@ -82,6 +82,10 @@ public static class PolicyEngine
     {
         if (isSynthetic) return PolicyDecision.AllowSynthetic;
         if (baseline is null) return PolicyDecision.Block;
+        // T01（P0）：真實案件出站須「核准完整」——待補欄位（FormalPendingFields）＝未核准，不可出站。
+        if (baseline.Status is not ApprovalBaselineStatus.Formal) return PolicyDecision.Block;
+        // 核准必須明列允許的資料類別；無允許類別＝無可外傳內容。
+        if (baseline.AllowedDataClasses.Count == 0) return PolicyDecision.Block;
         if (baseline.IsExpired(today)) return PolicyDecision.Block;
         return PolicyDecision.AllowApproved;
     }
