@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Judicial3.Ai;
 
-public sealed class DpapiSecretStore
+public sealed class DpapiSecretStore : IAiKeyProvider
 {
     private readonly string directory;
 

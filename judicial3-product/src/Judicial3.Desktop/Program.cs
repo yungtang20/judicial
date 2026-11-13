@@ -7,7 +7,6 @@ using Judicial3.Ai;
 using Judicial3.Application;
 using Judicial3.Composition;
 using Judicial3.Domain;
-using Judicial3.Privacy;
 using SourceReference = Judicial3.Domain.SourceReference;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -1021,6 +1020,8 @@ internal sealed class Workbench : Form
     }
 
     private string SecretDirectory => Path.Combine(dataDirectory, "secrets");
+    private IAiKeyProvider? _aiKeys;
+    private IAiKeyProvider AiKeys => _aiKeys ??= CaseHost.BuildAiKeyProvider(SecretDirectory);
     private string AiProvider
     {
         get
@@ -1046,7 +1047,7 @@ internal sealed class Workbench : Form
     {
         provider = AiProvider,
         model = AiModel,
-        hasKey = new DpapiSecretStore(SecretDirectory).Load("ai-api-key") is not null
+        hasKey = AiKeys.Load("ai-api-key") is not null
     };
 
     private object SaveAiSettings(JsonElement root)
@@ -1067,15 +1068,15 @@ internal sealed class Workbench : Form
         if (!string.IsNullOrWhiteSpace(apiKey))
         {
             if (apiKey.Length > 500) throw new ArgumentException();
-            new DpapiSecretStore(SecretDirectory).Save("ai-api-key", apiKey.Trim());
+            AiKeys.Save("ai-api-key", apiKey.Trim());
             keySaved = true;
         }
-        return new { provider, model = model.Trim(), keySaved, hasKey = new DpapiSecretStore(SecretDirectory).Load("ai-api-key") is not null };
+        return new { provider, model = model.Trim(), keySaved, hasKey = AiKeys.Load("ai-api-key") is not null };
     }
 
     private object ClearAiKey()
     {
-        bool removed = new DpapiSecretStore(SecretDirectory).Clear("ai-api-key");
+        bool removed = AiKeys.Clear("ai-api-key");
         return new { removed, hasKey = false };
     }
 
@@ -1083,14 +1084,17 @@ internal sealed class Workbench : Form
     {
         string provider = AiProvider;
         string model = AiModel;
-        string? apiKey = new DpapiSecretStore(SecretDirectory).Load("ai-api-key");
-        if (string.IsNullOrEmpty(apiKey)) throw new AiUnavailableException("尚未設定 API Key；請先在 AI 設定儲存 Key。");
+
+        // 連線測試為純虛構資料、無案件，用隨機 case id 走 gateway 同一出站路徑。
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(180) }; // glm-5.3-flash reasoning 模型實測 30–120 秒（票 03）
-        SanitizedPayload payload = new() { Text = "測試連線：虛構資料，無任何真實案件內容。", CaseId = Guid.Empty, Tokens = new Dictionary<string, TokenEntry>() };
-        AiResult result = provider == "NVIDIA"
-            ? await new NvidiaClient(http, () => apiKey).GenerateAnalysisAsync(model, payload, "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"basisQuotes\":[\"測試連線\"]}],\"evidenceGaps\":[]}", CancellationToken.None)
-            : await new GeminiClient(http, () => apiKey).GenerateAnalysisAsync(model, payload, "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"basisQuotes\":[\"測試連線\"]}],\"evidenceGaps\":[]}", CancellationToken.None);
-        return new { provider, model, ok = true, outputSha256 = result.OutputSha256 };
+        AiGateway gateway = CaseHost.BuildAiGateway(Guid.NewGuid(), provider, AiKeys, http);
+        EgressDraft draft = await gateway.GenerateAnalysisAsync(
+            model,
+            "測試連線：虛構資料，無任何真實案件內容。",
+            Array.Empty<ParticipantHint>(),
+            "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"basisQuotes\":[\"測試連線\"]}],\"evidenceGaps\":[]}",
+            CancellationToken.None);
+        return new { provider, model, ok = true, outputSha256 = draft.OutputSha256 };
     }
 
     private async Task<object> GenerateAnalysisAsync(JsonElement root)
@@ -1105,43 +1109,24 @@ internal sealed class Workbench : Form
 
         string provider = AiProvider;
         string model = AiModel;
-        string? apiKey = new DpapiSecretStore(SecretDirectory).Load("ai-api-key");
-        if (string.IsNullOrEmpty(apiKey)) throw new AiUnavailableException("尚未設定 API Key；請先在 AI 設定儲存 Key。");
 
-        var pseudonymizer = new Pseudonymizer(id.Value);
-        var spans = new List<SensitiveSpan>();
-        foreach (var participant in cases!.ListParticipants(id))
-            MarkParticipantSpans(rawText, participant.Name, participant.Role.ToString(), spans);
-        SanitizedPayload payload = pseudonymizer.Sanitize(rawText, spans);
+        ParticipantHint[] participants = cases!.ListParticipants(id)
+            .Select(p => new ParticipantHint(p.Name, p.Role.ToString()))
+            .ToArray();
 
-        PolicyDecision decision = PolicyEngine.Decide(null, isSynthetic: true, payload, DateOnly.FromDateTime(DateTimeOffset.Now.Date));
-        if (decision is not (PolicyDecision.AllowSynthetic or PolicyDecision.AllowApproved))
-            throw new AiUnavailableException("政策不允許出站。");
+        // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http);
 
         // 分析 prompt 取自單一事實來源（Judicial3.Ai/Rules/analysis-prompt.txt），與評測管線共用同一份規則定義。
         string systemPrompt = AnalysisRuleSet.AnalysisSystemPrompt;
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiResult result = provider == "NVIDIA"
-            ? await new NvidiaClient(http, () => apiKey).GenerateAnalysisAsync(model, payload, systemPrompt, CancellationToken.None)
-            : await new GeminiClient(http, () => apiKey).GenerateAnalysisAsync(model, payload, systemPrompt, CancellationToken.None);
+        EgressDraft draft = await gateway.GenerateAnalysisAsync(model, rawText, participants, systemPrompt, CancellationToken.None);
 
-        var restored = pseudonymizer.Restore(result.DraftJson, payload);
-        var draft = cases!.AddAnalysisDraft(id, restored, revision);
-        return new { draftId = draft.Id, provider, model, inputSha256 = result.InputSha256, outputSha256 = result.OutputSha256, sanitizedPreview = payload.Text.Length <= 200 ? payload.Text : payload.Text[..200] };
+        var record = cases!.AddAnalysisDraft(id, draft.RestoredDraft, revision);
+        string sanitizedPreview = draft.SanitizedText.Length <= 200 ? draft.SanitizedText : draft.SanitizedText[..200];
+        return new { draftId = record.Id, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, sanitizedPreview };
     }
 
-    private static void MarkParticipantSpans(string text, string name, string role, List<SensitiveSpan> spans)
-    {
-        if (string.IsNullOrWhiteSpace(name)) return;
-        int index = 0;
-        int ordinal = 0;
-        while ((index = text.IndexOf(name, index, StringComparison.Ordinal)) >= 0)
-        {
-            spans.Add(new SensitiveSpan(index, name.Length, $"{role.ToLowerInvariant()}-{ordinal}"));
-            index += name.Length;
-            ordinal++;
-        }
-    }
 
     /// <summary>
     /// AI 問句建議：逐參與者身分產生中立問句草稿（Draft 狀態，須人工審閱）。
@@ -1162,21 +1147,17 @@ internal sealed class Workbench : Form
 
         string provider = AiProvider;
         string model = AiModel;
-        string? apiKey = new DpapiSecretStore(SecretDirectory).Load("ai-api-key");
-        if (string.IsNullOrEmpty(apiKey)) throw new AiUnavailableException("尚未設定 API Key；請先在 AI 設定儲存 Key。");
 
-        var pseudonymizer = new Pseudonymizer(id.Value);
-        var spans = new List<SensitiveSpan>();
-        foreach (var participant in participants)
-            MarkParticipantSpans(rawText, participant.Name, participant.Role.ToString(), spans);
-        SanitizedPayload payload = pseudonymizer.Sanitize(rawText, spans);
+        ParticipantHint[] hints = participants
+            .Select(p => new ParticipantHint(p.Name, p.Role.ToString()))
+            .ToArray();
 
-        PolicyDecision decision = PolicyEngine.Decide(null, isSynthetic: true, payload, DateOnly.FromDateTime(DateTimeOffset.Now.Date));
-        if (decision is not (PolicyDecision.AllowSynthetic or PolicyDecision.AllowApproved))
-            throw new AiUnavailableException("政策不允許出站。");
+        // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http);
 
-        string roleLines = string.Join("\n", participants.Select(p =>
-            $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {pseudonymizer.Sanitize(p.Name, new[] { new SensitiveSpan(0, p.Name.Length, $"{p.Role}-{p.Id.Value.ToString("N")[..4]}" )}).Text}"));
+        string roleLines = string.Join("\n", participants.Select((p, i) =>
+            $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {gateway.Privacy.PseudonymizeParticipant(p.Name, p.Role.ToString(), i)}"));
         string systemPrompt = $$$$"""
             你是協助台灣司法警察的詢問問句草稿助手。輸入是已假名化的案件來源文字（人名已替換為 [P-XXX] 記號）。
             本案參與者清單（id 與身分）：
@@ -1191,14 +1172,10 @@ internal sealed class Workbench : Form
             basisQuotes 必須逐字複製輸入文字的連續片段（保留括號、標點、引號原樣），不得改寫；每題 1 至 3 個。全部問句合計最多 12 題。
             問句不得含未經證實的前提、暗示或誘導語句；不得在無涉嫌人身分時產生嫌疑問句。
             """;
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiResult result = provider == "NVIDIA"
-            ? await new NvidiaClient(http, () => apiKey).GenerateQuestionsAsync(model, payload, systemPrompt, CancellationToken.None)
-            : await new GeminiClient(http, () => apiKey).GenerateQuestionsAsync(model, payload, systemPrompt, CancellationToken.None);
+        EgressDraft draft = await gateway.GenerateQuestionsAsync(model, rawText, hints, systemPrompt, CancellationToken.None);
 
-        string restored = pseudonymizer.Restore(result.DraftJson, payload);
         var participantIds = participants.Select(p => p.Id.Value.ToString("D")).ToHashSet(StringComparer.Ordinal);
-        var (questions, contractErrors) = ParseQuestionDraft(restored, rawText, participantIds);
+        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, draft.SanitizedText, participantIds);
         if (contractErrors.Count > 0)
             throw new AiResponseInvalidException("問句輸出未通過契約驗證：" + string.Join("; ", contractErrors));
 
@@ -1213,7 +1190,7 @@ internal sealed class Workbench : Form
             var record = cases!.AddQuestion(id, target, q.Text, q.Purpose, refs);
             saved.Add(new { id = record.Id.Value, targetId = q.TargetId, text = q.Text, purpose = q.Purpose });
         }
-        return new { count = saved.Count, provider, model, inputSha256 = result.InputSha256, outputSha256 = result.OutputSha256, questions = saved };
+        return new { count = saved.Count, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, questions = saved };
     }
 
     private sealed record QuestionDraft(string TargetId, string Text, string Purpose);

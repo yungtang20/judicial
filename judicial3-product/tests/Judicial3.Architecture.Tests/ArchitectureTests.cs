@@ -97,6 +97,28 @@ public sealed class ArchitectureTests
         Assert.True(result.IsSuccessful, Format(result));
     }
 
+    [Fact]
+    public void AiDoesNotTouchTheCaseDatabase()
+    {
+        // AI 組件（含出站 gateway）不得碰案件資料庫；
+        // 草稿入庫只由 Desktop 命令層經 Application 層做（Q6：AI Gateway 不操作資料庫）。
+        var result = Types.InAssembly(typeof(Judicial3.Ai.AiResult).Assembly)
+            .ShouldNot()
+            .HaveDependencyOnAny(
+                "Judicial3.Storage",
+                "Judicial3.Application",
+                "Judicial3.Domain",
+                "Microsoft.Data.Sqlite")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Format(result));
+
+        using var definition = Mono.Cecil.AssemblyDefinition.ReadAssembly(typeof(Judicial3.Ai.AiResult).Assembly.Location);
+        bool referencesDatabase = definition.MainModule.AssemblyReferences
+            .Any(reference => reference.Name is "Judicial3.Storage" or "Microsoft.Data.Sqlite");
+        Assert.False(referencesDatabase, "Judicial3.Ai 不得參考案件資料庫（Judicial3.Storage / Microsoft.Data.Sqlite）。");
+    }
+
     private static string Format(NetArchTest.Rules.TestResult result) =>
         result.FailingTypeNames is null ? "(no failing type names reported)" : string.Join(", ", result.FailingTypeNames);
 }

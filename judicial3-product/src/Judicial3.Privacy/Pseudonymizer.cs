@@ -34,11 +34,28 @@ public sealed record SensitiveSpan(int Start, int Length, string EntityId)
 
 public sealed record TokenEntry(string EntityId, string Original, string Token);
 
+/// <summary>
+/// 本機專用的還原資料：案件識別與 token 對照。不得序列化進入對外請求；
+/// 對外請求只帶 <see cref="SanitizedPayload"/>（假名化文字）。
+/// </summary>
+public sealed class PseudonymizationContext
+{
+    public PseudonymizationContext(Guid caseId, IReadOnlyDictionary<string, TokenEntry> tokens)
+    {
+        if (caseId == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
+        this.CaseId = caseId;
+        this.Mapping = tokens ?? throw new ArgumentNullException(nameof(tokens));
+    }
+
+    public Guid CaseId { get; }
+
+    public IReadOnlyDictionary<string, TokenEntry> Mapping { get; }
+}
+
+/// <summary>對外可送出的假名化載荷：只含假名化文字，不含原始個資、token 對照表或案件識別。</summary>
 public sealed class SanitizedPayload
 {
     public required string Text { get; init; }
-    public required Guid CaseId { get; init; }
-    public required IReadOnlyDictionary<string, TokenEntry> Tokens { get; init; }
 }
 
 public sealed class Pseudonymizer
@@ -87,17 +104,22 @@ public sealed class Pseudonymizer
             cursor = span.End;
         }
         builder.Append(text, cursor, text.Length - cursor);
-        return new SanitizedPayload { Text = builder.ToString(), CaseId = caseId, Tokens = new Dictionary<string, TokenEntry>(tokens) };
+        return new SanitizedPayload { Text = builder.ToString() };
     }
 
-    public string Restore(string sanitizedText, SanitizedPayload payload)
+    /// <summary>建立本機還原資料（含本案 token 對照）；context 綁定本 case，跨 case 還原會被擋。</summary>
+    public PseudonymizationContext BuildContext() =>
+        new(caseId, new Dictionary<string, TokenEntry>(tokens));
+
+
+    public string Restore(string sanitizedText, PseudonymizationContext context)
     {
         ArgumentNullException.ThrowIfNull(sanitizedText);
-        ArgumentNullException.ThrowIfNull(payload);
-        if (payload.CaseId != caseId) throw new UnknownTokenException("(cross-case payload)");
+        ArgumentNullException.ThrowIfNull(context);
+        if (context.CaseId != caseId) throw new UnknownTokenException("(cross-case context)");
         return TokenPattern.Replace(sanitizedText, match =>
         {
-            if (!payload.Tokens.TryGetValue(match.Value, out var entry))
+            if (!context.Mapping.TryGetValue(match.Value, out var entry))
                 throw new UnknownTokenException(match.Value);
             return entry.Original;
         });

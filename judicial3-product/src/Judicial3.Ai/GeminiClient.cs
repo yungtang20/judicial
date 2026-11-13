@@ -6,7 +6,7 @@ using Judicial3.Privacy;
 
 namespace Judicial3.Ai;
 
-public sealed class GeminiClient
+public sealed class GeminiClient : IAiClient
 {
     private const string EndpointTemplate = "https://generativelanguage.googleapis.com/v1beta/models/{0}:generateContent";
     private static readonly string[] AllowedHosts = ["generativelanguage.googleapis.com"];

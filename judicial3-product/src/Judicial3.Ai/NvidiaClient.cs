@@ -10,7 +10,7 @@ namespace Judicial3.Ai;
 /// OpenAI 相容 chat-completions client（用於 NVIDIA integrate.api.nvidia.com）。
 /// 出站 host 白名單固定，不讀取 caller 提供的任意 URL。
 /// </summary>
-public sealed class NvidiaClient
+public sealed class NvidiaClient : IAiClient
 {
     public const string DefaultEndpoint = "https://integrate.api.nvidia.com/v1/chat/completions";
     private static readonly string[] AllowedHosts = ["integrate.api.nvidia.com"];
