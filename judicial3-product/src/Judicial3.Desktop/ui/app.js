@@ -326,12 +326,10 @@ async function reloadCaseDetails(caseId) {
     renderParticipants();
     renderAnalyses();
 
-    // 流程輔助：有已確認分析時顯示「下一步」與標題列匯出按鈕
+    // 流程輔助：有已確認分析時顯示「下一步」按鈕
     const hasConfirmed = currentAnalyses.some(d => d.state === 'Confirmed');
     const nextBtn = document.getElementById('btn-next-to-interview');
-    const headerExport = document.getElementById('btn-export-brief-header');
     if (nextBtn) nextBtn.hidden = !hasConfirmed;
-    if (headerExport) headerExport.hidden = !hasConfirmed;
     renderQuestionsAndAnswers();
     await renderTransferList();
     const scan = await scanFiles(caseId);
@@ -1009,36 +1007,6 @@ function initEventListeners() {
   };
   document.getElementById('btn-open-case-folder')?.addEventListener('click', openFolderHandler);
   document.getElementById('btn-goto-folder')?.addEventListener('click', openFolderHandler);
-
-  // 系統設定實際寫入本機開發資料庫
-  document.getElementById('btn-export-brief-docx')?.addEventListener('click', async () => {
-    if (!selectedCase) { showToast('請先開啟案件'); return; }
-    try {
-      const briefs = await call('brief.list', { caseId: selectedCase.caseId });
-      const confirmed = briefs.filter(b => b.state === 'Confirmed');
-      if (confirmed.length === 0) {
-        showToast('沒有已人工確認的條陳；請先在分析頁籤建立並確認草稿。');
-        return;
-      }
-      // 匯出目前檢視的槽位（票 07 F-01 修正）：不得固定取 confirmed[0]，否則破獲條陳永遠無法匯出。
-      const slotSelect = document.getElementById('brief-slot-select');
-      const currentSlot = slotSelect ? slotSelect.value : 'Acceptance';
-      const target = confirmed.find(b => b.slot === currentSlot);
-      if (!target) {
-        showToast(`目前槽位沒有已人工確認的條陳；請先保存並確認。`);
-        return;
-      }
-      const exported = await call('document.export', { caseId: selectedCase.caseId, slot: target.slot, briefId: target.id });
-      showToast(`已匯出 Word：${exported.fileName}（v${exported.versionNumber}，sha256 ${exported.sha256.slice(0, 12)}…）`);
-      await reloadCaseDetails(selectedCase.caseId);
-    } catch (err) {
-      showToast(err.message);
-    }
-  });
-
-  document.getElementById('btn-export-brief-header')?.addEventListener('click', async () => {
-    document.getElementById('btn-export-brief-docx')?.click();
-  });
 
   // 條陳編輯：編輯預覽文字後顯示「保存條陳」；保存建立草稿版本，人工確認另設
   const briefPreview = document.getElementById('brief-preview');

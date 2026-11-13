@@ -18,12 +18,6 @@ public readonly record struct DocumentVersionId
 
 public sealed record BriefSection(int Order, string Heading, string Text, IReadOnlyList<SourceReference> Sources);
 
-public sealed record Brief(BriefId Id, CaseId CaseId, DocumentSlot Slot, IReadOnlyList<BriefSection> Sections, DraftState State, long SourceRevision)
-{
-    /// <summary>未經人工確認的條陳不得成為正式文件（v8 §3.6、F-2）。</summary>
-    public Brief RequireConfirmed() => State == DraftState.Confirmed
-        ? this
-        : throw new InvalidOperationException("只有已人工確認的條陳才能匯出 Word。");
-}
+public sealed record Brief(BriefId Id, CaseId CaseId, DocumentSlot Slot, IReadOnlyList<BriefSection> Sections, DraftState State, long SourceRevision);
 
 public sealed record DocumentVersion(DocumentVersionId Id, CaseId CaseId, DocumentSlot Slot, string FileName, string Sha256, long Bytes, DateTimeOffset StoredAt, bool IsActive, int VersionNumber);

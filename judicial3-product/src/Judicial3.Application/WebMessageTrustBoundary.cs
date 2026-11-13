@@ -92,7 +92,6 @@ public static class WebMessageTrustBoundary
         ["brief.add"] = new([.. BaseKeys, "caseId", "slot", "revision", "sections"], []),
         ["brief.review"] = new([.. BaseKeys, "caseId", "briefId", "approve"], []),
         ["document.list"] = new([.. BaseKeys, "caseId"], []),
-        ["document.export"] = new([.. BaseKeys, "caseId", "slot", "briefId"], []),
         ["backup.create"] = new(BaseKeys, []),
         ["backup.list"] = new(BaseKeys, []),
         ["backup.restore"] = new([.. BaseKeys, "backupFile"], []),

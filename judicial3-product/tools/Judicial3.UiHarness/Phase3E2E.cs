@@ -61,7 +61,7 @@ internal static class Phase3E2E
         string provider = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_PROVIDER")
             ?? (apiKey != null && apiKey.StartsWith("nvapi-", StringComparison.OrdinalIgnoreCase) ? "NVIDIA" : "Gemini");
         string model = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_MODEL")
-            ?? (provider == "NVIDIA" ? "meta/llama-3.1-70b-instruct" : "gemini-2.5-flash");
+            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
 
         Console.WriteLine($"桌面程式：{exe}");
         Console.WriteLine($"證據目錄：{evidenceDir}");
@@ -448,17 +448,17 @@ internal static class Phase3E2E
 
                 });
 
-                await StepAsync(ev, "export-word", async () =>
+                await StepAsync(ev, "word-cta-removed", async () =>
                 {
-                    string before = await cdp.TextAsync("#toast-message");
-                    await cdp.ClickAsync("#btn-export-brief-docx");
-                    string toast = await cdp.WaitToastChangeAsync(before, TimeSpan.FromSeconds(90));
-                    if (!toast.Contains("已匯出 Word", StringComparison.Ordinal))
-                    {
-                        throw new InvalidOperationException($"UI 未回報 Word 匯出成功：{toast}");
-                    }
-                    ev.ExportToast = toast;
-                    return toast;
+                    // T04③：條陳 Word 匯出 CTA 已移除（純文字交付）；斷言按鈕不存在，且純文字複製仍可用。
+                    string exists = await cdp.EvalTextAsync("!!document.getElementById('btn-export-brief-docx')");
+                    if (exists == "True" || exists == "true")
+                        throw new InvalidOperationException("條陳 Word 匯出按鈕仍存在（CTA 未移除）。");
+                    // 複製按鈕仍在（純文字交付入口）
+                    string copyExists = await cdp.EvalTextAsync("!!document.getElementById('btn-copy-brief-output')");
+                    if (copyExists == "False" || copyExists == "false")
+                        throw new InvalidOperationException("條陳複製按鈕不存在（純文字交付入口遺失）。");
+                    return "btn-export-brief-docx 不存在；btn-copy-brief-output 存在";
                 });
 
                 ev.ConsoleErrorsFirstRun = cdp.ConsoleErrors.ToList();
@@ -704,47 +704,13 @@ internal static class Phase3E2E
             "SELECT id, slot, version_number, file_name, sha256, bytes, is_active FROM document_version WHERE case_id = $case ORDER BY slot, version_number",
             caseId);
         var acceptance = docs.Where(d => d[1] == "Acceptance").ToList();
-        Check("Word 版本已登記且為 active", acceptance.Count == 1 && acceptance[0][6] == "1",
-            string.Join("; ", docs.Select(d => $"{d[1]}#v{d[2]} active={d[6]}")));
-
-        DocxEvidence? docx = null;
-        if (acceptance.Count == 1)
-        {
-            string fileName = acceptance[0][3];
-            string docxPath = Path.Combine(Path.GetDirectoryName(dbPath)!, "case_files", caseId, fileName);
-            Check("匯出檔案存在於案件資料夾", File.Exists(docxPath), docxPath);
-            if (File.Exists(docxPath))
-            {
-                byte[] bytes = File.ReadAllBytes(docxPath);
-                string sha = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-                Check("Word 版本 SHA-256 與檔案一致（Word → 檔案）",
-                    sha == acceptance[0][4],
-                    $"db={acceptance[0][4]} file={sha}");
-                Check("Word 版本位元組數與檔案一致",
-                    bytes.LongLength.ToString(CultureInfo.InvariantCulture) == acceptance[0][5],
-                    $"db={acceptance[0][5]} file={bytes.LongLength}");
-
-                docx = InspectDocx(docxPath, bytes, sha);
-                Check("DOCX 為有效 OpenXML 套件（[Content_Types].xml + _rels + word/document.xml）",
-                    docx.HasContentTypes && docx.HasRelationships && docx.HasDocumentPart && docx.ContentTypesValid && docx.RelationshipsValid && docx.XmlValid,
-                    string.Join(", ", docx.Entries));
-                Check("DOCX 內文與資料庫條陳一致",
-                    docx.Text.Contains(BriefEditMarker, StringComparison.Ordinal),
-                    docx.Text.Length > 220 ? docx.Text[..220] + "…" : docx.Text);
-                if (docx.Paragraphs == 0 || docx.Text.Length == 0)
-                {
-                    findings.Add("產品缺陷：匯出的 DOCX 內文為空（w:p=0、w:t 無文字），DB 內條陳卻有內文——document.export 取用 BriefStore.ListBriefs 的空 Sections（見 .scratch/surgical-refactor/defects/06-01）。");
-                }
-                else if (!docx.Text.Contains(BriefEditMarker, StringComparison.Ordinal))
-                {
-                    findings.Add("產品缺陷：DOCX 內文與 DB 條陳不一致（缺本次編輯內容）。");
-                }
-
-                string docxCopy = Path.Combine(artifactDir, fileName);
-                File.Copy(docxPath, docxCopy, overwrite: true);
-                docx.CopyPath = docxCopy;
-            }
-        }
+        // T04③＋ADR 0001：條陳純文字交付，受理情境不匯出 Word；
+        // document_version 表保留（歷史版本若存在仍列示），無新匯出屬預期。
+        Check("條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付）",
+            acceptance.Count == 0,
+            docs.Count == 0
+                ? "無任何 document_version（受理條陳純文字交付，不產 Word）"
+                : string.Join("; ", docs.Select(d => $"{d[1]}#v{d[2]} active={d[6]}")));
 
         database.Tables = new Dictionary<string, long>
         {
@@ -758,7 +724,7 @@ internal static class Phase3E2E
             ["document_version"] = ScalarLong(connection, "SELECT COUNT(1) FROM document_version"),
         };
 
-        return new ChainResult(passed, lines, database, docx);
+        return new ChainResult(passed, lines, database, null);
     }
 
     internal static DocxEvidence InspectDocx(string path, byte[] bytes, string sha)
@@ -962,7 +928,6 @@ internal sealed class E2eEvidence
     public string? SourceOrigin { get; set; }
     public string? AiState { get; set; }
     public string? Outcome { get; set; }
-    public string? ExportToast { get; set; }
     public string? TitleFirstRun { get; set; }
     public string? TitleSecondRun { get; set; }
     public List<string> ConsoleErrorsFirstRun { get; set; } = [];

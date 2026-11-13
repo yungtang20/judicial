@@ -137,7 +137,6 @@ internal sealed class Workbench : Form
                 "brief.add" => AddBrief(root),
                 "brief.review" => ReviewBrief(root),
                 "document.list" => ListDocumentVersions(root),
-                "document.export" => ExportBrief(root),
                 "backup.create" => CreateBackup(),
                 "backup.list" => ListBackups(),
                 "backup.restore" => RestoreProductBackup(root),
@@ -879,44 +878,6 @@ internal sealed class Workbench : Form
             isActive = d.IsActive
         }).ToArray();
 
-    private object ExportBrief(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var slot = ReadSlot(root);
-        var briefElement = root.GetProperty("briefId");
-        if (briefElement.ValueKind != JsonValueKind.String || !Guid.TryParse(briefElement.GetString(), out var briefId) || briefId == Guid.Empty)
-            throw new ArgumentException();
-        var brief = (cases!.ListBriefs(id).FirstOrDefault(b => b.Id.Value == briefId)
-            ?? throw new InvalidOperationException("找不到指定條陳草稿。")).RequireConfirmed();
-
-        string folder = Path.Combine(dataDirectory, "case_files", id.Value.ToString("D"));
-        Directory.CreateDirectory(folder);
-        string stamp = DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
-        string fileName = $"{stamp}-{slot}-v.docx";
-        string path = Path.Combine(folder, fileName);
-
-        using (var document = WordprocessingDocument.Create(path, WordprocessingDocumentType.Document))
-        {
-            var main = document.AddMainDocumentPart();
-            var body = new Body();
-            foreach (var section in brief.Sections.OrderBy(s => s.Order))
-            {
-                body.Append(new Paragraph(
-                    new ParagraphProperties(new ParagraphStyleId { Val = "Heading1" }),
-                    new Run(new Text(section.Heading) { Space = SpaceProcessingModeValues.Preserve })));
-                body.Append(new Paragraph(new Run(new Text(section.Text) { Space = SpaceProcessingModeValues.Preserve })));
-            }
-            main.Document = new Document(body);
-            main.Document.Save();
-        }
-
-        byte[] bytes = File.ReadAllBytes(path);
-        string sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
-        var version = cases!.AddDocumentVersion(id, slot, fileName, sha256, bytes.Length);
-        cases!.ActivateDocumentVersion(id, version.Id);
-        return new { documentId = version.Id.Value, versionNumber = version.VersionNumber, fileName, sha256, bytes = bytes.Length, path };
-    }
-
     private void Reply(object result) => web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(result));
 
     private string BackupDirectory => Path.Combine(dataDirectory, BackupFilePolicy.BackupDirectoryName);
@@ -1038,8 +999,8 @@ internal sealed class Workbench : Form
         {
             SystemSetting? s;
             try { s = cases!.GetSystemSetting("ai_model"); }
-            catch (KeyNotFoundException) { return AiProvider == "NVIDIA" ? "meta/llama-3.1-70b-instruct" : "gemini-2.5-flash"; }
-            return s?.Value is string m && !string.IsNullOrWhiteSpace(m) ? m : (AiProvider == "NVIDIA" ? "meta/llama-3.1-70b-instruct" : "gemini-2.5-flash");
+            catch (KeyNotFoundException) { return AiProvider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash"; }
+            return s?.Value is string m && !string.IsNullOrWhiteSpace(m) ? m : (AiProvider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
         }
     }
 

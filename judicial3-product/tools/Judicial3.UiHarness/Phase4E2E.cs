@@ -93,7 +93,7 @@ internal static class Phase4E2E
         string provider = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_PROVIDER")
             ?? (apiKey != null && apiKey.StartsWith("nvapi-", StringComparison.OrdinalIgnoreCase) ? "NVIDIA" : "Gemini");
         string model = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_MODEL")
-            ?? (provider == "NVIDIA" ? "meta/llama-3.1-70b-instruct" : "gemini-2.5-flash");
+            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
 
         var ev = new Phase4Evidence
         {
@@ -351,18 +351,21 @@ internal static class Phase4E2E
                 return Ok($"toast={toast}；confirm={confirmToast}（Acceptance／revision 1）");
             });
 
-            await StepAsync(ev, "export-acceptance-word", async () =>
+            await StepAsync(ev, "word-cta-removed-acceptance", async () =>
             {
                 await cdp.ClickTabAsync("brief");
                 await cdp.WaitForAsync(
                     "document.getElementById('brief-output-meta').textContent.includes('Acceptance')",
                     "條陳輸出顯示已確認受理條陳",
                     TimeSpan.FromSeconds(40));
-                string toast = await ClickAndWaitToastAsync(cdp, "#btn-export-brief-docx", TimeSpan.FromSeconds(120));
-                if (!toast.Contains("已匯出 Word", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"UI 未回報 Word 匯出成功：{toast}");
-                ev.AcceptanceExportToast = toast;
-                return Ok(toast);
+                // T04③：條陳 Word 匯出 CTA 已移除（純文字交付）；斷言按鈕不存在。
+                string exists = await cdp.EvalTextAsync("!!document.getElementById('btn-export-brief-docx')");
+                if (exists == "True" || exists == "true")
+                    throw new InvalidOperationException("條陳 Word 匯出按鈕仍存在（CTA 未移除）。");
+                string copyExists = await cdp.EvalTextAsync("!!document.getElementById('btn-copy-brief-output')");
+                if (copyExists == "False" || copyExists == "false")
+                    throw new InvalidOperationException("條陳複製按鈕不存在（純文字交付入口遺失）。");
+                return Ok("btn-export-brief-docx 不存在；btn-copy-brief-output 存在（受理槽位）");
             });
 
             await StepAsync(ev, "add-participant-suspect", async () =>
@@ -634,8 +637,8 @@ internal static class Phase4E2E
                 return Ok($"NAME_PENDING 提示已顯示：toast='{toast}'");
             }, fatal: false);
 
-            // ---- 匯出破獲 Word ----
-            await StepAsync(ev, "export-solved-word", async () =>
+            // ---- 條陳 Word 匯出 CTA 已移除（純文字交付）----
+            await StepAsync(ev, "word-cta-removed-solved", async () =>
             {
                 await cdp.ClickTabAsync("case-data");
                 await cdp.SelectAsync("#brief-slot-select", "Solved");
@@ -648,22 +651,14 @@ internal static class Phase4E2E
                     "document.getElementById('brief-output-meta').textContent.includes('Solved')",
                     "條陳輸出顯示最新已確認條陳為 Solved 槽位",
                     TimeSpan.FromSeconds(40));
-                string toast = await ClickAndWaitToastAsync(cdp, "#btn-export-brief-docx", TimeSpan.FromSeconds(120));
-                ev.SolvedExportToast = toast;
-                string fileName = ExtractExportedFileName(toast);
-                ev.SolvedExportFileName = fileName;
-                if (!toast.Contains("已匯出 Word", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"UI 未回報 Word 匯出：{toast}");
-                if (fileName.Length > 0 && !fileName.Contains("Solved", StringComparison.OrdinalIgnoreCase))
-                {
-                    AddFinding(ev, "F-01", "blocking",
-                        "破獲條陳無法經 UI 匯出：匯出鍵固定取第一筆已確認條陳",
-                        $"在「破獲條陳預覽」槽位按「匯出 Word」後，實際匯出檔名為 {fileName}（toast：{toast}）——" +
-                        "app.js btn-export-brief-docx 以 brief.list() 的 confirmed[0] 決定 slot，而舊受理條陳未轉 Stale 仍為 Confirmed 且排在前，" +
-                        "故永遠匯出受理條陳；Solved 槽位因此不會產生任何 document_version（三槽位文件版本驗收阻斷）。");
-                    return new Outcome("GAP", $"於 Solved 槽位按匯出，實際得到 {fileName}");
-                }
-                return Ok($"toast={toast}");
+                // T04③：條陳 Word 匯出 CTA 已移除（純文字交付）；斷言按鈕不存在。
+                string exists = await cdp.EvalTextAsync("!!document.getElementById('btn-export-brief-docx')");
+                if (exists == "True" || exists == "true")
+                    throw new InvalidOperationException("條陳 Word 匯出按鈕仍存在（CTA 未移除）。");
+                string copyExists = await cdp.EvalTextAsync("!!document.getElementById('btn-copy-brief-output')");
+                if (copyExists == "False" || copyExists == "false")
+                    throw new InvalidOperationException("條陳複製按鈕不存在（純文字交付入口遺失）。");
+                return Ok("btn-export-brief-docx 不存在；btn-copy-brief-output 存在（Solved 槽位）");
             }, fatal: false);
 
             // ---- 附加移送書（document.register_transfer）----
@@ -710,15 +705,16 @@ internal static class Phase4E2E
                 string acceptance = slots.GetValueOrDefault("slot-1", "");
                 string solved = slots.GetValueOrDefault("slot-2", "");
                 string transfer = slots.GetValueOrDefault("slot-3", "");
-                if (!solved.Contains('✓'))
+                // T04③＋ADR 0001：條陳純文字交付，破獲/受理槽位不再由 UI 匯出產 Word；
+                // 移送書 register_transfer 仍產 Transfer 版本（✓）。歷史版本若存在仍列示。
+                if (!transfer.Contains('✓'))
                 {
                     AddFinding(ev, "F-02", "blocking",
-                        "查獲（破獲）槽位無文件：三槽位各一有效版本不成立",
-                        $"存卷狀態列：受理='{acceptance}'／查獲='{solved}'／移送='{transfer}'；破獲條陳已確認卻無對應文件版本（見 F-01），" +
-                        "而 UI 存卷槽位只依檔名關鍵字掃描，無法補償。");
-                    return new Outcome("GAP", $"查獲槽位={solved}");
+                        "移送槽位無文件：register_transfer 未產 Transfer 版本",
+                        $"存卷狀態列：受理='{acceptance}'／破獲='{solved}'／移送='{transfer}'；移送書已登記卻無對應文件版本。");
+                    return new Outcome("GAP", $"移送槽位={transfer}");
                 }
-                return Ok($"受理={acceptance}；查獲={solved}；移送={transfer}");
+                return Ok($"受理={acceptance}；破獲={solved}；移送={transfer}");
             }, fatal: false);
         }
         finally
@@ -1048,22 +1044,20 @@ internal static class Phase4E2E
             documentEvidence.Add(item);
         }
 
-        Check("受理槽位有文件版本且 SHA-256／位元組與磁碟檔一致",
-            documentEvidence.Any(d => d.Slot == "Acceptance" && d.FileExists && d.ShaMatches && d.BytesMatch),
-            string.Join("; ", documentEvidence.Where(d => d.Slot == "Acceptance").Select(d => $"v{d.VersionNumber} {d.FileName} sha一致={d.ShaMatches}")));
-        Check("破獲槽位有文件版本且 SHA-256／位元組與磁碟檔一致",
-            documentEvidence.Any(d => d.Slot == "Solved" && d.FileExists && d.ShaMatches && d.BytesMatch),
-            documentEvidence.Any(d => d.Slot == "Solved")
-                ? string.Join("; ", documentEvidence.Where(d => d.Slot == "Solved").Select(d => $"v{d.VersionNumber} {d.FileName} sha一致={d.ShaMatches}"))
-                : "Solved 槽位無任何 document_version（見 F-01：匯出鍵固定 confirmed[0]）",
-            productGap: true);
-        Check("移送槽位有文件版本且 SHA-256／位元組與磁碟檔一致（移送書檔案存在）",
+        // T04③＋ADR 0001：條陳純文字交付，UI 不再匯出受理/破獲 Word；
+        // 本情境新案無受理/破獲 document_version（預期）；移送書 register_transfer 仍產 Transfer 版本。
+        Check("移送槽位有文件版本且 SHA-256／位元組與磁碟檔一致（register_transfer 產）",
             documentEvidence.Any(d => d.Slot == "Transfer" && d.FileExists && d.ShaMatches && d.BytesMatch),
             string.Join("; ", documentEvidence.Where(d => d.Slot == "Transfer").Select(d => $"v{d.VersionNumber} {d.FileName} sha一致={d.ShaMatches} bytes={d.DbBytes}")));
+        Check("受理/破獲槽位無 document_version 屬預期（CTA 移除、純文字交付）；歷史版本若存在仍列示",
+            documentEvidence.All(d => d.Slot != "Acceptance" && d.Slot != "Solved"),
+            documentEvidence.Count == 0
+                ? "無任何 document_version（受理/破獲不匯出屬預期）"
+                : string.Join("; ", documentEvidence.Select(d => $"{d.Slot}#v{d.VersionNumber} active={d.IsActive}")));
         Check("移送書版本登記的 SHA-256 與掃描前計算值一致",
             documentEvidence.Any(d => d.Slot == "Transfer" && d.FileSha256 == ev.TransferFileSha256),
             $"harness={ev.TransferFileSha256}；db/files={(documentEvidence.FirstOrDefault(d => d.Slot == "Transfer")?.FileSha256 ?? "n/a")}");
-        Check("匯出的 DOCX 為有效 OpenXML 套件且內文含該槽位條陳編輯標記",
+        Check("存在的 DOCX 為有效 OpenXML 套件且內文含該槽位標記（Transfer 必在）",
             documentEvidence.All(d => d.DocxValid && d.DocxContainsSlotMarker),
             string.Join("; ", documentEvidence.Select(d => $"{d.Slot}v{d.VersionNumber} valid={d.DocxValid} marker={d.DocxContainsSlotMarker}")));
         var transferDoc = documentEvidence.FirstOrDefault(d => d.Slot == "Transfer");
@@ -1080,11 +1074,16 @@ internal static class Phase4E2E
             VersionsPerSlot = documentEvidence.GroupBy(d => d.Slot, StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => g.Select(d => $"v{d.VersionNumber}{(d.IsActive ? "(active)" : "")}").OrderBy(s => s, StringComparer.Ordinal).ToList(), StringComparer.Ordinal),
         };
-        Check("三槽位（受理／破獲／移送）各恰好一個當前有效版本（R-11）",
-            slotSummary.Slots.Count == 3 && slotSummary.ActivePerSlot.Count == 3 && slotSummary.ActivePerSlot.Values.All(c => c == 1),
-            $"activePerSlot={(slotSummary.ActivePerSlot.Count == 0 ? "無" : string.Join("; ", slotSummary.ActivePerSlot.Select(kv => $"{kv.Key}={kv.Value}")))}；case 內 active 總數={slotSummary.TotalActive}",
-            productGap: true);
-        Check("版本只追加：各槽位版本號自 1 起連續，且舊版本檔案仍在磁碟",
+        // R-11（T04③修訂）：條陳純文字交付，受理/破獲不匯出 Word；
+        // 移送書 register_transfer 產 Transfer 版本；document_version 表保留（ADR 0001）。
+        Check("移送槽位有當前有效版本（R-11，register_transfer 產）；受理/破獲無版本屬預期",
+            slotSummary.ActivePerSlot.Count == 1
+                && slotSummary.ActivePerSlot.TryGetValue("Transfer", out int transferActive)
+                && transferActive == 1
+                && slotSummary.Slots.Count == 1
+                && slotSummary.Slots[0] == "Transfer",
+            $"activePerSlot={(slotSummary.ActivePerSlot.Count == 0 ? "無" : string.Join("; ", slotSummary.ActivePerSlot.Select(kv => $"{kv.Key}={kv.Value}")))}；case 內 active 總數={slotSummary.TotalActive}");
+        Check("版本只追加：各槽位版本號自 1 起連續，且舊版本檔案仍在磁碟（如有歷史版本）",
             documentEvidence.GroupBy(d => d.Slot, StringComparer.Ordinal).All(g =>
                 g.Select(d => int.Parse(d.VersionNumber, CultureInfo.InvariantCulture)).OrderBy(n => n).SequenceEqual(Enumerable.Range(1, g.Count())))
             && documentEvidence.All(d => d.FileExists),
@@ -1153,8 +1152,8 @@ internal static class Phase4E2E
             Item = "破獲全鏈路 E2E PASS（真實 UI 驅動）",
             Result = Status("create-case", "append-source-rev1", "add-participant-suspect", "add-suspect-question-neutral",
                 "confirm-suspect-question", "record-suspect-answer", "append-source-rev2", "save-solved-brief", "rename-to-solved-format",
-                "export-solved-word", "register-transfer-sheet", "reopen-case-persisted", "reopen-readback-chain"),
-            Evidence = Detail("create-case", "append-source-rev1", "append-source-rev2", "save-solved-brief", "rename-to-solved-format", "export-solved-word", "register-transfer-sheet"),
+                "word-cta-removed-solved", "register-transfer-sheet", "reopen-case-persisted", "reopen-readback-chain"),
+            Evidence = Detail("create-case", "append-source-rev1", "append-source-rev2", "save-solved-brief", "rename-to-solved-format", "word-cta-removed-solved", "register-transfer-sheet"),
         });
         ev.Acceptance.Add(new Phase4Acceptance
         {
@@ -1176,9 +1175,9 @@ internal static class Phase4E2E
         });
         ev.Acceptance.Add(new Phase4Acceptance
         {
-            Item = "三份文件（受理/破獲/移送）槽位各一個當前有效版本、版本只追加（R-11）",
-            Result = Status("export-acceptance-word", "export-solved-word", "register-transfer-sheet", "slot-state-after-solved"),
-            Evidence = Detail("export-acceptance-word", "export-solved-word", "register-transfer-sheet", "slot-state-after-solved")
+            Item = "條陳 Word 匯出 CTA 已移除（T04③純文字交付）；移送書登記仍產 Transfer 版本、歷史 document_version 保留可讀（ADR 0001）",
+            Result = Status("word-cta-removed-acceptance", "word-cta-removed-solved", "register-transfer-sheet", "slot-state-after-solved"),
+            Evidence = Detail("word-cta-removed-acceptance", "word-cta-removed-solved", "register-transfer-sheet", "slot-state-after-solved")
                 + $"；activePerSlot={(ev.SlotSummary is null ? "n/a" : string.Join("; ", ev.SlotSummary.ActivePerSlot.Select(kv => $"{kv.Key}={kv.Value}")))}",
         });
         ev.Acceptance.Add(new Phase4Acceptance
@@ -1330,12 +1329,6 @@ internal static class Phase4E2E
         return await cdp.WaitToastChangeAsync(before, timeout);
     }
 
-    private static string ExtractExportedFileName(string toast)
-    {
-        var match = System.Text.RegularExpressions.Regex.Match(toast, "已匯出 Word：([^（]+)");
-        return match.Success ? match.Groups[1].Value.Trim() : "";
-    }
-
     // ---- 虛構移送書（DOCX）---------------------------------------------
 
     /// <summary>寫入完全虛構的移送書 DOCX，欄位依 required-tags.json transfer-sheet（case-id/case-name/suspect/transfer-reason）。</summary>
@@ -1468,9 +1461,6 @@ internal sealed class Phase4Evidence
     public string? SourceOrigin { get; set; }
     public string? AiState { get; set; }
     public string? AiGenerateStatusNoKey { get; set; }
-    public string? AcceptanceExportToast { get; set; }
-    public string? SolvedExportToast { get; set; }
-    public string? SolvedExportFileName { get; set; }
     public string? SolvedBriefOutputMeta { get; set; }
     public string? TransferFilePath { get; set; }
     public string? TransferFileSha256 { get; set; }
