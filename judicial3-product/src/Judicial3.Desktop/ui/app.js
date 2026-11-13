@@ -426,15 +426,19 @@ function renderBriefOutput() {
   const output = document.getElementById('brief-output');
   const meta = document.getElementById('brief-output-meta');
   if (!output || !meta) return;
-  const confirmed = currentBriefs.filter(b => b.state === 'Confirmed');
+  // T04③：輸出面板依目前檢視的槽位過濾，避免跨槽位串流（破獲頁顯示到受理條陳）
+  const slotSelect = document.getElementById('brief-slot-select');
+  const slot = slotSelect ? slotSelect.value : 'Acceptance';
+  const slotLabel = slot === 'Solved' ? '破獲條陳' : '受理條陳';
+  const confirmed = currentBriefs.filter(b => b.state === 'Confirmed' && b.slot === slot);
   if (confirmed.length === 0) {
-    output.textContent = '尚未有已確認條陳。請在「來源與事實」頁籤保存條陳，或於 AI 分析頁籤確認草稿。';
-    meta.textContent = '尚未有已確認條陳。';
+    output.textContent = `尚未有已確認${slotLabel}。請在「案件資料」頁籤保存條陳草稿，並按「確認條陳」。`;
+    meta.textContent = `尚未有已確認${slotLabel}。`;
     return;
   }
   const latest = confirmed[confirmed.length - 1];
   output.textContent = latest.sections.map(sec => sec.text).join('\n\n');
-  meta.textContent = `條陳版本 ${latest.sourceRevision}｜狀態：已確認｜槽位：${latest.slot}`;
+  meta.textContent = `條陳版本 ${latest.sourceRevision}｜狀態：已確認｜槽位：${slot}`;
 }
 
 // 渲染 AI 來源預覽（顯示最新案情摘要，供 AI 生成引用）
@@ -1036,10 +1040,22 @@ function initEventListeners() {
     document.getElementById('btn-export-brief-docx')?.click();
   });
 
-  // 條陳編輯：編輯預覽文字後顯示「保存條陳」；保存時建立新版本並自動確認
+  // 條陳編輯：編輯預覽文字後顯示「保存條陳」；保存建立草稿版本，人工確認另設
   const briefPreview = document.getElementById('brief-preview');
   const saveBriefBtn = document.getElementById('btn-save-brief');
-  document.getElementById('brief-slot-select')?.addEventListener('change', () => { void renderBriefPreview(); });
+  const slotSelectEl = document.getElementById('brief-slot-select');
+  let lastBriefSlot = slotSelectEl ? slotSelectEl.value : 'Acceptance';
+  slotSelectEl?.addEventListener('change', () => {
+    if (briefDirty) {
+      // T04③：未存修改切換槽位會覆蓋預覽 → 阻止切換、保留目前編輯內容
+      slotSelectEl.value = lastBriefSlot;
+      showToast('有未保存的條陳修改；先「保存條陳」再切換槽位。');
+      return;
+    }
+    lastBriefSlot = slotSelectEl.value;
+    void renderBriefPreview();
+    renderBriefOutput();
+  });
   if (briefPreview && saveBriefBtn) {
     briefPreview.addEventListener('input', () => {
       briefDirty = true;
@@ -1047,29 +1063,62 @@ function initEventListeners() {
     });
     saveBriefBtn.addEventListener('click', async () => {
       if (!selectedCase) { showToast('請先開啟案件'); return; }
-      const text = (briefPreview.textContent ?? '').trim();
-      if (!text) { showToast('條陳內容不可空白'); return; }
-      const slotSelect = document.getElementById('brief-slot-select');
-      const slot = slotSelect ? slotSelect.value : 'Acceptance';
+      // T04①：保存內容保留原空白與換行（不 trim）；僅拒絕全空白
+      const text = briefPreview.textContent ?? '';
+      if (!text.trim()) { showToast('條陳內容不可空白'); return; }
       const revision = currentSources.length ? currentSources[currentSources.length - 1].revision : 0;
       if (revision <= 0) { showToast('請先保存案情，條陳需引用來源版本。'); return; }
       try {
-        const created = await call('brief.add', {
+        await call('brief.add', {
           caseId: selectedCase.caseId,
-          slot,
+          slot: lastBriefSlot,
           revision,
           sections: briefTextToSections(text),
         });
-        await call('brief.review', { caseId: selectedCase.caseId, briefId: created.id, approve: true });
         briefDirty = false;
         saveBriefBtn.hidden = true;
-        showToast('條陳已建立新版本並確認');
+        showToast('條陳已建立草稿版本（未確認）');
         await reloadCaseDetails(selectedCase.caseId);
       } catch (err) {
         showToast(err.message);
       }
     });
   }
+
+  // T04②：人工確認鈕——把目前槽位最新草稿轉 Confirmed
+  document.getElementById('btn-confirm-brief')?.addEventListener('click', async () => {
+    if (!selectedCase) { showToast('請先開啟案件'); return; }
+    const drafts = currentBriefs.filter(b => b.state === 'Draft' && b.slot === lastBriefSlot);
+    if (drafts.length === 0) { showToast('沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。'); return; }
+    const target = drafts[drafts.length - 1];
+    try {
+      await call('brief.review', { caseId: selectedCase.caseId, briefId: target.id, approve: true });
+      showToast('條陳已確認');
+      await reloadCaseDetails(selectedCase.caseId);
+      renderBriefOutput();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // T04①：複製預覽目前內容（不需保存、空白換行不 trim）
+  document.getElementById('btn-copy-brief')?.addEventListener('click', async () => {
+    if (!selectedCase) { showToast('請先開啟案件'); return; }
+    const current = briefPreview?.innerText ?? '';
+    if (!current.trim() || current.trim() === '尚未選擇案件') { showToast('沒有可複製的條陳內容'); return; }
+    try {
+      await navigator.clipboard.writeText(current);
+      showToast('條陳已複製到剪貼簿');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = current;
+      document.body.append(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('條陳已複製到剪貼簿');
+    }
+  });
 
   // 下一步：分析確認後前往詢問筆錄
   document.getElementById('btn-next-to-interview')?.addEventListener('click', () => {

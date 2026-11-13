@@ -341,9 +341,14 @@ internal static class Phase4E2E
                 await cdp.ReplaceTextAsync("#brief-preview", preview.TrimEnd() + "\n" + AcceptanceBriefMarker);
                 await cdp.WaitForAsync("!document.getElementById('btn-save-brief').hidden", "「保存條陳」按鈕出現（編輯後）", TimeSpan.FromSeconds(20));
                 string toast = await ClickAndWaitToastAsync(cdp, "#btn-save-brief", TimeSpan.FromSeconds(60));
-                if (!toast.Contains("條陳已建立新版本並確認", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"UI 未回報受理條陳建立成功：{toast}");
-                return Ok($"toast={toast}（Acceptance／revision 1）");
+                if (!toast.Contains("條陳已建立草稿版本（未確認）", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"UI 未回報受理條陳草稿建立成功：{toast}");
+                await cdp.ClickTabAsync("brief");
+                await cdp.WaitForAsync("!document.getElementById('tab-panel-brief').hidden", "條陳輸出頁籤開啟", TimeSpan.FromSeconds(15));
+                string confirmToast = await ClickAndWaitToastAsync(cdp, "#btn-confirm-brief", TimeSpan.FromSeconds(40));
+                if (!confirmToast.Contains("條陳已確認", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"UI 未回報條陳確認成功：{confirmToast}");
+                return Ok($"toast={toast}；confirm={confirmToast}（Acceptance／revision 1）");
             });
 
             await StepAsync(ev, "export-acceptance-word", async () =>
@@ -550,9 +555,12 @@ internal static class Phase4E2E
                 await cdp.ReplaceTextAsync("#brief-preview", preview.TrimEnd() + "\n" + SolvedBriefMarker);
                 await cdp.WaitForAsync("!document.getElementById('btn-save-brief').hidden", "「保存條陳」按鈕出現（破獲，編輯後）", TimeSpan.FromSeconds(20));
                 string toast = await ClickAndWaitToastAsync(cdp, "#btn-save-brief", TimeSpan.FromSeconds(60));
-                if (!toast.Contains("條陳已建立新版本並確認", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"UI 未回報破獲條陳建立成功：{toast}");
+                if (!toast.Contains("條陳已建立草稿版本（未確認）", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"UI 未回報破獲條陳草稿建立成功：{toast}");
                 await cdp.ClickTabAsync("brief");
+                string confirmToast = await ClickAndWaitToastAsync(cdp, "#btn-confirm-brief", TimeSpan.FromSeconds(40));
+                if (!confirmToast.Contains("條陳已確認", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"UI 未回報破獲條陳確認成功：{confirmToast}");
                 await cdp.WaitForAsync(
                     "document.getElementById('brief-output-meta').textContent.includes('Solved')",
                     "條陳輸出顯示最新已確認條陳為 Solved 槽位",
@@ -746,6 +754,8 @@ internal static class Phase4E2E
                     "重開後讀回涉嫌人、涉嫌人問句與回答",
                     TimeSpan.FromSeconds(60));
                 await cdp2.ClickTabAsync("case-data");
+                // T04 槽位感知輸出:重開後 brief-slot-select 回到 HTML 預設 Acceptance;須先選 Solved 槽位再讀回
+                await cdp2.SelectAsync("#brief-slot-select", "Solved");
                 await cdp2.WaitForAsync(
                     "document.getElementById('brief-output-meta').textContent.includes('Solved')",
                     "重開後讀回 Solved 已確認條陳",

@@ -415,13 +415,21 @@ internal static class Phase3E2E
                     string toastBefore = await cdp.TextAsync("#toast-message");
                     await cdp.ClickAsync("#btn-save-brief");
                     string toast = await cdp.WaitToastChangeAsync(toastBefore, TimeSpan.FromSeconds(40));
-                    if (!toast.Contains("條陳已建立新版本並確認", StringComparison.Ordinal))
+                    if (!toast.Contains("條陳已建立草稿版本（未確認）", StringComparison.Ordinal))
                     {
-                        throw new InvalidOperationException($"UI 未回報條陳建立成功：{toast}");
+                        throw new InvalidOperationException($"UI 未回報條陳草稿建立成功：{toast}");
                     }
 
                     await cdp.ClickTabAsync("brief");
                     await cdp.WaitForAsync("!document.getElementById('tab-panel-brief').hidden", "條陳輸出頁籤開啟", TimeSpan.FromSeconds(15));
+                    string confirmBefore = await cdp.TextAsync("#toast-message");
+                    await cdp.ClickAsync("#btn-confirm-brief");
+                    string confirmToast = await cdp.WaitToastChangeAsync(confirmBefore, TimeSpan.FromSeconds(40));
+                    if (!confirmToast.Contains("條陳已確認", StringComparison.Ordinal))
+                    {
+                        throw new InvalidOperationException($"UI 未回報條陳確認成功：{confirmToast}");
+                    }
+
                     string meta = await cdp.TextAsync("#brief-output-meta");
                     string output = await cdp.TextAsync("#brief-output");
                     if (!meta.Contains("已確認", StringComparison.Ordinal))
@@ -436,7 +444,8 @@ internal static class Phase3E2E
                     {
                         ev.Findings.Add("產品缺陷：已確認條陳在 UI 為空（#brief-output 長度 0），DB 內有內容——BriefStore.ListBriefs 單一 section 讀回遺失（見 .scratch/surgical-refactor/defects/06-01）。");
                     }
-                    return $"toast={toast}；meta={meta}；brief-output.length={output.Length}";
+                    return $"toast={toast}；confirm={confirmToast}；meta={meta}；brief-output.length={output.Length}";
+
                 });
 
                 await StepAsync(ev, "export-word", async () =>

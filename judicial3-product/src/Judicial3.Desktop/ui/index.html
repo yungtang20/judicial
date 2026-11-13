@@ -140,8 +140,8 @@
           </div>
           <div id="brief-preview-meta" class="item-meta">尚未選擇案件</div>
           <div id="brief-preview" contenteditable="true" spellcheck="false" class="editor-area">尚未選擇案件</div>
-          <div id="brief-edit-hint" class="hint-text">可直接編輯上方條陳文字；修改後按「保存條陳」會建立新版本並自動確認。</div>
-          <button type="button" id="btn-save-brief" class="btn-primary" style="margin-top: 0.4rem;" hidden>保存條陳（建立新版本）</button>
+          <div id="brief-edit-hint" class="hint-text">可直接編輯上方條陳文字；修改後按「保存條陳」會建立草稿版本（不自動確認）。人工確認請於「條陳輸出」頁籤按「確認條陳」。</div>
+          <button type="button" id="btn-save-brief" class="btn-primary" style="margin-top: 0.4rem;" hidden>保存條陳（建立草稿版本）</button>
 
           <div class="section-divider">
             <h4 class="section-title">📝 案情輸入</h4>
@@ -230,6 +230,7 @@
           <h3 class="card-title"><span>📄</span> 條陳輸出</h3>
           <div class="card-actions">
             <button type="button" id="btn-copy-brief-output" class="btn-primary"><span>⧉</span> 複製條陳到剪貼簿</button>
+            <button type="button" id="btn-confirm-brief" class="btn-secondary" aria-label="確認條陳"><span>✓</span> 確認條陳</button>
             <button type="button" id="btn-export-brief-docx" class="btn-secondary" aria-label="匯出 Word"><span>⬇</span> 匯出 Word</button>
           </div>
         </div>
