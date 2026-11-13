@@ -68,6 +68,25 @@ public sealed class SourceStoreTests : IDisposable
     }
 
     [Fact]
+    public void T05SourceAdvanceSupersedesPendingAiOperations()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        store.AppendSource(id, 0, "原始陳述", DateTimeOffset.UtcNow);
+        // 以來源 revision 1 記一筆 pending ai_operation
+        var op = store.AddAiOperation(id, 1, "AnalysisGenerate", "{\"input\":\"原始陳述\"}", null, null, null, "analysis-v1", "gemini-2.5-flash", DateTimeOffset.UtcNow);
+        Assert.Equal("Pending", op.Status);
+        // 來源推進到 revision 2 → 落後的 pending 操作轉 Superseded
+        store.AppendSource(id, 1, "補充陳述", DateTimeOffset.UtcNow);
+        var after = store.GetAiOperation(op.OperationId);
+        Assert.Equal("Superseded", after!.Status);
+        Assert.Equal("Source advanced", after.DiscardedReason);
+        // 晚到的回應不得被接受：Complete 會拒（狀態已非 Pending）
+        Assert.Throws<InvalidOperationException>(() => store.CompleteAiOperation(op.OperationId, after.InputDigest, "Analysis", "draft-1", DateTimeOffset.UtcNow));
+    }
+
+    [Fact]
     public void StaleRevisionCannotAppendOrChangeExistingSource()
     {
         var store = SourceStore.CreateNew(Pathname);

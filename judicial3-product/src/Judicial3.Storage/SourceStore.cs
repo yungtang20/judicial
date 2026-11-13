@@ -455,6 +455,18 @@ public sealed partial class SourceStore : ICaseStore
             """;
         staleQuestion.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         staleQuestion.ExecuteNonQuery();
+        // T05：來源推進時，source_revision 落後的 pending ai_operation 轉 Superseded；
+        // 晚到的 AI 回應在 Complete 時因狀態非 Pending 被拒，舊產物不得誤入新資料。
+        using var staleAiOperation = connection.CreateCommand();
+        staleAiOperation.Transaction = transaction;
+        staleAiOperation.CommandText = """
+            UPDATE ai_operation SET status = 'Superseded', discarded_reason = 'Source advanced', completed_at = $at
+            WHERE case_id = $case AND status = 'Pending'
+              AND source_revision < (SELECT revision FROM case_record WHERE id = $case)
+            """;
+        staleAiOperation.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+        staleAiOperation.Parameters.AddWithValue("$at", recordedAt.ToString("O", CultureInfo.InvariantCulture));
+        staleAiOperation.ExecuteNonQuery();
         transaction.Commit();
         return source;
     }
