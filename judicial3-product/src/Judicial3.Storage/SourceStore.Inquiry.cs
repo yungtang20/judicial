@@ -14,7 +14,9 @@ public sealed partial class SourceStore
     /// <summary>
     /// v10 → v11（票 03）：question 加 origin／source_revision／inquiry_session_id；
     /// 新增 participant_role_assignment、inquiry_session、question_plan_item、pending_check、pending_check_coverage。
-    /// ALTER 三欄（<see cref="ContentSchemaV11QuestionColumns"/>）由 Migrate10To11 的存在性檢查守衛；本常數只含可重入 DDL。
+    /// 本 schema 分兩段：<see cref="ContentSchemaV11QuestionColumns"/> 是 question 欄位 ALTER（不可重入，只能空表跑一次），
+    /// <see cref="ContentSchemaV11Tables"/> 是表與觸發器（皆 IF NOT EXISTS，可重入）。
+    /// 新資料庫由 <see cref="ContentSchemaV11"/> 兩段合併建立；舊資料庫由 Migrate10To11 依欄位存在數決定是否執行 ALTER 段。
     /// 舊問句 origin 回填 'Legacy'（不得猜 AI／人工）；source_revision 以該問句最小連結 revision 回填，無連結留 NULL。
     /// </summary>
     private const string ContentSchemaV11QuestionColumns = """
@@ -26,7 +28,7 @@ public sealed partial class SourceStore
         );
         """;
 
-    private const string ContentSchemaV11 = """
+    private const string ContentSchemaV11Tables = """
         CREATE TABLE IF NOT EXISTS participant_role_assignment (
             assignment_id TEXT PRIMARY KEY NOT NULL,
             case_id TEXT NOT NULL REFERENCES case_record(id),
@@ -111,6 +113,9 @@ public sealed partial class SourceStore
         BEGIN SELECT RAISE(ABORT, 'pending check coverage is append only'); END;
         """;
 
+    /// <summary>新資料庫兩段都要跑；升版時僅在 question 三欄全缺時執行 ALTER 段。</summary>
+    private const string ContentSchemaV11 = ContentSchemaV11QuestionColumns + ContentSchemaV11Tables;
+
     private partial void Migrate10To11()
     {
         string backup = databasePath + ".migrate-v10-" + DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + ".bak";
@@ -118,13 +123,20 @@ public sealed partial class SourceStore
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
 
-        // 可重入（測試以 pragma 降版重放）：欄位已存在時跳過 ALTER，其餘 DDL 均為 IF NOT EXISTS。
+        // 可重入（測試以 pragma 降版重放）：三欄全缺才 ALTER；只存在部分欄位代表 schema 已半套，
+        // 直接拒絕而不是補做或覆寫，避免把無法判定的資料庫推進成看似完整的 v11。
         using (var check = connection.CreateCommand())
         {
             check.Transaction = transaction;
-            check.CommandText = "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name = 'origin'";
-            bool hasOrigin = (long)(check.ExecuteScalar() ?? 0L) > 0;
-            if (!hasOrigin)
+            check.CommandText = "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('origin', 'source_revision', 'inquiry_session_id')";
+            long existing = (long)(check.ExecuteScalar() ?? 0L);
+            if (existing is not (0 or 3))
+            {
+                throw new InvalidDataException(
+                    "Partial v11 question schema: only " + existing.ToString(CultureInfo.InvariantCulture) +
+                    " of 3 columns exist; refusing to continue migration.");
+            }
+            if (existing == 0)
             {
                 using var alter = connection.CreateCommand();
                 alter.Transaction = transaction;
@@ -135,7 +147,7 @@ public sealed partial class SourceStore
 
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
-        command.CommandText = ContentSchemaV11 + "PRAGMA user_version = 11;";
+        command.CommandText = ContentSchemaV11Tables + "PRAGMA user_version = 11;";
         command.ExecuteNonQuery();
         transaction.Commit();
     }

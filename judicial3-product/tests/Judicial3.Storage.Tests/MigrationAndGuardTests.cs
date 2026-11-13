@@ -133,6 +133,41 @@ public sealed class MigrationAndGuardTests : IDisposable
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
     }
 
+    /// <summary>新資料庫必須同時有 question 的三個 v11 欄位；缺欄位時 v11 只是版本號好看。</summary>
+    [Fact]
+    public void NewDatabaseHasAllVersionElevenQuestionColumns()
+    {
+        SourceStore.CreateNew(Pathname);
+
+        using var connection = OpenRaw();
+        using var command = connection.CreateCommand();
+        command.CommandText =
+            "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('origin', 'source_revision', 'inquiry_session_id')";
+        Assert.Equal(3L, (long)command.ExecuteScalar()!);
+    }
+
+    /// <summary>只有部分 v11 欄位時拒絕遷移：不補做、不覆寫，版本與資料保持原狀。</summary>
+    [Fact]
+    public void PartialVersionElevenQuestionSchemaIsRefusedDuringMigration()
+    {
+        _ = SourceStore.CreateNew(Pathname);
+        using (var damage = OpenRaw())
+        {
+            Execute(damage, "ALTER TABLE question DROP COLUMN inquiry_session_id");
+            Execute(damage, "PRAGMA user_version = 10");
+        }
+
+        Assert.Throws<InvalidDataException>(() => SourceStore.OpenExisting(Pathname));
+
+        Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v10-*.bak"));
+        using var connection = OpenRaw();
+        Assert.Equal(10L, ReadVersion(connection));
+        using var columns = connection.CreateCommand();
+        columns.CommandText =
+            "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('origin', 'source_revision', 'inquiry_session_id')";
+        Assert.Equal(2L, (long)columns.ExecuteScalar()!);
+    }
+
     [Fact]
     public void DirectSqlRewriteOrDeleteOfFactsAndParticipantIsBlocked()
     {
