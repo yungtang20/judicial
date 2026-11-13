@@ -3,10 +3,11 @@ using Judicial3.Privacy;
 namespace Judicial3.Ai;
 
 /// <summary>
-/// 參與者假名化提示：本名與身分（Victim/Suspect/Witness/Other）。
-/// PrivacyGateway 依此偵測文字中的敏感 span；entity id 由 role+序號決定，呼叫端不自造 token。
+/// 參與者假名化提示：本名、身分（Victim/Suspect/Witness/Other）與穩定 participant ID（T02）。
+/// entity id 以 participant GUID 決定：同人多次出現得同一記號；同名不同人（不同 GUID）
+/// 於同一文字位置被兩身分宣稱時，由 Pseudonymizer 的 span 衝突檢查 fail-closed 拒合併。
 /// </summary>
-public sealed record ParticipantHint(string Name, string Role);
+public sealed record ParticipantHint(string Name, string Role, Guid ParticipantId);
 
 /// <summary>
 /// 假名化與資料外傳政策的唯一執行邊界（GLOSSARY：Privacy Gateway）：
@@ -28,23 +29,21 @@ public sealed class PrivacyGateway
     public ApprovalBaseline? Baseline => baseline;
 
     /// <summary>假名化案件文字：參與者姓名替換為 [P-XXX] 記號；回對外載荷與本機還原資料。
-    /// entity id 依清單序（role-index）決定，與 <see cref="PseudonymizeParticipant"/> 一致。</summary>
+    /// entity id 以 participant GUID 決定（T02）：同人多次出現得同一記號；同名不同人
+    /// 在同一位置被兩身分宣稱時 fail-closed 拒合併。</summary>
     public (SanitizedPayload Payload, PseudonymizationContext Context) BuildPayload(
         string text, IReadOnlyList<ParticipantHint> participants)
     {
         var spans = new List<SensitiveSpan>();
-        for (int i = 0; i < participants.Count; i++)
+        foreach (ParticipantHint participant in participants)
         {
-            ParticipantHint participant = participants[i];
             if (string.IsNullOrWhiteSpace(participant.Name)) continue;
-            string entityId = $"{participant.Role.ToLowerInvariant()}-{i}";
+            string entityId = participant.ParticipantId.ToString("N");
             int index = 0;
-            int ordinal = 0;
             while ((index = text.IndexOf(participant.Name, index, StringComparison.Ordinal)) >= 0)
             {
                 spans.Add(new SensitiveSpan(index, participant.Name.Length, entityId));
                 index += participant.Name.Length;
-                ordinal++;
             }
         }
         SanitizedPayload payload = pseudonymizer.Sanitize(text, spans);
@@ -61,27 +60,16 @@ public sealed class PrivacyGateway
     /// <summary>把 Provider 回傳的假名化結果還原為原始文字；還原資料只存在本機 context。</summary>
     public string Restore(string sanitizedText, PseudonymizationContext context) =>
         pseudonymizer.Restore(sanitizedText, context);
-    /// <summary>把參與者姓名假名化（同一人跨次呼叫得同一記號）；供 prompt 角色清單使用。</summary>
-    public string PseudonymizeParticipant(string name, string role, int ordinal = 0)
+
+    /// <summary>把參與者姓名假名化（同一人跨次呼叫得同一記號）；供 prompt 角色清單使用。
+    /// 記號以 participant GUID 決定，與 <see cref="BuildPayload"/> 一致（T02）。</summary>
+    public string PseudonymizeParticipant(string name, Guid participantId)
     {
-        var span = new SensitiveSpan(0, name.Length, $"{role.ToLowerInvariant()}-{ordinal}");
+        var span = new SensitiveSpan(0, name.Length, participantId.ToString("N"));
         return pseudonymizer.Sanitize(name, [span]).Text;
     }
 
     /// <summary>由既有載荷建立本機還原資料；跨 case 還原會被擋。</summary>
     public PseudonymizationContext BuildContext() =>
         pseudonymizer.BuildContext();
-
-    private static void MarkParticipantSpans(string text, ParticipantHint participant, List<SensitiveSpan> spans)
-    {
-        if (string.IsNullOrWhiteSpace(participant.Name)) return;
-        int index = 0;
-        int ordinal = 0;
-        while ((index = text.IndexOf(participant.Name, index, StringComparison.Ordinal)) >= 0)
-        {
-            spans.Add(new SensitiveSpan(index, participant.Name.Length, $"{participant.Role.ToLowerInvariant()}-{ordinal}"));
-            index += participant.Name.Length;
-            ordinal++;
-        }
-    }
 }

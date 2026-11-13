@@ -12,9 +12,33 @@ public sealed class PrivacyGatewayTests
 
     private static readonly ParticipantHint[] Hints =
     [
-        new("李小明", "Victim"),
-        new("王大明", "Suspect"),
+        new("李小明", "Victim", Guid.NewGuid()),
+        new("王大明", "Suspect", Guid.NewGuid()),
     ];
+
+    [Fact]
+    public void T02SameNameClaimedByTwoParticipantsIsFailClosed()
+    {
+        var gateway = Gateway();
+        var hints = new[]
+        {
+            new ParticipantHint("李小明", "Victim", Guid.NewGuid()),
+            new ParticipantHint("李小明", "Suspect", Guid.NewGuid()),
+        };
+        // 同一位置被兩個不同參與者身分宣稱 → 拒合併（T02）
+        Assert.Throws<PseudonymizationException>(() => gateway.BuildPayload("李小明報案", hints));
+    }
+
+    [Fact]
+    public void T02SamePersonMultipleOccurrencesKeepOneToken()
+    {
+        var gateway = Gateway();
+        var hints = new[] { new ParticipantHint("李小明", "Victim", Guid.NewGuid()) };
+        var (payload, context) = gateway.BuildPayload("李小明報案，李小明到場。", hints);
+        string token = context.Mapping.Values.Single().Token; // 含 [P-… ] 括號
+        Assert.Equal(2, payload.Text.Split(token).Length - 1); // 兩次出現同一記號
+        Assert.Equal("李小明報案，李小明到場。", gateway.Restore(payload.Text, context));
+    }
 
     private static PrivacyGateway Gateway(ApprovalBaseline? baseline = null) =>
         new(Guid.NewGuid(), baseline);

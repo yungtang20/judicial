@@ -1111,7 +1111,7 @@ internal sealed class Workbench : Form
         string model = AiModel;
 
         ParticipantHint[] participants = cases!.ListParticipants(id)
-            .Select(p => new ParticipantHint(p.Name, p.Role.ToString()))
+            .Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value))
             .ToArray();
 
         // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
@@ -1171,7 +1171,7 @@ internal sealed class Workbench : Form
         string model = AiModel;
 
         ParticipantHint[] hints = participants
-            .Select(p => new ParticipantHint(p.Name, p.Role.ToString()))
+            .Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value))
             .ToArray();
 
         // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
@@ -1179,7 +1179,7 @@ internal sealed class Workbench : Form
         AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http);
 
         string roleLines = string.Join("\n", participants.Select((p, i) =>
-            $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {gateway.Privacy.PseudonymizeParticipant(p.Name, p.Role.ToString(), i)}"));
+            $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {gateway.Privacy.PseudonymizeParticipant(p.Name, p.Id.Value)}"));
         string systemPrompt = $$$$"""
             你是協助台灣司法警察的詢問問句草稿助手。輸入是已假名化的案件來源文字（人名已替換為 [P-XXX] 記號）。
             本案參與者清單（id 與身分）：

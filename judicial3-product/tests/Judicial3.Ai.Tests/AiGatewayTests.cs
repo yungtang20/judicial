@@ -11,8 +11,8 @@ public sealed class AiGatewayTests
     private const string CaseText = "李小明轉帳給王大明 500 元。";
     private static readonly ParticipantHint[] Hints =
     [
-        new("李小明", "Victim"),
-        new("王大明", "Suspect"),
+        new("李小明", "Victim", Guid.NewGuid()),
+        new("王大明", "Suspect", Guid.NewGuid()),
     ];
 
     private sealed class FakeAiClient : IAiClient
