@@ -46,14 +46,13 @@
 
 **尚未實作／未驗證**
 
-- Gemini 出站整合、完整 Privacy Gateway 人工預覽與政策決定流程
-- 正式受理／破獲／移送 Word 範本（現有 `templates/` 僅為技術驗證用）
+- 完整 Privacy Gateway 人工預覽與政策決定流程（Gemini 出站本身已接通：`judicial3-product/src/Judicial3.Desktop/Program.cs:1124-1126`、`:1195-1197`，測試 `tests/Judicial3.Ai.Tests/GeminiClientTests.cs`）
+- 正式受理／破獲／移送 Word 範本（`templates/reception-brief-v1.docx`、`indictment-brief-v1.docx` 實為署頒詢問紀錄範本，runtime 未使用，僅 TemplateCheck 技術驗證；條陳已改純文字產出，見依據 `required-tags.json` history 欄）
 - 被害人／涉嫌人詢問筆錄的完整作業流程
 - B0 專家評測人工核定、G0 政策核定、L0 公司端實測
 - UI v1.4 原件對照
 
-法律品質評測（`evaluation/`）為工程基線，黃金案例仍為 Agent 草擬並標記
-`PENDING_HUMAN_REVIEW`，**不得作為正式品質或驗收依據**。
+法律品質評測（`evaluation/`）為工程基線。權威黃金案例為 `judicial3-product/evaluation/round0/GOLD_CASES_v0.2.json`（10 案，2026-11-11 已 `APPROVED`，依 `APPROVAL_RECORD_2026-11-11.md`）；`GOLD_CASES_v1.0.json`（7 案，2026-11-10）較舊，僅為 v0.2 的前版。測評結果仍**不得作為正式品質或驗收依據**（B0 專家評定未簽署）。
 
 ---
 

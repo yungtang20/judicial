@@ -474,7 +474,7 @@ async function renderBriefPreview() {
   preview.textContent = text;
 }
 
-// 條陳模板// 條陳模板：從外部檔 brief-formats.txt 載入；使用者修改該檔＋重開程式即變更格式
+// 條陳模板：來源為 DB 設定（brief_tpl_* 三鍵），未設定時用 BUILTIN_TEMPLATES 內建；不讀外部檔
 let briefTemplates = null;
 
 const TPL_FIELDS = [
@@ -533,7 +533,7 @@ function tplKeyToSetting(slotKey) {
   return 'brief_tpl_solved_novictim';
 }
 
-// 依使用者固定格式組裝條陳；格式來源：templates/brief-formats.txt
+// 依使用者固定格式組裝條陳；格式來源：DB 設定 brief_tpl_* 或 BUILTIN_TEMPLATES
 async function assembleBriefFromTemplate(slot) {
   const victim = latestParticipant('Victim');
   const suspect = latestParticipant('Suspect');

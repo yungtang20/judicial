@@ -1,5 +1,7 @@
 # APPROVAL_RECORD_2026-11-10.md
 
+> **〔狀態陳述已取代〕**本紀錄中兩項狀態陳述已被 `APPROVAL_RECORD_2026-11-11.md` 取代：(a)「補齊前 ApprovalBaseline 標記 `PROVISIONAL`」→ 改為 `ApprovalBaselineStatus.FormalPendingFields`；(b)「核准文件未取得、真實案件維持 BLOCK」→ 改為「核准已確認、真實案件可通行、僅文件欄位待補」。本紀錄的核定項目（黃金案例、評分尺、程序規則）仍有效；黃金案例權威現為 `GOLD_CASES_v0.2.json`（10 案）。
+
 **核定行為**：使用者（業務所有者）於對話中陳述「三個皆核准」，核定範圍經表單確認。
 **核定人**：業務所有者（使用者本人）。無紙本文件；本紀錄為稽核依據。
 

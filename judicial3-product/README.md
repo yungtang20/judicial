@@ -1,6 +1,6 @@
 # judicial3 開發測試版
 
-此專案仍在開發中，**僅限虛構資料**。目前只有案件建立、原始來源追加、人工輸入的分析草稿及來源更新後的 STALE 測試；尚無 Gemini、完整 Privacy Gateway、詢問筆錄、正式 Word 範本、備份還原或完整案件作業。不得用於真實案件，也不能稱為完成的 MVP。
+此專案仍在開發中，**僅限虛構資料**。已有案件建立、原始來源追加、Gemini／NVIDIA 出站整合（`Program.cs`，含 `GeminiClientTests`）、假名化出站預覽、人工輸入分析與 STALE 測試；尚無完整 Privacy Gateway 政策流程、詢問筆錄、正式 Word 範本或完整案件作業。不得用於真實案件，也不能稱為完成的 MVP。
 
 ## 建置與桌面操作
 
@@ -11,7 +11,7 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 .\artifacts\desktop\Judicial3.Desktop.exe
 ```
 
-使用者介面僅載入隨程式發行的本機 HTML，沒有提供本機 HTTP 服務。選擇「建立虛構案件」，輸入並追加虛構來源；可輸入手動測試分析、確認或拒絕，再追加來源觀察其變為 STALE。系統目前未提供 AI 生成功能，也不聲稱分析內容經法律驗證。
+使用者介面僅載入隨程式發行的本機 HTML，沒有提供本機 HTTP 服務。選擇「建立虛構案件」，輸入並追加虛構來源；可由 AI（Gemini／NVIDIA）產生分析草稿與問句，經假名化預覽後人工確認或拒絕，再追加來源觀察其變為 STALE。AI 輸出皆為草稿，不聲稱分析內容經法律驗證。
 
 預設測試資料路徑為 `%LOCALAPPDATA%\Judicial3-Development`，與 L0 路徑分離；不應放置真實案件。啟動時若已有未知或不支援版本的資料庫，程式不會自動覆寫或遷移。開發測試可透過 `JUDICIAL3_DEV_DATA_DIRECTORY` 指定獨立資料夾；此開發用途設定不是正式產品的資料位置政策。
 
@@ -45,4 +45,4 @@ pwsh -NoProfile -File tools/verify-zero-install.ps1 -Dotnet dotnet -EvidenceDire
 - 開啟 v2 測試資料庫時會依既有遷移鏈（v2→v3→…→v11，每步先寫一份遷移前備份）升級至目前 schema v11；正式資料遷移與公司實機驗收仍未完成。早期錯誤版本已建立的 v6 缺表資料庫不在本次自動補建範圍。
 - 備份還原只接受本程式產生的備份檔名（解析到資料資料夾的 `backups/`），或以原生檔案對話框挑選的外部備份檔；還原目標資料夾一律由原生資料夾對話框選擇，還原只寫入該空資料夾，不會覆蓋目前資料庫。驗證方式見 `tools/verify-backup-restore.ps1`。
 - WebView2 NuGet 參考產生 `MSB3277` 的 WindowsBase 版本衝突警告；尚未完成根因排除與公司環境驗證。
-- 測試分析只供手工輸入，不是 Gemini 輸出；來源定位型別與分析資料尚未串接，尚不能提供法律來源追溯。
+- AI 產出的分析與問句皆為草稿，須人工確認；來源定位型別與分析資料尚未串接，尚不能提供法律來源追溯。
