@@ -1198,27 +1198,34 @@ internal sealed class Workbench : Form
         AppendEgressAudit(id.Value, provider, model, "questions", draft);
 
         var participantIds = participants.Select(p => p.Id.Value.ToString("D")).ToHashSet(StringComparer.Ordinal);
-        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, draft.SanitizedText, participantIds);
+        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, rawText, participantIds);
         if (contractErrors.Count > 0)
             throw new AiResponseInvalidException("問句輸出未通過契約驗證：" + string.Join("; ", contractErrors));
 
         var source = cases!.ReadSources(id).Where(s => s.Revision == revision).ToArray();
+        // T03：basisQuotes 綁「確切來源座標」；無來源或任一引文在來源原文定位失敗 → 整批中止，不寫半批。
+        if (source.Length == 0)
+            throw new AiResponseInvalidException("無來源可綁定，問句批次中止（不寫半批）。");
+        SourceRecord sourceRecord = source[0];
         var saved = new List<object>();
         foreach (var q in questions)
         {
+            var (located, missing) = QuestionReferencePolicy.LocateQuotes(sourceRecord.Text, q.BasisQuotes);
+            if (located is null)
+                throw new AiResponseInvalidException("basisQuote 定位失敗，問句批次中止：" + string.Join("；", missing));
+            IReadOnlyList<SourceReference> refs = located
+                .Select(r => new SourceReference(sourceRecord.Id, revision, r.Start, r.Length))
+                .ToArray();
             var target = new ParticipantId(Guid.ParseExact(q.TargetId, "D"));
-            IReadOnlyList<SourceReference> refs = source.Length > 0
-                ? new[] { new SourceReference(source[0].Id, revision, 0, Math.Min(source[0].Text.Length, 10_000)) }
-                : Array.Empty<SourceReference>();
             var record = cases!.AddQuestion(id, target, q.Text, q.Purpose, refs);
             saved.Add(new { id = record.Id.Value, targetId = q.TargetId, text = q.Text, purpose = q.Purpose });
         }
         return new { count = saved.Count, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, questions = saved };
     }
 
-    private sealed record QuestionDraft(string TargetId, string Text, string Purpose);
+    private sealed record QuestionDraft(string TargetId, string Text, string Purpose, string[] BasisQuotes);
 
-    private static (List<QuestionDraft>, List<string>) ParseQuestionDraft(string draftJson, string sanitizedInput, HashSet<string> validParticipantIds)
+    private static (List<QuestionDraft>, List<string>) ParseQuestionDraft(string draftJson, string originalText, HashSet<string> validParticipantIds)
     {
         var errors = new List<string>();
         var questions = new List<QuestionDraft>();
@@ -1248,14 +1255,19 @@ internal sealed class Workbench : Form
                 if (purpose is not ("釐清事實" or "矛盾" or "反證" or "證據取得")) { errors.Add($"invalid purpose: {purpose}"); continue; }
                 if (!q.TryGetProperty("basisQuotes", out var quotesEl) || quotesEl.ValueKind != JsonValueKind.Array)
                 { errors.Add("basisQuotes must be an array."); continue; }
+                var quotes = new List<string>();
                 foreach (var quote in quotesEl.EnumerateArray())
                 {
                     if (quote.ValueKind != JsonValueKind.String || quote.GetString() is not { Length: > 0 } value)
                     { errors.Add("basisQuote must be a non-empty string."); continue; }
-                    if (!sanitizedInput.Contains(value, StringComparison.Ordinal))
-                        errors.Add($"basisQuote is not a verbatim substring of the input: \"{value[..Math.Min(value.Length, 30)]}…\"");
+                    // T03：引文須是「來源原文」的逐字片段（draft 已還原為原文空間）。
+                    if (!originalText.Contains(value, StringComparison.Ordinal))
+                    { errors.Add($"basisQuote is not a verbatim substring of the source: \"{value[..Math.Min(value.Length, 30)]}…\""); continue; }
+                    quotes.Add(value);
                 }
-                questions.Add(new QuestionDraft(targetId, text, purpose));
+                if (quotes.Count is < 1 or > 3)
+                { errors.Add($"basisQuotes must contain 1 to 3 entries."); continue; }
+                questions.Add(new QuestionDraft(targetId, text, purpose, [.. quotes]));
             }
         }
         return (questions, errors);
