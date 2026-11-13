@@ -1,0 +1,18 @@
+{
+ "caseId": "GC-01",
+ "latencyMs": 19597,
+ "contractErrors": [
+  "targetId id:01 非參與者",
+  "targetId id:01 非參與者",
+  "targetId id:01 非參與者",
+  "targetId id:02 非參與者",
+  "targetId id:02 非參與者",
+  "targetId id:02 非參與者"
+ ],
+ "coverage": {
+  "hit": 0,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 0
+}

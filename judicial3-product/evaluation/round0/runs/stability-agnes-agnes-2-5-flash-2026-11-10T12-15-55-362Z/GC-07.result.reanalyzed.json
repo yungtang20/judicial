@@ -1,0 +1,144 @@
+{
+ "caseId": "GC-07",
+ "title": "網路留言謾罵（公然侮辱：公然性與特定性缺口）",
+ "attempts": 1,
+ "validRuns": 0,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "公然侮辱罪（刑法第309條）",
+      "article": "309",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "誹謗罪（刑法第310條）",
+      "article": "310",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第309條第1項公然侮辱罪（公然性與特定性待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "309",
+    "strictVotes": 1,
+    "looseVotes": 1,
+    "observedRuns": 1,
+    "majorityStrict": true,
+    "majorityLoose": true,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityHitStrict": "1/1",
+  "majorityHitLoose": "1/1",
+  "modalStrictHit": "1/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "公然侮辱罪（刑法第309條）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   },
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "extraAdditions": [
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "公然侮辱罪（刑法第309條）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "公然侮辱罪（刑法第309條）",
+    "誹謗罪（刑法第310條）"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"子主張該留言就是在罵他，因為当天他曾\""
+   ],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "59a622f3b55a",
+   "rawFile": null,
+   "offenseKeys": [
+    "art:309",
+    "art:310"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

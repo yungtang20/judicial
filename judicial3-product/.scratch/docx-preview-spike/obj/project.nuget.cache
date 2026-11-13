@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "4ogttIbVt6E=",
+  "success": true,
+  "projectFilePath": "D:\\工作用\\judicial\\judicial3-product\\.scratch\\docx-preview-spike\\Spike.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\yungtang\\.nuget\\packages\\documentformat.openxml\\3.5.1\\documentformat.openxml.3.5.1.nupkg.sha512",
+    "C:\\Users\\yungtang\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1\\documentformat.openxml.framework.3.5.1.nupkg.sha512",
+    "C:\\Users\\yungtang\\.nuget\\packages\\system.io.packaging\\10.0.2\\system.io.packaging.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

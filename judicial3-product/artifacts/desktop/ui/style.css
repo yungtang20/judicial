@@ -1,0 +1,438 @@
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+  color: var(--gray-900);
+  background: #f1f5f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* 頂部全域導覽列 */
+.global-header {
+  background: white;
+  height: 64px;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; font-size: 1.25rem; font-weight: 700; color: var(--gray-900); }
+.brand-icon { font-size: 1.6rem; color: var(--primary); }
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 480px;
+}
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon { position: absolute; left: 12px; color: var(--gray-500); font-size: 0.95rem; }
+.search-input {
+  width: 100%;
+  padding: 0.55rem 1rem 0.55rem 2.4rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  outline: none;
+  background: var(--gray-50);
+  transition: all 0.2s;
+}
+.search-input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.btn-search {
+  padding: 0.55rem 1.25rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.15s;
+}
+.btn-search:hover { background: var(--primary-hover); }
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+.btn-logout {
+  background: none;
+  border: none;
+  color: var(--gray-700);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+/* 主容器 */
+.app-container { flex: 1; padding: 1.75rem 2rem; max-width: 1500px; margin: 0 auto; width: 100%; }
+
+/* 按鈕共用樣式 */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary {
+  background: white;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s;
+}
+.btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-500); }
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  padding: 0;
+}
+.btn-link:hover { text-decoration: underline; }
+
+/* 案件總覽檢視 (Overview) */
+.overview-view { display: flex; flex-direction: column; gap: 1.5rem; }
+.overview-top { display: flex; justify-content: space-between; align-items: center; }
+.overview-title { font-size: 1.4rem; font-weight: 700; color: var(--gray-900); }
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+
+.table-responsive { width: 100%; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.data-table th { background: var(--gray-50); color: var(--gray-500); font-weight: 600; padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-200); }
+.data-table td { padding: 0.95rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+.data-table tr:hover td { background: var(--gray-50); }
+
+/* 狀態徽章 (Badges) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-stage-solved { background: #dcfce7; color: #15803d; }
+.badge-stage-accept { background: #e0f2fe; color: #0369a1; }
+.badge-stage-transfer { background: #f3e8ff; color: #7e22ce; }
+.badge-stage-created { background: #fef3c7; color: #b45309; }
+
+.badge-found { background: #dcfce7; color: #16a34a; }
+.badge-corrupted { background: #fee2e2; color: #dc2626; }
+.badge-missing { background: #f1f5f9; color: #64748b; }
+
+/* 分頁區 */
+.pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; color: var(--gray-500); font-size: 0.85rem; }
+.pagination-controls { display: flex; gap: 0.35rem; }
+.btn-page { border: 1px solid var(--gray-200); background: white; padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer; }
+.btn-page.active { background: var(--primary); color: white; border-color: var(--primary); font-weight: 600; }
+
+/* 案件工作台 (Case Detail Workspace) */
+.workspace-view { display: flex; flex-direction: column; gap: 1.5rem; }
+.workspace-header { display: flex; flex-direction: column; gap: 1rem; background: white; padding: 1.5rem 2rem; border-radius: var(--radius); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+.workspace-nav-bar { display: flex; justify-content: space-between; align-items: center; }
+
+.case-heading-row { display: flex; align-items: center; gap: 1rem; }
+.case-title { font-size: 1.6rem; font-weight: 700; color: var(--gray-900); }
+.case-meta { font-size: 0.9rem; color: var(--gray-500); margin-top: 0.25rem; }
+
+/* 四階段里程碑 Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.25rem 0 0.5rem;
+  padding: 0 2rem;
+  position: relative;
+}
+.stepper::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 3rem;
+  right: 3rem;
+  height: 3px;
+  background: var(--gray-200);
+  z-index: 1;
+}
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  z-index: 2;
+  background: white;
+  padding: 0 0.75rem;
+}
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  transition: all 0.2s;
+}
+.step-item.completed .step-circle {
+  background: var(--primary);
+  color: white;
+}
+.step-item.active .step-circle {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+.step-title { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+.step-time { font-size: 0.78rem; color: var(--gray-500); }
+
+/* 水平五大頁籤 */
+.workspace-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--gray-200);
+  margin-top: 0.5rem;
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--gray-900); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* 案件資料頁面雙欄排版 */
+.case-data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+.card-actions { display: flex; gap: 0.5rem; }
+
+/* 案件基本資料表格 */
+.info-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.info-table tr { border-bottom: 1px solid var(--gray-100); }
+.info-table tr:last-child { border-bottom: none; }
+.info-label { width: 130px; padding: 0.75rem 0.5rem; color: var(--gray-500); font-weight: 500; }
+.info-value { padding: 0.75rem 0.5rem; color: var(--gray-900); font-weight: 500; }
+
+/* 存卷文件列表項目 */
+.file-slot-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.file-slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  transition: background 0.15s;
+}
+.file-slot-item:hover { background: white; }
+.file-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.file-badge-pdf {
+  background: #ef4444;
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  line-height: 1;
+}
+.file-info-col { display: flex; flex-direction: column; gap: 0.2rem; }
+.file-name { font-size: 0.92rem; font-weight: 600; color: var(--gray-900); }
+.file-meta { font-size: 0.8rem; color: var(--gray-500); }
+.file-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+.slot-warning-desc { color: var(--danger); font-size: 0.82rem; margin-top: 0.2rem; }
+.slot-empty-desc { color: var(--gray-500); font-size: 0.82rem; margin-top: 0.2rem; }
+
+.folder-path-bar {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* 彈出視窗 (Modal) */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-dialog {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  width: 480px;
+  max-width: 90vw;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-200);
+}
+.modal-title { font-size: 1.15rem; font-weight: 700; color: var(--gray-900); }
+.btn-close { background: none; border: none; font-size: 1.25rem; color: var(--gray-500); cursor: pointer; }
+.modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-label { font-size: 0.88rem; font-weight: 600; color: var(--gray-700); }
+.form-control {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  outline: none;
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.form-tip { font-size: 0.82rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; }
+.modal-footer {
+  padding: 1rem 1.5rem;
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* 狀態列通知提示 */
+.status-bar-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--gray-900);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.3s;
+}
+.status-bar-toast[hidden] { opacity: 0; pointer-events: none; }

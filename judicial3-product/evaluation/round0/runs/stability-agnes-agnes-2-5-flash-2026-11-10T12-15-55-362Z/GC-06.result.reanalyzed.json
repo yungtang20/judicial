@@ -1,0 +1,153 @@
+{
+ "caseId": "GC-06",
+ "title": "鄰里糾紛砸毀花盆（多身分：被害人、證人、涉嫌人問句並存）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "毀損罪（刑法第354條）",
+      "article": "354",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）",
+      "article": "284",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第354條毀損器物罪（成立與否待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "354",
+    "strictVotes": 1,
+    "looseVotes": 1,
+    "observedRuns": 1,
+    "majorityStrict": true,
+    "majorityLoose": true,
+    "statusVotes": {
+     "unknown": 1
+    }
+   },
+   {
+    "gold": "不構成犯罪之民事糾紛（若屬傾倒）",
+    "goldNonCriminal": true,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "looseVotes": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityLoose": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "1/2",
+  "majorityHitLoose": "1/2",
+  "modalStrictHit": "1/2",
+  "majorityCandidateSet": [
+   {
+    "offense": "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   },
+   {
+    "offense": "毀損罪（刑法第354條）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [
+   {
+    "offense": "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "extraAdditions": [
+   {
+    "offense": "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "毀損罪（刑法第354條）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "毀損罪（刑法第354條）",
+    "過失毀損（刑法第284條等相關規定，以刑法第284條為參考）"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "50f2694c9a0b",
+   "rawFile": null,
+   "offenseKeys": [
+    "art:284",
+    "art:354"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

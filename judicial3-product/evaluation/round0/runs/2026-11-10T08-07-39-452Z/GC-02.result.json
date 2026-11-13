@@ -1,0 +1,12 @@
+{
+ "caseId": "GC-02",
+ "model": "agnes-2.5-flash",
+ "inputSha": "a4075360e484f92b",
+ "outputSha": "d013f01bee41a45c",
+ "latencyMs": 2422,
+ "contractErrors": [
+  "candidate missing offense",
+  "status invalid: undefined",
+  "basisQuotes missing"
+ ]
+}

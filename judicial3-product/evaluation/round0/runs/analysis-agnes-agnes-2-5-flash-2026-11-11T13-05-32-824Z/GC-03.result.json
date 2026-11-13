@@ -1,0 +1,204 @@
+{
+ "caseId": "GC-03",
+ "title": "夜市口角毆打（證據矛盾：指認與監視器時間不一致）",
+ "attempts": 3,
+ "validRuns": 1,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 2,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 11575,
+  "min": 9064,
+  "max": 13363
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 2,
+    "runIndexes": [
+     1,
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "普通傷害罪（刑法第277條第1項）",
+      "article": "277",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "重傷害罪（刑法第277條第2項）",
+      "article": "277",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "普通傷害罪（刑法第284條第1項前段）",
+      "article": "284",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "過失傷害罪（刑法第284條第1項後段）",
+      "article": "284",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "誣告罪（刑法第169條第1項）",
+      "article": "169",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第277條第1項傷害罪（行為人不明）",
+    "goldNonCriminal": false,
+    "goldArticle": "277",
+    "strictVotes": 2,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityHitStrict": "1/1",
+  "majorityHitName": "0/1",
+  "majorityHit": "1/1",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "0/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "傷害罪（刑法第277條第1項）",
+    "votes": 2,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [
+   {
+    "offense": "誣告罪（刑法第169條第1項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "普通傷害罪（刑法第284條第1項前段）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "傷害罪（刑法第277條第1項）",
+    "votes": 2,
+    "nonCriminal": false
+   },
+   {
+    "offense": "誣告罪（刑法第169條第1項）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "普通傷害罪（刑法第284條第1項前段）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 2,
+   "modalVariant": [
+    "普通傷害罪（刑法第277條第1項）",
+    "重傷害罪（刑法第277條第2項）"
+   ],
+   "modalCount": 2,
+   "modalShare": 0.6666666666666666,
+   "pairwiseJaccardMean": 0.3333333333333333,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"經醫院診斷為脸部挫傷\"",
+    "basisQuote 非逐字引用：\"己否認動手，稱戊當晚情緒激动、曾摔倒\""
+   ],
+   "apiError": null,
+   "latencyMs": 12298,
+   "outputSha": "f69d55803964",
+   "rawFile": "GC-03-r0.raw.json",
+   "offenseKeys": [
+    "art:169",
+    "art:284"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 9064,
+   "outputSha": "374c819c7acb",
+   "rawFile": "GC-03-r1.raw.json",
+   "offenseKeys": [
+    "art:277"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"戊指认同行的朋友己即为动手者\"",
+    "basisQuote 非逐字引用：\"夜市入口监视器显示，案发时段己位于距\""
+   ],
+   "apiError": null,
+   "latencyMs": 13363,
+   "outputSha": "c64651b3a9ba",
+   "rawFile": "GC-03-r2.raw.json",
+   "offenseKeys": [
+    "art:277"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

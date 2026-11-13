@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judicial3 司法案件工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 頂部全域導覽列 -->
+<header class="global-header">
+  <div class="brand">
+    <span class="brand-icon">⚖</span>
+    <span>judicial3 司法案件工作台</span>
+  </div>
+
+  <div class="global-search">
+    <div class="search-input-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="global-search-input" class="search-input" placeholder="搜尋案件名稱、檔名或案號...">
+    </div>
+    <button type="button" id="btn-global-search" class="btn-search">搜尋</button>
+  </div>
+
+  <div class="header-status">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>系統正常運作</span>
+    </div>
+    <button type="button" id="btn-logout" class="btn-logout">
+      <span>⎋</span>
+      <span>登出</span>
+    </button>
+  </div>
+</header>
+
+<div class="app-container">
+
+  <!-- 視圖 1：案件總覽 (Overview Table) -->
+  <main id="view-overview" class="overview-view">
+    <div class="overview-top">
+      <h2 class="overview-title">案件總覽</h2>
+      <button type="button" id="btn-open-create-modal" class="btn-primary" aria-label="建立案件">
+        <span>+</span> 建立案件
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>案件名稱</th>
+              <th>階段</th>
+              <th>文件數</th>
+              <th>更新時間</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="overview-cases-tbody">
+            <!-- 動態生成案件清單 -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span id="overview-case-count">共 0 件案件</span>
+        <div class="pagination-controls">
+          <button type="button" class="btn-page active">1</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 視圖 2：案件工作台主介面 (Case Workspace) -->
+  <main id="view-case" class="workspace-view" hidden>
+    <div class="workspace-header">
+      <div class="workspace-nav-bar">
+        <button type="button" id="btn-back-overview" class="btn-link">
+          <span>←</span> 返回案件總覽
+        </button>
+        <button type="button" id="btn-workspace-create" class="btn-primary" aria-label="建立案件">
+          <span>+</span> 建立案件
+        </button>
+      </div>
+
+      <div>
+        <div class="case-heading-row">
+          <h1 id="case-display-name" class="case-title">尚未選擇案件</h1>
+          <span id="case-display-badge" class="badge badge-missing"></span>
+        </div>
+        <p id="case-display-meta" class="case-meta">請從案件總覽開啟一個案件，或點擊「建立案件」新增案件。</p>
+      </div>
+
+      <!-- 四階段里程碑 Stepper：狀態由卷證掃描結果決定，未開啟案件前不預設進度 -->
+      <div class="stepper">
+        <div id="step-node-1" class="step-item">
+          <div class="step-circle">1</div>
+          <span class="step-title">建立案件</span>
+          <span id="step-time-1" class="step-time">—</span>
+        </div>
+        <div id="step-node-2" class="step-item">
+          <div class="step-circle">2</div>
+          <span class="step-title">受理完成</span>
+          <span id="step-time-2" class="step-time">—</span>
+        </div>
+        <div id="step-node-3" class="step-item">
+          <div class="step-circle">3</div>
+          <span class="step-title">案件破獲</span>
+          <span id="step-time-3" class="step-time">—</span>
+        </div>
+        <div id="step-node-4" class="step-item">
+          <div class="step-circle">4</div>
+          <span class="step-title">最後移送</span>
+          <span id="step-time-4" class="step-time">—</span>
+        </div>
+      </div>
+
+      <!-- 水平五大頁籤 -->
+      <nav class="workspace-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="case-data" aria-label="案件資料">
+          <span>📋</span> 案件資料
+        </button>
+        <button type="button" class="tab-btn" data-tab="legal-analysis" aria-label="法律分析">
+          <span>⚖</span> 法律分析
+        </button>
+        <button type="button" class="tab-btn" data-tab="human-review" aria-label="人工覆核">
+          <span>👤</span> 人工覆核
+        </button>
+        <button type="button" class="tab-btn" data-tab="interview" aria-label="詢問與筆錄">
+          <span>💬</span> 詢問與筆錄
+        </button>
+        <button type="button" class="tab-btn" data-tab="system-settings" aria-label="系統設定">
+          <span>⚙</span> 系統設定
+        </button>
+        <button type="button" class="tab-btn" data-tab="brief" aria-label="條陳作業">
+          <span>📄</span> 條陳作業
+        </button>
+      </nav>
+    </div>
+
+    <!-- 頁籤 1：案件資料 (左右雙卡片佈局) -->
+    <div id="tab-panel-case-data" class="tab-content">
+      <div class="case-data-grid">
+        <!-- 左側卡片：案件基本資料 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <span>📋</span> 案件基本資料
+            </h3>
+            <div class="card-actions">
+              <button type="button" id="btn-edit-basic-info" class="btn-secondary">
+                <span>✏</span> 編輯
+              </button>
+            </div>
+          </div>
+
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <td class="info-label">案件名稱</td>
+                <td id="info-val-name" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">案件編號</td>
+                <td id="info-val-id" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">目前階段</td>
+                <td id="info-val-stage" class="info-value">
+                  <span class="badge badge-missing"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="info-label">建立時間</td>
+                <td id="info-val-created" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">受理日期</td>
+                <td id="info-val-accept-date" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">被害人姓名</td>
+                <td id="info-val-victim" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">涉嫌人姓名</td>
+                <td id="info-val-suspect" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">罪名</td>
+                <td id="info-val-offense" class="info-value">尚未選擇案件</td>
+              </tr>
+              <tr>
+                <td class="info-label">承辦人員</td>
+                <td id="info-val-handler" class="info-value">尚未選擇案件</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--gray-200);">
+            <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--gray-700);">原始案情追加</h4>
+            <label for="source-text" class="form-label" style="font-size: 0.85rem; color: var(--gray-600);">追加虛構案情或補充陳述</label>
+            <textarea id="source-text" aria-label="追加虛構案情或補充陳述" class="form-control" rows="3" placeholder="追加案件來源陳述..."></textarea>
+            <button type="button" id="btn-append-source" class="btn-secondary" style="margin-top: 0.5rem;">追加來源紀錄</button>
+            <div id="sources-list" style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--gray-500);"></div>
+          </div>
+        </div>
+
+        <!-- 右側卡片：案件存卷文件 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <span>📁</span> 案件存卷文件
+            </h3>
+            <div class="card-actions">
+              <button type="button" id="btn-rescan-files" class="btn-secondary">
+                <span>🔄</span> 重新掃描
+              </button>
+              <button type="button" id="btn-open-case-folder" class="btn-secondary">
+                <span>📂</span> 開啟資料夾
+              </button>
+            </div>
+          </div>
+
+          <div class="file-slot-list">
+            <div id="slot-acceptance" class="file-slot-item">
+              <div class="file-icon-wrapper">
+                <span class="file-badge-pdf">PDF</span>
+                <div class="file-info-col">
+                  <span id="slot-1-name" class="file-name">尚未放入</span>
+                  <span id="slot-1-meta" class="file-meta">受理資料 • 無</span>
+                </div>
+              </div>
+              <div class="file-actions">
+                <span id="slot-1-badge" class="badge badge-missing">尚未放入</span>
+              </div>
+            </div>
+
+            <!-- 槽位 2：查獲資料 -->
+            <div id="slot-solved" class="file-slot-item">
+              <div class="file-icon-wrapper">
+                <span class="file-badge-pdf">PDF</span>
+                <div class="file-info-col">
+                  <span id="slot-2-name" class="file-name">尚未放入</span>
+                  <span id="slot-2-meta" class="file-meta">查獲資料 • 無</span>
+                </div>
+              </div>
+              <div class="file-actions">
+                <span id="slot-2-badge" class="badge badge-missing">尚未放入</span>
+              </div>
+            </div>
+
+            <div id="slot-transfer" class="file-slot-item">
+              <div class="file-icon-wrapper">
+                <span class="file-badge-pdf">PDF</span>
+                <div class="file-info-col">
+                  <span id="slot-3-name" class="file-name">尚未放入</span>
+                  <span id="slot-3-meta" class="file-meta">移送書 • 無</span>
+                </div>
+              </div>
+              <div class="file-actions">
+                <span id="slot-3-badge" class="badge badge-missing">尚未放入</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-path-bar">
+            <span>ℹ 案件資料夾：<strong id="display-folder-path">尚未開啟案件</strong></span>
+            <button type="button" id="btn-goto-folder" class="btn-secondary">前往資料夾</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁籤 2：法律分析 -->
+    <div id="tab-panel-legal-analysis" class="tab-content" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span>⚖</span> 法律分析輔助</h3>
+        </div>
+        <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 1rem;">
+          AI 分析僅供承辦人參考，必須追溯事實來源並由人工確認。
+        </p>
+        <div class="form-group">
+          <label for="analysis-text" class="form-label">人工輸入測試分析</label>
+          <textarea id="analysis-text" aria-label="人工輸入測試分析" class="form-control" rows="4" placeholder="輸入法律要件分析..."></textarea>
+          <div style="margin-top: 0.5rem;">
+            <button type="button" id="btn-save-analysis-draft" class="btn-primary">保存分析草稿</button>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;">現有分析紀錄：</h4>
+          <div id="analysis-drafts-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁籤 3：人工覆核 -->
+    <div id="tab-panel-human-review" class="tab-content" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span>👤</span> 人工審查與覆核狀態</h3>
+        </div>
+        <div id="review-items-container">
+          <!-- 顯示 STALE 或 Confirmed 標籤 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁籤 4：詢問與筆錄 -->
+    <div id="tab-panel-interview" class="tab-content" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span>💬</span> 詢問問句與筆錄紀錄</h3>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div>
+            <h4 style="margin-bottom: 0.5rem; font-size: 0.95rem;">當事人人物清單</h4>
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <input type="text" id="participant-name-input" aria-label="虛構姓名" class="form-control" placeholder="人物姓名">
+              <select id="participant-role-select" class="form-control" style="width: 120px;">
+                <option value="Victim">被害人</option>
+                <option value="Suspect">涉嫌人</option>
+                <option value="Witness">證人</option>
+              </select>
+              <button type="button" id="btn-add-participant" class="btn-secondary">加入人物</button>
+            </div>
+            <ul id="participant-list" style="list-style: none; padding: 0;"></ul>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 0.5rem; font-size: 0.95rem;">筆錄問句與實際回答</h4>
+            <div id="qa-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁籤 5：條陳作業 -->
+    <div id="tab-panel-brief" class="tab-content" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span>📄</span> 受理與破獲條陳 Word 作業</h3>
+          <div class="card-actions">
+            <button type="button" id="btn-export-brief-docx" class="btn-primary">
+              <span>⬇</span> 匯出 Word (.docx)
+            </button>
+          </div>
+        </div>
+        <div id="brief-sections-container">
+          <p style="color: var(--gray-500); font-size: 0.9rem;">條陳內容連結客觀事實與來源，供承辦人複閱後匯出存卷。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁籤 6：系統設定 -->
+    <div id="tab-panel-system-settings" class="tab-content" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span>⚙</span> 系統設定</h3>
+        </div>
+        <div class="form-group">
+          <label class="form-label">機關單位</label>
+          <input type="text" id="sys-setting-unit" class="form-control" placeholder="臺北市政府警察局信義分局吳興街派出所">
+        </div>
+        <div class="form-group">
+          <label class="form-label">單位電話</label>
+          <input type="text" id="sys-setting-phone" class="form-control" placeholder="(02)27398997">
+        </div>
+        <div class="form-group">
+          <label class="form-label">單位傳真</label>
+          <input type="text" id="sys-setting-fax" class="form-control" placeholder="(02)27398997">
+        </div>
+        <div class="form-group">
+          <label class="form-label">單位地址</label>
+          <input type="text" id="sys-setting-address" class="form-control" placeholder="台北市信義區吳興街262號">
+        </div>
+        <div class="form-group">
+          <label class="form-label">承辦警員</label>
+          <input type="text" id="sys-setting-officer" class="form-control" placeholder="蘇詠棠">
+        </div>
+        <div class="form-group">
+          <label class="form-label">電子郵件</label>
+          <input type="email" id="sys-setting-email" class="form-control" placeholder="um1520@gov.taipei">
+        </div>
+        <div style="margin-top: 1rem;">
+          <button type="button" id="btn-save-system-settings" class="btn-primary">儲存系統設定</button>
+        </div>
+        <div id="system-settings-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);"></div>
+      </div>
+    </div>
+
+
+  </main>
+
+</div>
+
+<!-- 彈出視窗 1：建立新案件 (Modal) -->
+<div id="modal-create-case" class="modal-overlay" hidden>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title">建立新案件</h3>
+      <button type="button" id="btn-close-create-modal" class="btn-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="modal-input-case-name">案件名稱（暫定）</label>
+        <input type="text" id="modal-input-case-name" class="form-control" placeholder="20261108193000">
+      </div>
+      <div class="form-tip">
+        <span>ℹ</span> 建立後將自動建立專屬案件資料夾
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btn-cancel-create-modal" class="btn-secondary">取消</button>
+      <button type="button" id="btn-submit-create-case" class="btn-primary" aria-label="建立">建立</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈出視窗 2：編輯案件基本資料 (Modal) -->
+<div id="modal-edit-case" class="modal-overlay" hidden>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title">編輯案件基本資料</h3>
+      <button type="button" id="btn-close-edit-modal" class="btn-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="edit-input-accept-date">受理日期</label>
+        <input type="date" id="edit-input-accept-date" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-input-victim">被害人姓名</label>
+        <input type="text" id="edit-input-victim" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-input-suspect">涉嫌人姓名</label>
+        <input type="text" id="edit-input-suspect" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-input-offense">罪名</label>
+        <input type="text" id="edit-input-offense" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-input-handler">承辦人員</label>
+        <input type="text" id="edit-input-handler" class="form-control">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btn-cancel-edit-modal" class="btn-secondary">取消</button>
+      <button type="button" id="btn-save-edit-case" class="btn-primary">儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全域狀態提示 -->
+<div id="toast-status" class="status-bar-toast" hidden>
+  <span id="toast-message"></span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

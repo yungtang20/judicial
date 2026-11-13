@@ -1,0 +1,118 @@
+{
+ "caseId": "GC-03",
+ "title": "夜市口角毆打（證據矛盾：指認與監視器時間不一致）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "普通傷害罪（刑法第284條前段）",
+      "article": "284",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第277條第1項傷害罪（行為人不明）",
+    "goldNonCriminal": false,
+    "goldArticle": "277",
+    "strictVotes": 0,
+    "looseVotes": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityLoose": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/1",
+  "majorityHitLoose": "0/1",
+  "modalStrictHit": "0/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "普通傷害罪（刑法第284條前段）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [
+   {
+    "offense": "普通傷害罪（刑法第284條前段）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "extraAdditions": [
+   {
+    "offense": "普通傷害罪（刑法第284條前段）",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "普通傷害罪（刑法第284條前段）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "普通傷害罪（刑法第284條前段）"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "2af2f05ae76d",
+   "rawFile": null,
+   "offenseKeys": [
+    "art:284"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

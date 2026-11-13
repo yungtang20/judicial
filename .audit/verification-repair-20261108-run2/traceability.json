@@ -1,0 +1,239 @@
+{
+  "generatedUtc": "2026-11-08T15:35:18.3966905+00:00",
+  "note": "測試僅證明各列子行為；不得由部分通過推論 v8 需求或人工驗收已通過。",
+  "executions": [
+    {
+      "project": "tests/Judicial3.Domain.Tests/Judicial3.Domain.Tests.csproj",
+      "exitCode": 0,
+      "resultFile": "domain.trx",
+      "resultSha256": "4F5646320026FE9B02C9B9C146C6924D503566074A881A02025A516597251463"
+    },
+    {
+      "project": "tests/Judicial3.Storage.Tests/Judicial3.Storage.Tests.csproj",
+      "exitCode": 0,
+      "resultFile": "storage.trx",
+      "resultSha256": "AA2A7EE96499F9E8D9B3C3192174836FE182034258FB9A7B284E58BE023343A8"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-01",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-02",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "PARTIAL",
+      "checks": [
+        {
+          "test": "ReopenKeepsOriginalAndSeparatesCases",
+          "outcome": "Passed",
+          "observedCases": 1
+        },
+        {
+          "test": "StaleRevisionCannotAppendOrChangeExistingSource",
+          "outcome": "Passed",
+          "observedCases": 1
+        }
+      ]
+    },
+    {
+      "id": "R-03",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "PARTIAL",
+      "checks": [
+        {
+          "test": "AppendingPreservesOriginalAndStalesPreviouslyConfirmedAnalysis",
+          "outcome": "Passed",
+          "observedCases": 1
+        },
+        {
+          "test": "ReopenKeepsOriginalAndSeparatesCases",
+          "outcome": "Passed",
+          "observedCases": 1
+        }
+      ]
+    },
+    {
+      "id": "R-04",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-05",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-06",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-07",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-08",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-09",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-10",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-11",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-12",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "PARTIAL",
+      "checks": [
+        {
+          "test": "AppendingSourceAtomicallyStalesOnlyTheSameCasesAnalysis",
+          "outcome": "Passed",
+          "observedCases": 1
+        },
+        {
+          "test": "FailedSourceInsertRollsBackRevisionAndDoesNotStaleAnalysis",
+          "outcome": "Passed",
+          "observedCases": 1
+        }
+      ]
+    },
+    {
+      "id": "R-13",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-14",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-15",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "PARTIAL",
+      "checks": [
+        {
+          "test": "StaleRevisionCannotAppendOrChangeExistingSource",
+          "outcome": "Passed",
+          "observedCases": 1
+        }
+      ]
+    },
+    {
+      "id": "R-16",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-17",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-18",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-19",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-20",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-21",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-22",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-23",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-24",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-25",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-26",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-27",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-28",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-29",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    },
+    {
+      "id": "R-30",
+      "acceptance": "NOT VERIFIED",
+      "coverage": "UNMAPPED",
+      "checks": []
+    }
+  ]
+}

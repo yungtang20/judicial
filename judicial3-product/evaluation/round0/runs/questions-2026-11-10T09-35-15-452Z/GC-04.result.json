@@ -1,0 +1,14 @@
+{
+ "caseId": "GC-04",
+ "latencyMs": 11249,
+ "contractErrors": [
+  "quote: \"某機關管理室接獲匿名投書，稱該機關附設活\"",
+  "quote: \"某機關管理室接獲匿名投書，稱該機關附設活\""
+ ],
+ "coverage": {
+  "hit": 2,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 6
+}

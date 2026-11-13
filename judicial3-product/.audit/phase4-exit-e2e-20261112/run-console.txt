@@ -1,0 +1,60 @@
+桌面程式：D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Debug\net10.0-windows\Judicial3.Desktop.exe
+證據目錄：D:\工作用\judicial\judicial3-product\.audit\phase4-exit-e2e-20261112
+AI Key：無（AI 步驟預期 NOT_RUNNABLE）
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=b2c201f9-5996-423c-a33f-a2ab319a2a9f；名稱=【虛構】1151112P4破獲退出E2E詐欺案（b2c201f9-5996-423c-a33f-a2ab319a2a9f）
+[PASS] append-source-rev1 — 來源 revision 1 已寫入並顯示
+[PASS] set-case-fields — toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）
+[NOT_RUNNABLE] ai-generate-analysis-rev1 — 無 Key：生成失敗：尚未設定 API Key；請先在 AI 設定儲存 Key。；未產生任何草稿（fail-closed）
+[PASS] add-participant-victim — 被害人 林小美 已加入
+[PASS] add-victim-question — 被害人問句（Draft）已建立
+[PASS] confirm-victim-question — 被害人問句已確認
+[PASS] record-victim-answer — 被害人實際回答已記錄
+[PASS] save-acceptance-brief — toast=條陳已建立新版本並確認（Acceptance／revision 1）
+[PASS] export-acceptance-word — 已匯出 Word：20261112-010505-Acceptance-v.docx（v1，sha256 ec38d0fb76d1…）
+[PASS] add-participant-suspect — 涉嫌人 陳小華 已加入（角色選項含 Suspect）
+  [observation] F-06 questions.generate 無 UI 入口（dispatcher 已接線）
+[PASS] add-suspect-question-neutral — 問句逐字寫入且無預設有罪字面；中立性提示語已收錄（prompt 條款 2 條）
+[PASS] answer-gate-before-confirm — 未確認問句的回答輸入停用且顯示「待確認」（票 05 閘門生效）
+[PASS] confirm-suspect-question — 涉嫌人問句已人工確認
+[PASS] record-suspect-answer — 涉嫌人實際回答已記錄
+[PASS] append-source-rev2 — 來源 revision 2 已寫入（來源修訂觸發 STALE 評估）
+  [blocking] F-03 R-12：來源修訂後已確認條陳不轉 Stale，且 UI 無「已過期／請重新評估」提示
+[GAP] stale-chain-after-revision — 舊條陳未轉 Stale／未提示：meta='條陳版本 1｜狀態：已確認｜槽位：Acceptance'；仍顯示受理條陳原文=True
+[NOT_RUNNABLE] ai-regenerate-after-revision — 無 Key：無法重新生成分析草稿（R-12「重新生成後人工確認」步驟 NOT_RUNNABLE）。
+[PASS] save-solved-brief — toast=條陳已建立新版本並確認；輸出 meta=條陳版本 2｜狀態：已確認｜槽位：Solved
+[PASS] rename-to-solved-format — toast=案件名稱已保存。；標題=1151112陳〇華涉嫌詐欺案（王大明）（b2c201f9-5996-423c-a33f-a2ab319a2a9f）；格式查核=date=1151112(民國7碼) suspect=陳〇華 遮蔽中間字=True offense=詐欺 officer=王大明
+  [observation] F-05 NAME_PENDING 情境未實作：單字／複姓涉嫌人命名未顯示待人工確認
+[GAP] name-pending-probe — 單字姓名情境未被標示 NAME_PENDING：toast='案件名稱已保存。'；現況名稱已回復為 1151112陳〇華涉嫌詐欺案（王大明）
+  [blocking] F-01 破獲條陳無法經 UI 匯出：匯出鍵固定取第一筆已確認條陳
+[GAP] export-solved-word — 於 Solved 槽位按匯出，實際得到 20261112-010507-Acceptance-v.docx
+  [observation] F-08 移送書登記後的版本清單無 UI 呈現
+[PASS] register-transfer-sheet — toast=移送書版本已登記；檔案 移送書-虛構E2E-1151112.docx（sha256 890cd7f85be3…）
+  [blocking] F-02 查獲（破獲）槽位無文件：三槽位各一有效版本不成立
+[GAP] slot-state-after-solved — 查獲槽位=查獲資料：尚未放入
+[PASS] attach-second-run — https://judicial3-dev.local/index.html
+[PASS] reopen-case-persisted — caseId 不變=b2c201f9-5996-423c-a33f-a2ab319a2a9f；標題=1151112陳〇華涉嫌詐欺案（王大明）（b2c201f9-5996-423c-a33f-a2ab319a2a9f）
+[PASS] reopen-readback-chain — meta=條陳版本 2｜狀態：已確認｜槽位：Solved；來源/問答/移送皆讀回
+[PASS] no-console-errors — title='Judicial3 司法案件工作台'（第一次）／'Judicial3 司法案件工作台'（第二次）；console 錯誤 0
+  [observation] F-04 R-09 名稱歷史未持久化：更名就地覆寫 case_record.initial_name
+[PASS] caseid-rename-history — case_record 筆數=1；id=b2c201f9-5996-423c-a33f-a2ab319a2a9f；initial_name=1151112陳〇華涉嫌詐欺案（王大明）；CaseId 不變且僅名稱變更（通過）；名稱歷史未持久化（F-04 觀察）
+
+=== 結果 ===
+phase4-exit：GAP — 產品缺口 GAP：破獲全鏈路 E2E PASS（真實 UI 驅動）=GAP；來源修訂→舊分析/條陳 STALE→重新生成後人工確認（R-12 鏈路）=GAP；三份文件（受理/破獲/移送）槽位各一個當前有效版本、版本只追加（R-11）=GAP；更名格式符合 §4 命名規則；單字/複姓 NAME_PENDING 顯示待人工確認=GAP
+  驗收 破獲全鏈路 E2E PASS（真實 UI 驅動）：GAP
+  驗收 CaseId 跨破獲不變（R-09）；更名只動名稱與歷史：PASS
+  驗收 涉嫌人問句中立性查核（無預設有罪的提示語）：PASS
+  驗收 來源修訂→舊分析/條陳 STALE→重新生成後人工確認（R-12 鏈路）：GAP
+  驗收 三份文件（受理/破獲/移送）槽位各一個當前有效版本、版本只追加（R-11）：GAP
+  驗收 更名格式符合 §4 命名規則；單字/複姓 NAME_PENDING 顯示待人工確認：GAP
+  驗收 SQLite 唯讀佐證完整鏈；證據落 .audit：PASS
+  驗收 AI 步驟若無 Key 如實標 NOT_RUNNABLE，不杜撰：PASS
+--- 缺陷／缺口 ---
+  [observation] F-06 questions.generate 無 UI 入口（dispatcher 已接線）
+  [blocking] F-03 R-12：來源修訂後已確認條陳不轉 Stale，且 UI 無「已過期／請重新評估」提示
+  [observation] F-05 NAME_PENDING 情境未實作：單字／複姓涉嫌人命名未顯示待人工確認
+  [blocking] F-01 破獲條陳無法經 UI 匯出：匯出鍵固定取第一筆已確認條陳
+  [observation] F-08 移送書登記後的版本清單無 UI 呈現
+  [blocking] F-02 查獲（破獲）槽位無文件：三槽位各一有效版本不成立
+  [observation] F-04 R-09 名稱歷史未持久化：更名就地覆寫 case_record.initial_name
+RESULT: FAIL

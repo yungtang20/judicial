@@ -1,0 +1,17 @@
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.csproj.AssemblyReference.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.GeneratedMSBuildEditorConfig.editorconfig
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.AssemblyInfoInputs.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.AssemblyInfo.cs
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.csproj.CoreCompileInputs.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Storage.deps.json
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Storage.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Storage.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Application.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Domain.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Domain.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Debug\net10.0\Judicial3.Application.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial.751262E2.Up2Date
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\refint\Judicial3.Storage.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\Judicial3.Storage.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\obj\Debug\net10.0\ref\Judicial3.Storage.dll

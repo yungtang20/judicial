@@ -1,0 +1,5 @@
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0\Judicial3.Ai.csproj.AssemblyReference.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0\Judicial3.Ai.GeneratedMSBuildEditorConfig.editorconfig
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0\Judicial3.Ai.AssemblyInfoInputs.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0\Judicial3.Ai.AssemblyInfo.cs
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0\Judicial3.Ai.csproj.CoreCompileInputs.cache

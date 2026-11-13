@@ -1,0 +1,64 @@
+{
+  "timestampUtc": "2026-11-08T02:26:42.8264777\u002B00:00",
+  "harness": "Judicial3.UiHarness",
+  "outcome": "PASS",
+  "desktopExe": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Debug\\net10.0-windows\\Judicial3.Desktop.exe",
+  "database": {
+    "path": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-ui-2c10ba97c6ea4b27bb38c7c200937937\\development.sqlite3",
+    "sha256": "246092412e6a793c6fda4cadcd3d9afdbf252ac46aaa2227d6d5582e8acd7c9f",
+    "exists": true
+  },
+  "caseIdent": "20261108102618\uFF0873227480-5794-411b-8dff-b8fffa62943b\uFF09",
+  "steps": [
+    {
+      "step": "StartProcess_Round1",
+      "success": true,
+      "pid": 1840
+    },
+    {
+      "step": "CreateCase",
+      "success": true
+    },
+    {
+      "step": "AppendSource_1",
+      "success": true
+    },
+    {
+      "step": "SaveAnalysisDraft",
+      "success": true
+    },
+    {
+      "step": "ConfirmAnalysis",
+      "success": true
+    },
+    {
+      "step": "AppendSource_2",
+      "success": true
+    },
+    {
+      "step": "AssertStaleAnalysis",
+      "success": true
+    },
+    {
+      "step": "AddParticipant",
+      "success": true
+    },
+    {
+      "step": "CaptureCaseName",
+      "success": true,
+      "caseName": "20261108102618\uFF0873227480-5794-411b-8dff-b8fffa62943b\uFF09"
+    },
+    {
+      "step": "SelectExistingCase",
+      "success": true
+    },
+    {
+      "step": "VerifyPersistedSource",
+      "success": true
+    },
+    {
+      "step": "VerifyPersistedStale",
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+ "caseId": "GC-01",
+ "title": "網購付款後未收到商品（詐欺取財，成立方向明確）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 1,
+  "mean": 7070,
+  "min": 7070,
+  "max": 7070
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "詐欺取財罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "true"
+     }
+    ]
+   }
+  ],
+  "goldCount": 3,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第339條第1項詐欺取財（對甲施詐者）",
+    "goldNonCriminal": false,
+    "goldArticle": "339",
+    "strictVotes": 0,
+    "looseVotes": 1,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityLoose": true,
+    "statusVotes": {
+     "true": 1
+    }
+   },
+   {
+    "gold": "刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）",
+    "goldNonCriminal": false,
+    "goldArticle": "339",
+    "strictVotes": 0,
+    "looseVotes": 1,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityLoose": true,
+    "statusVotes": {
+     "true": 1
+    }
+   },
+   {
+    "gold": "洗錢防制法收受、持有財物（若乙知悉為犯罪所得）",
+    "goldNonCriminal": false,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "looseVotes": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityLoose": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/3",
+  "majorityHitLoose": "2/3",
+  "modalStrictHit": "0/3",
+  "majorityCandidateSet": [
+   {
+    "offense": "詐欺取財罪",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "true": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "詐欺取財罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "詐欺取財罪"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 7070,
+   "outputSha": "bb51a744e53f",
+   "rawFile": "GC-01-r0.raw.json",
+   "offenseKeys": [
+    "name:詐欺取財"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

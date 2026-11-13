@@ -1,0 +1,54 @@
+{
+ "ts": "2026-11-10T07-53-48",
+ "model": "agnes-2.5-flash",
+ "endpoint": "https://apihub.agnes-ai.com/v1",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": true,
+   "latencyMs": 6393,
+   "errors": []
+  },
+  {
+   "caseId": "GC-02",
+   "ok": true,
+   "latencyMs": 8268,
+   "errors": []
+  },
+  {
+   "caseId": "GC-03",
+   "ok": true,
+   "latencyMs": 14870,
+   "errors": []
+  },
+  {
+   "caseId": "GC-04",
+   "ok": true,
+   "latencyMs": 8573,
+   "errors": []
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 6225,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": false,
+   "latencyMs": 6032,
+   "errors": [
+    "basisQuote not verbatim: \"鄰居癸稱聽見碰撞聲並看到壬從辛家門口快步離開，但未直擊碰撞瞬間\"",
+    "basisQuote not verbatim: \"鄰居癸稱聽見碰撞聲並看到壬從辛家門口快步離開\""
+   ]
+  },
+  {
+   "caseId": "GC-07",
+   "ok": false,
+   "latencyMs": 8815,
+   "errors": [
+    "basisQuote not verbatim: \"內容以不堪字眼謾罵『昨天在市場罵人的那個女人』\""
+   ]
+  }
+ ]
+}

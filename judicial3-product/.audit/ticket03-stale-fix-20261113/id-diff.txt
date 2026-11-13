@@ -1,0 +1,19 @@
+87,90d86
+< Judicial3.Storage.Tests.QuestionStaleTests.ConfirmedQuestionCanTransitionToStaleButStaleCannotBeConfirmedDirectly
+< Judicial3.Storage.Tests.QuestionStaleTests.Migrate8To9RelaxesReviewTransitionOnExistingDatabase
+< Judicial3.Storage.Tests.QuestionStaleTests.SourceRevisionMarksDraftAndConfirmedLinkedQuestionsStale
+< Judicial3.Storage.Tests.QuestionStaleTests.UnlinkedQuestionsAreNotMarkedStaleBySourceRevision
+165c161
+< Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PathTraversalFileNamesAreRejectedByTheMessageContract(fileName: "cases\\other\\移送書.pdf")
+---
+> Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PathTraversalFileNamesAreRejectedByTheMessageContract(fileName: "cases\\other\\蝘駁.pdf")
+168,169c164,165
+< Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PathTraversalFileNamesAreRejectedByTheMessageContract(fileName: "移送書\t.pdf")
+< Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PlainFileNamesAreAccepted(fileName: "1110林○華涉嫌詐欺案 (陳大明) 移送書.pdf")
+---
+> Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PathTraversalFileNamesAreRejectedByTheMessageContract(fileName: "蝘駁\t.pdf")
+> Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PlainFileNamesAreAccepted(fileName: "1110???舀?憳?甈箸? (?喳之?? 蝘駁.pdf")
+171c167
+< Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PlainFileNamesAreAccepted(fileName: "移送書.pdf")
+---
+> Judicial3.Storage.Tests.WebMessageTrustBoundaryTests.PlainFileNamesAreAccepted(fileName: "蝘駁.pdf")

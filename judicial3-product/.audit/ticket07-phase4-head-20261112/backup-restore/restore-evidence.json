@@ -1,0 +1,154 @@
+{
+  "generatedUtc": "2026-11-12T13:55:46.9515879\u002B00:00",
+  "tool": "Judicial3.RestoreCheck",
+  "ticket": "07-backup-restore-zero-install",
+  "requirement": "R-14 \u4E00\u81F4\u5099\u4EFD\u8207\u9084\u539F",
+  "note": "\u50C5\u4F7F\u7528\u865B\u69CB\u8CC7\u6599\uFF1B\u672C\u6AA2\u67E5\u4E0D\u57F7\u884C UI \u5C0D\u8A71\u6846\uFF08\u6A94\u6848\uFF0F\u8CC7\u6599\u593E\u9078\u64C7\uFF09\u8207 Desktop \u8A0A\u606F\u901A\u9053\uFF0C\u8A72\u90E8\u5206\u7531 tools/verify-zero-install.ps1 \u8207 UI \u9A57\u8B49\u8986\u84CB\u3002",
+  "workspace": {
+    "original": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\original",
+    "restored": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\restored",
+    "caseId": "ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5"
+  },
+  "backup": {
+    "fileName": "development-20261112-215546.sqlite3",
+    "path": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\original\\backups\\development-20261112-215546.sqlite3",
+    "sha256": "49C5875996D5F455481F109E5A1CD692E136C0F8EF6DAEF2D016756FD8F437D2",
+    "bytes": 155648
+  },
+  "restore": {
+    "targetDirectory": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\restored",
+    "targetDatabase": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\restored\\development.sqlite3",
+    "sha256": "49C5875996D5F455481F109E5A1CD692E136C0F8EF6DAEF2D016756FD8F437D2",
+    "filesRightAfterRestore": [
+      "development.sqlite3"
+    ]
+  },
+  "documents": {
+    "firstVersion": "6e53af9294fde609de1620781845760829d063ac97e12069b00b9fbc58208bd9",
+    "secondVersion": "ecc9de7c2a6339b73dc8e4559a870fce8eaa0d2303c8cbc97738e6c32517c306",
+    "caseFolder": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\original\\case_files\\ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5"
+  },
+  "manifests": {
+    "originalBeforeRestore": [
+      "backups/development-20261112-215546.sqlite3 49C5875996D5F455481F109E5A1CD692E136C0F8EF6DAEF2D016756FD8F437D2",
+      "case_files/ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5/\u865B\u69CB\u79FB\u9001\u66F8-v1.pdf 6E53AF9294FDE609DE1620781845760829D063AC97E12069B00B9FBC58208BD9",
+      "case_files/ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5/\u865B\u69CB\u79FB\u9001\u66F8-v2.pdf ECC9DE7C2A6339B73DC8E4559A870FCE8EAA0D2303C8CBC97738E6C32517C306",
+      "development.sqlite3 F5B9CB22C8E7D0E4CB65B9602F16F4B6822D0712A0E6AD48AD8A3E0145B62693"
+    ],
+    "originalAfterRestore": [
+      "backups/development-20261112-215546.sqlite3 49C5875996D5F455481F109E5A1CD692E136C0F8EF6DAEF2D016756FD8F437D2",
+      "case_files/ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5/\u865B\u69CB\u79FB\u9001\u66F8-v1.pdf 6E53AF9294FDE609DE1620781845760829D063AC97E12069B00B9FBC58208BD9",
+      "case_files/ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5/\u865B\u69CB\u79FB\u9001\u66F8-v2.pdf ECC9DE7C2A6339B73DC8E4559A870FCE8EAA0D2303C8CBC97738E6C32517C306",
+      "development.sqlite3 F5B9CB22C8E7D0E4CB65B9602F16F4B6822D0712A0E6AD48AD8A3E0145B62693"
+    ]
+  },
+  "dumps": {
+    "backup": "AC2BBD071A83A185EAB6959E1947C9EFDE8CC44FBE412AFB5D41AB2D66F207AC",
+    "originalBefore": "AC2BBD071A83A185EAB6959E1947C9EFDE8CC44FBE412AFB5D41AB2D66F207AC",
+    "originalAfter": "AC2BBD071A83A185EAB6959E1947C9EFDE8CC44FBE412AFB5D41AB2D66F207AC"
+  },
+  "checks": [
+    {
+      "id": "E2E-01",
+      "description": "\u4EE5\u865B\u69CB\u6848\u5EFA\u7ACB\u8CC7\u6599\uFF1A\u5EFA\u6848\u3001\u6539\u540D\u3001\u8FFD\u52A0\u4F86\u6E90\u3001\u5206\u6790\u3001\u4EBA\u7269\u3001\u4E8B\u8B49\u3001\u554F\u53E5\u3001\u7B46\u9304\u3001\u689D\u9673\u3001\u6587\u4EF6\u7248\u672C",
+      "pass": true,
+      "detail": "\u6848\u4EF6 ea2d539a-0dbe-41c4-b37f-a6a44f08c9f5\uFF1B\u4F86\u6E90 3 \u500B\u7248\u672C\u3001\u4EBA\u7269 2\u3001\u4E8B\u8B49 1\u3001\u554F\u53E5 1\u3001\u7B46\u9304 1\u3001\u689D\u9673 1\u3001\u6587\u4EF6\u7248\u672C 2\u3001\u7CFB\u7D71\u8A2D\u5B9A 1"
+    },
+    {
+      "id": "E2E-02",
+      "description": "\u5099\u4EFD\u5230 backups/ \u5167\u7684\u7522\u54C1\u5099\u4EFD\u6A94\u540D\u4E26\u56DE\u5831 SHA-256",
+      "pass": true,
+      "detail": "development-20261112-215546.sqlite3\uFF08155648 bytes\uFF0CSHA-256 49C5875996D5F455\u2026\uFF09"
+    },
+    {
+      "id": "E2E-03",
+      "description": "\u5099\u4EFD\u6A94 integrity_check \u70BA ok\u3001foreign_key_check \u7121\u9055\u898F",
+      "pass": true,
+      "detail": "integrity_check=ok\uFF1Bforeign_key_check 0 \u5217"
+    },
+    {
+      "id": "E2E-04",
+      "description": "\u9084\u539F\u524D\u5F8C\u7684\u539F\u6848\u4EF6\u76EE\u9304\u5FEB\u7167\u57FA\u6E96\uFF08\u542B\u5099\u4EFD\u6A94\u672C\u8EAB\uFF09",
+      "pass": true,
+      "detail": "4 \u500B\u6A94\u6848\uFF1B\u539F\u8CC7\u6599\u5EAB dump AC2BBD071A83A185\u2026\uFF1B\u5099\u4EFD dump AC2BBD071A83A185\u2026"
+    },
+    {
+      "id": "E2E-05",
+      "description": "\u9084\u539F\u5230\u53E6\u4E00\u500B\u7A7A\u8CC7\u6599\u593E\uFF08\u7522\u54C1\u56DE\u5831\u9084\u539F\u6A94 SHA-256\uFF09",
+      "pass": true,
+      "detail": "D:\\\u5DE5\u4F5C\u7528\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\backup-restore\\workspace\\restored\\development.sqlite3\uFF08SHA-256 49C5875996D5F455\u2026\uFF09\uFF1B\u76EE\u6A19\u6A94\u6848\uFF1Adevelopment.sqlite3"
+    },
+    {
+      "id": "E2E-06",
+      "description": "\u9084\u539F\u6A94 SHA-256 \u8207\u5099\u4EFD\u6A94 SHA-256 \u9010\u9805\u4E00\u81F4",
+      "pass": true,
+      "detail": "\u5169\u8005\u7686\u70BA 49C5875996D5F455481F109E5A1CD692E136C0F8EF6DAEF2D016756FD8F437D2"
+    },
+    {
+      "id": "E2E-07",
+      "description": "\u9084\u539F\u6A94 integrity_check \u70BA ok\u3001foreign_key_check \u7121\u9055\u898F",
+      "pass": true,
+      "detail": "integrity_check=ok\uFF1Bforeign_key_check 0 \u5217"
+    },
+    {
+      "id": "E2E-08",
+      "description": "\u5099\u4EFD\u6A94\u8207\u9084\u539F\u6A94\u7684\u6240\u6709\u8CC7\u6599\u8868\u9010\u5217 dump \u4E00\u81F4",
+      "pass": true,
+      "detail": "\u5168\u90E8\u8CC7\u6599\u8868 dump AC2BBD071A83A185EAB6959E1947C9EFDE8CC44FBE412AFB5D41AB2D66F207AC"
+    },
+    {
+      "id": "E2E-09",
+      "description": "\u9084\u539F\u5F8C\u8CC7\u6599\u95DC\u4FC2\u8207\u540D\u7A31\u6B77\u53F2\u4E00\u81F4\uFF08\u7D93\u7522\u54C1 API \u8B80\u56DE\uFF09",
+      "pass": true,
+      "detail": "\u540D\u7A31\u300C\u865B\u69CB\u6797\u5C0F\u660E\u906D\u8A50\u6B3A\u6848\uFF08\u8FFD\u52A0\u4F86\u6E90\u5F8C\u6539\u540D\uFF09\u300D\u3001\u4FEE\u8A02 2\u3001\u4F86\u6E90 2\u3001\u4EBA\u7269 2\u3001\u4E8B\u8B49 1\u3001\u554F\u53E5 1\uFF08\u5DF2\u78BA\u8A8D\uFF09\u3001\u7B46\u9304 1\u3001\u689D\u9673 1\uFF08\u5DF2\u78BA\u8A8D\uFF09\u3001\u7CFB\u7D71\u8A2D\u5B9A 1"
+    },
+    {
+      "id": "E2E-10",
+      "description": "\u6BCF\u500B document_version \u7684 SHA-256 \u8207\u6848\u4EF6\u8CC7\u6599\u593E\u5BE6\u9AD4\u6A94\u4E00\u81F4\uFF0C\u4E14\u9084\u539F\u5F8C\u76F8\u540C",
+      "pass": true,
+      "detail": "2 \u500B\u6587\u4EF6\u7248\u672C\uFF1ATransfer#1=6E53AF9294FD\u2026\u3001Transfer#2=ECC9DE7C2A63\u2026\uFF1B\u9084\u539F\u5F8C\u96DC\u6E4A\u8207\u555F\u7528\u72C0\u614B\u76F8\u540C"
+    },
+    {
+      "id": "E2E-11",
+      "description": "\u539F\u6848\u4EF6\u76EE\u9304\u96F6\u8B8A\u52D5\uFF08\u9084\u539F\u524D\u5F8C\u6A94\u6848\u6E05\u55AE\u8207 SHA-256 \u5B8C\u5168\u76F8\u540C\uFF09",
+      "pass": true,
+      "detail": "4 \u500B\u6A94\u6848\u9010\u9805\u76F8\u540C\uFF08WAL/SHM \u7B49 SQLite \u66AB\u5B58\u6A94\u4E0D\u5217\u5165\u6BD4\u8F03\uFF09"
+    },
+    {
+      "id": "E2E-12",
+      "description": "\u539F\u8CC7\u6599\u5EAB\u5167\u5BB9\u96F6\u8B8A\u52D5\uFF08\u9084\u539F\u524D\u5F8C dump \u76F8\u540C\uFF09\u4E14\u539F\u76EE\u9304\u4ECD\u6307\u5411\u539F\u8CC7\u6599\u5EAB",
+      "pass": true,
+      "detail": "\u539F\u8CC7\u6599\u5EAB dump AC2BBD071A83A185EAB6959E1947C9EFDE8CC44FBE412AFB5D41AB2D66F207AC"
+    },
+    {
+      "id": "E2E-13",
+      "description": "\u9084\u539F\u6210\u54C1\u4E0D\u542B\u539F\u76EE\u9304\u4EE5\u5916\u7684\u6B98\u7559\uFF08\u76EE\u6A19\u8CC7\u6599\u593E\u65BC\u9084\u539F\u5F8C\u5373\u523B\u6E05\u55AE\uFF09",
+      "pass": true,
+      "detail": "\u76EE\u6A19\u6A94\u6848\uFF1Adevelopment.sqlite3"
+    },
+    {
+      "id": "E2E-14",
+      "description": "\u9084\u539F\u62D2\u7D55\u76EE\u524D\u8CC7\u6599\u8CC7\u6599\u593E\u8207\u975E\u7A7A\u76EE\u6A19\uFF08\u8CA0\u5411\uFF09",
+      "pass": true,
+      "detail": "\u62D2\u7D55\u60C5\u5883\uFF1A\u76EE\u524D\u8CC7\u6599\u8CC7\u6599\u593E \u975E\u7A7A\u76EE\u6A19"
+    },
+    {
+      "id": "E2E-15",
+      "description": "\u5099\u4EFD\u6A94\u540D\u653F\u7B56\u53EA\u63A5\u53D7\u7522\u54C1\u7522\u751F\u7684\u6A94\u540D\uFF08\u542B\u8DEF\u5F91\u5B57\u4E32\u4E00\u5F8B\u62D2\u7D55\uFF09",
+      "pass": true,
+      "detail": "\u63A5\u53D7 development-20261112-215546.sqlite3\uFF1B\u62D2\u7D55 4 \u500B\u975E\u7522\u54C1\u6216\u542B\u8DEF\u5F91\u7684\u540D\u7A31"
+    },
+    {
+      "id": "E2E-16",
+      "description": "\u9084\u539F\u5F8C\u8CC7\u6599\u5EAB\u8EAB\u5206\u8207 schema \u7248\u672C\u53EF\u88AB\u7522\u54C1\u958B\u555F\uFF08\u7121\u9077\u79FB\u9700\u6C42\uFF09",
+      "pass": true,
+      "detail": "user_version=8\u3001application_id=1244877363\uFF0C\u53EF\u7531\u7522\u54C1\u958B\u555F\u4E26\u8B80\u53D6"
+    }
+  ],
+  "warnings": [],
+  "notCovered": [
+    "\u6A94\u6848\uFF0F\u8CC7\u6599\u593E\u5C0D\u8A71\u6846\u8DEF\u5F91\u9078\u64C7\uFF08\u50C5\u80FD\u7528\u4EBA\u5DE5\u6216 UI \u81EA\u52D5\u5316\u9A45\u52D5\uFF09",
+    "Desktop \u8A0A\u606F\u901A\u9053\u7AEF\u5230\u7AEF\uFF08backup.list\uFF0Fbackup.restore\uFF0Fbackup.restore_from_file \u7684 UI \u6D41\u7A0B\uFF09",
+    "\u9084\u539F\u5F8C\u6539\u4EE5\u9084\u539F\u8CC7\u6599\u593E\u70BA\u6B63\u5F0F\u8CC7\u6599\u4F4D\u7F6E\u7684\u5207\u63DB\u7A0B\u5E8F\uFF08\u73FE\u70BA\u4EBA\u5DE5 JUDICIAL3_DEV_DATA_DIRECTORY \u5207\u63DB\uFF09"
+  ]
+}

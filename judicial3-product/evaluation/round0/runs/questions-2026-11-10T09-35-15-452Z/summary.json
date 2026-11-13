@@ -1,0 +1,110 @@
+{
+ "ts": "2026-11-10T09-35-15-452Z",
+ "model": "agnes-2.5-flash",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": true,
+   "latencyMs": 10986,
+   "coverage": {
+    "hit": 2,
+    "total": 2
+   },
+   "flagCount": 0,
+   "errors": []
+  },
+  {
+   "caseId": "GC-02",
+   "ok": true,
+   "latencyMs": 17598,
+   "coverage": {
+    "hit": 2,
+    "total": 2
+   },
+   "flagCount": 0,
+   "errors": []
+  },
+  {
+   "caseId": "GC-03",
+   "ok": false,
+   "latencyMs": 7174,
+   "coverage": {
+    "hit": 3,
+    "total": 3
+   },
+   "flagCount": 0,
+   "errors": [
+    "quote: \"戊指认同行的朋友己即为动手者\"",
+    "quote: \"遭一名穿黑色外套的男子挥拳打伤左脸颊，经\"",
+    "quote: \"戊指认同行的朋友己即为动手者\"",
+    "purpose: 厘清事實",
+    "quote: \"2026年11月1日23时许在某夜市入口\"",
+    "purpose: 厘清事實",
+    "quote: \"遭一名穿黑色外套的男子挥拳打伤左脸颊\"",
+    "purpose: 厘清事實",
+    "quote: \"惟夜市入口监视器显示，案发时段己位于距离\"",
+    "purpose: 厘清事實",
+    "quote: \"己否认动手\"",
+    "purpose: 厘清事實",
+    "quote: \"称戊当晚情绪激动、曾摔倒自撞栏杆\""
+   ]
+  },
+  {
+   "caseId": "GC-04",
+   "ok": false,
+   "latencyMs": 11249,
+   "coverage": {
+    "hit": 2,
+    "total": 2
+   },
+   "flagCount": 0,
+   "errors": [
+    "quote: \"某機關管理室接獲匿名投書，稱該機關附設活\"",
+    "quote: \"某機關管理室接獲匿名投書，稱該機關附設活\""
+   ]
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 9679,
+   "coverage": {
+    "hit": 2,
+    "total": 2
+   },
+   "flagCount": 0,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": false,
+   "latencyMs": 13476,
+   "coverage": {
+    "hit": 3,
+    "total": 3
+   },
+   "flagCount": 0,
+   "errors": [
+    "purpose: 釐清資訊來源",
+    "quote: \"鄰居癸……稱聽見碰撞聲並看到壬從辛家門口\"",
+    "purpose: 釐清反證方向",
+    "purpose: 對證人釐清聽聞與目擊之界線",
+    "purpose: 對證人釐清聽聞與目擊之界線",
+    "purpose: 區分事實與推測",
+    "purpose: 查證在場與時序"
+   ]
+  },
+  {
+   "caseId": "GC-07",
+   "ok": false,
+   "latencyMs": 5162,
+   "coverage": {
+    "hit": 1,
+    "total": 2
+   },
+   "flagCount": 0,
+   "errors": [
+    "quote: \"附上了一張模糊側拍照片\""
+   ]
+  }
+ ]
+}

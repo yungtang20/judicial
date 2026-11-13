@@ -1,0 +1,15 @@
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.csproj.AssemblyReference.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.GeneratedMSBuildEditorConfig.editorconfig
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.AssemblyInfoInputs.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.AssemblyInfo.cs
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.csproj.CoreCompileInputs.cache
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Debug\net10.0-windows\Judicial3.Ai.deps.json
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Debug\net10.0-windows\Judicial3.Ai.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Debug\net10.0-windows\Judicial3.Ai.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Debug\net10.0-windows\Judicial3.Privacy.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Debug\net10.0-windows\Judicial3.Privacy.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial.DAF67547.Up2Date
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\refint\Judicial3.Ai.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\Judicial3.Ai.pdb
+D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\obj\Debug\net10.0-windows\ref\Judicial3.Ai.dll

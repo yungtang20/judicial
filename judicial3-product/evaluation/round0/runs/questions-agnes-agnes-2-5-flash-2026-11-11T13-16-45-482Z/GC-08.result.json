@@ -1,0 +1,130 @@
+{
+ "caseId": "GC-08",
+ "title": "深夜酒後騎乘機車經攔檢（無被害人：純公共法益、無人受損害）",
+ "attempts": 3,
+ "validRuns": 3,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 9180.666666666666,
+  "min": 7859,
+  "max": 11423
+ },
+ "aggregate": {
+  "participants": 3,
+  "coverageStats": {
+   "n": 3,
+   "mean": 2.6666666666666665,
+   "min": 2,
+   "max": 3
+  },
+  "perTarget": [
+   {
+    "targetId": "01",
+    "role": "Suspect",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "02",
+    "role": "Witness",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "03",
+    "role": "Other",
+    "coveredRuns": 2,
+    "ofRuns": 3,
+    "majorityCovered": true
+   }
+  ],
+  "majorityCoverage": "3/3",
+  "neutralityFlags": [],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 2,
+   "modalVariant": [
+    "01",
+    "02",
+    "03"
+   ],
+   "modalCount": 2,
+   "modalShare": 0.6666666666666666,
+   "pairwiseJaccardMean": 0.7777777777777777,
+   "stable": false
+  },
+  "targetVariants": [
+   {
+    "targetIds": [
+     "01",
+     "02",
+     "03"
+    ],
+    "count": 2,
+    "runIndexes": [
+     0,
+     1
+    ]
+   },
+   {
+    "targetIds": [
+     "01",
+     "02"
+    ],
+    "count": 1,
+    "runIndexes": [
+     2
+    ]
+   }
+  ]
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 7859,
+   "outputSha": "c4458e8d8316",
+   "rawFile": "GC-08-r0.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 11423,
+   "outputSha": "b3f591cb5b39",
+   "rawFile": "GC-08-r1.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 8260,
+   "outputSha": "5f3dcea95c74",
+   "rawFile": "GC-08-r2.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  }
+ ]
+}

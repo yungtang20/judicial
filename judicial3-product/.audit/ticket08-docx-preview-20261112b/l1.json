@@ -1,0 +1,945 @@
+{
+  "templateSource": "D:\\工作用\\judicial\\judicial3-product\\templates\\reception-brief-v1.docx",
+  "templateApproval": "APPROVAL_NOT_VERIFIED",
+  "documents": [
+    {
+      "document": "01-short.docx",
+      "note": "generated",
+      "templateApproval": "N/A",
+      "paragraphCount": 3,
+      "tableCount": 0,
+      "paragraphsTruncated": false,
+      "paragraphs": [
+        {
+          "text": "虛構短文稿",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "32",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": "center"
+        },
+        {
+          "text": "第一段固定文字：本文件僅供 DOCX 預覽可行性 spike 使用。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第二段固定文字：可填欄位為 CASE-SPK-0001。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [],
+      "sdtFields": [
+        {
+          "tag": "case-id",
+          "text": "CASE-SPK-0001"
+        }
+      ],
+      "headers": [],
+      "footers": [],
+      "footerHasPageField": false,
+      "fonts": [
+        "新細明體",
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "02-table-fixed.docx",
+      "note": "generated",
+      "templateApproval": "N/A",
+      "paragraphCount": 1,
+      "tableCount": 1,
+      "paragraphsTruncated": false,
+      "paragraphs": [
+        {
+          "text": "固定寬度表格測試",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "30",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [
+        {
+          "gridColumnsTwips": [
+            "2400",
+            "3000",
+            "3600"
+          ],
+          "layout": "fixed",
+          "rowCount": 2,
+          "rows": [
+            {
+              "cells": [
+                "欄位A",
+                "欄位B",
+                "欄位C"
+              ]
+            },
+            {
+              "cells": [
+                "受理案由",
+                "發生時間",
+                "承辦人員"
+              ]
+            }
+          ]
+        }
+      ],
+      "sdtFields": [],
+      "headers": [],
+      "footers": [],
+      "footerHasPageField": false,
+      "fonts": [
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "03-long.docx",
+      "note": "generated; paragraphs truncated in JSON",
+      "templateApproval": "N/A",
+      "paragraphCount": 91,
+      "tableCount": 0,
+      "paragraphsTruncated": true,
+      "paragraphs": [
+        {
+          "text": "長文跨頁測試",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "30",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第01段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第02段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第03段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第04段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第05段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第06段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第07段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第08段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第09段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第10段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第11段：本段為跨頁測試用虛構文字，內容不涉任何真實案件。為確認分頁行為，重複填入足以佔滿版面的中文字句，並維持固定行距與字型。若渲染器分頁方式不同，頁數或斷行位置應可被量測出來。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [],
+      "sdtFields": [],
+      "headers": [],
+      "footers": [],
+      "footerHasPageField": false,
+      "fonts": [
+        "新細明體",
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240",
+        "360"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "04-header-footer.docx",
+      "note": "generated",
+      "templateApproval": "N/A",
+      "paragraphCount": 3,
+      "tableCount": 0,
+      "paragraphsTruncated": false,
+      "paragraphs": [
+        {
+          "text": "頁首頁尾測試",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "30",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "本頁應顯示固定頁首與頁尾頁碼。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "第二段固定文字，用於確認頁首頁尾不佔用本文。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [],
+      "sdtFields": [],
+      "headers": [
+        {
+          "text": "虛構測試頁首｜DOCX 預覽 spike",
+          "paragraphCount": 1
+        }
+      ],
+      "footers": [
+        {
+          "text": "第 1 頁",
+          "paragraphCount": 1
+        }
+      ],
+      "footerHasPageField": true,
+      "fonts": [
+        "新細明體",
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "05-font-spacing.docx",
+      "note": "generated",
+      "templateApproval": "N/A",
+      "paragraphCount": 4,
+      "tableCount": 0,
+      "paragraphsTruncated": false,
+      "paragraphs": [
+        {
+          "text": "字型與行距測試",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "36",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": "center"
+        },
+        {
+          "text": "本文使用新細明體十二點，行距固定為十八點。",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        },
+        {
+          "text": "行距測試行一行距測試行二行距測試行三行距測試行四",
+          "eastAsiaFont": "新細明體",
+          "sizeHalfPoints": "24",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "結尾使用微軟正黑體十一點。",
+          "eastAsiaFont": "微軟正黑體",
+          "sizeHalfPoints": "22",
+          "bold": false,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [],
+      "sdtFields": [],
+      "headers": [],
+      "footers": [],
+      "footerHasPageField": false,
+      "fonts": [
+        "微軟正黑體",
+        "新細明體",
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240",
+        "360"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "06-gridcol.docx",
+      "note": "generated",
+      "templateApproval": "N/A",
+      "paragraphCount": 1,
+      "tableCount": 1,
+      "paragraphsTruncated": false,
+      "paragraphs": [
+        {
+          "text": "gridCol 固定寬度測試",
+          "eastAsiaFont": "標楷體",
+          "sizeHalfPoints": "30",
+          "bold": true,
+          "lineTwips": "240",
+          "beforeTwips": "0",
+          "afterTwips": "0",
+          "alignment": ""
+        }
+      ],
+      "tables": [
+        {
+          "gridColumnsTwips": [
+            "1200",
+            "4800",
+            "2400"
+          ],
+          "layout": "fixed",
+          "rowCount": 2,
+          "rows": [
+            {
+              "cells": [
+                "序",
+                "欄位內容",
+                "備註"
+              ]
+            },
+            {
+              "cells": [
+                "1",
+                "左欄窄、中欄寬、右欄中等",
+                "對照 gridCol"
+              ]
+            }
+          ]
+        }
+      ],
+      "sdtFields": [],
+      "headers": [],
+      "footers": [],
+      "footerHasPageField": false,
+      "fonts": [
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "240"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1440,
+        "marginRight": 1440,
+        "marginBottom": 1440,
+        "marginLeft": 1440
+      }
+    },
+    {
+      "document": "07-template-copy.docx",
+      "note": "copied from templates/reception-brief-v1.docx; approval not verified",
+      "templateApproval": "APPROVAL_NOT_VERIFIED",
+      "paragraphCount": 80,
+      "tableCount": 1,
+      "paragraphsTruncated": true,
+      "paragraphs": [
+        {
+          "text": "問  真實姓名對照表內之資料是否正確？是否為你本人？",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  是否領有身心障礙證明或經醫囑使用精神藥物？類別、鑑定向度及障礙程度為何？ (供主管機關參考是否為弱勢被害人，主管機關亦可能依此作為行為人裁罰基準，如有請附相關證明)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你現在精神狀況如何？是否願意製作詢問紀錄？有何人陪同？是否需要同性別員警為你製作詢問紀錄? (未成年人、受監護宣告者須有監護人陪同)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答 (如有監護人請使用代號，並製作真實姓名對照表附卷)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你現在任職單位的職稱(位)為何？任現職多久？工作內容為何?薪資由何人支應? （釐清性平三法之適用）",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你今（○）因何事前來分駐（派出）所製作調查筆錄？",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答  因為我遭到行為人○○○/陌生人性騷擾…",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你於何時、何地遭受行為人實施性騷擾行為？ (如地點為被害人住處，請填載「被害人現住/戶籍地(詳如真實姓名對照表)」，切勿於筆錄中顯示詳細地址；另行為人如未滿18歲或與被害人具親屬關係，亦請使用代號，筆錄中勿顯示或可辨識其身分之資訊，並製作真實姓名對照表附卷)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  請詳述案發過程。 (性騷擾前後過程、環境、背景、說話內容、肢體動作越詳細越好，以利檢視構成要件及後續調查)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你遭性騷擾之當時，正作何事情?與你的職務有何關係?該發生地點是否為公共場所或公眾得出入之場所？(釐清適用性別平等工作法或性騷擾防治法；性別平等工作法第12條第7項適用性騷法調查規定)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你遭行為人實施性騷擾行為，一共發生幾次？或持續多久？(判斷是否具持續性或反覆實施，如為跟蹤騷擾案件，請依跟蹤騷擾程序處理再另為性騷擾通報)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  行為人是否於你工作時間及非工作時間，均有對你實施持續性的性騷擾行為? (性別平等工作法第12條第3項非工作時間性騷擾之規定)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你是否認識行為人？雙方關係為何(注意是否為公司最高負責人或同事、不同事業單位具共同作業或業務往來之人)？ (性別平等工作法第12條第3項非工作時間性騷擾之規定)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  有無行為人之個人資料(年籍資料、任職機關(構)、部隊、公司、學校及職位等)或聯絡方式？  (辨識性平三法調查程序之適用)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "答",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        },
+        {
+          "text": "問  你遭受性騷擾時，是否有因教育、訓練、醫療、公務、求職或其他相類關係(如演藝活動、政治活動、政黨、宗教、信仰、偶像崇拜等)，受行為人監督、照護、指導情形？   (權勢關係加重處罰規定，如有，請詳述雙方關係及受監督、照護、指導情形)",
+          "eastAsiaFont": "",
+          "sizeHalfPoints": "28",
+          "bold": false,
+          "lineTwips": "360",
+          "beforeTwips": "",
+          "afterTwips": "",
+          "alignment": ""
+        }
+      ],
+      "tables": [
+        {
+          "gridColumnsTwips": [
+            "563",
+            "1750",
+            "1307",
+            "1307",
+            "1307",
+            "1307",
+            "1307"
+          ],
+          "layout": "",
+          "rowCount": 18,
+          "rows": [
+            {
+              "cells": [
+                "詢    問\u3000紀\u3000錄\u3000\u3000第 一 次"
+              ]
+            },
+            {
+              "cells": [
+                "詢問",
+                "時間",
+                "自○○○年○○月○○日○○時○○分起至○○○年○○月○○日○○時○○分止"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "地點",
+                ""
+              ]
+            },
+            {
+              "cells": [
+                "案由",
+                "性騷擾事件（被害人）"
+              ]
+            },
+            {
+              "cells": [
+                "受詢問人",
+                "姓名",
+                "（代號）"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "別（綽）號",
+                ""
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "性別",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "出生年月日",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "出生地",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "職業",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "身分證統一編號",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "戶籍地址",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "現住地址",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "教育程度",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "電話號碼",
+                "詳如真實姓名對照表"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "家庭經濟狀況",
+                "貧寒",
+                "勉持",
+                "小康",
+                "中產",
+                "富裕"
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "cells": [
+                "應告知事項",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "sdtFields": [],
+      "headers": [
+        {
+          "text": "5594354279404-209584768852-209584425952-209584089397-146023733796-209583384551-209583047996-209582692395-209582336804-209581993904-209581644648-20958946147-209581308104-20958590546-19046279404266703279404-19046273048-19046323853",
+          "paragraphCount": 1
+        },
+        {
+          "text": "5587998276862-127014762496-190464406895-127014063995-190463721095-127013371850260347276862-19046279404-190463022604-190462336804-127012679704-127011993904-127011651004-127011308104-12701965204-19046273048-12701615948",
+          "paragraphCount": 1
+        },
+        {
+          "text": "5600699330198-12701323853-12701673098-127011746247-12701144145126670367945413823996794542603471752603-146023238532667034686299266703407035126670343751472667033295653266703360045027304829845012730482679704266703236855226670320637452667031136654",
+          "paragraphCount": 1
+        }
+      ],
+      "footers": [
+        {
+          "text": "center548 PAGE 六 PAGE 六-19687-123828-19687-454027-13331-777870-19687-1139827-13331-1489072-19687-1838328-13331-2193929-12701-2524128-19046-2879729-19046-3578220-12701-3235320-19046-4270376-12701-3921120",
+          "paragraphCount": 1
+        },
+        {
+          "text": "-12701-104771-12701-1781178-19046-34448734749795-40570193911602-40633653067053-40633651390016-3749670266703-4067178266703-4378320 PAGE 一-12701-460372-12701-803272-12701-1146172-12701-14890722228850-4067178",
+          "paragraphCount": 1
+        },
+        {
+          "text": "center548 PAGE 七 PAGE 七-12701-123828-12701-454027-19046-784226-19046-1139827-20958-2181228-20958-2524128-20958-2873373-20958-3216273-20958-3571874-14602-3895728-20958-4257675-19046-1495428-19046-1838328",
+          "paragraphCount": 1
+        }
+      ],
+      "footerHasPageField": true,
+      "fonts": [
+        "標楷體"
+      ],
+      "lineSpacings": [
+        "360"
+      ],
+      "section": {
+        "pageWidthTwips": 11906,
+        "pageHeightTwips": 16838,
+        "marginTop": 1361,
+        "marginRight": 1588,
+        "marginBottom": 1361,
+        "marginLeft": 1588
+      }
+    }
+  ]
+}

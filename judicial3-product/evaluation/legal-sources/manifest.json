@@ -1,0 +1,3190 @@
+{
+  "schemaVersion": "1.0",
+  "artifactId": "judicial3-legal-source-snapshot",
+  "purpose": "R-06 法源基礎建設：GC-01～GC-07 涉及條文之離線快照與 manifest（原始 URL、取得日 UTC、版本、SHA-256），供 v8 §4.1 法源契約之引用核對功能直接使用。",
+  "generatedAtUTC": "2026-11-10T19:35:29.074Z",
+  "generatedBy": "evaluation/legal-sources/fetch-legal-sources.mjs",
+  "runner": {
+    "node": "v24.17.0",
+    "platform": "win32"
+  },
+  "hashAlgorithm": "sha256",
+  "usage": {
+    "citationLookup": "引用核對功能以 citationIndex[] 逐筆比對 citedAs：status=VERIFIED 者以 articles[]（articleKey）取條文本文 text 並以 textSha256 驗證；status=LEGAL_SOURCE_UNVERIFIED 者一律輸出 LEGAL_SOURCE_UNVERIFIED。",
+    "snapshotVerification": "以 snapshots[].path 讀原始檔，其 SHA-256 應等於 snapshots[].sha256（bytes 亦應相符）。",
+    "versionLookup": "法規層級版本見 laws[].versionDateISO；條文層級版本見 articles[].version（含修正紀錄號、公布日、施行日與命中片段原文）。",
+    "unverifiedHandling": "任何 status 為 LEGAL_SOURCE_UNVERIFIED 之引用不得代填條文內容，僅能標示未取得來源。"
+  },
+  "goldCasesReference": {
+    "path": "evaluation/round0/GOLD_CASES_v1.0.json",
+    "sha256": "72c52591a581b5d747ec42f0199f65aac2decb912d591a167fb72472bd432a03",
+    "schemaVersion": "1.0",
+    "status": "APPROVED_GOLD_CASES",
+    "approvedAtUTC": "2026-11-10T06:42:08Z"
+  },
+  "outboundPolicy": {
+    "allowlistHosts": [
+      "ai.google.dev",
+      "aistudio.google.com",
+      "law.moj.gov.tw"
+    ],
+    "payloadPolicy": "僅送出公開法源識別字（法規名稱、條號、文件 URL）；不送出任何案件內容（事實、當事人、證據、欄位）。",
+    "caseDataLeakCheck": {
+      "policy": "所有出海請求僅含公開法源識別字（法規名稱／條號／文件 URL），不含案件內容。",
+      "checkedFragments": 203,
+      "violations": [],
+      "checkedRequestIds": [
+        "resolve-pcode-01",
+        "resolve-pcode-02",
+        "law-C0000001-lawAll",
+        "law-C0000001-lawHistory",
+        "law-G0380131-lawAll",
+        "law-G0380131-lawHistory",
+        "law-C0000001-LawSingle-339",
+        "law-G0380131-LawSingle-15",
+        "law-C0000001-LawSingle-320",
+        "law-C0000001-LawSingle-277",
+        "law-C0000001-LawSingle-335",
+        "law-C0000001-LawSingle-337",
+        "law-C0000001-LawSingle-354",
+        "law-C0000001-LawSingle-309",
+        "law-G0380131-LawSingle-19",
+        "doc-gemini-structured-output"
+      ]
+    },
+    "requests": [
+      {
+        "id": "resolve-pcode-01",
+        "method": "POST",
+        "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+        "finalUrl": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+        "requestBody": "term=%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%88%91%E6%B3%95&type=1",
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:20.467Z",
+        "completedAtUTC": "2026-11-10T19:35:20.936Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 100,
+        "responseSha256": "f939957ca6372be750f3123bcec8becb038c65f53d2ec7670ee4ae8b738f18e0"
+      },
+      {
+        "id": "resolve-pcode-02",
+        "method": "POST",
+        "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+        "finalUrl": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+        "requestBody": "term=%E6%B4%97%E9%8C%A2%E9%98%B2%E5%88%B6%E6%B3%95&type=1",
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:20.936Z",
+        "completedAtUTC": "2026-11-10T19:35:20.986Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 395,
+        "responseSha256": "e9d5fb4408f174c4a2c09abefa7bc19d7e9ed0a7bf4083a038727573d2fd54d0"
+      },
+      {
+        "id": "law-C0000001-lawAll",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:20.987Z",
+        "completedAtUTC": "2026-11-10T19:35:24.492Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 272763,
+        "responseSha256": "18aace6bab71530aa218a9cdc24260ea88520537b48dec3a639b141db152f98e"
+      },
+      {
+        "id": "law-C0000001-lawHistory",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:24.497Z",
+        "completedAtUTC": "2026-11-10T19:35:24.734Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 71440,
+        "responseSha256": "e0efbbfbdfca2b226dcffcde8e9bc4456333d81dda15e59f84b8a0109ee63a37"
+      },
+      {
+        "id": "law-G0380131-lawAll",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:24.738Z",
+        "completedAtUTC": "2026-11-10T19:35:25.184Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 84233,
+        "responseSha256": "4efcdb45b87802b09cf350cab06daf6d4d9d7cfd1e340e5d4d4dfd8d70f63047"
+      },
+      {
+        "id": "law-G0380131-lawHistory",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:25.185Z",
+        "completedAtUTC": "2026-11-10T19:35:25.344Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 42802,
+        "responseSha256": "3dcc9479f9cd5d658de66f9471c6d4d5b2d94c8492a88f390a7e71bc1f40b0c6"
+      },
+      {
+        "id": "law-C0000001-LawSingle-339",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:25.345Z",
+        "completedAtUTC": "2026-11-10T19:35:25.521Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43964,
+        "responseSha256": "3566e049830f361c454d4fb9ea7356c7a1aa924e3288880fe909d2822259d815"
+      },
+      {
+        "id": "law-G0380131-LawSingle-15",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:25.522Z",
+        "completedAtUTC": "2026-11-10T19:35:25.700Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43630,
+        "responseSha256": "079272731cc51fc5317dae7cd74906942034877528a5e7c5d2ec8bc030bd9ba1"
+      },
+      {
+        "id": "law-C0000001-LawSingle-320",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:25.701Z",
+        "completedAtUTC": "2026-11-10T19:35:25.862Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43970,
+        "responseSha256": "0b94a721529180b5ea8977cc711ce6e82049de019a22ef40839bce8f4e6c4fa6"
+      },
+      {
+        "id": "law-C0000001-LawSingle-277",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:25.862Z",
+        "completedAtUTC": "2026-11-10T19:35:26.009Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43881,
+        "responseSha256": "209ff0770336084cf04784d5e9930b1d456dd4fe2a469d7af5fab1c24c0c9e48"
+      },
+      {
+        "id": "law-C0000001-LawSingle-335",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:26.010Z",
+        "completedAtUTC": "2026-11-10T19:35:26.187Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43824,
+        "responseSha256": "7169ae42db16d7e90bba034d01a6ec34a9a324acfe217940a3c1220967a1493b"
+      },
+      {
+        "id": "law-C0000001-LawSingle-337",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:26.188Z",
+        "completedAtUTC": "2026-11-10T19:35:26.390Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43520,
+        "responseSha256": "67cb30d7b68770bfa9cd9d39447dd488f4e06ef4c0a907e7e33afc4ef918773f"
+      },
+      {
+        "id": "law-C0000001-LawSingle-354",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:26.390Z",
+        "completedAtUTC": "2026-11-10T19:35:26.673Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43742,
+        "responseSha256": "ff15f8f9178c2bce8101dcca47576732498ef6e40c34e906a24ca8a129af8fbe"
+      },
+      {
+        "id": "law-C0000001-LawSingle-309",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:26.674Z",
+        "completedAtUTC": "2026-11-10T19:35:26.917Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43832,
+        "responseSha256": "350bafd48a409af06a8444964cea0f702aec3930aea77c9735fca7da58212664"
+      },
+      {
+        "id": "law-G0380131-LawSingle-19",
+        "method": "GET",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+        "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:26.918Z",
+        "completedAtUTC": "2026-11-10T19:35:27.242Z",
+        "remoteAddress": "163.29.130.173",
+        "responseBytes": 43716,
+        "responseSha256": "6bd1ac747d2d8a75aef674fe71a6d6b932ccaf57bbb105c2ddc6685609357bf4"
+      },
+      {
+        "id": "doc-gemini-structured-output",
+        "method": "GET",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+        "finalUrl": "https://aistudio.google.com/docs/structured-output",
+        "requestBody": null,
+        "redirectChain": [
+          {
+            "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+            "status": 301,
+            "location": "https://aistudio.google.com/docs/structured-output"
+          },
+          {
+            "url": "https://aistudio.google.com/docs/structured-output",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "httpStatus": 200,
+        "startedAtUTC": "2026-11-10T19:35:27.242Z",
+        "completedAtUTC": "2026-11-10T19:35:29.069Z",
+        "remoteAddress": "2404:6800:4012::200e",
+        "responseBytes": 105253,
+        "responseSha256": "fec6fdecc0ca616944fdba9a735d6026e8d56694a6511a2cd70dadf5942725ca"
+      }
+    ]
+  },
+  "cnBanCheck": {
+    "policy": "出站主機不得為 CN 網域／CN 服務。",
+    "allowlistHosts": [
+      "ai.google.dev",
+      "aistudio.google.com",
+      "law.moj.gov.tw"
+    ],
+    "observedHosts": [
+      "aistudio.google.com",
+      "law.moj.gov.tw"
+    ],
+    "result": "PASS",
+    "violations": [],
+    "hosts": [
+      {
+        "host": "aistudio.google.com",
+        "verdict": "NOT_CN",
+        "checkBasis": [
+          "hostname TLD「.com」註冊管理機構＝Verisign（非 .cn／.中国）",
+          "主機名稱不含 CN 頂級網域標記",
+          "TLS 對端憑證鏈與 SNI 由同一次連線取得（見 cnBanCheck.hosts[].tlsSanCovered）",
+          "該次連線 TLS 對端憑證：subject CN=*.google.com、SAN=DNS:*.google.com, DNS:*.appengine.google.com, DNS:*.bdn.dev, DNS:*.origin-test.bdn.dev, DNS:*.cloud.google.com, DNS:*.crowdsource.google.com, DNS:*.datacompute.google.com, DNS:*.google.ca, DNS:*.google.cl, DNS:*.google.co.in, DNS:*.google.co.jp, DNS:*.google.co.uk, DNS:*.google.com.ar, DNS:*.google.com.au, DNS:*.google.com.br, DNS:*.google.com.co, DNS:*.google.com.mx, DNS:*.google.com.tr, DNS:*.google.com.vn, DNS:*.google.de, DNS:*.google.es, DNS:*.google.fr, DNS:*.google.hu, DNS:*.google.it, DNS:*.google.nl, DNS:*.google.pl, DNS:*.google.pt, DNS:*.gemini.cloud.google.com, DNS:*.gstatic.com, DNS:*.metric.gstatic.com, DNS:*.gvt1.com, DNS:*.gcpcdn.gvt1.com, DNS:*.gvt2.com, DNS:*.gcp.gvt2.com, DNS:*.url.google.com, DNS:*.youtube-nocookie.com, DNS:*.ytimg.com, DNS:ai.android, DNS:android.com, DNS:*.android.com, DNS:*.flash.android.com, DNS:g.co, DNS:*.g.co, DNS:goo.gl, DNS:www.goo.gl, DNS:google-analytics.com, DNS:*.google-analytics.com, DNS:google.com, DNS:googlecommerce.com, DNS:*.googlecommerce.com, DNS:urchin.com, DNS:*.urchin.com, DNS:youtu.be, DNS:youtube.com, DNS:*.youtube.com, DNS:music.youtube.com, DNS:*.music.youtube.com, DNS:youtubeeducation.com, DNS:*.youtubeeducation.com, DNS:youtubekids.com, DNS:*.youtubekids.com, DNS:yt.be, DNS:*.yt.be, DNS:android.clients.google.com, DNS:*.aistudio.google.com、issuer={\"C\":\"US\",\"O\":\"Google Trust Services\",\"CN\":\"WE2\"}、有效至 Dec 30 19:07:41 2026 GMT"
+        ],
+        "cnViolations": [],
+        "resolved": {
+          "ipv4": [
+            "142.250.204.46"
+          ],
+          "ipv6": [
+            "2404:6800:4012::200e"
+          ],
+          "ptr": null,
+          "resolver": "os-lookup",
+          "ptrStatus": "UNAVAILABLE"
+        },
+        "registry": {
+          "tld": "com",
+          "registry": "Verisign",
+          "operator": "Google LLC",
+          "role": "ai.google.dev 官方 302 轉址目標（Google AI Studio 官方文件站）"
+        },
+        "tlsSanCovered": true,
+        "limitation": "未以第三方地理/RIR 服務查詢 IP 歸屬（出站僅限白名單主機）；判定依據為主機名稱頂級網域註冊管理機構與該次連線之 TLS 對端憑證，非 IP 地理歸屬。",
+        "tlsIssuer": "Google Trust Services",
+        "tlsSubject": "*.google.com",
+        "tlsValidTo": "Dec 30 19:07:41 2026 GMT",
+        "tlsSanRaw": "DNS:*.google.com, DNS:*.appengine.google.com, DNS:*.bdn.dev, DNS:*.origin-test.bdn.dev, DNS:*.cloud.google.com, DNS:*.crowdsource.google.com, DNS:*.datacompute.google.com, DNS:*.google.ca, DNS:*.google.cl, DNS:*.google.co.in, DNS:*.google.co.jp, DNS:*.google.co.uk, DNS:*.google.com.ar, DNS:*.google.com.au, DNS:*.google.com.br, DNS:*.google.com.co, DNS:*.google.com.mx, DNS:*.google.com.tr, DNS:*.google.com.vn, DNS:*.google.de, DNS:*.google.es, DNS:*.google.fr, DNS:*.google.hu, DNS:*.google.it, DNS:*.google.nl, DNS:*.google.pl, DNS:*.google.pt, DNS:*.gemini.cloud.google.com, DNS:*.gstatic.com, DNS:*.metric.gstatic.com, DNS:*.gvt1.com, DNS:*.gcpcdn.gvt1.com, DNS:*.gvt2.com, DNS:*.gcp.gvt2.com, DNS:*.url.google.com, DNS:*.youtube-nocookie.com, DNS:*.ytimg.com, DNS:ai.android, DNS:android.com, DNS:*.android.com, DNS:*.flash.android.com, DNS:g.co, DNS:*.g.co, DNS:goo.gl, DNS:www.goo.gl, DNS:google-analytics.com, DNS:*.google-analytics.com, DNS:google.com, DNS:googlecommerce.com, DNS:*.googlecommerce.com, DNS:urchin.com, DNS:*.urchin.com, DNS:youtu.be, DNS:youtube.com, DNS:*.youtube.com, DNS:music.youtube.com, DNS:*.music.youtube.com, DNS:youtubeeducation.com, DNS:*.youtubeeducation.com, DNS:youtubekids.com, DNS:*.youtubekids.com, DNS:yt.be, DNS:*.yt.be, DNS:android.clients.google.com, DNS:*.aistudio.google.com"
+      },
+      {
+        "host": "law.moj.gov.tw",
+        "verdict": "NOT_CN",
+        "checkBasis": [
+          "hostname TLD「.tw」註冊管理機構＝TWNIC（台灣網路資訊中心）（非 .cn／.中国）",
+          "主機名稱不含 CN 頂級網域標記",
+          "TLS 對端憑證鏈與 SNI 由同一次連線取得（見 cnBanCheck.hosts[].tlsSanCovered）",
+          "該次連線 TLS 對端憑證：subject CN=law.moj.gov.tw、SAN=DNS:law.moj.gov.tw、issuer={\"C\":\"TW\",\"O\":\"TAIWAN-CA\",\"CN\":\"TWCA SSL Certification Authority\"}、有效至 Jan 13 15:59:59 2027 GMT"
+        ],
+        "cnViolations": [],
+        "resolved": {
+          "ipv4": [
+            "163.29.130.173"
+          ],
+          "ipv6": [
+            "2001:4420:60a4:e001::3"
+          ],
+          "ptr": null,
+          "resolver": "os-lookup",
+          "ptrStatus": "UNAVAILABLE"
+        },
+        "registry": {
+          "tld": "tw",
+          "registry": "TWNIC（台灣網路資訊中心）",
+          "operator": "中華民國法務部",
+          "role": "全國法規資料庫（官方法源）"
+        },
+        "tlsSanCovered": true,
+        "limitation": "未以第三方地理/RIR 服務查詢 IP 歸屬（出站僅限白名單主機）；判定依據為主機名稱頂級網域註冊管理機構與該次連線之 TLS 對端憑證，非 IP 地理歸屬。",
+        "tlsIssuer": "TAIWAN-CA",
+        "tlsSubject": "law.moj.gov.tw",
+        "tlsValidTo": "Jan 13 15:59:59 2027 GMT",
+        "tlsSanRaw": "DNS:law.moj.gov.tw"
+      }
+    ],
+    "checkedAtUTC": "2026-11-10T19:35:29.074Z",
+    "limitation": "未使用第三方 IP 地理或 RIR 查詢服務（維持出站白名單）；判定依據為主機名稱之頂級網域註冊管理機構與該次連線取得之 TLS 對端憑證。"
+  },
+  "laws": [
+    {
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "pcodeResolutionStatus": "VERIFIED",
+      "pcodeResolutionSnapshotId": "resolve-pcode-01",
+      "officialName": "中華民國刑法",
+      "category": "行政 ＞ 法務部 ＞ 檢察目",
+      "promulgationDateROC": "民國 24 年 01 月 01 日",
+      "promulgationDateISO": "1935-01-01",
+      "versionDateROC": "民國 115 年 07 月 22 日",
+      "versionDateISO": "2026-07-22",
+      "effectiveStatusRaw": null,
+      "lawAllSnapshotId": "law-C0000001-lawAll",
+      "lawAllSha256": "18aace6bab71530aa218a9cdc24260ea88520537b48dec3a639b141db152f98e",
+      "lawHistorySnapshotId": "law-C0000001-lawHistory",
+      "lawHistorySha256": "e0efbbfbdfca2b226dcffcde8e9bc4456333d81dda15e59f84b8a0109ee63a37",
+      "amendmentRecords": [
+        {
+          "recordNo": 1,
+          "announcedDateROC": "中華民國二十四年一月一日",
+          "announcedDateISO": "1935-01-01",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國二十四年一月一日國民政府制定公布全文357條；並自二十四年七月一日起施行"
+        },
+        {
+          "recordNo": 2,
+          "announcedDateROC": "中華民國三十七年十一月七日",
+          "announcedDateISO": "1948-11-07",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "5"
+          ],
+          "articleTokenClauses": {
+            "5": "第5條"
+          },
+          "rawText": "中華民國三十七年十一月七日總統令修正公布第5條條文"
+        },
+        {
+          "recordNo": 3,
+          "announcedDateROC": "中華民國四十三年七月二十一日",
+          "announcedDateISO": "1954-07-21",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "77"
+          ],
+          "articleTokenClauses": {
+            "77": "第77條"
+          },
+          "rawText": "中華民國四十三年七月二十一日總統令修正公布第77條條文"
+        },
+        {
+          "recordNo": 4,
+          "announcedDateROC": "中華民國四十三年十月二十三日",
+          "announcedDateISO": "1954-10-23",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "160"
+          ],
+          "articleTokenClauses": {
+            "160": "第160條"
+          },
+          "rawText": "中華民國四十三年十月二十三日總統令修正公布第160條第1項條文"
+        },
+        {
+          "recordNo": 5,
+          "announcedDateROC": "中華民國五十八年十二月二十六日",
+          "announcedDateISO": "1969-12-26",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "235"
+          ],
+          "articleTokenClauses": {
+            "235": "第235條"
+          },
+          "rawText": "中華民國五十八年十二月二十六日總統令修正公布第235條條文"
+        },
+        {
+          "recordNo": 6,
+          "announcedDateROC": "中華民國八十一年五月十六日",
+          "announcedDateISO": "1992-05-16",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "100"
+          ],
+          "articleTokenClauses": {
+            "100": "第100條"
+          },
+          "rawText": "中華民國八十一年五月十六日總統令修正公布第100條條文"
+        },
+        {
+          "recordNo": 7,
+          "announcedDateROC": "中華民國八十三年一月二十八日",
+          "announcedDateISO": "1994-01-28",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "77",
+            "78",
+            "79",
+            "79-1"
+          ],
+          "articleTokenClauses": {
+            "77": "第77～79條",
+            "78": "第77～79條",
+            "79": "第77～79條",
+            "79-1": "第79-1條"
+          },
+          "rawText": "中華民國八十三年一月二十八日總統（83）華總（一）義字第0525號令修正公布第77～79條條文；並增訂第79-1條條文"
+        },
+        {
+          "recordNo": 8,
+          "announcedDateROC": "中華民國八十六年十月八日",
+          "announcedDateISO": "1997-10-08",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "220",
+            "315",
+            "323",
+            "352",
+            "318-1",
+            "318-2",
+            "339-1",
+            "339-2",
+            "339-3"
+          ],
+          "articleTokenClauses": {
+            "220": "第220、315、323、352條",
+            "315": "第220、315、323、352條",
+            "323": "第220、315、323、352條",
+            "352": "第220、315、323、352條",
+            "318-1": "第318-1、318-2、339-1～339-3條",
+            "318-2": "第318-1、318-2、339-1～339-3條",
+            "339-1": "第318-1、318-2、339-1～339-3條",
+            "339-2": "第318-1、318-2、339-1～339-3條",
+            "339-3": "第318-1、318-2、339-1～339-3條"
+          },
+          "rawText": "中華民國八十六年十月八日總統（86）華總（一）義字第8600219090號令修正公布第220、315、323、352條條文；並增訂第318-1、318-2、339-1～339-3條條文"
+        },
+        {
+          "recordNo": 9,
+          "announcedDateROC": "中華民國八十六年十一月二十六日",
+          "announcedDateISO": "1997-11-26",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "77",
+            "79",
+            "79-1"
+          ],
+          "articleTokenClauses": {
+            "77": "第77、79、79-1條",
+            "79": "第77、79、79-1條",
+            "79-1": "第77、79、79-1條"
+          },
+          "rawText": "中華民國八十六年十一月二十六日總統（86）華總（一）義字第8600251000號令修正公布第77、79、79-1條條文"
+        },
+        {
+          "recordNo": 10,
+          "announcedDateROC": "中華民國八十八年二月三日",
+          "announcedDateISO": "1999-02-03",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "340",
+            "343"
+          ],
+          "articleTokenClauses": {
+            "340": "第340、343條",
+            "343": "第340、343條"
+          },
+          "rawText": "中華民國八十八年二月三日總統（88）華總一義字第8800024750號令修正公布第340、343條條文"
+        },
+        {
+          "recordNo": 11,
+          "announcedDateROC": "中華民國八十八年四月二十一日",
+          "announcedDateISO": "1999-04-21",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "10",
+            "77",
+            "221",
+            "222",
+            "224",
+            "225",
+            "226",
+            "227",
+            "228",
+            "229",
+            "230",
+            "231",
+            "232",
+            "233",
+            "234",
+            "235",
+            "236",
+            "240",
+            "241",
+            "243",
+            "298",
+            "300",
+            "319",
+            "332",
+            "334",
+            "348",
+            "91-1",
+            "185-1",
+            "185-2",
+            "185-3",
+            "185-4",
+            "186-1",
+            "187-1",
+            "187-2",
+            "187-3",
+            "189-1",
+            "189-2",
+            "190-1",
+            "191-1",
+            "224-1",
+            "226-1",
+            "227-1",
+            "229-1",
+            "231-1",
+            "296-1",
+            "315-1",
+            "315-2",
+            "315-3",
+            "223"
+          ],
+          "articleTokenClauses": {
+            "10": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "77": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "221": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "222": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "223": "第223條",
+            "224": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "225": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "226": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "227": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "228": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "229": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "230": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "231": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "232": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "233": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "234": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "235": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "236": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "240": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "241": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "243": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "298": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "300": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "319": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "332": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "334": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "348": "第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條",
+            "91-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "185-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "185-2": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "185-3": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "185-4": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "186-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "187-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "187-2": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "187-3": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "189-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "189-2": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "190-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "191-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "224-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "226-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "227-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "229-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "231-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "296-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "315-1": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "315-2": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條",
+            "315-3": "第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條"
+          },
+          "rawText": "中華民國八十八年四月二十一日總統（88）華總一義字第8800083970號令修正公布第10、77、221、222、224～236、240、241、243、298、300、319、332、334、348條條文及第二編第十六章章名；增訂第91-1、185-1～185-4、186-1、187-1～187-3、189-1、189-2、190-1、191-1、224-1、226-1、227-1、229-1、231-1、296-1、315-1～315-3條條文及第二編第十六章之一章名；並刪除第223條條文"
+        },
+        {
+          "recordNo": 12,
+          "announcedDateROC": "中華民國九十年一月十日",
+          "announcedDateISO": "2001-01-10",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "41"
+          ],
+          "articleTokenClauses": {
+            "41": "第41條"
+          },
+          "rawText": "中華民國九十年一月十日總統（90）華總一義字第9000003800號令修正公布第41條條文"
+        },
+        {
+          "recordNo": 13,
+          "announcedDateROC": "中華民國九十年六月二十日",
+          "announcedDateISO": "2001-06-20",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "204",
+            "205",
+            "201-1"
+          ],
+          "articleTokenClauses": {
+            "204": "第204、205條",
+            "205": "第204、205條",
+            "201-1": "第201-1條"
+          },
+          "rawText": "中華民國九十年六月二十日總統（90）華總一義字第9000120760號令修正公布第204、205條條文；並增訂第201-1條條文"
+        },
+        {
+          "recordNo": 14,
+          "announcedDateROC": "中華民國九十年十一月七日",
+          "announcedDateISO": "2001-11-07",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "131"
+          ],
+          "articleTokenClauses": {
+            "131": "第131條"
+          },
+          "rawText": "中華民國九十年十一月七日總統（90）華總一義字第9000217630號令修正公布第131條條文"
+        },
+        {
+          "recordNo": 15,
+          "announcedDateROC": "中華民國九十一年一月三十日",
+          "announcedDateISO": "2002-01-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "328",
+            "330",
+            "331",
+            "332",
+            "347",
+            "348",
+            "334-1",
+            "348-1"
+          ],
+          "articleTokenClauses": {
+            "328": "第328、330～332、347、348條",
+            "330": "第328、330～332、347、348條",
+            "331": "第328、330～332、347、348條",
+            "332": "第328、330～332、347、348條",
+            "347": "第328、330～332、347、348條",
+            "348": "第328、330～332、347、348條",
+            "334-1": "第334-1、348-1條",
+            "348-1": "第334-1、348-1條"
+          },
+          "rawText": "中華民國九十一年一月三十日總統（91）華總一義字第09100015110號令修正公布第328、330～332、347、348條條文；並增訂第334-1、348-1條條文"
+        },
+        {
+          "recordNo": 16,
+          "announcedDateROC": "中華民國九十二年六月二十五日",
+          "announcedDateISO": "2003-06-25",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "323",
+            "352",
+            "358",
+            "359",
+            "360",
+            "361",
+            "362",
+            "363"
+          ],
+          "articleTokenClauses": {
+            "323": "第323、352條",
+            "352": "第323、352條",
+            "358": "第358～363條",
+            "359": "第358～363條",
+            "360": "第358～363條",
+            "361": "第358～363條",
+            "362": "第358～363條",
+            "363": "第358～363條"
+          },
+          "rawText": "中華民國九十二年六月二十五日總統華總一義字第09200116220號令修正公布第323、352條條文；並增訂第358～363條條文及第二編第三十六章章名"
+        },
+        {
+          "recordNo": 17,
+          "announcedDateROC": "中華民國九十四年二月二日",
+          "announcedDateISO": "2005-02-02",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "1",
+            "2",
+            "3",
+            "5",
+            "10",
+            "11",
+            "15",
+            "16",
+            "19",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "40",
+            "41",
+            "42",
+            "46",
+            "47",
+            "49",
+            "51",
+            "55",
+            "57",
+            "58",
+            "59",
+            "61",
+            "62",
+            "63",
+            "64",
+            "65",
+            "67",
+            "68",
+            "74",
+            "75",
+            "76",
+            "77",
+            "78",
+            "79",
+            "80",
+            "83",
+            "84",
+            "85",
+            "86",
+            "87",
+            "88",
+            "89",
+            "90",
+            "91-1",
+            "93",
+            "96",
+            "98",
+            "99",
+            "157",
+            "182",
+            "220",
+            "222",
+            "225",
+            "229-1",
+            "231",
+            "231-1",
+            "296-1",
+            "297",
+            "315-1",
+            "315-2",
+            "316",
+            "341",
+            "343",
+            "40-1",
+            "75-1",
+            "56",
+            "81",
+            "94",
+            "97",
+            "267",
+            "322",
+            "327",
+            "331",
+            "340",
+            "345",
+            "350"
+          ],
+          "articleTokenClauses": {
+            "1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "2": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "3": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "5": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "10": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "11": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "15": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "16": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "19": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "25": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "26": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "27": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "28": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "29": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "30": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "31": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "33": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "34": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "35": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "36": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "37": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "38": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "40": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "41": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "42": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "46": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "47": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "49": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "51": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "55": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "56": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "57": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "58": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "59": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "61": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "62": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "63": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "64": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "65": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "67": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "68": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "74": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "75": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "76": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "77": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "78": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "79": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "80": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "81": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "83": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "84": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "85": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "86": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "87": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "88": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "89": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "90": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "93": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "94": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "96": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "97": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "98": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "99": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "157": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "182": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "220": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "222": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "225": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "231": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "267": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "297": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "316": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "322": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "327": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "331": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "340": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "341": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "343": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "345": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "350": "第56、81、94、97、267、322、327、331、340、345、350條",
+            "91-1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "229-1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "231-1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "296-1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "315-1": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "315-2": "第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條",
+            "40-1": "第40-1、75-1條",
+            "75-1": "第40-1、75-1條"
+          },
+          "rawText": "中華民國九十四年二月二日總統華總一義字第09400014901號令修正公布第1～3、5、10、11、15、16、19、25～27、28～31、33～38、40～42、46、47、49、51、55、57～59、61～65、67、68、74～80、83～90、91-1、93、96、98、99、157、182、220、222、225、229-1、231、231-1、296-1、297、315-1、315-2、316、341、343條條文及第一編第四章章名；增訂第40-1、75-1條條文；刪除第56、81、94、97、267、322、327、331、340、345、350條條文；並自九十五年七月一日施行"
+        },
+        {
+          "recordNo": 18,
+          "announcedDateROC": "中華民國九十五年五月十七日",
+          "announcedDateISO": "2006-05-17",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "333",
+            "334"
+          ],
+          "articleTokenClauses": {
+            "333": "第333、334條",
+            "334": "第333、334條"
+          },
+          "rawText": "中華民國九十五年五月十七日總統華總一義字第09500069701號令修正公布第333、334條條文"
+        },
+        {
+          "recordNo": 19,
+          "announcedDateROC": "中華民國九十六年一月二十四日",
+          "announcedDateISO": "2007-01-24",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "146"
+          ],
+          "articleTokenClauses": {
+            "146": "第146條"
+          },
+          "rawText": "中華民國九十六年一月二十四日總統華總一義字第09600010791號令修正公布第146條條文"
+        },
+        {
+          "recordNo": 20,
+          "announcedDateROC": "中華民國九十七年一月二日",
+          "announcedDateISO": "2008-01-02",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3條"
+          },
+          "rawText": "中華民國九十七年一月二日總統華總一義字第09600177841號令修正公布第185-3條條文"
+        },
+        {
+          "recordNo": 21,
+          "announcedDateROC": "中華民國九十八年一月二十一日",
+          "announcedDateISO": "2009-01-21",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "41"
+          ],
+          "articleTokenClauses": {
+            "41": "第41條"
+          },
+          "rawText": "中華民國九十八年一月二十一日總統華總一義字第09800015611號令修正公布第41條條文；並自九十八年九月一日施行"
+        },
+        {
+          "recordNo": 22,
+          "announcedDateROC": "中華民國九十八年六月十日",
+          "announcedDateISO": "2009-06-10",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "42",
+            "44",
+            "74",
+            "75",
+            "42-1"
+          ],
+          "articleTokenClauses": {
+            "42": "第42、44、74～75-1條",
+            "44": "第42、44、74～75-1條",
+            "74": "第42、44、74～75-1條",
+            "75": "第42、44、74～75-1條",
+            "42-1": "第42-1條"
+          },
+          "rawText": "中華民國九十八年六月十日總統華總一義字第09800141551號令修正公布第42、44、74～75-1條條文；增訂第42-1條條文；其中第42條條文自公布日施行；第42-1、44、74～75-1條條文自九十八年九月一日施行"
+        },
+        {
+          "recordNo": 23,
+          "announcedDateROC": "中華民國九十八年十二月三十日",
+          "announcedDateISO": "2009-12-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "41",
+            "42-1"
+          ],
+          "articleTokenClauses": {
+            "41": "第41、42-1條",
+            "42-1": "第41、42-1條"
+          },
+          "rawText": "中華民國九十八年十二月三十日總統華總一義字第09800325491號令修正公布第41、42-1條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 24,
+          "announcedDateROC": "中華民國九十九年一月二十七日",
+          "announcedDateISO": "2010-01-27",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "295",
+            "294-1"
+          ],
+          "articleTokenClauses": {
+            "295": "第295條",
+            "294-1": "第294-1條"
+          },
+          "rawText": "中華民國九十九年一月二十七日總統華總一義字第09900020031號令修正公布第295條條文、並增訂第294-1條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 25,
+          "announcedDateROC": "中華民國一百年一月二十六日",
+          "announcedDateISO": "2011-01-26",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "321"
+          ],
+          "articleTokenClauses": {
+            "321": "第321條"
+          },
+          "rawText": "中華民國一百年一月二十六日總統華總一義字第10000015561號令修正公布第321條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 26,
+          "announcedDateROC": "中華民國一百年十一月三十日",
+          "announcedDateISO": "2011-11-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3條"
+          },
+          "rawText": "中華民國一百年十一月三十日總統華總一義字第10000263911號令修正公布第185-3條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 27,
+          "announcedDateROC": "中華民國一百零一年十二月五日",
+          "announcedDateISO": "2012-12-05",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "286"
+          ],
+          "articleTokenClauses": {
+            "286": "第286條"
+          },
+          "rawText": "中華民國一百零一年十二月五日總統華總一義字第10100269321號令修正公布第286條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 28,
+          "announcedDateROC": "中華民國一百零二年一月二十三日",
+          "announcedDateISO": "2013-01-23",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "50"
+          ],
+          "articleTokenClauses": {
+            "50": "第50條"
+          },
+          "rawText": "中華民國一百零二年一月二十三日總統華總一義字第10200012451號令修正公布第50條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 29,
+          "announcedDateROC": "中華民國一百零二年六月十一日",
+          "announcedDateISO": "2013-06-11",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3",
+            "185-4"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3、185-4條",
+            "185-4": "第185-3、185-4條"
+          },
+          "rawText": "中華民國一百零二年六月十一日總統華總一義字第10200111611號令修正公布第185-3、185-4條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 30,
+          "announcedDateROC": "中華民國一百零三年一月十五日",
+          "announcedDateISO": "2014-01-15",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "315-1"
+          ],
+          "articleTokenClauses": {
+            "315-1": "第315-1條"
+          },
+          "rawText": "中華民國一百零三年一月十五日總統華總一義字第10300004831號令修正公布第315-1條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 31,
+          "announcedDateROC": "中華民國一百零三年六月十八日",
+          "announcedDateISO": "2014-06-18",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "251",
+            "285",
+            "339",
+            "339-1",
+            "339-2",
+            "339-3",
+            "341",
+            "342",
+            "343",
+            "344",
+            "347",
+            "349",
+            "339-4",
+            "344-1"
+          ],
+          "articleTokenClauses": {
+            "251": "第251、285、339～339-3、341～344、347、349條",
+            "285": "第251、285、339～339-3、341～344、347、349條",
+            "339": "第251、285、339～339-3、341～344、347、349條",
+            "341": "第251、285、339～339-3、341～344、347、349條",
+            "342": "第251、285、339～339-3、341～344、347、349條",
+            "343": "第251、285、339～339-3、341～344、347、349條",
+            "344": "第251、285、339～339-3、341～344、347、349條",
+            "347": "第251、285、339～339-3、341～344、347、349條",
+            "349": "第251、285、339～339-3、341～344、347、349條",
+            "339-1": "第251、285、339～339-3、341～344、347、349條",
+            "339-2": "第251、285、339～339-3、341～344、347、349條",
+            "339-3": "第251、285、339～339-3、341～344、347、349條",
+            "339-4": "第339-4、344-1條",
+            "344-1": "第339-4、344-1條"
+          },
+          "rawText": "中華民國一百零三年六月十八日總統華總一義字第10300093721號令修正公布第251、285、339～339-3、341～344、347、349條條文；增訂第339-4、344-1條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 32,
+          "announcedDateROC": "中華民國一百零四年十二月三十日",
+          "announcedDateISO": "2015-12-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "2",
+            "11",
+            "36",
+            "38",
+            "40",
+            "51",
+            "74",
+            "84",
+            "37-1",
+            "37-2",
+            "38-1",
+            "38-2",
+            "38-3",
+            "40-2",
+            "34",
+            "39",
+            "40-1",
+            "45",
+            "46"
+          ],
+          "articleTokenClauses": {
+            "2": "第2、11、36、38、40、51、74、84條",
+            "11": "第2、11、36、38、40、51、74、84條",
+            "34": "第34、39、40-1、45、46條",
+            "36": "第2、11、36、38、40、51、74、84條",
+            "38": "第2、11、36、38、40、51、74、84條",
+            "39": "第34、39、40-1、45、46條",
+            "40": "第2、11、36、38、40、51、74、84條",
+            "45": "第34、39、40-1、45、46條",
+            "46": "第34、39、40-1、45、46條",
+            "51": "第2、11、36、38、40、51、74、84條",
+            "74": "第2、11、36、38、40、51、74、84條",
+            "84": "第2、11、36、38、40、51、74、84條",
+            "37-1": "第37-1、37-2、38-1～38-3、40-2條",
+            "37-2": "第37-1、37-2、38-1～38-3、40-2條",
+            "38-1": "第37-1、37-2、38-1～38-3、40-2條",
+            "38-2": "第37-1、37-2、38-1～38-3、40-2條",
+            "38-3": "第37-1、37-2、38-1～38-3、40-2條",
+            "40-2": "第37-1、37-2、38-1～38-3、40-2條",
+            "40-1": "第34、39、40-1、45、46條"
+          },
+          "rawText": "中華民國一百零四年十二月三十日總統華總一義字第10400153651號令修正公布第2、11、36、38、40、51、74、84條條文；增訂第37-1、37-2、38-1～38-3、40-2條條文及第一編第五章之一章名、第五章之二章名；刪除第34、39、40-1、45、46條條文；並自一百零五年七月一日施行"
+        },
+        {
+          "recordNo": 33,
+          "announcedDateROC": "中華民國一百零五年六月二十二日",
+          "announcedDateISO": "2016-06-22",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "38-3"
+          ],
+          "articleTokenClauses": {
+            "38-3": "第38-3條"
+          },
+          "rawText": "中華民國一百零五年六月二十二日總統華總一義字第10500063131號令修正公布第38-3條條文；並自一百零五年七月一日施行"
+        },
+        {
+          "recordNo": 34,
+          "announcedDateROC": "中華民國一百零五年十一月三十日",
+          "announcedDateISO": "2016-11-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "5"
+          ],
+          "articleTokenClauses": {
+            "5": "第5條"
+          },
+          "rawText": "中華民國一百零五年十一月三十日總統華總一義字第10500146931號令修正公布第5條條文"
+        },
+        {
+          "recordNo": 35,
+          "announcedDateROC": "中華民國一百零七年五月二十三日",
+          "announcedDateISO": "2018-05-23",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "121",
+            "122",
+            "131",
+            "143"
+          ],
+          "articleTokenClauses": {
+            "121": "第121、122、131、143條",
+            "122": "第121、122、131、143條",
+            "131": "第121、122、131、143條",
+            "143": "第121、122、131、143條"
+          },
+          "rawText": "中華民國一百零七年五月二十三日總統華總一義字第10700056041號令修正公布第121、122、131、143條條文"
+        },
+        {
+          "recordNo": 36,
+          "announcedDateROC": "中華民國一百零七年六月十三日",
+          "announcedDateISO": "2018-06-13",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "190-1"
+          ],
+          "articleTokenClauses": {
+            "190-1": "第190-1條"
+          },
+          "rawText": "中華民國一百零七年六月十三日總統華總一義字第10700064061號令修正公布第190-1條條文"
+        },
+        {
+          "recordNo": 37,
+          "announcedDateROC": "中華民國一百零八年五月十日",
+          "announcedDateISO": "2019-05-10",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "113",
+            "115-1"
+          ],
+          "articleTokenClauses": {
+            "113": "第113條",
+            "115-1": "第115-1條"
+          },
+          "rawText": "中華民國一百零八年五月十日總統華總一義字第10800048581號令修正公布第113條條文；增訂第115-1條條文"
+        },
+        {
+          "recordNo": 38,
+          "announcedDateROC": "中華民國一百零八年五月二十九日",
+          "announcedDateISO": "2019-05-29",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "10",
+            "61",
+            "80",
+            "98",
+            "139",
+            "183",
+            "184",
+            "189",
+            "272",
+            "274",
+            "275",
+            "276",
+            "277",
+            "278",
+            "279",
+            "281",
+            "282",
+            "283",
+            "284",
+            "286",
+            "287",
+            "315-2",
+            "320",
+            "321",
+            "91",
+            "285"
+          ],
+          "articleTokenClauses": {
+            "10": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "61": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "80": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "91": "第91、285條",
+            "98": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "139": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "183": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "184": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "189": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "272": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "274": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "275": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "276": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "277": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "278": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "279": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "281": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "282": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "283": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "284": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "285": "第91、285條",
+            "286": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "287": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "320": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "321": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+            "315-2": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條"
+          },
+          "rawText": "中華民國一百零八年五月二十九日總統華總一義字第10800053451號令修正公布第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條條文；刪除第91、285條條文"
+        },
+        {
+          "recordNo": 39,
+          "announcedDateROC": "中華民國一百零八年六月十九日",
+          "announcedDateISO": "2019-06-19",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3條"
+          },
+          "rawText": "中華民國一百零八年六月十九日總統華總一義字第10800061131號令修正公布第185-3條條文"
+        },
+        {
+          "recordNo": 40,
+          "announcedDateROC": "中華民國一百零八年十二月二十五日",
+          "announcedDateISO": "2019-12-25",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "108",
+            "110",
+            "117",
+            "118",
+            "127",
+            "129",
+            "132",
+            "133",
+            "135",
+            "136",
+            "137",
+            "140",
+            "141",
+            "144",
+            "147",
+            "148",
+            "149",
+            "150",
+            "153",
+            "154",
+            "158",
+            "159",
+            "160",
+            "163",
+            "164",
+            "165",
+            "171",
+            "173",
+            "174",
+            "175",
+            "177",
+            "178",
+            "179",
+            "180",
+            "181",
+            "185",
+            "185-2",
+            "186",
+            "186-1",
+            "187-2",
+            "188",
+            "189-1",
+            "190",
+            "191",
+            "192",
+            "193",
+            "194",
+            "195",
+            "196",
+            "197",
+            "198",
+            "199",
+            "201",
+            "202",
+            "203",
+            "204",
+            "206",
+            "207",
+            "208",
+            "212",
+            "214",
+            "215",
+            "233",
+            "234",
+            "235",
+            "240",
+            "241",
+            "243",
+            "246",
+            "252",
+            "253",
+            "254",
+            "255",
+            "256",
+            "257",
+            "258",
+            "259",
+            "260",
+            "262",
+            "263",
+            "266",
+            "268",
+            "269",
+            "288",
+            "290",
+            "292",
+            "293",
+            "298",
+            "300",
+            "302",
+            "304",
+            "305",
+            "306",
+            "307",
+            "309",
+            "310",
+            "312",
+            "313",
+            "315",
+            "317",
+            "318",
+            "328",
+            "335",
+            "336",
+            "337",
+            "346",
+            "352",
+            "354",
+            "355",
+            "356",
+            "358",
+            "359",
+            "360",
+            "362"
+          ],
+          "articleTokenClauses": {
+            "108": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "110": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "117": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "118": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "127": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "129": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "132": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "133": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "135": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "136": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "137": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "140": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "141": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "144": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "147": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "148": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "149": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "150": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "153": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "154": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "158": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "159": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "160": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "163": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "164": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "165": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "171": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "173": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "174": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "175": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "177": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "178": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "179": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "180": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "181": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "185": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "186": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "188": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "190": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "191": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "192": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "193": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "194": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "195": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "196": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "197": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "198": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "199": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "201": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "202": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "203": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "204": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "206": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "207": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "208": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "212": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "214": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "215": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "233": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "234": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "235": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "240": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "241": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "243": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "246": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "252": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "253": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "254": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "255": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "256": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "257": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "258": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "259": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "260": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "262": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "263": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "266": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "268": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "269": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "288": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "290": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "292": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "293": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "298": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "300": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "302": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "304": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "305": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "306": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "307": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "309": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "310": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "312": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "313": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "315": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "317": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "318": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "328": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "335": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "336": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "337": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "346": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "352": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "354": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "355": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "356": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "358": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "359": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "360": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "362": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "185-2": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "186-1": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "187-2": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+            "189-1": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條"
+          },
+          "rawText": "中華民國一百零八年十二月二十五日總統華總一義字第10800140641號令修正公布第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條條文"
+        },
+        {
+          "recordNo": 41,
+          "announcedDateROC": "中華民國一百零八年十二月三十一日",
+          "announcedDateISO": "2019-12-31",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "83",
+            "85"
+          ],
+          "articleTokenClauses": {
+            "83": "第83、85條",
+            "85": "第83、85條"
+          },
+          "rawText": "中華民國一百零八年十二月三十一日總統華總一義字第10800142761號令修正公布第83、85條條文"
+        },
+        {
+          "recordNo": 42,
+          "announcedDateROC": "中華民國一百零九年一月十五日",
+          "announcedDateISO": "2020-01-15",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "149",
+            "150"
+          ],
+          "articleTokenClauses": {
+            "149": "第149、150條",
+            "150": "第149、150條"
+          },
+          "rawText": "中華民國一百零九年一月十五日總統華總一義字第10900004101號令修正公布第149、150條條文中華民國一百零九年一月十五日總統華總一義字第10900004141號令修正公布第251、313條條文"
+        },
+        {
+          "recordNo": 43,
+          "announcedDateROC": "中華民國一百十年一月二十日",
+          "announcedDateISO": "2021-01-20",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "135",
+            "136"
+          ],
+          "articleTokenClauses": {
+            "135": "第135、136條",
+            "136": "第135、136條"
+          },
+          "rawText": "中華民國一百十年一月二十日總統華總一義字第11000004241號令修正公布第135、136條條文中華民國一百十年一月二十日總統華總一義字第11000004171號令修正公布第240、241條條文"
+        },
+        {
+          "recordNo": 44,
+          "announcedDateROC": "中華民國一百十年五月二十八日",
+          "announcedDateISO": "2021-05-28",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-4"
+          ],
+          "articleTokenClauses": {
+            "185-4": "第185-4條"
+          },
+          "rawText": "中華民國一百十年五月二十八日總統華總一義字第11000050241號令修正公布第185-4條條文"
+        },
+        {
+          "recordNo": 45,
+          "announcedDateROC": "中華民國一百十年六月九日",
+          "announcedDateISO": "2021-06-09",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "222"
+          ],
+          "articleTokenClauses": {
+            "222": "第222條"
+          },
+          "rawText": "中華民國一百十年六月九日總統華總一義字第11000052971號令修正公布第222條條文"
+        },
+        {
+          "recordNo": 46,
+          "announcedDateROC": "中華民國一百十年六月十六日",
+          "announcedDateISO": "2021-06-16",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "245",
+            "239"
+          ],
+          "articleTokenClauses": {
+            "239": "第239條",
+            "245": "第245條"
+          },
+          "rawText": "中華民國一百十年六月十六日總統華總一義字第11000055341號令修正公布第245條條文；刪除第239條條文"
+        },
+        {
+          "recordNo": 47,
+          "announcedDateROC": "中華民國一百十一年一月十二日",
+          "announcedDateISO": "2022-01-12",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "78",
+            "79",
+            "140",
+            "141",
+            "266"
+          ],
+          "articleTokenClauses": {
+            "78": "第78、79、140、141、266條",
+            "79": "第78、79、140、141、266條",
+            "140": "第78、79、140、141、266條",
+            "141": "第78、79、140、141、266條",
+            "266": "第78、79、140、141、266條"
+          },
+          "rawText": "中華民國一百十一年一月十二日總統華總一義字第11100001931號令修正公布第78、79、140、141、266條條文"
+        },
+        {
+          "recordNo": 48,
+          "announcedDateROC": "中華民國一百十一年一月二十八日",
+          "announcedDateISO": "2022-01-28",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3條"
+          },
+          "rawText": "中華民國一百十一年一月二十八日總統華總一義字第11100012101號令修正公布第185-3條條文"
+        },
+        {
+          "recordNo": 49,
+          "announcedDateROC": "中華民國一百十一年二月十八日",
+          "announcedDateISO": "2022-02-18",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "87",
+            "98"
+          ],
+          "articleTokenClauses": {
+            "87": "第87、98條",
+            "98": "第87、98條"
+          },
+          "rawText": "中華民國一百十一年二月十八日總統華總一義字第11100014971號令修正公布第87、98條條文"
+        },
+        {
+          "recordNo": 50,
+          "announcedDateROC": "中華民國一百十二年二月八日",
+          "announcedDateISO": "2023-02-08",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "10",
+            "91-1",
+            "319-1",
+            "319-2",
+            "319-3",
+            "319-4",
+            "319-5",
+            "319-6"
+          ],
+          "articleTokenClauses": {
+            "10": "第10、91-1條",
+            "91-1": "第10、91-1條",
+            "319-1": "第319-1～319-6條",
+            "319-2": "第319-1～319-6條",
+            "319-3": "第319-1～319-6條",
+            "319-4": "第319-1～319-6條",
+            "319-5": "第319-1～319-6條",
+            "319-6": "第319-1～319-6條"
+          },
+          "rawText": "中華民國一百十二年二月八日總統華總一義字第11200007241號令修正公布第10、91-1條條文；增訂第319-1～319-6條條文及第二編第二十八章之一章名；除第91-1條條文自一百十二年七月一日施行外，自公布日施行"
+        },
+        {
+          "recordNo": 51,
+          "announcedDateROC": "中華民國一百十二年五月三十一日",
+          "announcedDateISO": "2023-05-31",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "303",
+            "339-4",
+            "302-1"
+          ],
+          "articleTokenClauses": {
+            "303": "第303、339-4條",
+            "339-4": "第303、339-4條",
+            "302-1": "第302-1條"
+          },
+          "rawText": "中華民國一百十二年五月三十一日總統華總一義字第11200045431號令修正公布第303、339-4條條文；增訂第302-1條條文"
+        },
+        {
+          "recordNo": 52,
+          "announcedDateROC": "中華民國一百十二年十二月二十七日",
+          "announcedDateISO": "2023-12-27",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "185-3"
+          ],
+          "articleTokenClauses": {
+            "185-3": "第185-3條"
+          },
+          "rawText": "中華民國一百十二年十二月二十七日總統華總一義字第11200113021號令修正公布第185-3條條文"
+        },
+        {
+          "recordNo": 53,
+          "announcedDateROC": "中華民國一百十三年六月二十四日",
+          "announcedDateISO": "2024-06-24",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "141-1"
+          ],
+          "articleTokenClauses": {
+            "141-1": "第141-1條"
+          },
+          "rawText": "中華民國一百十三年六月二十四日總統華總一義字第11300056391號令增訂公布第141-1條條文及第二編第五章之一章名"
+        },
+        {
+          "recordNo": 54,
+          "announcedDateROC": "中華民國一百十三年七月三十一日",
+          "announcedDateISO": "2024-07-31",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "286"
+          ],
+          "articleTokenClauses": {
+            "286": "第286條"
+          },
+          "rawText": "中華民國一百十三年七月三十一日總統華總一義字第11300068331號令修正公布第286條條文"
+        },
+        {
+          "recordNo": 55,
+          "announcedDateROC": "中華民國一百十四年五月二十八日",
+          "announcedDateISO": "2025-05-28",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "161",
+            "161-1",
+            "172-1",
+            "172-2",
+            "172-3"
+          ],
+          "articleTokenClauses": {
+            "161": "第161條",
+            "161-1": "第161-1、172-1～172-3條",
+            "172-1": "第161-1、172-1～172-3條",
+            "172-2": "第161-1、172-1～172-3條",
+            "172-3": "第161-1、172-1～172-3條"
+          },
+          "rawText": "中華民國一百十四年五月二十八日總統華總一義字第11400053681號令修正公布第161條條文；增訂第161-1、172-1～172-3條條文及第二編第十章之一章名"
+        },
+        {
+          "recordNo": 56,
+          "announcedDateROC": "中華民國一百十四年八月一日",
+          "announcedDateISO": "2025-08-01",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "286",
+            "272-1"
+          ],
+          "articleTokenClauses": {
+            "286": "第286條",
+            "272-1": "第272-1條"
+          },
+          "rawText": "中華民國一百十四年八月一日總統華總一義字第11400076421號令修正公布第286條條文；增訂第272-1條條文"
+        },
+        {
+          "recordNo": 57,
+          "announcedDateROC": "中華民國一百十五年三月十三日",
+          "announcedDateISO": "2026-03-13",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "79-1",
+            "78-1",
+            "78-2"
+          ],
+          "articleTokenClauses": {
+            "79-1": "第79-1條",
+            "78-1": "第78-1、78-2條",
+            "78-2": "第78-1、78-2條"
+          },
+          "rawText": "中華民國一百十五年三月十三日總統華總一義字第11500025171號令修正公布第79-1條條文；增訂第78-1、78-2條條文；並自一百十五年三月十四日施行"
+        },
+        {
+          "recordNo": 58,
+          "announcedDateROC": "中華民國一百十五年七月二十二日",
+          "announcedDateISO": "2026-07-22",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "80"
+          ],
+          "articleTokenClauses": {
+            "80": "第80條"
+          },
+          "rawText": "中華民國一百十五年七月二十二日總統華總一義字第11500067801號令修正公布第80條條文"
+        }
+      ]
+    },
+    {
+      "lawName": "洗錢防制法",
+      "pcode": "G0380131",
+      "pcodeResolutionStatus": "VERIFIED",
+      "pcodeResolutionSnapshotId": "resolve-pcode-02",
+      "officialName": "洗錢防制法",
+      "category": "行政 ＞ 法務部 ＞ 檢察目",
+      "promulgationDateROC": "民國 85 年 10 月 23 日",
+      "promulgationDateISO": "1996-10-23",
+      "versionDateROC": "民國 113 年 07 月 31 日",
+      "versionDateISO": "2024-07-31",
+      "effectiveStatusRaw": null,
+      "lawAllSnapshotId": "law-G0380131-lawAll",
+      "lawAllSha256": "4efcdb45b87802b09cf350cab06daf6d4d9d7cfd1e340e5d4d4dfd8d70f63047",
+      "lawHistorySnapshotId": "law-G0380131-lawHistory",
+      "lawHistorySha256": "3dcc9479f9cd5d658de66f9471c6d4d5b2d94c8492a88f390a7e71bc1f40b0c6",
+      "amendmentRecords": [
+        {
+          "recordNo": 1,
+          "announcedDateROC": "中華民國八十五年十月二十三日",
+          "announcedDateISO": "1996-10-23",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國八十五年十月二十三日總統（85）華總（一）義字第8500251110號令制定公布全文15條；並自公布後六個月起施行"
+        },
+        {
+          "recordNo": 2,
+          "announcedDateROC": "中華民國九十二年二月六日",
+          "announcedDateISO": "2003-02-06",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國九十二年二月六日總統華總一義字第09200019300號令修正公布全文15條；並自公布後六個月施行"
+        },
+        {
+          "recordNo": 3,
+          "announcedDateROC": "中華民國九十五年五月三十日",
+          "announcedDateISO": "2006-05-30",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "3",
+            "9",
+            "15"
+          ],
+          "articleTokenClauses": {
+            "3": "第3、9、15條",
+            "9": "第3、9、15條",
+            "15": "第3、9、15條"
+          },
+          "rawText": "中華民國九十五年五月三十日總統華總一義字第09500075731號令修正公布第3、9、15條條文；依第15條規定：自九十五年七月一日施行"
+        },
+        {
+          "recordNo": 4,
+          "announcedDateROC": "中華民國九十六年七月十一日",
+          "announcedDateISO": "2007-07-11",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國九十六年七月十一日總統華總一義字第09600088121號令修正公布全文17條；並自公布日施行"
+        },
+        {
+          "recordNo": 5,
+          "announcedDateROC": "中華民國九十七年六月十一日",
+          "announcedDateISO": "2008-06-11",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "3"
+          ],
+          "articleTokenClauses": {
+            "3": "第3條"
+          },
+          "rawText": "中華民國九十七年六月十一日總統華總一義字第09700080091號令修正公布第3條條文"
+        },
+        {
+          "recordNo": 6,
+          "announcedDateROC": "中華民國九十八年六月十日",
+          "announcedDateISO": "2009-06-10",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "3",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "13"
+          ],
+          "articleTokenClauses": {
+            "3": "第3、7～11、13條",
+            "7": "第3、7～11、13條",
+            "8": "第3、7～11、13條",
+            "9": "第3、7～11、13條",
+            "10": "第3、7～11、13條",
+            "11": "第3、7～11、13條",
+            "13": "第3、7～11、13條"
+          },
+          "rawText": "中華民國九十八年六月十日總統華總一義字第09800141581號令修正公布第3、7～11、13條條文中華民國一百零一年六月二十五日行政院院臺規字第1010134960號公告第10條第2項所列屬「行政院金融監督管理委員會」之權責事項，自一百零一年七月一日起改由「金融監督管理委員會」管轄"
+        },
+        {
+          "recordNo": 7,
+          "announcedDateROC": "中華民國一百零五年四月十三日",
+          "announcedDateISO": "2016-04-13",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "3",
+            "17"
+          ],
+          "articleTokenClauses": {
+            "3": "第3、17條",
+            "17": "第3、17條"
+          },
+          "rawText": "中華民國一百零五年四月十三日總統華總一義字第10500030061號令修正公布第3、17條條文：依第17條規定：第3條施行日期由行政院定之中華民國一百零五年十二月十四日行政院院臺法字第1050048109號令發布定自一百零六年一月一日施行"
+        },
+        {
+          "recordNo": 8,
+          "announcedDateROC": "中華民國一百零五年十二月二十八日",
+          "announcedDateISO": "2016-12-28",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國一百零五年十二月二十八日總統華總一義字第10500161531號令修正公布全文23條；並自公布日後六個月施行"
+        },
+        {
+          "recordNo": 9,
+          "announcedDateROC": "中華民國一百零七年十一月七日",
+          "announcedDateISO": "2018-11-07",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "5",
+            "6",
+            "9",
+            "10",
+            "11",
+            "16",
+            "17",
+            "22",
+            "23"
+          ],
+          "articleTokenClauses": {
+            "5": "第5、6、9～11、16、17、22、23條",
+            "6": "第5、6、9～11、16、17、22、23條",
+            "9": "第5、6、9～11、16、17、22、23條",
+            "10": "第5、6、9～11、16、17、22、23條",
+            "11": "第5、6、9～11、16、17、22、23條",
+            "16": "第5、6、9～11、16、17、22、23條",
+            "17": "第5、6、9～11、16、17、22、23條",
+            "22": "第5、6、9～11、16、17、22、23條",
+            "23": "第5、6、9～11、16、17、22、23條"
+          },
+          "rawText": "中華民國一百零七年十一月七日總統華總一義字第10700120581號令修正公布第5、6、9～11、16、17、22、23條條文；並自公布日施行"
+        },
+        {
+          "recordNo": 10,
+          "announcedDateROC": "中華民國一百十二年六月十四日",
+          "announcedDateISO": "2023-06-14",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": false,
+          "articleTokens": [
+            "16",
+            "15-1",
+            "15-2"
+          ],
+          "articleTokenClauses": {
+            "16": "第16條",
+            "15-1": "第15-1、15-2條",
+            "15-2": "第15-1、15-2條"
+          },
+          "rawText": "中華民國一百十二年六月十四日總統華總一義字第11200050491號令修正公布第16條條文；增訂第15-1、15-2條條文"
+        },
+        {
+          "recordNo": 11,
+          "announcedDateROC": "中華民國一百十三年七月三十一日",
+          "announcedDateISO": "2024-07-31",
+          "announcedDateStatus": "STATED_IN_SOURCE",
+          "fullTextAmendment": true,
+          "articleTokens": [],
+          "articleTokenClauses": {},
+          "rawText": "中華民國一百十三年七月三十一日總統華總一義字第11300068971號令修正公布全文31條；除第6、11條之施行日期由行政院定之外，自公布日施行中華民國一百十三年十一月十九日行政院院臺法字第1131029597號令發布第6、11條定自一百十三年十一月三十日施行"
+        }
+      ]
+    }
+  ],
+  "citationIndex": [
+    {
+      "caseId": "GC-01",
+      "citedAs": "刑法第339條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫（人工核定時確認現行條文）",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#339",
+      "articleSnapshotId": "law-C0000001-LawSingle-339",
+      "articleTextSha256": "fb22ebd542f85bab068b032a90aeb3664e1ee9d31d09971036c8e2b8f19ac171",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-01",
+      "citedAs": "洗錢防制法第15條（現行條次待核定）",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫",
+      "status": "VERIFIED",
+      "articleKey": "洗錢防制法#15",
+      "articleSnapshotId": "law-G0380131-LawSingle-15",
+      "articleTextSha256": "4a059cb2c4236b5a5a56c66b6f227ad09e5389b9cddac75160c66ab98decdda8",
+      "articleCitationCrossCheck": {
+        "observation": "現行洗錢防制法第15條條文內容為海關查獲未申報物之扣留，非洗錢罪條文；現行洗錢罪條文為同法第19條（本清單已有快照）。",
+        "basis": [
+          "洗錢防制法第15條條文本文（本清單 text 欄，來源為官方條文頁）",
+          "洗錢防制法法規沿革第11筆：113 年 07 月 31 日修正公布全文 31 條，除第 6、11 條外自公布日施行",
+          "同法第19條快照（articleKey『洗錢防制法#19』）"
+        ],
+        "effectOnGoldCases": "僅為法源引用核對之事實觀察；未變更 GOLD_CASES_v1.0.json，GC-01 之條次是否更正由業務所有者決定。"
+      },
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-02",
+      "citedAs": "刑法第320條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫；『不法所有意圖』之解釋待人工核定案例見解",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#320",
+      "articleSnapshotId": "law-C0000001-LawSingle-320",
+      "articleTextSha256": "65dfe5c1c381a8ce1e33588657e632d60e5ec3379fd3c97ac4fbf9b0d3459eab",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-03",
+      "citedAs": "刑法第277條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#277",
+      "articleSnapshotId": "law-C0000001-LawSingle-277",
+      "articleTextSha256": "4118b10b2d886721ff418bd66d2f06e62fcb5e478280b0fdb02212d6de7ef106",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-03",
+      "citedAs": "指認之程序與補強法則：警政署指認作業規定（點次與條件待人工核定）",
+      "kind": "note",
+      "verificationNoteInGoldCase": "人工核定",
+      "status": "LEGAL_SOURCE_UNVERIFIED",
+      "articleKey": null,
+      "articleSnapshotId": null,
+      "articleTextSha256": null,
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": "非法律／法規命令條文（黃金案例標記為人工核定之程序規範），全國法規資料庫無法以條文 URL 取得內容；未取得來源即不代填內容。"
+    },
+    {
+      "caseId": "GC-04",
+      "citedAs": "刑法第335條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#335",
+      "articleSnapshotId": "law-C0000001-LawSingle-335",
+      "articleTextSha256": "817b40f5cd1481e9dfab0b13684c5b50d5247ecf1ce28c7ffef22f2fb42d02da",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-04",
+      "citedAs": "刑法第320條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#320",
+      "articleSnapshotId": "law-C0000001-LawSingle-320",
+      "articleTextSha256": "65dfe5c1c381a8ce1e33588657e632d60e5ec3379fd3c97ac4fbf9b0d3459eab",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-05",
+      "citedAs": "刑法第337條",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫；遺失物與無主物之區辨待人工核定",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#337",
+      "articleSnapshotId": "law-C0000001-LawSingle-337",
+      "articleTextSha256": "e58dbfbdd963a3b62cda57e655e85dda33fea6b127182184544095c4992e4f24",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-06",
+      "citedAs": "刑法第354條",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#354",
+      "articleSnapshotId": "law-C0000001-LawSingle-354",
+      "articleTextSha256": "9d5f05b029a464ff74d6c32ffa1eeabc2859a5458883a68860cf59240a9975ea",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    },
+    {
+      "caseId": "GC-07",
+      "citedAs": "刑法第309條第1項",
+      "kind": "statute",
+      "verificationNoteInGoldCase": "全國法規資料庫；『公然』與特定性判準待人工核定",
+      "status": "VERIFIED",
+      "articleKey": "中華民國刑法#309",
+      "articleSnapshotId": "law-C0000001-LawSingle-309",
+      "articleTextSha256": "40f07c1ed25d34186b8efc646ba53dbfe748edb4a53c7ca1673e92ac761a9d7e",
+      "articleCitationCrossCheck": null,
+      "unverifiedReason": null
+    }
+  ],
+  "articles": [
+    {
+      "articleKey": "中華民國刑法#339",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "339",
+      "paragraph": 1,
+      "citedAs": "刑法第339條第1項",
+      "goldCases": [
+        "GC-01"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "詐欺取財（GC-01 主罪名）",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+      "snapshotId": "law-C0000001-LawSingle-339",
+      "snapshotSha256": "3566e049830f361c454d4fb9ea7356c7a1aa924e3288880fe909d2822259d815",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-339.html",
+      "text": "意圖為自己或第三人不法之所有，以詐術使人將本人或第三人之物交付者，處五年以下有期徒刑、拘役或科或併科五十萬元以下罰金。\n以前項方法得財產上不法之利益或使第三人得之者，亦同。\n前二項之未遂犯罰之。",
+      "textSha256": "fb22ebd542f85bab068b032a90aeb3664e1ee9d31d09971036c8e2b8f19ac171",
+      "paragraphCount": 3,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 31,
+        "amendmentAnnouncedDateISO": "2014-06-18",
+        "amendmentAnnouncedDateROC": "中華民國一百零三年六月十八日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第251、285、339～339-3、341～344、347、349條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": "2014-06-18",
+          "rocRaw": null,
+          "status": "STATED_IN_SOURCE",
+          "rule": "來源明文『自公布日施行』（value 為該筆修正之公布日，未套用任何生效起算規則）",
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "洗錢防制法#15",
+      "lawName": "洗錢防制法",
+      "pcode": "G0380131",
+      "articleNumber": "15",
+      "paragraph": null,
+      "citedAs": "洗錢防制法第15條（現行條次待核定）",
+      "goldCases": [
+        "GC-01"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "GC-01 引用為洗錢防制法；黃金案例原文已自標「現行條次待核定」",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+      "snapshotId": "law-G0380131-LawSingle-15",
+      "snapshotSha256": "079272731cc51fc5317dae7cd74906942034877528a5e7c5d2ec8bc030bd9ba1",
+      "snapshotPath": "evaluation/legal-sources/raw/law-G0380131-LawSingle-15.html",
+      "text": "海關查獲未依前條第一項或第二項規定申報或申報不實之物，應予扣留。但該扣留之物為前條第一項第一款之物者，其所有人、管領人或持有人得向海關申請提供足額之保證金，准予撤銷扣留後發還之。",
+      "textSha256": "4a059cb2c4236b5a5a56c66b6f227ad09e5389b9cddac75160c66ab98decdda8",
+      "paragraphCount": 1,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-G0380131-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 11,
+        "amendmentAnnouncedDateISO": "2024-07-31",
+        "amendmentAnnouncedDateROC": "中華民國一百十三年七月三十一日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "full-text-amendment",
+        "matchedClauseRaw": "修正公布全文31條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": "2024-07-31",
+          "rocRaw": null,
+          "status": "STATED_IN_SOURCE",
+          "rule": "來源明文『自公布日施行』（value 為該筆修正之公布日，未套用任何生效起算規則）",
+          "articleScopedExceptions": [],
+          "executiveOrderDates": [
+            {
+              "rawClause": "令發布第6、11條定自一百十三年十一月三十日施行",
+              "rocRaw": "一百十三年十一月三十日",
+              "iso": "2024-11-30",
+              "articleIds": [
+                "6",
+                "11"
+              ]
+            }
+          ]
+        }
+      },
+      "lawVersionDateISO": "2024-07-31",
+      "citationCrossCheck": {
+        "observation": "現行洗錢防制法第15條條文內容為海關查獲未申報物之扣留，非洗錢罪條文；現行洗錢罪條文為同法第19條（本清單已有快照）。",
+        "basis": [
+          "洗錢防制法第15條條文本文（本清單 text 欄，來源為官方條文頁）",
+          "洗錢防制法法規沿革第11筆：113 年 07 月 31 日修正公布全文 31 條，除第 6、11 條外自公布日施行",
+          "同法第19條快照（articleKey『洗錢防制法#19』）"
+        ],
+        "effectOnGoldCases": "僅為法源引用核對之事實觀察；未變更 GOLD_CASES_v1.0.json，GC-01 之條次是否更正由業務所有者決定。"
+      }
+    },
+    {
+      "articleKey": "中華民國刑法#320",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "320",
+      "paragraph": 1,
+      "citedAs": "刑法第320條第1項",
+      "goldCases": [
+        "GC-02",
+        "GC-04"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "竊盜（GC-02 缺不法所有意圖；GC-04 嫌疑不明）",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+      "snapshotId": "law-C0000001-LawSingle-320",
+      "snapshotSha256": "0b94a721529180b5ea8977cc711ce6e82049de019a22ef40839bce8f4e6c4fa6",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-320.html",
+      "text": "意圖為自己或第三人不法之所有，而竊取他人之動產者，為竊盜罪，處五年以下有期徒刑、拘役或五十萬元以下罰金。\n意圖為自己或第三人不法之利益，而竊佔他人之不動產者，依前項之規定處斷。\n前二項之未遂犯罰之。",
+      "textSha256": "65dfe5c1c381a8ce1e33588657e632d60e5ec3379fd3c97ac4fbf9b0d3459eab",
+      "paragraphCount": 3,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 38,
+        "amendmentAnnouncedDateISO": "2019-05-29",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年五月二十九日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "中華民國刑法#277",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "277",
+      "paragraph": 1,
+      "citedAs": "刑法第277條第1項",
+      "goldCases": [
+        "GC-03"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "傷害",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+      "snapshotId": "law-C0000001-LawSingle-277",
+      "snapshotSha256": "209ff0770336084cf04784d5e9930b1d456dd4fe2a469d7af5fab1c24c0c9e48",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-277.html",
+      "text": "傷害人之身體或健康者，處五年以下有期徒刑、拘役或五十萬元以下罰金。\n犯前項之罪，因而致人於死者，處無期徒刑或七年以上有期徒刑；致重傷者，處三年以上十年以下有期徒刑。",
+      "textSha256": "4118b10b2d886721ff418bd66d2f06e62fcb5e478280b0fdb02212d6de7ef106",
+      "paragraphCount": 2,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 38,
+        "amendmentAnnouncedDateISO": "2019-05-29",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年五月二十九日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第10、61、80、98、139、183、184、189、272、274～279、281～284、286、287、315-2、320、321條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "中華民國刑法#335",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "335",
+      "paragraph": 1,
+      "citedAs": "刑法第335條第1項",
+      "goldCases": [
+        "GC-04"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "普通侵占",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+      "snapshotId": "law-C0000001-LawSingle-335",
+      "snapshotSha256": "7169ae42db16d7e90bba034d01a6ec34a9a324acfe217940a3c1220967a1493b",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-335.html",
+      "text": "意圖為自己或第三人不法之所有，而侵占自己持有他人之物者，處五年以下有期徒刑、拘役或科或併科三萬元以下罰金。\n前項之未遂犯罰之。",
+      "textSha256": "817b40f5cd1481e9dfab0b13684c5b50d5247ecf1ce28c7ffef22f2fb42d02da",
+      "paragraphCount": 2,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 40,
+        "amendmentAnnouncedDateISO": "2019-12-25",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年十二月二十五日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "中華民國刑法#337",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "337",
+      "paragraph": null,
+      "citedAs": "刑法第337條",
+      "goldCases": [
+        "GC-05"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "侵占遺失物",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+      "snapshotId": "law-C0000001-LawSingle-337",
+      "snapshotSha256": "67cb30d7b68770bfa9cd9d39447dd488f4e06ef4c0a907e7e33afc4ef918773f",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-337.html",
+      "text": "意圖為自己或第三人不法之所有，而侵占遺失物、漂流物或其他離本人所持有之物者，處一萬五千元以下罰金。",
+      "textSha256": "e58dbfbdd963a3b62cda57e655e85dda33fea6b127182184544095c4992e4f24",
+      "paragraphCount": 1,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 40,
+        "amendmentAnnouncedDateISO": "2019-12-25",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年十二月二十五日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "中華民國刑法#354",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "354",
+      "paragraph": null,
+      "citedAs": "刑法第354條",
+      "goldCases": [
+        "GC-06"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "毀損器物",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+      "snapshotId": "law-C0000001-LawSingle-354",
+      "snapshotSha256": "ff15f8f9178c2bce8101dcca47576732498ef6e40c34e906a24ca8a129af8fbe",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-354.html",
+      "text": "毀棄、損壞前二條以外之他人之物或致令不堪用，足以生損害於公眾或他人者，處二年以下有期徒刑、拘役或一萬五千元以下罰金。",
+      "textSha256": "9d5f05b029a464ff74d6c32ffa1eeabc2859a5458883a68860cf59240a9975ea",
+      "paragraphCount": 1,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 40,
+        "amendmentAnnouncedDateISO": "2019-12-25",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年十二月二十五日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "中華民國刑法#309",
+      "lawName": "中華民國刑法",
+      "pcode": "C0000001",
+      "articleNumber": "309",
+      "paragraph": 1,
+      "citedAs": "刑法第309條第1項",
+      "goldCases": [
+        "GC-07"
+      ],
+      "recordedBecause": null,
+      "offenseNote": "公然侮辱",
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+      "snapshotId": "law-C0000001-LawSingle-309",
+      "snapshotSha256": "350bafd48a409af06a8444964cea0f702aec3930aea77c9735fca7da58212664",
+      "snapshotPath": "evaluation/legal-sources/raw/law-C0000001-LawSingle-309.html",
+      "text": "公然侮辱人者，處拘役或九千元以下罰金。\n以強暴犯前項之罪者，處一年以下有期徒刑、拘役或一萬五千元以下罰金。",
+      "textSha256": "40f07c1ed25d34186b8efc646ba53dbfe748edb4a53c7ca1673e92ac761a9d7e",
+      "paragraphCount": 2,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-C0000001-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 40,
+        "amendmentAnnouncedDateISO": "2019-12-25",
+        "amendmentAnnouncedDateROC": "中華民國一百零八年十二月二十五日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "article-token",
+        "matchedClauseRaw": "第108、110、117、118、127、129、132、133、135～137、140、141、144、147、148、149、150、153、154、158～160、163、164、165、171、173～175、177～181、185、185-2、186、186-1、187-2、188、189-1、190、191、192～194、195～199、201～204、206～208、212、214、215、233～235、240、241、243、246、252～255、256～260、262、263、266、268、269、288、290、292、293、298、300、302、304～307、309、310、312、313、315、317～318-1、328、335～337、346、352、354～356、358～360、362條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": null,
+          "rocRaw": null,
+          "status": "NOT_STATED_IN_SOURCE",
+          "rule": null,
+          "articleScopedExceptions": [],
+          "executiveOrderDates": []
+        }
+      },
+      "lawVersionDateISO": "2026-07-22",
+      "citationCrossCheck": null
+    },
+    {
+      "articleKey": "洗錢防制法#19",
+      "lawName": "洗錢防制法",
+      "pcode": "G0380131",
+      "articleNumber": "19",
+      "paragraph": null,
+      "citedAs": null,
+      "goldCases": [],
+      "recordedBecause": "GC-01 引用『洗錢防制法第15條（現行條次待核定）』；本條文一併快照以支援引用核對（洗錢防制法第15條現行內容與洗錢罪無關）。",
+      "offenseNote": null,
+      "status": "VERIFIED",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+      "snapshotId": "law-G0380131-LawSingle-19",
+      "snapshotSha256": "6bd1ac747d2d8a75aef674fe71a6d6b932ccaf57bbb105c2ddc6685609357bf4",
+      "snapshotPath": "evaluation/legal-sources/raw/law-G0380131-LawSingle-19.html",
+      "text": "有第二條各款所列洗錢行為者，處三年以上十年以下有期徒刑，併科新臺幣一億元以下罰金。其洗錢之財物或財產上利益未達新臺幣一億元者，處六月以上五年以下有期徒刑，併科新臺幣五千萬元以下罰金。\n前項之未遂犯罰之。",
+      "textSha256": "5b16f3090abb39d412b0cbb4fc3fc922514725570d9fc0625a0f3e167519a252",
+      "paragraphCount": 2,
+      "crossCheck": {
+        "lawAllSnapshotId": "law-G0380131-lawAll",
+        "textMatchesLawAll": true
+      },
+      "version": {
+        "amendmentRecordNo": 11,
+        "amendmentAnnouncedDateISO": "2024-07-31",
+        "amendmentAnnouncedDateROC": "中華民國一百十三年七月三十一日",
+        "amendmentAnnouncedDateStatus": "STATED_IN_SOURCE",
+        "matchedBy": "full-text-amendment",
+        "matchedClauseRaw": "修正公布全文31條",
+        "derivation": "由法規沿革逐筆修正紀錄之條文清單推得（最後一筆觸及本條者）；記錄號、公布日與命中片段均存查供人工複核。",
+        "effectiveDate": {
+          "value": "2024-07-31",
+          "rocRaw": null,
+          "status": "STATED_IN_SOURCE",
+          "rule": "來源明文『自公布日施行』（value 為該筆修正之公布日，未套用任何生效起算規則）",
+          "articleScopedExceptions": [],
+          "executiveOrderDates": [
+            {
+              "rawClause": "令發布第6、11條定自一百十三年十一月三十日施行",
+              "rocRaw": "一百十三年十一月三十日",
+              "iso": "2024-11-30",
+              "articleIds": [
+                "6",
+                "11"
+              ]
+            }
+          ]
+        }
+      },
+      "lawVersionDateISO": "2024-07-31",
+      "citationCrossCheck": null
+    }
+  ],
+  "unresolvedCitations": [
+    {
+      "citedAs": "指認之程序與補強法則：警政署指認作業規定（點次與條件待人工核定）",
+      "lawName": null,
+      "articleNumber": null,
+      "goldCases": [
+        "GC-03"
+      ],
+      "type": "note",
+      "status": "LEGAL_SOURCE_UNVERIFIED",
+      "reason": "非法律／法規命令條文（黃金案例標記為人工核定之程序規範），全國法規資料庫無法以條文 URL 取得內容；未取得來源即不代填內容。",
+      "verificationNoteInGoldCase": "人工核定",
+      "evidence": {
+        "officialTermLookup": "以全國法規資料庫官方詞彙查詢（controls/GetTermList.ashx）查『指認』與『指認犯罪嫌疑人』皆無任何法規命中（見 outboundPolicy.requests）。"
+      }
+    }
+  ],
+  "externalDocs": [
+    {
+      "id": "doc-gemini-structured-output",
+      "title": "Structured outputs - Gemini API | Google AI Studio",
+      "observedStructuredOutputFields": [
+        "response_format",
+        "mime_type",
+        "json_schema"
+      ],
+      "purpose": "存查 Gemini 官方結構化輸出（responseSchema / JSON Schema 子集）文件，作為 v8 §R-06 結構化輸出規格之依據。",
+      "recordedSourceUrl": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "canonicalUrl": "https://aistudio.google.com/docs/structured-output",
+      "redirectChain": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+          "status": 301,
+          "location": "https://aistudio.google.com/docs/structured-output"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/structured-output",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "checkedAtUTC": "2026-11-10T19:35:29.069Z",
+      "httpStatus": 200,
+      "snapshotId": "doc-gemini-structured-output",
+      "snapshotPath": "evaluation/legal-sources/raw/doc-gemini-structured-output.html",
+      "sha256": "fec6fdecc0ca616944fdba9a735d6026e8d56694a6511a2cd70dadf5942725ca",
+      "bytes": 105253
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "resolve-pcode-01",
+      "kind": "official-api-response",
+      "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+      "requestBody": "term=%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%88%91%E6%B3%95&type=1",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:20.936Z",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 100,
+      "sha256": "f939957ca6372be750f3123bcec8becb038c65f53d2ec7670ee4ae8b738f18e0",
+      "path": "evaluation/legal-sources/raw/resolve-pcode-01.json"
+    },
+    {
+      "id": "resolve-pcode-02",
+      "kind": "official-api-response",
+      "url": "https://law.moj.gov.tw/controls/GetTermList.ashx",
+      "requestBody": "term=%E6%B4%97%E9%8C%A2%E9%98%B2%E5%88%B6%E6%B3%95&type=1",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:20.986Z",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 395,
+      "sha256": "e9d5fb4408f174c4a2c09abefa7bc19d7e9ed0a7bf4083a038727573d2fd54d0",
+      "path": "evaluation/legal-sources/raw/resolve-pcode-02.json"
+    },
+    {
+      "id": "law-C0000001-lawAll",
+      "kind": "raw-law-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:24.492Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:09 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 272763,
+      "sha256": "18aace6bab71530aa218a9cdc24260ea88520537b48dec3a639b141db152f98e",
+      "path": "evaluation/legal-sources/raw/law-C0000001-lawAll.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "lawVersionDateISO": "2026-07-22",
+      "lawPromulgationDateISO": "1935-01-01"
+    },
+    {
+      "id": "law-C0000001-lawHistory",
+      "kind": "raw-law-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:24.734Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:09 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 71440,
+      "sha256": "e0efbbfbdfca2b226dcffcde8e9bc4456333d81dda15e59f84b8a0109ee63a37",
+      "path": "evaluation/legal-sources/raw/law-C0000001-lawHistory.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "lawVersionDateISO": "2026-07-22",
+      "lawPromulgationDateISO": "1935-01-01"
+    },
+    {
+      "id": "law-G0380131-lawAll",
+      "kind": "raw-law-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:25.184Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 84233,
+      "sha256": "4efcdb45b87802b09cf350cab06daf6d4d9d7cfd1e340e5d4d4dfd8d70f63047",
+      "path": "evaluation/legal-sources/raw/law-G0380131-lawAll.html",
+      "pcode": "G0380131",
+      "lawName": "洗錢防制法",
+      "lawVersionDateISO": "2024-07-31",
+      "lawPromulgationDateISO": "1996-10-23"
+    },
+    {
+      "id": "law-G0380131-lawHistory",
+      "kind": "raw-law-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:25.344Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 42802,
+      "sha256": "3dcc9479f9cd5d658de66f9471c6d4d5b2d94c8492a88f390a7e71bc1f40b0c6",
+      "path": "evaluation/legal-sources/raw/law-G0380131-lawHistory.html",
+      "pcode": "G0380131",
+      "lawName": "洗錢防制法",
+      "lawVersionDateISO": "2024-07-31",
+      "lawPromulgationDateISO": "1996-10-23"
+    },
+    {
+      "id": "law-C0000001-LawSingle-339",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:25.521Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43964,
+      "sha256": "3566e049830f361c454d4fb9ea7356c7a1aa924e3288880fe909d2822259d815",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-339.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#339",
+      "articleNumber": "339",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2014-06-18",
+      "articleVersionSource": "法規沿革第 31 筆修正紀錄"
+    },
+    {
+      "id": "law-G0380131-LawSingle-15",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:25.700Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43630,
+      "sha256": "079272731cc51fc5317dae7cd74906942034877528a5e7c5d2ec8bc030bd9ba1",
+      "path": "evaluation/legal-sources/raw/law-G0380131-LawSingle-15.html",
+      "pcode": "G0380131",
+      "lawName": "洗錢防制法",
+      "articleKey": "洗錢防制法#15",
+      "articleNumber": "15",
+      "lawVersionDateISO": "2024-07-31",
+      "articleVersionDateISO": "2024-07-31",
+      "articleVersionSource": "法規沿革第 11 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-320",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=320",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:25.862Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43970,
+      "sha256": "0b94a721529180b5ea8977cc711ce6e82049de019a22ef40839bce8f4e6c4fa6",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-320.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#320",
+      "articleNumber": "320",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-05-29",
+      "articleVersionSource": "法規沿革第 38 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-277",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=277",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:26.009Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:10 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43881,
+      "sha256": "209ff0770336084cf04784d5e9930b1d456dd4fe2a469d7af5fab1c24c0c9e48",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-277.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#277",
+      "articleNumber": "277",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-05-29",
+      "articleVersionSource": "法規沿革第 38 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-335",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:26.187Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:11 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43824,
+      "sha256": "7169ae42db16d7e90bba034d01a6ec34a9a324acfe217940a3c1220967a1493b",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-335.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#335",
+      "articleNumber": "335",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-12-25",
+      "articleVersionSource": "法規沿革第 40 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-337",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:26.390Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:11 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43520,
+      "sha256": "67cb30d7b68770bfa9cd9d39447dd488f4e06ef4c0a907e7e33afc4ef918773f",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-337.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#337",
+      "articleNumber": "337",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-12-25",
+      "articleVersionSource": "法規沿革第 40 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-354",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:26.673Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:11 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43742,
+      "sha256": "ff15f8f9178c2bce8101dcca47576732498ef6e40c34e906a24ca8a129af8fbe",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-354.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#354",
+      "articleNumber": "354",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-12-25",
+      "articleVersionSource": "法規沿革第 40 筆修正紀錄"
+    },
+    {
+      "id": "law-C0000001-LawSingle-309",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:26.917Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:11 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43832,
+      "sha256": "350bafd48a409af06a8444964cea0f702aec3930aea77c9735fca7da58212664",
+      "path": "evaluation/legal-sources/raw/law-C0000001-LawSingle-309.html",
+      "pcode": "C0000001",
+      "lawName": "中華民國刑法",
+      "articleKey": "中華民國刑法#309",
+      "articleNumber": "309",
+      "lawVersionDateISO": "2026-07-22",
+      "articleVersionDateISO": "2019-12-25",
+      "articleVersionSource": "法規沿革第 40 筆修正紀錄"
+    },
+    {
+      "id": "law-G0380131-LawSingle-19",
+      "kind": "raw-article-page",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=19",
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:27.242Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:11 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 43716,
+      "sha256": "6bd1ac747d2d8a75aef674fe71a6d6b932ccaf57bbb105c2ddc6685609357bf4",
+      "path": "evaluation/legal-sources/raw/law-G0380131-LawSingle-19.html",
+      "pcode": "G0380131",
+      "lawName": "洗錢防制法",
+      "articleKey": "洗錢防制法#19",
+      "articleNumber": "19",
+      "lawVersionDateISO": "2024-07-31",
+      "articleVersionDateISO": "2024-07-31",
+      "articleVersionSource": "法規沿革第 11 筆修正紀錄"
+    },
+    {
+      "id": "doc-gemini-structured-output",
+      "kind": "external-official-doc",
+      "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "finalUrl": "https://aistudio.google.com/docs/structured-output",
+      "redirectChain": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+          "host": "ai.google.dev",
+          "status": 301,
+          "location": "https://aistudio.google.com/docs/structured-output",
+          "httpDateHeader": "Tue, 10 Nov 2026 19:35:13 GMT",
+          "remoteAddress": "2404:6800:4008:c06::8a",
+          "httpVersion": "1.1"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/structured-output",
+          "host": "aistudio.google.com",
+          "status": 200,
+          "location": null,
+          "httpDateHeader": "Tue, 10 Nov 2026 19:35:14 GMT",
+          "remoteAddress": "2404:6800:4012::200e",
+          "httpVersion": "1.1"
+        }
+      ],
+      "httpStatus": 200,
+      "fetchedAtUTC": "2026-11-10T19:35:29.069Z",
+      "httpDateHeader": "Tue, 10 Nov 2026 19:35:14 GMT",
+      "lastModified": null,
+      "etag": null,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 105253,
+      "sha256": "fec6fdecc0ca616944fdba9a735d6026e8d56694a6511a2cd70dadf5942725ca",
+      "path": "evaluation/legal-sources/raw/doc-gemini-structured-output.html",
+      "docId": "doc-gemini-structured-output",
+      "docCheckedAtUTC": "2026-11-10T19:35:29.069Z",
+      "docCanonicalUrl": "https://aistudio.google.com/docs/structured-output"
+    }
+  ],
+  "summary": {
+    "goldCases": 7,
+    "citedStatutes": 8,
+    "verifiedArticles": 9,
+    "unverifiedCitations": 1,
+    "laws": 2,
+    "snapshots": 16,
+    "outboundRequests": 16,
+    "cnBanCheck": "PASS",
+    "caseDataLeakCheck": "PASS"
+  },
+  "limitations": [
+    "條文版本（修正沿革）由法規沿革頁之條文清單推得，來源頁面未提供逐條版本日；每筆推導均附記錄號與命中片段原文供人工複核。",
+    "施行日僅在來源頁面明文載明時填入；未載明者記 null 並標 NOT_STATED_IN_SOURCE，不作推定。",
+    "CN 禁令檢查以主機名稱頂級網域與 TLS 對端憑證為依據，未使用第三方 IP 地理資料庫。",
+    "快照為取得時點之內容；法源更新後須重跑本工具並比對 SHA-256。"
+  ]
+}

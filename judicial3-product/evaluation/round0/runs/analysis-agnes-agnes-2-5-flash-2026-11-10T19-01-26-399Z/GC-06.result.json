@@ -1,0 +1,195 @@
+{
+ "caseId": "GC-06",
+ "title": "鄰里糾紛砸毀花盆（多身分：被害人、證人、涉嫌人問句並存）",
+ "attempts": 3,
+ "validRuns": 2,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "故意毀損罪（刑法第354條）",
+      "article": "354",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     1
+    ],
+    "offenses": [
+     {
+      "offense": "故意毀損罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "過失毀損罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "false"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "毀損罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第354條毀損器物罪（成立與否待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "354",
+    "strictVotes": 1,
+    "nameVotes": 0,
+    "loose2Diagnostic": 2,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   },
+   {
+    "gold": "不構成犯罪之民事糾紛（若屬傾倒）",
+    "goldNonCriminal": true,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "0/2",
+  "loose2DiagnosticOnly": [
+   "刑法第354條毀損器物罪（成立與否待證）"
+  ],
+  "modalStrictHit": "0/2",
+  "majorityCandidateSet": [],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "故意毀損罪（刑法第354條）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "故意毀損罪",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "毀損罪",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "過失毀損罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 3,
+   "modalVariant": [
+    "故意毀損罪（刑法第354條）"
+   ],
+   "modalCount": 1,
+   "modalShare": 0.3333333333333333,
+   "pairwiseJaccardMean": 0,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "d2cabd9e7e4d",
+   "rawFile": null,
+   "offenseKeys": [
+    "art:354"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"鄰居癸稱聽見碰撞聲並看到壬從辛家門口\""
+   ],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "4490ed9447c2",
+   "rawFile": null,
+   "offenseKeys": [
+    "name:故意毀損",
+    "name:過失毀損"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "3fdc63eac753",
+   "rawFile": null,
+   "offenseKeys": [
+    "name:毀損"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

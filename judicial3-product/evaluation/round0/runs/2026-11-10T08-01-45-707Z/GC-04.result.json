@@ -1,0 +1,10 @@
+{
+ "caseId": "GC-04",
+ "model": "agnes-2.5-flash",
+ "inputSha": "743e7a53323314bd",
+ "outputSha": "4048b9eb6abbf881",
+ "latencyMs": 2792,
+ "contractErrors": [
+  "basisQuote not verbatim: \"稱該機關附設活動中心每週末開放時「有器材短少，懷疑是內部人員拿走\"\""
+ ]
+}

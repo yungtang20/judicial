@@ -1,0 +1,102 @@
+using System.Reflection;
+using NetArchTest.Rules;
+using Xunit;
+
+namespace Judicial3.Architecture.Tests;
+
+public sealed class ArchitectureTests
+{
+    [Fact]
+    public void DomainDoesNotDependOnOtherJudicial3AssembliesOrPackages()
+    {
+        // Domain is the innermost layer: no judicial3 sibling, no Sqlite, no WebView2.
+        var result = Types.InAssembly(typeof(Judicial3.Domain.CaseRecord).Assembly)
+            .ShouldNot()
+            .HaveDependencyOnAny(
+                "Judicial3.Application",
+                "Judicial3.Storage",
+                "Judicial3.Composition",
+                "Judicial3.Desktop",
+                "Microsoft.Data.Sqlite",
+                "Microsoft.Web.WebView2")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Format(result));
+    }
+
+    [Fact]
+    public void ApplicationDoesNotDependOnStorageDesktopOrPackages()
+    {
+        var result = Types.InAssembly(typeof(Judicial3.Application.CaseApplication).Assembly)
+            .ShouldNot()
+            .HaveDependencyOnAny(
+                "Judicial3.Storage",
+                "Judicial3.Composition",
+                "Judicial3.Desktop",
+                "Microsoft.Data.Sqlite",
+                "Microsoft.Web.WebView2")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Format(result));
+    }
+
+    [Fact]
+    public void OnlyDesktopReferencesWebView2()
+    {
+        var inner = new[]
+        {
+            typeof(Judicial3.Domain.CaseRecord).Assembly,
+            typeof(Judicial3.Application.CaseApplication).Assembly,
+            typeof(Judicial3.Storage.SourceStore).Assembly,
+            typeof(Judicial3.Composition.CaseHost).Assembly
+        };
+        foreach (var assembly in inner)
+        {
+            var result = Types.InAssembly(assembly)
+                .ShouldNot()
+                .HaveDependencyOnAny("Microsoft.Web.WebView2")
+                .GetResult();
+
+            Assert.True(result.IsSuccessful, Format(result));
+        }
+
+        Assembly? desktop = Assembly.Load(new AssemblyName("Judicial3.Desktop"));
+        Assert.NotNull(desktop);
+        using var definition = Mono.Cecil.AssemblyDefinition.ReadAssembly(desktop!.Location);
+        bool hasWebView2 = definition.MainModule.AssemblyReferences.Any(r => r.Name == "Microsoft.Web.WebView2.WinForms");
+        Assert.True(hasWebView2, "Judicial3.Desktop 應參考 Microsoft.Web.WebView2。");
+    }
+
+    [Fact]
+    public void DesktopDoesNotDependOnStorage()
+    {
+        // Desktop 只與 Application 層對話；儲存實作只在組裝根 Judicial3.Composition 綁定。
+        Assembly desktop = Assembly.Load(new AssemblyName("Judicial3.Desktop"));
+
+        var result = Types.InAssembly(desktop)
+            .ShouldNot()
+            .HaveDependencyOnAny("Judicial3.Storage", "Microsoft.Data.Sqlite")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Format(result));
+
+        using var definition = Mono.Cecil.AssemblyDefinition.ReadAssembly(desktop.Location);
+        bool referencesStorage = definition.MainModule.AssemblyReferences.Any(reference => reference.Name == "Judicial3.Storage");
+        Assert.False(referencesStorage, "Judicial3.Desktop 不得參考 Judicial3.Storage 組件。");
+    }
+
+    [Fact]
+    public void StorageDoesNotDependOnDesktopOrComposition()
+    {
+        // 相依方向只有 Composition → Storage；反向（Storage → Composition）會形成循環。
+        var result = Types.InAssembly(typeof(Judicial3.Storage.SourceStore).Assembly)
+            .ShouldNot()
+            .HaveDependencyOnAny("Judicial3.Desktop", "Judicial3.Composition")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Format(result));
+    }
+
+    private static string Format(NetArchTest.Rules.TestResult result) =>
+        result.FailingTypeNames is null ? "(no failing type names reported)" : string.Join(", ", result.FailingTypeNames);
+}

@@ -1,0 +1,22 @@
+獢蝔?嚗:\撌乩??沔judicial\judicial3-product\src\Judicial3.Desktop\bin\Debug\net10.0-windows\Judicial3.Desktop.exe
+霅??桅?嚗:\撌乩??沔judicial\judicial3-product\.audit\ticket07-phase4-head-20261112-run2
+AI Key嚗?嚗VIDIA嚗-ai/glm-5.3-flash嚗?
+[PASS] attach-first-run ??https://judicial3-dev.local/index.html
+[PASS] create-case ??caseId=0470b06f-1679-47c8-b6f0-3aec1b197ce7嚗?蝔???瑽?151112P4?渡??慟2E閰牯獢?0470b06f-1679-47c8-b6f0-3aec1b197ce7嚗?
+[PASS] append-source-rev1 ??靘? revision 1 撌脣神?乩蒂憿舐內
+[PASS] set-case-fields ??toast=???交??蔽?颲虫犖?∪歇靽??????交?嚗蔽???輯齒鈭箏嚗?
+[NOT_RUNNABLE] ai-settings-save-key ??AI ???皜祈岫?芣??????憭望?嚗芋?撓?粹? JSON ??瑽?憯??芸??岫 1 甈∪?隞仃??candidates must contain 1 to 4 entries.
+[FAIL] ai-generate-analysis-rev1 ??蝑??暹?嚗I ?阮?Ｙ??仃??
+[FAIL] confirm-analysis-rev1 ????銝暺?嚗?analysis-drafts-container button.btn-secondary嚗?敺?撖?撠閫撖?
+[FAIL] add-participant-victim ??蝑??暹?嚗犖?拇??桀?曇?瑽◤摰喃犖
+[FAIL] Phase 4 E2E 靘?嚗ystem.TimeoutException: 蝑??暹?嚗犖?拇??桀?曇?瑽◤摰喃犖
+   at Judicial3.UiHarness.CdpClient.WaitForAsync(String expression, String description, TimeSpan timeout) in D:\撌乩??沔judicial\judicial3-product\tools\Judicial3.UiHarness\Phase3E2E.cs:line 1151
+   at Judicial3.UiHarness.Phase4E2E.<>c__DisplayClass29_0.<<RunFlowAsync>b__6>d.MoveNext() in D:\撌乩??沔judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 287
+--- End of stack trace from previous location ---
+   at Judicial3.UiHarness.Phase4E2E.StepAsync(Phase4Evidence ev, String name, Func`1 body, Boolean fatal) in D:\撌乩??沔judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 1398
+   at Judicial3.UiHarness.Phase4E2E.RunFlowAsync(Phase4Evidence ev, String apiKey, String provider, String model) in D:\撌乩??沔judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 280
+   at Judicial3.UiHarness.Phase4E2E.Run(String[] args) in D:\撌乩??沔judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 115
+
+=== 蝯? ===
+phase4-exit嚗AIL ??TimeoutException: 蝑??暹?嚗犖?拇??桀?曇?瑽◤摰喃犖
+RESULT: FAIL

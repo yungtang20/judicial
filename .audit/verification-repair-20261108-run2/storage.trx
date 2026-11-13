@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="aa631d9a-1cb8-435a-8c62-44073eb013d3" name="yungtang@DESKTOP-K1GKNHQ 2026-11-08 23:35:17" runUser="DESKTOP-K1GKNHQ\yungtang" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-08T23:35:17.7299831+08:00" queuing="2026-11-08T23:35:17.7299839+08:00" start="2026-11-08T23:35:16.2208029+08:00" finish="2026-11-08T23:35:18.1454888+08:00" />
+  <TestSettings name="default" id="58c21928-99da-43b2-a167-f367dd6b9015">
+    <Deployment runDeploymentRoot="yungtang_DESKTOP-K1GKNHQ_2026-11-08_23_35_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d7bd85a1-9194-4dda-9031-88b92d59d5d4" testId="597e9035-2b03-783b-a086-cf3241b2a30d" testName="Judicial3.Storage.Tests.BriefStoreTests.StaleBriefCannotBeConfirmedAndSourcesMustExist" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.1136026" startTime="2026-11-08T23:35:17.5359986+08:00" endTime="2026-11-08T23:35:17.6787585+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7bd85a1-9194-4dda-9031-88b92d59d5d4" />
+    <UnitTestResult executionId="a679e92d-6d2e-467f-a70d-1c974d6f9d41" testId="c6c4697d-5888-ad48-9473-46f5ffc614e6" testName="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteFromAnotherCaseIsRejectedAndNeverGuessed" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0720629" startTime="2026-11-08T23:35:17.5153490+08:00" endTime="2026-11-08T23:35:17.6730090+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a679e92d-6d2e-467f-a70d-1c974d6f9d41" />
+    <UnitTestResult executionId="67957636-ba8e-4946-86b6-b4d918fa1e6a" testId="b9c76e55-074e-6a6c-42fa-7816eee665de" testName="Judicial3.Storage.Tests.SourceStoreTests.FailedSourceInsertRollsBackRevisionAndDoesNotStaleAnalysis" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0672203" startTime="2026-11-08T23:35:17.9648628+08:00" endTime="2026-11-08T23:35:18.0320663+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67957636-ba8e-4946-86b6-b4d918fa1e6a" />
+    <UnitTestResult executionId="7284fe75-8a7e-4525-a06b-70953d521390" testId="ffe92268-50db-0cc0-ff7a-bed3df438486" testName="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteExtractsTheExactOriginalTextAfterReopen" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.2060487" startTime="2026-11-08T23:35:17.2989277+08:00" endTime="2026-11-08T23:35:17.5147972+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7284fe75-8a7e-4525-a06b-70953d521390" />
+    <UnitTestResult executionId="1e054bff-ac30-4416-9d40-2c71c6d9926b" testId="4f1f55d7-4ca2-46f4-590e-56cc12739cf9" testName="Judicial3.Storage.Tests.MigrationAndGuardTests.FailedCreateNewRemovesOnlyFilesItCreated" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.1148071" startTime="2026-11-08T23:35:17.2990290+08:00" endTime="2026-11-08T23:35:17.4243578+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e054bff-ac30-4416-9d40-2c71c6d9926b" />
+    <UnitTestResult executionId="3da58519-05e4-4930-b489-68e4a4de3f41" testId="415870a8-32b2-c0ae-4acb-55021c5d3bad" testName="Judicial3.Storage.Tests.SourceStoreTests.StaleRevisionCannotAppendOrChangeExistingSource" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0747206" startTime="2026-11-08T23:35:17.7768675+08:00" endTime="2026-11-08T23:35:17.8508096+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3da58519-05e4-4930-b489-68e4a4de3f41" />
+    <UnitTestResult executionId="63d0b3a9-c310-4c6c-b120-36f8b3ebd307" testId="274a5963-2649-ae99-74f7-692d49c6e5d5" testName="Judicial3.Storage.Tests.SnapshotTests.SnapshotCanBeOpenedSeparatelyAndNeverOverwrites" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.2603663" startTime="2026-11-08T23:35:17.2969383+08:00" endTime="2026-11-08T23:35:17.5702113+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63d0b3a9-c310-4c6c-b120-36f8b3ebd307" />
+    <UnitTestResult executionId="512dd800-3e7a-40a3-bb33-15c8d049835b" testId="1f4681d7-327e-a30f-81aa-4c764a948d18" testName="Judicial3.Storage.Tests.MigrationAndGuardTests.Version2DatabaseIsMigratedWithBackupAndNewGuard" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.2696595" startTime="2026-11-08T23:35:17.4279250+08:00" endTime="2026-11-08T23:35:17.6941353+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="512dd800-3e7a-40a3-bb33-15c8d049835b" />
+    <UnitTestResult executionId="0600ee0e-9857-49be-b43f-465ed5909c79" testId="203b0f1c-3336-4ec8-72ba-b204db6b562a" testName="Judicial3.Storage.Tests.BriefStoreTests.BriefSectionSourceMustBelongToSameCase" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.2255691" startTime="2026-11-08T23:35:17.2989990+08:00" endTime="2026-11-08T23:35:17.5355046+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0600ee0e-9857-49be-b43f-465ed5909c79" />
+    <UnitTestResult executionId="165244fd-ff02-4649-8494-bb5b1ec93689" testId="4e1c743e-74d6-b8f8-a68b-d7182283eca2" testName="Judicial3.Storage.Tests.MigrationAndGuardTests.CaseRevisionCanOnlyIncrementByOneThroughSql" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0502676" startTime="2026-11-08T23:35:17.6948198+08:00" endTime="2026-11-08T23:35:17.7446283+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="165244fd-ff02-4649-8494-bb5b1ec93689" />
+    <UnitTestResult executionId="6ad2e096-c14b-45ff-8d94-90eec21d5c2e" testId="85f09424-c408-9313-638a-61d69189cd76" testName="Judicial3.Storage.Tests.SourceStoreTests.ReopenKeepsOriginalAndSeparatesCases" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.4345908" startTime="2026-11-08T23:35:17.3606687+08:00" endTime="2026-11-08T23:35:17.7758806+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ad2e096-c14b-45ff-8d94-90eec21d5c2e" />
+    <UnitTestResult executionId="003005cf-4c78-4be2-85a1-b292ade012ca" testId="69f45db2-0df7-4193-99dd-e9db472b6954" testName="Judicial3.Storage.Tests.BriefStoreTests.OnlyOneActiveVersionPerSlotAndActivationSwitchesCorrectly" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.1387160" startTime="2026-11-08T23:35:17.6791887+08:00" endTime="2026-11-08T23:35:17.7882010+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="003005cf-4c78-4be2-85a1-b292ade012ca" />
+    <UnitTestResult executionId="22ad652d-30b8-47ab-ac25-2a629c06fcea" testId="357d3bc2-e5a0-9d2a-dc40-c48684c94f45" testName="Judicial3.Storage.Tests.BriefStoreTests.BriefIsAppendOnlyInDatabase" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.1038710" startTime="2026-11-08T23:35:17.7922000+08:00" endTime="2026-11-08T23:35:17.8922900+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22ad652d-30b8-47ab-ac25-2a629c06fcea" />
+    <UnitTestResult executionId="2ad50873-95bf-4ffc-962d-4fae07378cce" testId="7913d308-92b1-54e7-3e28-f71ebd06fc63" testName="Judicial3.Storage.Tests.SourceStoreTests.AppendingSourceAtomicallyStalesOnlyTheSameCasesAnalysis" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.1134365" startTime="2026-11-08T23:35:17.8511357+08:00" endTime="2026-11-08T23:35:17.9645137+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ad50873-95bf-4ffc-962d-4fae07378cce" />
+    <UnitTestResult executionId="94023917-921a-4410-9afd-4e1f09fe3c2a" testId="6c88caeb-d2f1-5449-f679-c10e6b500e68" testName="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteWithWrongRevisionOrWrongRangeIsRejected" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0937125" startTime="2026-11-08T23:35:17.6739423+08:00" endTime="2026-11-08T23:35:17.6808483+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94023917-921a-4410-9afd-4e1f09fe3c2a" />
+    <UnitTestResult executionId="7a2226c3-5c5d-4b33-952c-d87cb1e5fbd4" testId="9d84d6ed-3b90-0a41-0f8f-16701b2df210" testName="Judicial3.Storage.Tests.SnapshotTests.ExistingDestinationSidecarIsNotOverwritten" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0348125" startTime="2026-11-08T23:35:17.6726907+08:00" endTime="2026-11-08T23:35:17.6741518+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a2226c3-5c5d-4b33-952c-d87cb1e5fbd4" />
+    <UnitTestResult executionId="f044835b-f47e-4463-9c84-dab6d66021da" testId="5d812007-c40c-e830-a752-d1a51a62e91d" testName="Judicial3.Storage.Tests.SourceStoreTests.CreateNewNeverOverwritesExistingFile" computerName="DESKTOP-K1GKNHQ" duration="00:00:00.0259856" startTime="2026-11-08T23:35:17.2990604+08:00" endTime="2026-11-08T23:35:17.3399854+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f044835b-f47e-4463-9c84-dab6d66021da" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Judicial3.Storage.Tests.MigrationAndGuardTests.Version2DatabaseIsMigratedWithBackupAndNewGuard" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="1f4681d7-327e-a30f-81aa-4c764a948d18">
+      <Execution id="512dd800-3e7a-40a3-bb33-15c8d049835b" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.MigrationAndGuardTests" name="Version2DatabaseIsMigratedWithBackupAndNewGuard" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SourceStoreTests.AppendingSourceAtomicallyStalesOnlyTheSameCasesAnalysis" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="7913d308-92b1-54e7-3e28-f71ebd06fc63">
+      <Execution id="2ad50873-95bf-4ffc-962d-4fae07378cce" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SourceStoreTests" name="AppendingSourceAtomicallyStalesOnlyTheSameCasesAnalysis" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SourceStoreTests.FailedSourceInsertRollsBackRevisionAndDoesNotStaleAnalysis" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="b9c76e55-074e-6a6c-42fa-7816eee665de">
+      <Execution id="67957636-ba8e-4946-86b6-b4d918fa1e6a" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SourceStoreTests" name="FailedSourceInsertRollsBackRevisionAndDoesNotStaleAnalysis" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.BriefStoreTests.BriefSectionSourceMustBelongToSameCase" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="203b0f1c-3336-4ec8-72ba-b204db6b562a">
+      <Execution id="0600ee0e-9857-49be-b43f-465ed5909c79" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.BriefStoreTests" name="BriefSectionSourceMustBelongToSameCase" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SourceStoreTests.StaleRevisionCannotAppendOrChangeExistingSource" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="415870a8-32b2-c0ae-4acb-55021c5d3bad">
+      <Execution id="3da58519-05e4-4930-b489-68e4a4de3f41" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SourceStoreTests" name="StaleRevisionCannotAppendOrChangeExistingSource" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SnapshotTests.ExistingDestinationSidecarIsNotOverwritten" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="9d84d6ed-3b90-0a41-0f8f-16701b2df210">
+      <Execution id="7a2226c3-5c5d-4b33-952c-d87cb1e5fbd4" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SnapshotTests" name="ExistingDestinationSidecarIsNotOverwritten" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteExtractsTheExactOriginalTextAfterReopen" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="ffe92268-50db-0cc0-ff7a-bed3df438486">
+      <Execution id="7284fe75-8a7e-4525-a06b-70953d521390" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.QuoteVerificationTests" name="QuoteExtractsTheExactOriginalTextAfterReopen" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteFromAnotherCaseIsRejectedAndNeverGuessed" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="c6c4697d-5888-ad48-9473-46f5ffc614e6">
+      <Execution id="a679e92d-6d2e-467f-a70d-1c974d6f9d41" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.QuoteVerificationTests" name="QuoteFromAnotherCaseIsRejectedAndNeverGuessed" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SourceStoreTests.CreateNewNeverOverwritesExistingFile" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="5d812007-c40c-e830-a752-d1a51a62e91d">
+      <Execution id="f044835b-f47e-4463-9c84-dab6d66021da" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SourceStoreTests" name="CreateNewNeverOverwritesExistingFile" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.QuoteVerificationTests.QuoteWithWrongRevisionOrWrongRangeIsRejected" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="6c88caeb-d2f1-5449-f679-c10e6b500e68">
+      <Execution id="94023917-921a-4410-9afd-4e1f09fe3c2a" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.QuoteVerificationTests" name="QuoteWithWrongRevisionOrWrongRangeIsRejected" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.BriefStoreTests.OnlyOneActiveVersionPerSlotAndActivationSwitchesCorrectly" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="69f45db2-0df7-4193-99dd-e9db472b6954">
+      <Execution id="003005cf-4c78-4be2-85a1-b292ade012ca" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.BriefStoreTests" name="OnlyOneActiveVersionPerSlotAndActivationSwitchesCorrectly" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.BriefStoreTests.BriefIsAppendOnlyInDatabase" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="357d3bc2-e5a0-9d2a-dc40-c48684c94f45">
+      <Execution id="22ad652d-30b8-47ab-ac25-2a629c06fcea" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.BriefStoreTests" name="BriefIsAppendOnlyInDatabase" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SourceStoreTests.ReopenKeepsOriginalAndSeparatesCases" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="85f09424-c408-9313-638a-61d69189cd76">
+      <Execution id="6ad2e096-c14b-45ff-8d94-90eec21d5c2e" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SourceStoreTests" name="ReopenKeepsOriginalAndSeparatesCases" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.MigrationAndGuardTests.CaseRevisionCanOnlyIncrementByOneThroughSql" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="4e1c743e-74d6-b8f8-a68b-d7182283eca2">
+      <Execution id="165244fd-ff02-4649-8494-bb5b1ec93689" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.MigrationAndGuardTests" name="CaseRevisionCanOnlyIncrementByOneThroughSql" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.BriefStoreTests.StaleBriefCannotBeConfirmedAndSourcesMustExist" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="597e9035-2b03-783b-a086-cf3241b2a30d">
+      <Execution id="d7bd85a1-9194-4dda-9031-88b92d59d5d4" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.BriefStoreTests" name="StaleBriefCannotBeConfirmedAndSourcesMustExist" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.SnapshotTests.SnapshotCanBeOpenedSeparatelyAndNeverOverwrites" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="274a5963-2649-ae99-74f7-692d49c6e5d5">
+      <Execution id="63d0b3a9-c310-4c6c-b120-36f8b3ebd307" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.SnapshotTests" name="SnapshotCanBeOpenedSeparatelyAndNeverOverwrites" />
+    </UnitTest>
+    <UnitTest name="Judicial3.Storage.Tests.MigrationAndGuardTests.FailedCreateNewRemovesOnlyFilesItCreated" storage="d:\工作用\judicial\judicial3-product\tests\judicial3.storage.tests\bin\debug\net10.0\judicial3.storage.tests.dll" id="4f1f55d7-4ca2-46f4-590e-56cc12739cf9">
+      <Execution id="1e054bff-ac30-4416-9d40-2c71c6d9926b" />
+      <TestMethod codeBase="D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Debug\net10.0\Judicial3.Storage.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Judicial3.Storage.Tests.MigrationAndGuardTests" name="FailedCreateNewRemovesOnlyFilesItCreated" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="597e9035-2b03-783b-a086-cf3241b2a30d" executionId="d7bd85a1-9194-4dda-9031-88b92d59d5d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6c4697d-5888-ad48-9473-46f5ffc614e6" executionId="a679e92d-6d2e-467f-a70d-1c974d6f9d41" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9c76e55-074e-6a6c-42fa-7816eee665de" executionId="67957636-ba8e-4946-86b6-b4d918fa1e6a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ffe92268-50db-0cc0-ff7a-bed3df438486" executionId="7284fe75-8a7e-4525-a06b-70953d521390" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f1f55d7-4ca2-46f4-590e-56cc12739cf9" executionId="1e054bff-ac30-4416-9d40-2c71c6d9926b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="415870a8-32b2-c0ae-4acb-55021c5d3bad" executionId="3da58519-05e4-4930-b489-68e4a4de3f41" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="274a5963-2649-ae99-74f7-692d49c6e5d5" executionId="63d0b3a9-c310-4c6c-b120-36f8b3ebd307" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f4681d7-327e-a30f-81aa-4c764a948d18" executionId="512dd800-3e7a-40a3-bb33-15c8d049835b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="203b0f1c-3336-4ec8-72ba-b204db6b562a" executionId="0600ee0e-9857-49be-b43f-465ed5909c79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e1c743e-74d6-b8f8-a68b-d7182283eca2" executionId="165244fd-ff02-4649-8494-bb5b1ec93689" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85f09424-c408-9313-638a-61d69189cd76" executionId="6ad2e096-c14b-45ff-8d94-90eec21d5c2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69f45db2-0df7-4193-99dd-e9db472b6954" executionId="003005cf-4c78-4be2-85a1-b292ade012ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="357d3bc2-e5a0-9d2a-dc40-c48684c94f45" executionId="22ad652d-30b8-47ab-ac25-2a629c06fcea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7913d308-92b1-54e7-3e28-f71ebd06fc63" executionId="2ad50873-95bf-4ffc-962d-4fae07378cce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c88caeb-d2f1-5449-f679-c10e6b500e68" executionId="94023917-921a-4410-9afd-4e1f09fe3c2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d84d6ed-3b90-0a41-0f8f-16701b2df210" executionId="7a2226c3-5c5d-4b33-952c-d87cb1e5fbd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d812007-c40c-e830-a752-d1a51a62e91d" executionId="f044835b-f47e-4463-9c84-dab6d66021da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="不在清單中的結果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有載入的結果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="17" executed="17" passed="17" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: Judicial3.Storage.Tests&#xD;
+[xUnit.net 00:00:00.24]   Discovered:  Judicial3.Storage.Tests&#xD;
+[xUnit.net 00:00:00.28]   Starting:    Judicial3.Storage.Tests&#xD;
+[xUnit.net 00:00:01.07]   Finished:    Judicial3.Storage.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

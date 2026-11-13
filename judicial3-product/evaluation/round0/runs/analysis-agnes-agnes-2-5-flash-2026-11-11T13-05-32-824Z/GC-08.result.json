@@ -1,0 +1,226 @@
+{
+ "caseId": "GC-08",
+ "title": "深夜酒後騎乘機車經攔檢（無被害人：純公共法益、無人受損害）",
+ "attempts": 3,
+ "validRuns": 3,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 7070.333333333333,
+  "min": 5410,
+  "max": 8446
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 2,
+    "runIndexes": [
+     1,
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "公共危險罪（刑法第185條之3第1項第2款）",
+      "article": "185-3",
+      "nonCriminal": false,
+      "status": "true"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "酒駕（刑法第185條之3第1項第2款）",
+      "article": "185-3",
+      "nonCriminal": false,
+      "status": "true"
+     },
+     {
+      "offense": "過失傷害（刑法第284條第1項前段）",
+      "article": "284",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "公共危險罪（刑法第185條之4 肇事逃逸）",
+      "article": "185-4",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "違反道路交通管理處罰條例（速裁判決）",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第185條之3第1項第1款不能安全駕駛罪（吐氣酒精濃度達每公升0.25毫克以上）",
+    "goldNonCriminal": false,
+    "goldArticle": "185-3",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "true": 2,
+     "unknown": 1
+    }
+   },
+   {
+    "gold": "行政責任（僅涉交通違規之罰鍰與吊扣，不構成犯罪）〔非罪〕",
+    "goldNonCriminal": true,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "1/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "1/2",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "1/2",
+  "majorityCandidateSet": [
+   {
+    "offense": "酒駕（刑法第185條之3第1項第2款）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "true": 2,
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [
+   {
+    "offense": "公共危險罪（刑法第185條之4 肇事逃逸）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "過失傷害（刑法第284條第1項前段）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "違反道路交通管理處罰條例（速裁判決）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "酒駕（刑法第185條之3第1項第2款）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "公共危險罪（刑法第185條之4 肇事逃逸）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "過失傷害（刑法第284條第1項前段）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "違反道路交通管理處罰條例（速裁判決）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 2,
+   "modalVariant": [
+    "公共危險罪（刑法第185條之3第1項第2款）"
+   ],
+   "modalCount": 2,
+   "modalShare": 0.6666666666666666,
+   "pairwiseJaccardMean": 0.5,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 7355,
+   "outputSha": "4c6c410979f2",
+   "rawFile": "GC-08-r0.raw.json",
+   "offenseKeys": [
+    "art:185-3",
+    "art:185-4",
+    "art:284",
+    "name:違反道路交通管理"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 5410,
+   "outputSha": "29bccf6088ae",
+   "rawFile": "GC-08-r1.raw.json",
+   "offenseKeys": [
+    "art:185-3"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 8446,
+   "outputSha": "1e05964a4980",
+   "rawFile": "GC-08-r2.raw.json",
+   "offenseKeys": [
+    "art:185-3"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

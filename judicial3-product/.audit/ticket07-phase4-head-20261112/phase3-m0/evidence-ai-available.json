@@ -1,0 +1,14 @@
+{
+  "scenario": "ai-available",
+  "status": "NOT_RUNNABLE",
+  "detail": "環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。",
+  "startedAtUtc": "2026-11-12T13:57:27.5451229+00:00",
+  "finishedAtUtc": "",
+  "desktopExe": "",
+  "dataDirectory": "",
+  "consoleErrorsFirstRun": [],
+  "consoleErrorsSecondRun": [],
+  "steps": [],
+  "findings": [],
+  "sqlChain": []
+}

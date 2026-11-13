@@ -1,0 +1,53 @@
+{
+  "requiresHumanReview": true,
+  "questions": [
+    {
+      "targetId": "01",
+      "text": "請問庚是哪一天在店裡撿到錢包的？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["顧客庚於2026年11月2日在店內拾得一只錢包"]
+    },
+    {
+      "targetId": "01",
+      "text": "庚撿到錢包之後，是否有將錢包交由店內處理或交予警方？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["未送交警方或招領"]
+    },
+    {
+      "targetId": "01",
+      "text": "店主是在何時發現監視器畫面顯示庚拾得錢包一事？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["翌日店主發現監視器畫面並向媒體爆料"]
+    },
+    {
+      "targetId": "01",
+      "text": "在庚拾得錢包之後、店主發現監視器畫面之前，是否有失主來店尋找錢包？",
+      "purpose": "釐清事實",
+      "basisQuotes": []
+    },
+    {
+      "targetId": "02",
+      "text": "你在2026年11月2日是否在該超商店內撿到一個錢包？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["顧客庚於2026年11月2日在店內拾得一只錢包"]
+    },
+    {
+      "targetId": "02",
+      "text": "那個錢包裡面裝有什麼物品？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["一只錢包（內有現金6,000元及證件）"]
+    },
+    {
+      "targetId": "02",
+      "text": "你當時對這個錢包做了什麼處理？",
+      "purpose": "釐清事實",
+      "basisQuotes": []
+    },
+    {
+      "targetId": "02",
+      "text": "為什麼沒有將錢包送交警方或交給店家招領？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["未送交警方或招領"]
+    }
+  ]
+}

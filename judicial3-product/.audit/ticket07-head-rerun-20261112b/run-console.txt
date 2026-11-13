@@ -1,0 +1,7 @@
+票 07 Phase 4 E2E 主控台摘要（完整步驟輸出保存於 run1-nokey／run2-nokey 證據目錄與 harness 執行記錄）
+
+run1-nokey: phase4-exit PASS；28 PASS / 2 NOT_RUNNABLE / 0 FAIL
+  NOT_RUNNABLE: ai-generate-analysis-rev1（無 Key，fail-closed）、ai-regenerate-after-revision（無 Key）
+run2-nokey: phase4-exit PASS（可重複性確認；全新暫存資料夾）
+phase3-m0: ai-unavailable PASS（15 步）；ai-available NOT_RUNNABLE（環境無 Key，不杜撰）
+backup-restore: 16/16 PASS（integrity_check=ok、foreign_key_check 0 列、dump 一致、原目錄零變動）

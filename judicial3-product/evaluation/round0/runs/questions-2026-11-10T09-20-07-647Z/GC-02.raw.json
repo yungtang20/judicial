@@ -1,0 +1,43 @@
+{
+  "requiresHumanReview": true,
+  "questions": [
+    {
+      "targetId": "01",
+      "text": "當天你是因為什麼原因到倉庫拿那3箱影印紙？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["丁表示：部門臨時開會需要紙張，先取用3箱"]
+    },
+    {
+      "targetId": "01",
+      "text": "你當時有沒有計畫什麼時候把紙張歸還？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["丁表示：…打算隔日歸還"]
+      }
+    ],
+    "questions": [
+    {
+      "targetId": "01",
+      "text": "後來為什麼沒有按照原本的計畫歸還？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["因連續出差忘記歸還"]
+    },
+    {
+      "targetId": "01",
+      "text": "那3箱影印紙現在放在哪裡？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["紙張仍在丁的車上未拆封"]
+    },
+    {
+      "targetId": "02",
+      "text": "公司在倉庫取用紙張等辦公用品，一般有什麼規定的程序？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["公司主管丙發現倉庫內3箱影印紙不見，清點後懷疑同事丁取走"]
+    },
+    {
+      "targetId": "02",
+      "text": "你是否看過丁以前有類似的情況？",
+      "purpose": "釐清事實",
+      "basisQuotes": ["監視器拍得丁搬運紙箱畫面"]
+    }
+  ]
+}

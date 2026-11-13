@@ -1,0 +1,76 @@
+============================================================ 
+Judicial3 company-side feasibility check 
+Time 週一 2026/11/09  0:14:56.72 
+Machine ENAA10113W1BN03 
+User F126511451 
+This report contains environment info only. No case data. 
+============================================================ 
+[T1] .NET availability (self-contained exe does not require it) 
+  dotnet.exe NOT present 
+[T4] WebView2 Runtime (required) 
+  EdgeWebView directory present 
+  WebView2 version not readable, check manually 
+[T5] Writable paths and file creation 
+  LocalAppData writable: YES 
+  Desktop writable: YES 
+[T7] Gemini HTTPS reachability (reachability only, no data sent) 
+  NOT reachable: 遠端伺服器傳回一個錯誤: (404) 找不到。
+[T8] DPAPI CurrentUser round-trip 
+  DPAPI FAILED: Unable to find type [Security.Cryptography.ProtectedData].
+[T9] Listening TCP ports (product must have no inbound listener) 
+  ::1:56620 pid=54940 name=TCGServiSign
+  ::1:56520 pid=54940 name=TCGServiSign
+  ::1:56420 pid=54940 name=TCGServiSign
+  :::54321 pid=4 name=System
+  ::1:49670 pid=5240 name=jhi_service
+  :::49669 pid=1396 name=lsass
+  :::49668 pid=3872 name=spoolsv
+  :::49667 pid=3180 name=svchost
+  :::49666 pid=2096 name=svchost
+  :::49665 pid=1248 name=wininit
+  :::49664 pid=1396 name=lsass
+  :::28080 pid=18604 name=javaw
+  :::18080 pid=18604 name=javaw
+  :::7955 pid=5296 name=PandoraService
+  :::1074 pid=1344 name=services
+  :::445 pid=4 name=System
+  :::135 pid=1724 name=svchost
+  127.0.0.1:61161 pid=31776 name=chtnode
+  127.0.0.1:56620 pid=54940 name=TCGServiSign
+  127.0.0.1:56520 pid=54940 name=TCGServiSign
+  127.0.0.1:56420 pid=54940 name=TCGServiSign
+  0.0.0.0:49669 pid=1396 name=lsass
+  0.0.0.0:49668 pid=3872 name=spoolsv
+  0.0.0.0:49667 pid=3180 name=svchost
+  0.0.0.0:49666 pid=2096 name=svchost
+  0.0.0.0:49665 pid=1248 name=wininit
+  0.0.0.0:49664 pid=1396 name=lsass
+  0.0.0.0:49152 pid=5296 name=PandoraService
+  127.0.0.1:49102 pid=1948 name=AdobeCollabSync
+  127.0.0.1:40000 pid=6748 name=TmPfw
+  127.0.0.1:39633 pid=19104 name=AdobeCollabSync
+  127.0.0.1:19294 pid=5908 name=AdobeCollabSync
+  127.0.0.1:18936 pid=5296 name=PandoraService
+  0.0.0.0:12882 pid=5296 name=PandoraService
+  0.0.0.0:9101 pid=5224 name=EPServer
+  0.0.0.0:9100 pid=5224 name=EPServer
+  0.0.0.0:7955 pid=5296 name=PandoraService
+  0.0.0.0:5040 pid=10896 name=svchost
+  127.0.0.1:4801 pid=5232 name=ServiceLayer
+  127.0.0.1:4800 pid=4 name=System
+  0.0.0.0:1935 pid=5296 name=PandoraService
+  0.0.0.0:1074 pid=1344 name=services
+  10.38.139.3:139 pid=4 name=System
+  0.0.0.0:135 pid=1724 name=svchost
+[System] Windows version and privileges 
+
+Microsoft Windows [Version 10.0.26100.9711]
+  not administrator (normal office account) 
+[Manual] cannot be verified by script, please report: 
+  A. Are unsigned EXE allowed (AppLocker / SmartScreen / whitelist) 
+  B. Does Word open .docx normally 
+  C. Is the intended program folder writable 
+  D. Any USB or internal share folder for the program 
+ 
+Send this file back to the developer: 
+C:\Users\F126511451\Desktop\judicial3-company-check.txt 

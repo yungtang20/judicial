@@ -1,0 +1,149 @@
+{
+ "ts": "2026-11-10T09-34-47-187Z",
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "task": "analysis",
+ "repeats": 1,
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "339"
+     ],
+     "statusSet": [
+      "339=true"
+     ],
+     "latencyMs": 18338,
+     "outputSha": "9a3754c9e3dc"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-02",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "竊盜"
+     ],
+     "statusSet": [
+      "竊盜=false"
+     ],
+     "latencyMs": 22436,
+     "outputSha": "63c4f18c052b"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-03",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "傷害"
+     ],
+     "statusSet": [
+      "傷害=unknown"
+     ],
+     "latencyMs": 11794,
+     "outputSha": "bbfd6990bff3"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-04",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "竊盜"
+     ],
+     "statusSet": [
+      "竊盜=unknown"
+     ],
+     "latencyMs": 14908,
+     "outputSha": "881863dd76c4"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-05",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "337"
+     ],
+     "statusSet": [
+      "337=true"
+     ],
+     "latencyMs": 12196,
+     "outputSha": "94df254a7db5"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-06",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "毀損"
+     ],
+     "statusSet": [
+      "毀損=unknown"
+     ],
+     "latencyMs": 8408,
+     "outputSha": "b32d39e6a635"
+    }
+   ]
+  },
+  {
+   "caseId": "GC-07",
+   "ok": "1/1",
+   "offenseVariants": 1,
+   "runs": [
+    {
+     "i": 0,
+     "ok": true,
+     "errors": [],
+     "offenseSet": [
+      "公然侮辱"
+     ],
+     "statusSet": [
+      "公然侮辱=unknown"
+     ],
+     "latencyMs": 10211,
+     "outputSha": "ae650649345d"
+    }
+   ]
+  }
+ ]
+}

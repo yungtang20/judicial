@@ -1,0 +1,48 @@
+{
+ "ts": "2026-11-10T09-16-31-159Z",
+ "model": "agnes-2.5-flash",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": true,
+   "latencyMs": 4930,
+   "errors": []
+  },
+  {
+   "caseId": "GC-02",
+   "ok": true,
+   "latencyMs": 3695,
+   "errors": []
+  },
+  {
+   "caseId": "GC-03",
+   "ok": true,
+   "latencyMs": 4952,
+   "errors": []
+  },
+  {
+   "caseId": "GC-04",
+   "ok": true,
+   "latencyMs": 4036,
+   "errors": []
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 7546,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": true,
+   "latencyMs": 8886,
+   "errors": []
+  },
+  {
+   "caseId": "GC-07",
+   "ok": true,
+   "latencyMs": 64950,
+   "errors": []
+  }
+ ]
+}

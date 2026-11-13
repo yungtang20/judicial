@@ -1,0 +1,51 @@
+=== A. 問句 STALE 矩陣（現行 schema v8，隔離檔案資料庫） ===
+temp db: C:\Users\yungtang\AppData\Local\Temp\j3-v3-probe-6adb8d8fe3f644728e9d29e34534a9e7\probe.db
+[A1] 人工建立＋已確認＋有回答  EXPECTED=Stale  ACTUAL=Confirmed  FAIL
+[A2] 人工建立＋已確認＋無回答  EXPECTED=Stale  ACTUAL=Confirmed  FAIL
+[A3] 人工建立＋草稿          EXPECTED=Stale  ACTUAL=Draft  FAIL
+[A4] 人工建立＋已拒絕        EXPECTED=Rejected  ACTUAL=Rejected  PASS
+[A10] 人工建立＋已確認＋無來源連結 EXPECTED=Confirmed（不受影響） ACTUAL=Confirmed  PASS
+[A5] 對照：已確認分析草稿     EXPECTED=Stale  ACTUAL=Stale  PASS
+[A6] 直接 SQL：Confirmed→Stale  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'invalid question review transition'.  PASS
+[A7] 直接 SQL：Draft→Stale       EXPECTED=ALLOW   ACTUAL=ALLOW  PASS
+[A8] 是否有 AI／人工來源欄位  EXPECTED=有  ACTUAL=無（欄位：id,case_id,participant_id,content,purpose,review）
+[A9] 直接 SQL 改 Draft 後重讀  ACTUAL=Draft（未重新讀取，僅示意 trigger 已接受）
+
+=== B. 範本欄位授權：NULL 語意與封閉式授權（記憶體 SQLite） ===
+[B1] 存在且 approved=1     EXPECTED=ALLOW   ACTUAL=ALLOW  PASS
+[B2] 存在但 approved=0     EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'naive: field not approved'.
+[B3] 欄位不存在（naive）    EXPECTED=REJECT  ACTUAL=ALLOW  <-- NULL 繞過
+[B4] template_id 不符（naive） EXPECTED=REJECT  ACTUAL=ALLOW  <-- NULL 繞過
+[B5] field_id 為 NULL（naive） EXPECTED=REJECT  ACTUAL=ALLOW  <-- NULL 繞過
+[B6] 舊版本映射（naive）     EXPECTED=REJECT  ACTUAL=ALLOW  <-- NULL 繞過
+[B7] 存在且 approved=1（封閉）  EXPECTED=ALLOW   ACTUAL=ALLOW  PASS
+[B8] 存在但 approved=0（封閉）  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B9] 欄位不存在（封閉）        EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B10] template_id 不符（封閉）  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B11] field_id 為 NULL（封閉）  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B12] 舊版本映射（封閉）        EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B13] 撤銷核准後新填（封閉）    EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: field must exist, match template/version, and be approved'.
+[B14] 改寫成未核准欄位（封閉）  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: update target must be an approved field of this template version'.
+[B15] 改寫成不存在欄位（封閉）  EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'closed: update target must be an approved field of this template version'.
+
+=== C. 法源 Verified：CHECK 不足與驗證事件契約（記憶體 SQLite） ===
+[C1] 僅靠 CHECK：二手轉錄→Verified  EXPECTED=REJECT  ACTUAL=ALLOW  <-- CHECK 無法阻止
+[C2] 重設為 UnverifiedTranscript
+[C3] 無驗證紀錄→Verified       EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'Verified requires a matching authorized verification record'.  PASS
+[C4] 直接 INSERT Verified       EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'Verified requires a matching authorized verification record'.  PASS
+[C5] 驗證紀錄 SHA 不符        EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'Verified requires a matching authorized verification record'.  PASS
+[C6] 相符驗證紀錄→Verified     EXPECTED=ALLOW   ACTUAL=ALLOW  PASS
+[C7] Verified 後換 SHA         EXPECTED=REJECT  ACTUAL=REJECT: SQLite Error 19: 'Verified source cannot change sha256/version without re-verification'.  PASS
+[C8] 已 Verified 重複更新       EXPECTED=ALLOW   ACTUAL=ALLOW  (驗證紀錄仍相符)
+[C9] 標記 Superseded            EXPECTED=ALLOW   ACTUAL=ALLOW
+
+=== D. 程式實際行為補充 ===
+D1: 問句無 source_revision／origin 欄位，來源修訂後不會自動 STALE。
+D2: question_review_transition 只允許 Draft→Confirmed/Rejected/Stale，Confirmed 不可再轉 Stale。
+D3: SourceStore.AppendSource 只 UPDATE analysis_draft 與 brief，未 UPDATE question。
+
+=== SUMMARY: 5/9 PASS ===
+KNOWN-GAP A1: EXPECTED=Stale ACTUAL=Confirmed
+KNOWN-GAP A2: EXPECTED=Stale ACTUAL=Confirmed
+KNOWN-GAP A3: EXPECTED=Stale ACTUAL=Draft
+KNOWN-GAP A8: EXPECTED=有 ACTUAL=無

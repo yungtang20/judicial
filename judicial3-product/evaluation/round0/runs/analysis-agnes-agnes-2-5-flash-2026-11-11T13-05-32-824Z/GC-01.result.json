@@ -1,0 +1,352 @@
+{
+ "caseId": "GC-01",
+ "title": "網購付款後未收到商品（詐欺取財，成立方向明確）",
+ "attempts": 3,
+ "validRuns": 2,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 13542,
+  "min": 11521,
+  "max": 15682
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     1
+    ],
+    "offenses": [
+     {
+      "offense": "詐欺罪（刑法第339條第1項）",
+      "article": "339",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "竊佔帳戶（刑法第320條第2項竊佔罪、或相關電腦犯罪條文）（罪名及條號待查）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "背信罪（刑法第342條第1項）",
+      "article": "342",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "行使偽造私文書或不實登載（刑法第216條、第214條）（罪名及條號待查）",
+      "article": "216",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "詐欺罪（刑法第339條第1項）",
+      "article": "339",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "侵占罪（刑法第335條第1項）",
+      "article": "335",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "組織犯罪防制條例第3條第1項（参与犯罪組織罪）",
+      "article": "3",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "詐欺罪（刑法第339條第1項）",
+      "article": "339",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "反覆實施詐欺之接續/集合犯評價（刑法第339條第1項，多次詐欺）",
+      "article": "339",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "侵占罪（刑法第335條第1項）",
+      "article": "335",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "false"
+     }
+    ]
+   }
+  ],
+  "goldCount": 3,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第339條第1項詐欺取財（對甲施詐者）",
+    "goldNonCriminal": false,
+    "goldArticle": "339",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 4
+    }
+   },
+   {
+    "gold": "刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）",
+    "goldNonCriminal": false,
+    "goldArticle": "339",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 4
+    }
+   },
+   {
+    "gold": "洗錢防制法收受、持有財物（若乙知悉為犯罪所得）",
+    "goldNonCriminal": false,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 1,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "2/3",
+  "majorityHitName": "0/3",
+  "majorityHit": "2/3",
+  "loose2DiagnosticOnly": [
+   "洗錢防制法收受、持有財物（若乙知悉為犯罪所得）"
+  ],
+  "modalStrictHit": "2/3",
+  "majorityCandidateSet": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "false": 2,
+     "unknown": 1
+    }
+   },
+   {
+    "offense": "詐欺罪（刑法第339條第1項）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 4
+    }
+   },
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 2,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "false": 1,
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   },
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 2,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "extraAdditions": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   },
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 2,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   },
+   {
+    "offense": "行使偽造私文書或不實登載（刑法第216條、第214條）（罪名及條號待查）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "背信罪（刑法第342條第1項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "詐欺罪（刑法第339條第1項）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 2,
+    "nonCriminal": false
+   },
+   {
+    "offense": "行使偽造私文書或不實登載（刑法第216條、第214條）（罪名及條號待查）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "組織犯罪防制條例第3條第1項（参与犯罪組織罪）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "背信罪（刑法第342條第1項）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 3,
+   "modalVariant": [
+    "詐欺罪（刑法第339條第1項）",
+    "竊佔帳戶（刑法第320條第2項竊佔罪、或相關電腦犯罪條文）（罪名及條號待查）",
+    "背信罪（刑法第342條第1項）",
+    "行使偽造私文書或不實登載（刑法第216條、第214條）（罪名及條號待查）"
+   ],
+   "modalCount": 1,
+   "modalShare": 0.3333333333333333,
+   "pairwiseJaccardMean": 0.4944444444444444,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 13423,
+   "outputSha": "d0b7773850b6",
+   "rawFile": "GC-01-r0.raw.json",
+   "offenseKeys": [
+    "art:320",
+    "art:335",
+    "art:339"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"帳號為暱稱「小芸」的賣家\""
+   ],
+   "apiError": null,
+   "latencyMs": 11521,
+   "outputSha": "44bf912af897",
+   "rawFile": "GC-01-r1.raw.json",
+   "offenseKeys": [
+    "art:216",
+    "art:320",
+    "art:339",
+    "art:342"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 15682,
+   "outputSha": "7f8ff3172601",
+   "rawFile": "GC-01-r2.raw.json",
+   "offenseKeys": [
+    "art:3",
+    "art:320",
+    "art:335",
+    "art:339"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

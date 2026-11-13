@@ -1,0 +1,182 @@
+[
+  {
+    "scenario": "ai-unavailable",
+    "status": "PASS",
+    "startedAtUtc": "2026-11-12T13:57:14.6644373+00:00",
+    "finishedAtUtc": "2026-11-12T13:57:27.5347094+00:00",
+    "desktopExe": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Debug\\net10.0-windows\\Judicial3.Desktop.exe",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-2b3ca26bebb64d84a860f5715b8c4e2d",
+    "caseId": "e96a0760-b8c1-49d4-9e8c-73a88269e19a",
+    "sourceOrigin": "GOLD_CASES_v1.0.json:GC-01（核定虛構案例）",
+    "aiState": "no-key",
+    "outcome": "PASS",
+    "exportToast": "已匯出 Word：20261112-215719-Acceptance-v.docx（v1，sha256 c358365eb7e4…）",
+    "titleFirstRun": "Judicial3 司法案件工作台",
+    "titleSecondRun": "Judicial3 司法案件工作台",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2949
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=e96a0760-b8c1-49d4-9e8c-73a88269e19a；名稱=【虛構】1151111E2E詐欺測試案（e96a0760-b8c1-49d4-9e8c-73a88269e19a）",
+        "ms": 317
+      },
+      {
+        "step": "append-source",
+        "status": "PASS",
+        "detail": "來源 1｜2026-11-12T21:57:18.1949886+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。",
+        "ms": 216
+      },
+      {
+        "step": "ai-generate-analysis",
+        "status": "PASS",
+        "detail": "NOT_RUNNABLE：生成失敗：尚未設定 API Key；請先在 AI 設定儲存 Key。；analysis-drafts-container=''（未產生任何草稿）",
+        "ms": 217
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "PASS",
+        "detail": "甲｜角色=Victim｜id=d25a2044-7fd8-46f1-b896-3dade8ec3907",
+        "ms": 213
+      },
+      {
+        "step": "add-question",
+        "status": "PASS",
+        "detail": "\n      \n        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？\n        草稿\n      \n      目的：釐清詐術內容與交付財物過程（虛構測試）\n      \n      人工確認問句\n      \n      待確認\n    ",
+        "ms": 189
+      },
+      {
+        "step": "confirm-question",
+        "status": "PASS",
+        "detail": "已確認",
+        "ms": 178
+      },
+      {
+        "step": "record-answer",
+        "status": "PASS",
+        "detail": "對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+        "ms": 188
+      },
+      {
+        "step": "edit-and-save-brief",
+        "status": "PASS",
+        "detail": "toast=條陳已建立新版本並確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=288",
+        "ms": 178
+      },
+      {
+        "step": "export-word",
+        "status": "PASS",
+        "detail": "已匯出 Word：20261112-215719-Acceptance-v.docx（v1，sha256 c358365eb7e4…）",
+        "ms": 242
+      },
+      {
+        "step": "attach-second-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2584
+      },
+      {
+        "step": "reopen-case-persisted",
+        "status": "PASS",
+        "detail": "caseId=e96a0760-b8c1-49d4-9e8c-73a88269e19a",
+        "ms": 166
+      },
+      {
+        "step": "reopen-readback-chain",
+        "status": "PASS",
+        "detail": "條陳版本 1｜狀態：已確認｜槽位：Acceptance",
+        "ms": 145
+      },
+      {
+        "step": "sqlite-readonly-chain",
+        "status": "PASS",
+        "detail": "18 項查核，失敗 0 項",
+        "ms": 77
+      },
+      {
+        "step": "no-console-errors",
+        "status": "PASS",
+        "detail": "title='Judicial3 司法案件工作台'（第一次）／'Judicial3 司法案件工作台'（第二次）；console 錯誤 0",
+        "ms": 1
+      }
+    ],
+    "findings": [],
+    "sqlChain": [
+      "OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.",
+      "查詢：case_record → id=e96a0760-b8c1-49d4-9e8c-73a88269e19a revision=1 name=【虛構】1151111E2E詐欺測試案",
+      "OK: 來源已寫入且為虛構案情 → 1 筆；revision=1",
+      "OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1",
+      "查詢：analysis_draft → 0 筆（AI 步驟 NOT_RUNNABLE，無草稿）",
+      "OK: 虛構被害人已寫入 → 甲/Victim",
+      "OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？",
+      "OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1",
+      "OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+      "OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1",
+      "OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1",
+      "OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳",
+      "OK: Word 版本已登記且為 active → Acceptance#v1 active=1",
+      "OK: 匯出檔案存在於案件資料夾 → C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-2b3ca26bebb64d84a860f5715b8c4e2d\\case_files\\e96a0760-b8c1-49d4-9e8c-73a88269e19a\\20261112-215719-Acceptance-v.docx",
+      "OK: Word 版本 SHA-256 與檔案一致（Word → 檔案） → db=c358365eb7e492c2b1464397b3caefc755b0d0c96d08f3a4164c7550055ce621 file=c358365eb7e492c2b1464397b3caefc755b0d0c96d08f3a4164c7550055ce621",
+      "OK: Word 版本位元組數與檔案一致 → db=1805 file=1805",
+      "OK: DOCX 為有效 OpenXML 套件（[Content_Types].xml + _rels + word/document.xml） → [Content_Types].xml, _rels/.rels, word/document.xml",
+      "OK: DOCX 內文與資料庫條陳一致 → 受理條陳○○所報告一、受理案由：○○○(受理)二、發生時間：民國年月日時分三、發生地點：四、報案時間：五、案情摘要：2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。六、後續處置…"
+    ],
+    "database": {
+      "sourcePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-2b3ca26bebb64d84a860f5715b8c4e2d\\development.sqlite3",
+      "readOnlyCopyPath": "D:\\工作用\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\phase3-m0\\artifacts-ai-unavailable\\development-readonly-copy.sqlite3",
+      "sha256": "541b42d089e13c088cdd1432e3cf5d20485e9af41af6879539678d24355dacf3",
+      "bytes": 155648,
+      "tables": {
+        "case_record": 1,
+        "source_record": 1,
+        "analysis_draft": 0,
+        "participant": 1,
+        "question": 1,
+        "answer_record": 1,
+        "brief": 1,
+        "document_version": 1
+      }
+    },
+    "docx": {
+      "path": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-2b3ca26bebb64d84a860f5715b8c4e2d\\case_files\\e96a0760-b8c1-49d4-9e8c-73a88269e19a\\20261112-215719-Acceptance-v.docx",
+      "copyPath": "D:\\工作用\\judicial\\judicial3-product\\.audit\\ticket07-phase4-head-20261112\\phase3-m0\\artifacts-ai-unavailable\\20261112-215719-Acceptance-v.docx",
+      "sha256": "c358365eb7e492c2b1464397b3caefc755b0d0c96d08f3a4164c7550055ce621",
+      "bytes": 1805,
+      "entries": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml"
+      ],
+      "hasContentTypes": true,
+      "hasRelationships": true,
+      "hasDocumentPart": true,
+      "contentTypesValid": true,
+      "contentTypesDeclaration": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\" /><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\" /></Types>",
+      "relationshipsValid": true,
+      "xmlValid": true,
+      "paragraphs": 2,
+      "text": "受理條陳○○所報告一、受理案由：○○○(受理)二、發生時間：民國年月日時分三、發生地點：四、報案時間：五、案情摘要：2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。六、後續處置：（一）依規定陳報（證明單案號：、婦幼案號：、165案號：）（二）本案管轄：（三）處理員警：警員 ○○○。（E2E 虛構修改：承辦人覆核後定稿）"
+    }
+  },
+  {
+    "scenario": "ai-available",
+    "status": "NOT_RUNNABLE",
+    "detail": "環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。",
+    "startedAtUtc": "2026-11-12T13:57:27.5451229+00:00",
+    "finishedAtUtc": "",
+    "desktopExe": "",
+    "dataDirectory": "",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [],
+    "findings": [],
+    "sqlChain": []
+  }
+]
