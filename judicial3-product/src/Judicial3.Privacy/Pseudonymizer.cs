@@ -45,16 +45,30 @@ public sealed class PseudonymizationContext
         if (caseId == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         this.CaseId = caseId;
         this.Mapping = tokens ?? throw new ArgumentNullException(nameof(tokens));
+        this.MappingSha256 = ComputeMappingSha256(this.Mapping);
     }
 
     public Guid CaseId { get; }
 
     public IReadOnlyDictionary<string, TokenEntry> Mapping { get; }
+
+    /// <summary>token→id 對照表的決定性 SHA-256（不含原文），供落地稽核；同對照表必同雜湊。</summary>
+    public string MappingSha256 { get; }
+
+    private static string ComputeMappingSha256(IReadOnlyDictionary<string, TokenEntry> mapping)
+    {
+        string canonical = System.Text.Json.JsonSerializer.Serialize(
+            mapping.OrderBy(e => e.Key, StringComparer.Ordinal)
+                .Select(e => new { e.Key, EntityId = e.Value.EntityId }));
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
+    }
 }
 
 /// <summary>對外可送出的假名化載荷：只含假名化文字，不含原始個資、token 對照表或案件識別。</summary>
 public sealed class SanitizedPayload
 {
+    internal SanitizedPayload() { }
+
     public required string Text { get; init; }
 }
 

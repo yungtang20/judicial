@@ -1123,10 +1123,32 @@ internal sealed class Workbench : Form
         EgressDraft draft = await gateway.GenerateAnalysisAsync(model, rawText, participants, systemPrompt, CancellationToken.None);
 
         var record = cases!.AddAnalysisDraft(id, draft.RestoredDraft, revision);
+        AppendEgressAudit(id.Value, provider, model, "analysis", draft);
         string sanitizedPreview = draft.SanitizedText.Length <= 200 ? draft.SanitizedText : draft.SanitizedText[..200];
         return new { draftId = record.Id, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, sanitizedPreview };
     }
 
+    /// <summary>
+    /// 出站稽核落地（#16 Q4）：append-only JSONL，記出站摘要與 token 對照表雜湊；
+    /// 不落地 token↔原文對照（還原只在本機記憶體）。密鑰值不出現在日誌。
+    /// </summary>
+    private void AppendEgressAudit(Guid caseId, string provider, string model, string operation, EgressDraft draft)
+    {
+        string auditPath = Path.Combine(dataDirectory, "audit", "egress-audit.jsonl");
+        Directory.CreateDirectory(Path.GetDirectoryName(auditPath)!);
+        string line = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            ts = DateTimeOffset.Now,
+            caseId,
+            provider,
+            model,
+            operation,
+            inputSha256 = draft.InputSha256,
+            outputSha256 = draft.OutputSha256,
+            mappingSha256 = draft.MappingSha256,
+        });
+        File.AppendAllText(auditPath, line + Environment.NewLine);
+    }
 
     /// <summary>
     /// AI 問句建議：逐參與者身分產生中立問句草稿（Draft 狀態，須人工審閱）。
@@ -1173,6 +1195,7 @@ internal sealed class Workbench : Form
             問句不得含未經證實的前提、暗示或誘導語句；不得在無涉嫌人身分時產生嫌疑問句。
             """;
         EgressDraft draft = await gateway.GenerateQuestionsAsync(model, rawText, hints, systemPrompt, CancellationToken.None);
+        AppendEgressAudit(id.Value, provider, model, "questions", draft);
 
         var participantIds = participants.Select(p => p.Id.Value.ToString("D")).ToHashSet(StringComparer.Ordinal);
         var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, draft.SanitizedText, participantIds);

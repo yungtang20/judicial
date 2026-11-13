@@ -65,6 +65,16 @@ public sealed class AiGatewayTests
     }
 
     [Fact]
+    public async Task EgressDraftCarriesDeterministicMappingSha256()
+    {
+        var (gateway, _, _, privacy) = Fixture();
+        var (_, context) = privacy.BuildPayload(CaseText, Hints);
+        var draft = await gateway.GenerateAnalysisAsync("test-model", CaseText, Hints, "指令");
+        Assert.Equal(context.MappingSha256, draft.MappingSha256);
+        Assert.Matches("^[0-9A-F]{64}$", draft.MappingSha256);
+    }
+
+    [Fact]
     public async Task RealCaseStanceWithoutBaselineIsBlockedBeforeAnyProviderCall()
     {
         var (gateway, client, _, _) = Fixture(baseline: null, syntheticOnly: false);

@@ -25,7 +25,8 @@ public sealed record EgressDraft(
     string OutputSha256,
     int? PromptTokens,
     int? CompletionTokens,
-    string SanitizedText);
+    string SanitizedText,
+    string MappingSha256);
 
 /// <summary>
 /// AI 出站唯一協調入口（GLOSSARY：AI Gateway）：取密（IAiKeyProvider）→ 假名化與政策
@@ -74,7 +75,7 @@ public sealed class AiGateway
         AiResult result = await client.GenerateAnalysisAsync(model, payload, systemPrompt, cancellationToken);
 
         string restored = privacy.Restore(result.DraftJson, context);
-        return new EgressDraft(restored, result.Model, result.InputSha256, result.OutputSha256, result.PromptTokens, result.CompletionTokens, payload.Text);
+        return new EgressDraft(restored, result.Model, result.InputSha256, result.OutputSha256, result.PromptTokens, result.CompletionTokens, payload.Text, context.MappingSha256);
     }
 
     public async Task<EgressDraft> GenerateQuestionsAsync(string model, string rawCaseText, IReadOnlyList<ParticipantHint> participants, string systemPrompt, CancellationToken cancellationToken = default)
@@ -92,6 +93,6 @@ public sealed class AiGateway
         AiResult result = await client.GenerateQuestionsAsync(model, payload, systemPrompt, cancellationToken);
 
         string restored = privacy.Restore(result.DraftJson, context);
-        return new EgressDraft(restored, result.Model, result.InputSha256, result.OutputSha256, result.PromptTokens, result.CompletionTokens, payload.Text);
+        return new EgressDraft(restored, result.Model, result.InputSha256, result.OutputSha256, result.PromptTokens, result.CompletionTokens, payload.Text, context.MappingSha256);
     }
 }
