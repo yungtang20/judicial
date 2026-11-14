@@ -29,7 +29,7 @@ jobs:
       # win-x64 RID is declared centrally in Directory.Build.props so restore and
       # publish produce the same RID graph and the lock file stays stable.
       - name: Restore (locked)
-        run: dotnet restore Judicial3.sln --locked
+        run: dotnet restore Judicial3.sln --locked-mode
 
       - name: Build
         run: dotnet build Judicial3.sln --configuration Release --no-restore
