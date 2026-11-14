@@ -1,4 +1,0 @@
-=== SELECT state,slot,source_revision FROM brief
-[{"state":"Confirmed","slot":"Acceptance","source_revision":1}]
-=== SELECT length(content) AS len, instr(content,'E2E 虛構修改') AS marker_pos, substr(content,-25) AS tail FROM brief_section
-[{"len":293,"marker_pos":276,"tail":"員 ○○○。（E2E 虛構修改：承辦人覆核後定稿）"}]

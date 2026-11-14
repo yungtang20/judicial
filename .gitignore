@@ -8,14 +8,14 @@
 *.user
 *.suo
 
-# Scratch captures at repo root are local-only; judicial3-product/.scratch
-# holds tracked plans/specs on purpose and is NOT ignored.
-/.scratch/
-
-# E2E evidence produced by adversarial agent runs (huge, contains fictional snapshots).
-# Already-tracked historical .audit files are cleaned by the deletion ticket,
-# not retroactively ignored.
+# Local scratch and verification evidence
+**/.scratch/
 **/.audit/
+/.audit/
+/)
+/--nologo
+/Program.cs
+/616835c8-2485-4ad2-a149-b19d333f10c6.png
 *.trx
 
 # Node
