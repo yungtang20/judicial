@@ -1,0 +1,60 @@
+name: judicial3-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Same content id as the deployed workflow would refuse an empty diff: keep
+# the previous result green until a new one lands instead of "unknown".
+concurrency:
+  group: judicial3-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-unit-test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: judicial3-product
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Locked-mode restore (Directory.Build.props: RestorePackagesWithLockFile=true).
+      # win-x64 RID is declared centrally in Directory.Build.props so restore and
+      # publish produce the same RID graph and the lock file stays stable.
+      - name: Restore (locked)
+        run: dotnet restore Judicial3.sln --locked
+
+      - name: Build
+        run: dotnet build Judicial3.sln --configuration Release --no-restore
+
+      # Unit tests only. The CDP E2E harness (tools/Judicial3.UiHarness) needs a
+      # real desktop WebView2 session and is kept local; it is not run here.
+      - name: Unit tests
+        run: dotnet test Judicial3.sln --configuration Release --no-build --nologo
+
+      # .gitignore must stay authoritative: a clean build+test must not leave
+      # tracked-file churn behind (bin/obj/publish/artifacts/.audit etc. ignored).
+      # Untracked artifacts are the failure mode this guards against; local text
+      # filter churn (core.autocrlf on the runner) is not the signal.
+      - name: No untracked artifacts after build/test
+        shell: pwsh
+        run: |
+          Push-Location $(git rev-parse --show-toplevel)
+          try {
+            $untracked = git ls-files --others --exclude-standard
+            if ($untracked) {
+              Write-Host "Untracked files appeared during build/test:"
+              Write-Host $untracked
+              exit 1
+            }
+            Write-Host "No untracked artifacts."
+          } finally {
+            Pop-Location
+          }
