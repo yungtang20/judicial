@@ -26,14 +26,27 @@ public static class CaseHost
         ApprovalBaseline.AgencyApprovedSkeleton(ApprovalExpiry);
 
     /// <summary>建立指定案件的 AI 出站 gateway（取密走 DPAPI，provider 依 <paramref name="providerName"/> 選 adapter）。</summary>
-    public static AiGateway BuildAiGateway(Guid caseId, string providerName, IAiKeyProvider keys, HttpClient http)
+    public static AiGateway BuildAiGateway(Guid caseId, string providerName, IAiKeyProvider keys, HttpClient http,
+        bool syntheticOnly = true, IEgressAuthorizationStore? authorizations = null)
     {
         PrivacyGateway privacy = new(caseId, EgressApprovalBaseline);
         Func<string> keySupplier = () => keys.Load("ai-api-key") ?? string.Empty;
         IAiClient client = providerName == "NVIDIA"
             ? new NvidiaClient(http, keySupplier)
             : new GeminiClient(http, keySupplier);
-        return new AiGateway(keys, privacy, client);
+        return new AiGateway(keys, privacy, client, caseId.ToString("D"), syntheticOnly, authorizations);
+    }
+
+    /// <summary>以案件 store 的 SystemSetting 讀寫建立 T11 出站授權記帳 seam。</summary>
+    public static IEgressAuthorizationStore BuildEgressAuthorizationStore(CaseApplication application) =>
+        new SystemSettingEgressAuthorizationStore(
+            key => TryGetSystemSetting(application, key),
+            (key, value) => application.SetSystemSetting(key, value));
+
+    private static string? TryGetSystemSetting(CaseApplication application, string key)
+    {
+        try { return application.GetSystemSetting(key).Value; }
+        catch (KeyNotFoundException) { return null; }
     }
 
     /// <summary>DPAPI 密鑰 provider（唯一真實 adapter）。</summary>

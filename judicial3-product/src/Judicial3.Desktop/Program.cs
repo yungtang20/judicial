@@ -1076,8 +1076,10 @@ internal sealed class Workbench : Form
             .ToArray();
 
         // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
+        // T11：裝上逐案逐類別出站授權記帳（case:<id>:egress-auth:<class>），未授權分類在 provider 呼叫前擋下。
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http);
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http,
+            syntheticOnly: false, authorizations: CaseHost.BuildEgressAuthorizationStore(cases!));
 
         // 分析 prompt 取自單一事實來源（Judicial3.Ai/Rules/analysis-prompt.txt），與評測管線共用同一份規則定義。
         string systemPrompt = AnalysisRuleSet.AnalysisSystemPrompt;
@@ -1137,7 +1139,8 @@ internal sealed class Workbench : Form
 
         // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http);
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http,
+            syntheticOnly: false, authorizations: CaseHost.BuildEgressAuthorizationStore(cases!));
 
         string roleLines = string.Join("\n", participants.Select((p, i) =>
             $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {gateway.Privacy.PseudonymizeParticipant(p.Name, p.Id.Value)}"));

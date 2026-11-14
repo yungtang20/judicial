@@ -48,8 +48,9 @@ public sealed class AiGatewayTests
     {
         var keys = new InMemoryKeys();
         var client = new FakeAiClient();
-        var privacy = new PrivacyGateway(caseId ?? Guid.NewGuid(), baseline);
-        return (new AiGateway(keys, privacy, client, syntheticOnly), client, keys, privacy);
+        Guid resolvedCaseId = caseId ?? Guid.NewGuid();
+        var privacy = new PrivacyGateway(resolvedCaseId, baseline);
+        return (new AiGateway(keys, privacy, client, resolvedCaseId.ToString("D"), syntheticOnly), client, keys, privacy);
     }
 
     [Fact]
