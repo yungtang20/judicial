@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "templateOnly": true,
+  "acceptanceId": "ACC-G0-03",
+  "runId": "EXAMPLE-ONLY-NOT-ACTUAL-RUN",
+  "utcStartedAt": null,
+  "executorRole": "NOT_ASSIGNED",
+  "repository": "yungtang20/judicial1",
+  "branch": null,
+  "commitSha": null,
+  "dirtyWorktree": null,
+  "schemaUserVersion": null,
+  "environment": {
+    "os": null,
+    "dotnetSdk": null,
+    "node": null,
+    "webview2": null
+  },
+  "fixtureId": null,
+  "fixtureSha256": null,
+  "expected": "no outbound HTTP before per-request consent",
+  "observed": null,
+  "providerRequestCount": null,
+  "commands": [],
+  "exitCodes": [],
+  "artifacts": [],
+  "testResult": "NOT_RUN",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "acceptanceState": "NOT_ACCEPTED",
+  "blockers": []
+}

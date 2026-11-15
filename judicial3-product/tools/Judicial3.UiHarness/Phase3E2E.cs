@@ -226,7 +226,7 @@ internal static class Phase3E2E
         Directory.CreateDirectory(dataDirectory);
         ev.DataDirectory = dataDirectory;
 
-        Program.KillLingeringDesktopProcesses();
+        Program.EnsureNoDesktopProcess();
         string? caseId = null;
         bool failed = false;
         try
@@ -467,9 +467,9 @@ internal static class Phase3E2E
             finally
             {
                 cdp?.Dispose();
+                Program.CloseCleanly(proc);
             }
 
-            Program.CloseCleanly(proc);
 
             // ---- 第二次啟動：關閉重開後讀回同一案件（持久化） ----
             var proc2 = StartDesktop(desktopExe, dataDirectory, port);
@@ -517,9 +517,9 @@ internal static class Phase3E2E
             finally
             {
                 cdp2?.Dispose();
+                Program.CloseCleanly(proc2);
             }
 
-            Program.CloseCleanly(proc2);
 
             // ---- 唯讀 SQLite 佐證 + DOCX 重讀 ----
             string dbPath = Path.Combine(dataDirectory, "development.sqlite3");
@@ -549,11 +549,6 @@ internal static class Phase3E2E
             failed = true;
             ev.Detail = $"{ex.GetType().Name}: {ex.Message}";
             Console.WriteLine($"[FAIL] {scenario}：{ex.Message}");
-        }
-        finally
-        {
-            // 保留 temp 資料夾供追查（不刪除），並記錄路徑。
-            try { Program.KillLingeringDesktopProcesses(); } catch { }
         }
 
         ev.Status = failed || ev.Outcome != "PASS" ? "FAIL" : "PASS";

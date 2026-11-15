@@ -24,6 +24,7 @@ import { dirname, join } from "node:path";
 // 分析 prompt 的單一事實來源（票 02）：與產品端 Judicial3.Ai 共用 src/Judicial3.Ai/Rules/analysis-prompt.txt。
 // --rules <arm> 選擇規則臂：product（預設＝產品正式規則）｜baseline（凍結歷史基礎 prompt，供 A/B 對照）。
 import { armPrompt, resolveArm, DEFAULT_ARM } from "./analysis-ruleset.mjs";
+import { checkElementAnalysis } from "./analysis-contract.mjs";
 
 const round0 = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,18 +48,38 @@ const reanalyzeTarget = arg("--reanalyze", null);
 const priorSummary = reanalyzeTarget && existsSync(`${reanalyzeTarget}/summary.json`)
   ? (() => { try { return JSON.parse(readFileSync(`${reanalyzeTarget}/summary.json`, "utf-8")); } catch { return null; } })()
   : null;
+const providerLabel = arg("--provider-label", null);
+const modelLabel = arg("--model-label", null);
 // --rules <arm>：要評的規則臂（預設 product＝產品正式規則）；不影響聚合、鎖版閘門與 --reanalyze。
 // 臂歸屬優先序：明示 --rules ＞ 既有 summary 記錄的臂 ＞ DEFAULT_ARM；來源記入 promptSource.armSource，
 // 避免離線重算時把舊 raw 靜默錯標成另一臂。
 const rulesFlag = arg("--rules", null);
 const recordedArm = priorSummary?.promptSource?.arm ?? null;
+const recordedPromptSha = typeof priorSummary?.promptSource?.sha256 === "string" && /^[a-f0-9]{64}$/i.test(priorSummary.promptSource.sha256)
+  ? priorSummary.promptSource.sha256 : null;
+const recordedRenderedSha = typeof priorSummary?.promptSource?.renderedSha256 === "string" && /^[a-f0-9]{64}$/i.test(priorSummary.promptSource.renderedSha256)
+  ? priorSummary.promptSource.renderedSha256 : null;
 const analysisArm = resolveArm(rulesFlag ?? recordedArm ?? DEFAULT_ARM);
 const armSource = rulesFlag ? "flag" : recordedArm ? "recorded-summary" : "default";
-const armUnverified = Boolean(reanalyzeTarget && !rulesFlag && !recordedArm);
+const armUnverified = task === "questions" || Boolean(reanalyzeTarget && (!recordedArm || !recordedPromptSha || !recordedRenderedSha || priorSummary?.promptSource?.armUnverified === true || (rulesFlag && rulesFlag !== recordedArm)));
 if (armUnverified) {
-  console.error(`注意：--reanalyze 未帶 --rules，且 ${reanalyzeTarget}/summary.json 無 promptSource 記錄；`
-    + `本次記為 arm=${analysisArm.name} 無法由證據證明（promptSource.armUnverified=true）。`);
+  console.error("注意：原始 prompt 無法由目前紀錄核實（promptSource.armUnverified=true）。");
 }
+// An explicit reanalysis contract selects a validator; it does not prove the original run's contract.
+const contractFlag = arg("--analysis-contract", null);
+const recordedContract = priorSummary?.reanalysis ? (priorSummary.reanalysis.recordedContract ?? null) : (priorSummary?.analysisContract ?? null);
+const priorEvaluator = priorSummary?.analysisContract ?? null;
+const analysisContract = contractFlag ?? priorEvaluator
+  ?? (reanalyzeTarget || analysisArm.name !== "product" ? "candidate-v1" : "element-v2");
+const contractSource = contractFlag ? "flag" : priorEvaluator ? "recorded-summary" : reanalyzeTarget ? "legacy-inferred" : "default";
+const contractUnverified = Boolean(reanalyzeTarget && (!recordedContract || priorSummary?.contractUnverified === true ||
+  (priorSummary?.reanalysis && priorSummary.contractUnverified !== false)));
+if (contractUnverified) {
+  console.error(`注意：原始契約版本未經核實；重算採 ${analysisContract}（${contractSource}），不證明原始生成契約。`);
+}
+if (!["candidate-v1", "element-v2"].includes(analysisContract))
+  throw new Error(`unknown analysis contract: ${analysisContract}`);
+
 
 if (!Number.isInteger(repeats) || repeats < 1) throw new Error(`--repeats must be a positive integer, got ${arg("--repeats")}`);
 
@@ -321,7 +342,8 @@ function majorityThreshold(n) { return Math.floor(n / 2) + 1; } // 嚴格多數�
 const TASKS = {
   analysis: {
     promptFor: (c) => ANALYSIS_PROMPT,
-    check: (raw, c) => analysisCheck(raw, c.factText),
+    check: (raw, c) => analysisContract === "element-v2"
+      ? checkElementAnalysis(raw, c.factText) : analysisCheck(raw, c.factText),
     observe: (doc) => {
       if (!doc || !Array.isArray(doc.candidates)) return null;
       const cands = doc.candidates.filter(x => x && typeof x === "object").map(x => candidateRecord(x.offense, x.status));
@@ -513,7 +535,7 @@ if (!cases.length) throw new Error(`--cases matched no gold case (available: ${g
 
 function attemptsFor(rawEntries, c, { write = false } = {}) {
   const out = [];
-  for (const { i, raw, apiError = null, latencyMs = null } of rawEntries) {
+  for (const { i, raw, apiError = null, latencyMs = null, sourceFile = null } of rawEntries) {
     let check = null, structureErrors = [], contentErrors = [];
     if (raw) {
       check = taskDef.check(raw, c);
@@ -523,7 +545,7 @@ function attemptsFor(rawEntries, c, { write = false } = {}) {
     const ok = !apiError && raw !== null && !structureErrors.length && !contentErrors.length;
     const errorClass = apiError ? "api" : structureErrors.length ? "structure" : contentErrors.length ? "content" : "none";
     const observed = raw ? taskDef.observe(check?.doc ?? null, { questions: check?.questions ?? [], participants: buildParticipants(c) }) : null;
-    let rawFile = null;
+    let rawFile = sourceFile;
     if (raw && write) {
       rawFile = `${c.caseId}-r${i}.raw.json`;
       writeFileSync(`${runDir}/${rawFile}`, raw);
@@ -532,7 +554,7 @@ function attemptsFor(rawEntries, c, { write = false } = {}) {
       attempt: i, ok, errorClass, structureErrors, contentErrors, apiError,
       observed: observed ? { ...observed } : null,
       latencyMs,
-      outputSha: raw ? createHash("sha256").update(raw).digest("hex").slice(0, 12) : null,
+      outputSha: raw ? createHash("sha256").update(raw).digest("hex") : null,
       rawFile,
     });
   }
@@ -551,12 +573,32 @@ async function collectAttempts(c) {
   return attemptsFor(entries, c, { write: true });
 }
 
+let rawProvenanceUnverified = Boolean(reanalyzeTarget && (priorSummary?.rawProvenanceUnverified === true ||
+  (priorSummary?.reanalysis && priorSummary.rawProvenanceUnverified !== false)));
+
 function readAttemptsFromDir(dir, c) {
   const files = readdirSync(dir)
     .map(f => ({ f, m: f.match(new RegExp(`^${c.caseId}-r(\\d+)\\.raw\\.json$`)) }))
     .filter(x => x.m)
     .sort((x, y) => Number(x.m[1]) - Number(y.m[1]));
-  return attemptsFor(files.map(({ f, m }) => ({ i: Number(m[1]), raw: readFileSync(`${dir}/${f}`, "utf-8") })), c);
+  const entries = files.map(({ f, m }) => ({ i: Number(m[1]), raw: readFileSync(`${dir}/${f}`, "utf-8"), sourceFile: f }));
+  const recorded = priorSummary?.results?.find(result => result.caseId === c.caseId)?.attemptsDetail ?? [];
+  for (const entry of entries) {
+    const attempt = recorded.find(item => item.attempt === entry.i);
+    const digest = createHash("sha256").update(entry.raw, "utf-8").digest("hex");
+    if (!attempt || attempt.rawFile !== entry.sourceFile || attempt.outputSha !== digest)
+      rawProvenanceUnverified = true;
+  }
+  const present = new Set(entries.map(entry => entry.i));
+  for (const attempt of recorded) {
+    if (Number.isInteger(attempt.attempt) && !present.has(attempt.attempt) &&
+        !attempt.rawFile && typeof attempt.apiError === "string" && attempt.apiError.length > 0) {
+      entries.push({ i: attempt.attempt, raw: null, apiError: attempt.apiError, latencyMs: attempt.latencyMs ?? null });
+      present.add(attempt.attempt);
+    }
+  }
+  entries.sort((a, b) => a.i - b.i);
+  return attemptsFor(entries, c);
 }
 
 function finalizeCase(c, attempts) {
@@ -574,6 +616,7 @@ function finalizeCase(c, attempts) {
     apiFailures: attempts.filter(a => a.apiError).length,
     latencyMs: stats(attempts.filter(a => a.latencyMs != null).map(a => a.latencyMs)),
     aggregate: taskDef.aggregate(c, attempts),
+    deliverableAggregate: validRuns >= MIN_REPEATS ? taskDef.aggregate(c, attempts.filter(a => a.ok)) : null,
     attemptsDetail: attempts.map(a => ({
       attempt: a.attempt, ok: a.ok, errorClass: a.errorClass,
       structureErrors: a.structureErrors, contentErrors: a.contentErrors, apiError: a.apiError,
@@ -599,6 +642,7 @@ for (const c of cases) {
     if (a.ok) taxonomy.clean++;
   }
   const caseResult = finalizeCase(c, attempts);
+  console.log(`${c.caseId}: 以下多數決包含所有可觀察輸出（含不合格者），僅供診斷；${caseResult.validRuns < MIN_REPEATS ? `合格樣本不足 ${MIN_REPEATS}，無可交付彙總` : '合格樣本彙總見 deliverableAggregate'}。`);
   results.push(caseResult);
   writeFileSync(`${runDir}/${c.caseId}.result${outSuffix}.json`, JSON.stringify(caseResult, null, 1));
   const line = task === "questions"
@@ -624,25 +668,39 @@ const sampling = {
       : `部分案例取樣次數 <${MIN_REPEATS}：${singleSampleCases.join(",")}`),
 };
 // 離線重算保留原始 run 的 provider／model／臂溯源（priorSummary 於檔頭讀入），另記 reanalysis 稽核欄位。
+const identityUnverified = reanalyzeTarget
+  ? Boolean(!priorSummary?.provider || !priorSummary?.model || priorSummary?.identityUnverified === true ||
+      (priorSummary?.reanalysis && priorSummary.identityUnverified !== false) ||
+      (providerLabel && providerLabel !== priorSummary.provider) || (modelLabel && modelLabel !== priorSummary.model))
+  : Boolean((providerLabel && providerLabel !== provider) || (modelLabel && modelLabel !== cfg.model));
 const summary = {
   schemaVersion: "2.0-multisample",
   ts,
-  provider: arg("--provider-label", null) ?? priorSummary?.provider ?? (reanalyzeTarget ? "reanalyze" : provider),
-  model: arg("--model-label", null) ?? priorSummary?.model ?? (reanalyzeTarget ? "(offline re-aggregation of saved raw outputs)" : cfg.model),
+  provider: providerLabel ?? priorSummary?.provider ?? (reanalyzeTarget ? null : provider),
+  model: modelLabel ?? priorSummary?.model ?? (reanalyzeTarget ? null : cfg.model),
+  identityUnverified,
+  taskUnverified: Boolean(reanalyzeTarget && (priorSummary?.task !== task || priorSummary?.taskUnverified === true ||
+    (priorSummary?.reanalysis && priorSummary.taskUnverified !== false))),
+  rawProvenanceUnverified,
   task,
+  analysisContract,
+  contractSource,
+  contractUnverified,
   runDir,
   promptSource: {
-    arm: analysisArm.name,
-    path: analysisArm.relPath,
-    sha256: analysisArm.sha256,
+    arm: task === "questions" ? null : analysisArm.name,
+    path: task === "questions" ? null : reanalyzeTarget ? (priorSummary?.promptSource?.path ?? null) : analysisArm.relPath,
+    sha256: task === "questions" ? null : reanalyzeTarget ? recordedPromptSha : analysisArm.sha256,
+    renderedSha256: task === "questions" ? null : reanalyzeTarget ? recordedRenderedSha : createHash("sha256").update(ANALYSIS_PROMPT, "utf-8").digest("hex"),
     armSource,                                                             // flag｜recorded-summary｜default
-    armUnverified,                                                          // true＝離線重算且無臂依據，臂歸屬不可證明
+    armUnverified, // 原始實際 prompt 未能由紀錄核實
     recordedArmOverride: rulesFlag && recordedArm && rulesFlag !== recordedArm ? recordedArm : null,
-    note: "分析 prompt 的單一事實來源：product 臂由產品端 Judicial3.Ai.AnalysisRuleSet 內嵌同一檔案；baseline 臂為凍結歷史 prompt（票 02：單一事實來源＋arm 選擇器）。",
+    note: task === "questions" ? "問句 prompt 依案例組裝；本紀錄尚未保存逐案 prompt 雜湊，故不可作鎖版依據。" : reanalyzeTarget ? "原始 prompt 路徑與雜湊取自既有紀錄；未知時不以目前版本代替。" : "產品臂由產品端 Judicial3.Ai.AnalysisRuleSet 內嵌同一檔案；baseline 臂為凍結歷史 prompt。",
   },
   reanalysis: reanalyzeTarget ? {
     atUTC: ts,
-    rawOutputsReaggregated: results.reduce((n, r) => n + r.attempts, 0),
+    recordedContract,
+    rawOutputsReaggregated: results.reduce((n, r) => n + r.attemptsDetail.filter(a => a.rawFile).length, 0),
     basedOnSummary: priorSummary ? "summary.json" : null,
     note: "由既有 raw 輸出離線重算（零 API 呼叫）；raw 輸出未被改寫。",
   } : null,
@@ -666,8 +724,9 @@ function renderReport(s) {
   lines.push(`# 多取樣評測報告（${s.task}）`);
   lines.push("");
   lines.push(`- 時間：${s.ts} UTC｜provider：${s.provider}｜model：${s.model}｜temperature：${s.sampling.temperature}`);
-  lines.push(`- 規則臂：${s.promptSource.arm}（${s.promptSource.path}，sha256 ${s.promptSource.sha256.slice(0, 12)}…）`);
+  lines.push(`- 規則臂：${s.promptSource.arm ?? "未知"}（${s.promptSource.path ?? "原始路徑未知"}，sha256 ${s.promptSource.sha256?.slice(0, 12) ?? "未知"}${s.promptSource.sha256 ? "…" : ""}${s.promptSource.armUnverified ? "；原始規則臂未核實" : ""}）`);
   lines.push(`- 取樣：每案 ${s.sampling.repeatsRequested} 次（下限 ${s.sampling.minRepeatsRequired}）｜**取樣級別：${s.sampleTier}**`);
+  if (s.task === "analysis") lines.push(`- 評測契約：${s.analysisContract}（來源：${s.contractSource}${s.contractUnverified ? "；原始生成契約未核實" : ""}）`);
   if (s.reanalysis) lines.push(`- 離線重算：${s.reanalysis.atUTC}（重算 ${s.reanalysis.rawOutputsReaggregated} 次既有 raw 輸出，零 API 呼叫；原始 provider／model 如上）`);
   if (s.sampling.rejectionReason) lines.push(`- ⛔ 拒收理由：${s.sampling.rejectionReason}`);
   lines.push(`- 案例：${s.results.map(r => r.caseId).join("、")}（${s.caseCount} 案）`);
@@ -680,6 +739,8 @@ function renderReport(s) {
   lines.push(`| 內容錯誤（content） | ${s.failureTaxonomy.contentFailures}/${s.failureTaxonomy.totalAttempts} | 逐字引用失真、status/purpose 值域外 |`);
   lines.push(`| API／傳輸失敗 | ${s.failureTaxonomy.apiFailures}/${s.failureTaxonomy.totalAttempts} | HTTP 非 2xx、空回應（重試耗盡） |`);
   lines.push(`| 契約全清 | ${s.failureTaxonomy.clean}/${s.failureTaxonomy.totalAttempts} | 無結構、內容、API 錯誤 |`);
+  lines.push("");
+  lines.push("> 以下既有多數決包含所有可觀察輸出（包括未通過契約者），僅供診斷，不代表可交付結果或法律正確率。至少三份契約合格輸出時，機械彙總另見 JSON 的 deliverableAggregate；仍需人工法律審核。");
   lines.push("");
   if (s.task === "questions") {
     lines.push("## 每案多數決指標");
@@ -709,6 +770,7 @@ function renderReport(s) {
     }
     lines.push("");
     lines.push("> v1.1（2026-11-11 業務所有者核定）：命中＝strict（條號含「之N」相同）或 name（名稱核心詞全等）多數決；loose2（兩字重疊）僅診斷、不計命中（列於 loose2僅診斷 欄）。");
+    lines.push("> 限制：v1.1 的 strict 僅比較條號與「之」後數字，未比對法規名稱或項次，單一候選可能命中多個不同黃金項目；此數字不能作為法源或罪名正確率。");
     lines.push("");
     lines.push("## 候選罪名集合變體（每案如實列出，含「不是犯罪的候選」）");
     lines.push("");

@@ -25,10 +25,16 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore
 {
     /// <summary>v13（票 Core 03）：開放式第一題、已提出狀態與順序防線。</summary>
+    /// <summary>v13（票 Core 03）：問句三欄 ALTER（非 re-entrant，只能空表跑一次）。</summary>
     private const string ContentSchemaV13QuestionColumns = """
         ALTER TABLE question ADD COLUMN created_at TEXT;
         ALTER TABLE question ADD COLUMN asked_at TEXT;
         ALTER TABLE question ADD COLUMN is_opening INTEGER NOT NULL DEFAULT 0 CHECK(is_opening IN (0, 1));
+        """;
+
+    /// <summary>v13（票 Core 03）：answer_record respondent_id ALTER（非 re-entrant，只能空表跑一次）。</summary>
+    private const string ContentSchemaV13AnswerColumns = """
+        ALTER TABLE answer_record ADD COLUMN respondent_id TEXT REFERENCES participant(id);
         """;
 
     /// <summary>v13 的索引與觸發器（全部 IF NOT EXISTS，可重入）。</summary>
@@ -42,13 +48,16 @@ public sealed partial class SourceStore
         CREATE TRIGGER IF NOT EXISTS question_asked_state_append_only BEFORE UPDATE OF asked_at ON question
         WHEN OLD.asked_at IS NOT NULL AND NEW.asked_at IS NOT OLD.asked_at
         BEGIN SELECT RAISE(ABORT, 'question asked state cannot be rewritten'); END;
+        CREATE TRIGGER IF NOT EXISTS question_asked_requires_confirmed BEFORE UPDATE OF asked_at ON question
+        WHEN NEW.asked_at IS NOT NULL AND (SELECT review FROM question WHERE id = NEW.id) <> 'Confirmed'
+        BEGIN SELECT RAISE(ABORT, 'question must be confirmed before being marked asked'); END;
         CREATE TRIGGER IF NOT EXISTS question_opening_requires_manual_origin BEFORE INSERT ON question
         WHEN NEW.is_opening = 1 AND NEW.origin <> 'Manual'
         BEGIN SELECT RAISE(ABORT, 'the opening question must be created manually'); END;
         """;
 
-    /// <summary>新資料庫兩段都要跑（question 表剛建立、欄位全缺）；升版時依欄位存在數決定是否執行 ALTER 段。</summary>
-    private const string ContentSchemaV13 = ContentSchemaV13QuestionColumns + ContentSchemaV13Guards;
+    /// <summary>新資料庫兩段都要跑；升版時依欄位存在數決定是否執行 ALTER 段。</summary>
+    private const string ContentSchemaV13 = ContentSchemaV13QuestionColumns + ContentSchemaV13AnswerColumns + ContentSchemaV13Guards;
 
     /// <summary>
     /// v12 → v13（票 Core 03）。
@@ -62,18 +71,28 @@ public sealed partial class SourceStore
         BackupSqliteToNewFile(backup);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
-        long present;
+        long questionPresent, answerPresent;
         using (var count = connection.CreateCommand())
         {
             count.Transaction = transaction;
             count.CommandText = "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('created_at', 'asked_at', 'is_opening')";
-            present = (long)(count.ExecuteScalar() ?? 0L);
+            questionPresent = (long)(count.ExecuteScalar() ?? 0L);
         }
-        if (present is not (0 or 3))
-            throw new InvalidOperationException("Question table has partial v13 columns; abort migration to avoid partial schema.");
+        using (var count = connection.CreateCommand())
+        {
+            count.Transaction = transaction;
+            count.CommandText = "SELECT COUNT(1) FROM pragma_table_info('answer_record') WHERE name = 'respondent_id'";
+            answerPresent = (long)(count.ExecuteScalar() ?? 0L);
+        }
+        // 只有部分欄位時拒收（不補做、不覆寫），避免以不完整 schema 繼續運作。
+        if (questionPresent is not (0 or 3) || answerPresent is not (0 or 1))
+            throw new InvalidDataException("Partial v13 schema detected; abort migration to avoid partial schema.");
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
-        command.CommandText = (present == 0 ? ContentSchemaV13 : ContentSchemaV13Guards) + "PRAGMA user_version = 13;";
+        string alterSql = "";
+        if (questionPresent == 0) alterSql += ContentSchemaV13QuestionColumns;
+        if (answerPresent == 0) alterSql += ContentSchemaV13AnswerColumns;
+        command.CommandText = alterSql + ContentSchemaV13Guards + "PRAGMA user_version = 13;";
         command.ExecuteNonQuery();
         transaction.Commit();
     }
@@ -141,18 +160,47 @@ public sealed partial class SourceStore
         using var transaction = connection.BeginTransaction();
         using var check = connection.CreateCommand();
         check.Transaction = transaction;
-        check.CommandText = "SELECT participant_id, asked_at FROM question WHERE id = $q AND case_id = $case";
+        check.CommandText = "SELECT review, participant_id, asked_at FROM question WHERE id = $q AND case_id = $case";
         check.Parameters.AddWithValue("$q", questionId.Value.ToString("D"));
         check.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+        string? review = null;
         ParticipantId target = default!;
+        DateTimeOffset? existingAskedAt = null;
         using (var reader = check.ExecuteReader())
         {
             if (!reader.Read()) throw new KeyNotFoundException("Question not found in this case.");
-            target = new ParticipantId(Guid.Parse(reader.GetString(0)));
-            if (!reader.IsDBNull(1)) throw new InvalidOperationException("問句已標記為已提出，不得重複標記。");
+            review = reader.GetString(0);
+            target = new ParticipantId(Guid.Parse(reader.GetString(1)));
+            if (!reader.IsDBNull(2)) existingAskedAt = DateTimeOffset.ParseExact(reader.GetString(2), "O", CultureInfo.InvariantCulture);
         }
+        if (review != "Confirmed") throw new InvalidOperationException("問句需先人工確認，才可標記為已提出。");
+
         if (expectedTarget is { } declared && declared.Value != target.Value)
             throw new InvalidOperationException("問句受詢人與預期對象不符。");
+
+        // 已提出的問句可重入標記，但不改寫原提出時間（觸發器已防止 SQL 層改寫）。
+        if (existingAskedAt is { } existing)
+            return new QuestionTraceRecord(questionId, id, target, string.Empty, string.Empty, DraftState.Draft, QuestionOrigin.Legacy, false, null, existing, []);
+
+        // 順序防線：非開放式第一題的問句要標記已提出前，
+        // 該受詢人的開放式第一題必須已提出。
+        using var openingCheck = connection.CreateCommand();
+        openingCheck.Transaction = transaction;
+        openingCheck.CommandText = "SELECT is_opening FROM question WHERE id = $q AND case_id = $case";
+        openingCheck.Parameters.AddWithValue("$q", questionId.Value.ToString("D"));
+        openingCheck.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+        bool isOpening = (long)(openingCheck.ExecuteScalar() ?? 0L) != 0;
+        if (!isOpening)
+        {
+            using var askedCheck = connection.CreateCommand();
+            askedCheck.Transaction = transaction;
+            askedCheck.CommandText = "SELECT COUNT(1) FROM question WHERE case_id = $case AND participant_id = $p AND is_opening = 1 AND asked_at IS NOT NULL";
+            askedCheck.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+            askedCheck.Parameters.AddWithValue("$p", target.Value.ToString("D"));
+            long askedOpenings = (long)(askedCheck.ExecuteScalar() ?? 0L);
+            if (askedOpenings == 0)
+                throw new InvalidOperationException("該受詢人尚未提出開放式第一題，不得標記其他問句為已提出。");
+        }
         using var mark = connection.CreateCommand();
         mark.Transaction = transaction;
         mark.CommandText = "UPDATE question SET asked_at = $at WHERE id = $q AND case_id = $case";

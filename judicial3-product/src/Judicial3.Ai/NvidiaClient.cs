@@ -27,6 +27,9 @@ public sealed class NvidiaClient : IAiClient
             throw new AiUnavailableException("Refusing non-allowlisted endpoint.");
     }
 
+    /// <summary>核准範圍與逐次確認比對用的供應商識別（<see cref="EgressProviders"/>）。</summary>
+    public string ProviderName => EgressProviders.Nvidia;
+
     public async Task<AiResult> GenerateAnalysisAsync(string model, SanitizedPayload payload, string systemPrompt, CancellationToken cancellationToken)
     {
         return await SendAsync(model, payload, systemPrompt, cancellationToken, "analysis");
@@ -62,42 +65,25 @@ public sealed class NvidiaClient : IAiClient
             // reasoning 模型（glm-5.3-flash 等）推理 token 佔用輸出預算；預設常被推理吃滿致內容為空（票 03 實測）。
             max_tokens = 8192
         });
-        // 模型輸出非 JSON 或結構損壞時，以相同 prompt 與輸入重試 1 次。此重試與 HTTP 失敗（429/5xx 等）分開：
-        // HTTP 失敗一律直接拋出 AiUnavailableException，不進入此迴圈，兩者互不取代。
-        // 重試耗盡即拋出明確失敗狀態，呼叫端不得因此取得任何草稿。
-        for (int attempt = 0; ; attempt++)
+        using var request = new HttpRequestMessage(HttpMethod.Post, endpoint);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+        request.Content = new StringContent(requestJson, Encoding.UTF8, "application/json");
+        HttpResponseMessage response;
+        try
         {
-            using var request = new HttpRequestMessage(HttpMethod.Post, endpoint);
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
-            request.Content = new StringContent(requestJson, Encoding.UTF8, "application/json");
-            HttpResponseMessage response;
-            try
-            {
-                response = await http.SendAsync(request, cancellationToken);
-            }
-            catch (HttpRequestException ex) { throw new AiUnavailableException("NVIDIA request failed: " + ex.Message); }
-            catch (TaskCanceledException) { throw new AiUnavailableException("NVIDIA request timed out or was cancelled."); }
-            using (response)
-            {
-                if (!response.IsSuccessStatusCode)
-                    throw new AiUnavailableException($"NVIDIA returned HTTP {(int)response.StatusCode}; no content was retried or substituted.", (int)response.StatusCode);
-                string body = await response.Content.ReadAsStringAsync(cancellationToken);
-                try
-                {
-                    string? draft = ExtractText(body);
-                    if (draft is null) throw new AiResponseInvalidException("Response contained no message content.");
-                    if (operation == "analysis") AnalysisContract.Validate(draft, payload.Text);
-                    return new AiResult(draft, model, inputHash, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(draft))), null, null);
-                }
-                catch (AiResponseInvalidException) when (attempt == 0)
-                {
-                    // 重試一次。
-                }
-                catch (AiResponseInvalidException ex)
-                {
-                    throw new AiResponseInvalidException($"模型輸出非 JSON 或結構損壞，自動重試 1 次後仍失敗：{ex.Message}");
-                }
-            }
+            response = await http.SendAsync(request, cancellationToken);
+        }
+        catch (HttpRequestException) { throw new AiUnavailableException("NVIDIA request failed."); }
+        catch (TaskCanceledException) { throw new AiUnavailableException("NVIDIA request timed out or was cancelled."); }
+        using (response)
+        {
+            if (!response.IsSuccessStatusCode)
+                throw new AiUnavailableException($"NVIDIA returned HTTP {(int)response.StatusCode}; no content was retried or substituted.", (int)response.StatusCode);
+            string body = await response.Content.ReadAsStringAsync(cancellationToken);
+            string? draft = ExtractText(body);
+            if (draft is null) throw new AiResponseInvalidException("Response contained no message content.");
+            if (operation == "analysis") AnalysisContract.Validate(draft, payload.Text);
+            return new AiResult(draft, model, inputHash, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(draft))), null, null);
         }
     }
 
@@ -131,7 +117,7 @@ public sealed class NvidiaClient : IAiClient
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new AiResponseInvalidException("Response envelope is malformed: " + ex.Message);
+            throw new AiResponseInvalidException("Response envelope is malformed.");
         }
     }
 

@@ -80,9 +80,11 @@ public static class WebMessageTrustBoundary
         ["fact.add"] = new([.. BaseKeys, "caseId", "text", "confidence", "sources"], []),
         ["question.list"] = new([.. BaseKeys, "caseId"], []),
         ["question.add"] = new([.. BaseKeys, "caseId", "targetId", "text", "purpose", "sources"], []),
+        ["question.add_opening"] = new([.. BaseKeys, "caseId", "targetId"], ["text", "purpose", "sources"]),
+        ["question.mark_asked"] = new([.. BaseKeys, "caseId", "questionId", "targetId"], []),
         ["question.review"] = new([.. BaseKeys, "caseId", "questionId", "approve"], []),
         ["answer.list"] = new([.. BaseKeys, "caseId"], []),
-        ["answer.add"] = new([.. BaseKeys, "caseId", "questionId", "text"], []),
+        ["answer.add"] = new([.. BaseKeys, "caseId", "questionId", "text", "targetId"], []),
         ["settings.get"] = new([.. BaseKeys, "key"], []),
         ["case.field.get"] = new([.. BaseKeys, "caseId", "field"], []),
         ["case.field.set"] = new([.. BaseKeys, "caseId", "field", "value"], []),
@@ -100,9 +102,13 @@ public static class WebMessageTrustBoundary
         ["ai.get_settings"] = new(BaseKeys, []),
         ["ai.save_settings"] = new([.. BaseKeys, "provider", "model", "apiKey"], []),
         ["ai.clear_key"] = new(BaseKeys, []),
-        ["ai.test_connection"] = new(BaseKeys, []),
-        ["analysis.generate"] = new([.. BaseKeys, "caseId", "revision", "text"], []),
-        ["questions.generate"] = new([.. BaseKeys, "caseId", "revision", "text"], []),
+        ["ai.prepare_connection"] = new(BaseKeys, []),
+        ["ai.test_connection"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
+        // SEC-DEC-20261114-01：AI 出站採「預覽＋逐次確認」兩步（一次性票據），取代一鍵直送。
+        ["ai.prepare"] = new([.. BaseKeys, "caseId", "revision", "kind"], []),
+        ["ai.send"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
+        ["ai.cancel"] = new([.. BaseKeys, "caseId", "previewId"], []),
+        ["analysis.runs"] = new([.. BaseKeys, "caseId"], []),
     };
 
     private static readonly Dictionary<string, string[]> PathFields = new(StringComparer.Ordinal)

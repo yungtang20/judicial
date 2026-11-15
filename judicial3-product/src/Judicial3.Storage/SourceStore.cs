@@ -9,7 +9,7 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore : ICaseStore
 {
     private const int ApplicationId = 1244877363;
-    private const int SchemaVersion = 11;
+    private const int SchemaVersion = 13;
 
     private const string ContentSchemaV1 = """
         CREATE TABLE IF NOT EXISTS case_record (
@@ -185,8 +185,8 @@ public sealed partial class SourceStore : ICaseStore
             command.Transaction = transaction;
             command.CommandText = """
                 PRAGMA application_id = 1244877363;
-                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + """
-                PRAGMA user_version = 11;
+                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + """
+                PRAGMA user_version = 13;
                 """;
             command.ExecuteNonQuery();
             transaction.Commit();

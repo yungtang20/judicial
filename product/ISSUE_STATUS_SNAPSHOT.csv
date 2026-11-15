@@ -1,0 +1,34 @@
+﻿github_issue_number,github_state_2026_11_14,title_summary,github_url,rechecked_runtime,note
+1,closed,[Matt T01] AI 真實案件出站政策 fail-closed,https://github.com/yungtang20/judicial1/issues/1,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+2,closed,[Matt T02] 同名假名化 participant ID,https://github.com/yungtang20/judicial1/issues/2,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+3,closed,[Matt T03] AI 引文來源座標,https://github.com/yungtang20/judicial1/issues/3,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+4,open,[Matt T04] 條陳純文字編修與複製,https://github.com/yungtang20/judicial1/issues/4,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+5,closed,[Matt T05] AI operation/digest 快照,https://github.com/yungtang20/judicial1/issues/5,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+6,open,[Matt T06] 追蹤產物清理及 CI,https://github.com/yungtang20/judicial1/issues/6,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+8,closed,[Matt T07] v10→v11 migration,https://github.com/yungtang20/judicial1/issues/8,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+9,closed,[Matt T09] AI 外傳預覽及確認,https://github.com/yungtang20/judicial1/issues/9,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+10,closed,[Matt T10] AI output hash 及原子性,https://github.com/yungtang20/judicial1/issues/10,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+11,open,[Matt T11] UI E2E 與 CI,https://github.com/yungtang20/judicial1/issues/11,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+12,open,v8.1 決策地圖,https://github.com/yungtang20/judicial1/issues/12,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+13,closed,離線法源驗證能力,https://github.com/yungtang20/judicial1/issues/13,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+14,closed,文件與程式不一致,https://github.com/yungtang20/judicial1/issues/14,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+15,closed,AI 與人工已確認事實界線,https://github.com/yungtang20/judicial1/issues/15,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+16,closed,Privacy Gateway 唯一出口,https://github.com/yungtang20/judicial1/issues/16,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+17,open,條陳與正式文書分流,https://github.com/yungtang20/judicial1/issues/17,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+18,open,垂直切片範圍,https://github.com/yungtang20/judicial1/issues/18,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+19,open,構成要件知識來源,https://github.com/yungtang20/judicial1/issues/19,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+20,open,案件資料契約,https://github.com/yungtang20/judicial1/issues/20,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+21,open,智慧問句 I/O,https://github.com/yungtang20/judicial1/issues/21,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+22,open,動態追問策略,https://github.com/yungtang20/judicial1/issues/22,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+23,open,偵查品質檢查,https://github.com/yungtang20/judicial1/issues/23,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+24,open,法律分析與問句驗收,https://github.com/yungtang20/judicial1/issues/24,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+25,open,實作票衝突清算,https://github.com/yungtang20/judicial1/issues/25,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+26,open,法源擴充/robots,https://github.com/yungtang20/judicial1/issues/26,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+27,closed,[S1] 出站政策嚴格 fail closed,https://github.com/yungtang20/judicial1/issues/27,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+28,closed,[S2] participant GUID,https://github.com/yungtang20/judicial1/issues/28,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+29,closed,[S3] 問句精確引用,https://github.com/yungtang20/judicial1/issues/29,NOT_RUN,main 逐題寫入風險：關閉不表示整批原子性驗收
+30,closed,[S5] ai_operation / schema v12,https://github.com/yungtang20/judicial1/issues/30,NOT_RUN,main v11／PR7 v12，issue 關閉不能合併分支狀態
+31,closed,[S4] 條陳驗收,https://github.com/yungtang20/judicial1/issues/31,NOT_RUN,請勿以 CLOSED 推論產品驗收；對應 PR #7 尚未合併
+32,closed,[S7] 同案件同類別授權記帳,https://github.com/yungtang20/judicial1/issues/32,NOT_RUN,重大差異：既有同類別授權記帳與最新每次確認政策衝突；需修訂
+33,open,[S6] 刪除候選與 CI,https://github.com/yungtang20/judicial1/issues/33,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷
+34,open,條陳 Word CTA 與追蹤產物清理,https://github.com/yungtang20/judicial1/issues/34,NOT_RUN,OPEN 不等於未有候選程式；以實際版本判斷

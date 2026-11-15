@@ -40,7 +40,7 @@ public sealed class GeminiClientTests
     {
         var payload = Payload();
         string sanitized = payload.Text;
-        string draft = "{\"candidates\":[{\"offense\":\"詐欺\",\"status\":\"unknown\",\"basisQuotes\":[],\"reasonsFor\":\"待查\",\"reasonsAgainst\":\"\"}],\"evidenceGaps\":[],\"requiresHumanReview\":true}";
+        string draft = "{\"candidates\":[{\"offense\":\"詐欺（條號待查）\",\"status\":\"unknown\",\"reasonsFor\":\"待查\",\"reasonsAgainst\":\"待查\",\"elements\":[{\"element\":\"施用詐術\",\"status\":\"Unknown\",\"inference\":\"SourceMissing\",\"support\":\"（無）\",\"against\":\"（無）\",\"basisQuotes\":[]}]}],\"evidenceGaps\":[{\"category\":\"ProcedureCheck\",\"text\":\"核對受理筆錄是否記載\"}],\"requiresHumanReview\":true}";
         var handler = new FakeHandler(_ => Ok(draft));
         var client = Client(handler);
         var result = await client.GenerateAnalysisAsync("gemini-2.5-flash", payload, "測試系統指令", CancellationToken.None);
@@ -62,7 +62,7 @@ public sealed class GeminiClientTests
     public async Task FabricatedQuoteOutsideSanitizedInputIsRejected()
     {
         var payload = Payload();
-        string draft = "{\"candidates\":[{\"offense\":\"詐欺\",\"status\":\"true\",\"basisQuotes\":[\"不存在的引文\"],\"reasonsFor\":\"\",\"reasonsAgainst\":\"\"}],\"evidenceGaps\":[],\"requiresHumanReview\":true}";
+        string draft = "{\"candidates\":[{\"offense\":\"詐欺（條號待查）\",\"status\":\"unknown\",\"reasonsFor\":\"\",\"reasonsAgainst\":\"\",\"elements\":[{\"element\":\"施用詐術\",\"status\":\"Unknown\",\"inference\":\"ConfirmedFact\",\"support\":\"\",\"against\":\"\",\"basisQuotes\":[\"不存在的引文\"]}]}],\"evidenceGaps\":[],\"requiresHumanReview\":true}";
         var client = Client(new FakeHandler(_ => Ok(draft)));
         await Assert.ThrowsAsync<AiResponseInvalidException>(() => client.GenerateAnalysisAsync("gemini-2.5-flash", payload, "指令", CancellationToken.None));
     }

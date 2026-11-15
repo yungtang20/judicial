@@ -121,10 +121,6 @@ internal static class Phase4E2E
             Console.WriteLine($"[FAIL] Phase 4 E2E 例外：{ex}");
             exit = 1;
         }
-        finally
-        {
-            try { Program.KillLingeringDesktopProcesses(); } catch { }
-        }
 
         ev.FinishedAtUtc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
         if (ev.Status == "FAIL" && ev.Detail is null)
@@ -163,7 +159,7 @@ internal static class Phase4E2E
         Directory.CreateDirectory(dataDirectory);
         ev.DataDirectory = dataDirectory;
 
-        Program.KillLingeringDesktopProcesses();
+        Program.EnsureNoDesktopProcess();
         int port = Phase3E2E.FreePort();
 
         // ---- 第一次啟動：受理完成後續走破獲主線 ----
@@ -775,9 +771,9 @@ internal static class Phase4E2E
         finally
         {
             cdp2?.Dispose();
+            Program.CloseCleanly(proc2);
         }
 
-        Program.CloseCleanly(proc2);
 
         // ---- 唯讀 SQLite 佐證 + 文件重讀 ----
         string dbPath = Path.Combine(dataDirectory, "development.sqlite3");

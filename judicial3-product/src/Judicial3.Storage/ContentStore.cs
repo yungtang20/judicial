@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Globalization;
 using System.Text.Json;
 using Judicial3.Domain;
@@ -134,14 +135,16 @@ public sealed partial class SourceStore
         using var insert = connection.CreateCommand();
         insert.Transaction = transaction;
         insert.CommandText = """
-            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin)
-            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual')
+            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision)
+            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual', $createdAt, $sourceRevision)
             """;
         insert.Parameters.AddWithValue("$id", question.Id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$participant", target.Value.ToString("D"));
         insert.Parameters.AddWithValue("$content", text);
         insert.Parameters.AddWithValue("$purpose", purpose);
+        insert.Parameters.AddWithValue("$createdAt", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+        insert.Parameters.AddWithValue("$sourceRevision", sources.Select(s => s.Revision).DefaultIfEmpty(1L).Min());
         insert.ExecuteNonQuery();
         foreach (var reference in sources)
         {
@@ -209,7 +212,7 @@ public sealed partial class SourceStore
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         if (questionId.Value == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(questionId));
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
-        var answer = new AnswerRecord(AnswerId.New(), id, questionId, null, text, recordedAt);
+        var answer = new AnswerRecord(AnswerId.New(), id, questionId, expectedTarget, text, recordedAt);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
         using var check = connection.CreateCommand();
@@ -232,12 +235,31 @@ public sealed partial class SourceStore
         if (review != "Confirmed") throw new InvalidOperationException("問句需先人工確認");
         if (expectedTarget is { } declared && declared.Value != target.Value)
             throw new InvalidOperationException("回答對象與問句對象不符：請切換為該問句的受詢人。");
+
+        // 順序防線：問句必須已實際提出（asked_at 已設定）才能記錄回答，
+        // 不論其為開放式第一題或後續問句。
+        using var askedCheck = connection.CreateCommand();
+        askedCheck.Transaction = transaction;
+        askedCheck.CommandText = "SELECT COUNT(1) FROM question WHERE id = $q AND case_id = $case AND asked_at IS NOT NULL";
+        askedCheck.Parameters.AddWithValue("$q", questionId.Value.ToString("D"));
+        askedCheck.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+        long askedCount = (long)(askedCheck.ExecuteScalar() ?? 0L);
+        if (askedCount == 0)
+            throw new InvalidOperationException("問句尚未標記為已提出，不得記錄回答。");
         using var insert = connection.CreateCommand();
         insert.Transaction = transaction;
-        insert.CommandText = "INSERT INTO answer_record(id, case_id, question_id, content, recorded_at) VALUES ($id, $case, $q, $content, $at)";
+        insert.CommandText = "INSERT INTO answer_record(id, case_id, question_id, respondent_id, content, recorded_at) VALUES ($id, $case, $q, $rid, $content, $at)";
         insert.Parameters.AddWithValue("$id", answer.Id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$q", questionId.Value.ToString("D"));
+        if (expectedTarget is { } rid)
+        {
+            insert.Parameters.AddWithValue("$rid", rid.Value.ToString("D"));
+        }
+        else
+        {
+            insert.Parameters.AddWithValue("$rid", DBNull.Value);
+        }
         insert.Parameters.AddWithValue("$content", text);
         insert.Parameters.AddWithValue("$at", recordedAt.ToString("O", CultureInfo.InvariantCulture));
         insert.ExecuteNonQuery();
@@ -250,12 +272,12 @@ public sealed partial class SourceStore
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         using var connection = Connect();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT id, question_id, content, recorded_at FROM answer_record WHERE case_id = $case ORDER BY rowid";
+        command.CommandText = "SELECT id, question_id, respondent_id, content, recorded_at FROM answer_record WHERE case_id = $case ORDER BY rowid";
         command.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         using var reader = command.ExecuteReader();
         var result = new List<AnswerRecord>();
         while (reader.Read())
-            result.Add(new AnswerRecord(new AnswerId(Guid.Parse(reader.GetString(0))), id, new QuestionId(Guid.Parse(reader.GetString(1))), null, reader.GetString(2), DateTimeOffset.ParseExact(reader.GetString(3), "O", CultureInfo.InvariantCulture)));
+            result.Add(new AnswerRecord(new AnswerId(Guid.Parse(reader.GetString(0))), id, new QuestionId(Guid.Parse(reader.GetString(1))), reader.IsDBNull(2) ? null : new ParticipantId(Guid.Parse(reader.GetString(2))), reader.GetString(3), DateTimeOffset.ParseExact(reader.GetString(4), "O", CultureInfo.InvariantCulture)));
         return result.AsReadOnly();
     }
 
@@ -295,12 +317,14 @@ public sealed partial class SourceStore
             using var insert = connection.CreateCommand();
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin)
-                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai')
+                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision)
+                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai', $createdAt, $sourceRevision)
                 """;
             insert.Parameters.AddWithValue("$id", question.Id.Value.ToString("D"));
             insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
             insert.Parameters.AddWithValue("$participant", question.Target.Value.ToString("D"));
+            insert.Parameters.AddWithValue("$createdAt", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+            insert.Parameters.AddWithValue("$sourceRevision", question.Sources.Select(s => s.Revision).DefaultIfEmpty(1L).Min());
             insert.Parameters.AddWithValue("$content", question.Text);
             insert.Parameters.AddWithValue("$purpose", question.Purpose);
             insert.ExecuteNonQuery();

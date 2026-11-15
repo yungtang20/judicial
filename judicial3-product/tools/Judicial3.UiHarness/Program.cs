@@ -52,7 +52,7 @@ public static class Program
     private static int Run(string[] args)
     {
         string desktopExe = ResolveDesktopExe(args);
-        KillLingeringDesktopProcesses();
+        EnsureNoDesktopProcess();
 
         string testDir = Path.Combine(Path.GetTempPath(), "judicial3-ui-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(testDir);
@@ -61,53 +61,64 @@ public static class Program
         string caseId;
         using (var proc = StartDesktop(desktopExe, testDir))
         {
-            WaitForReady(proc);
+            try
+            {
+                WaitForReady(proc);
 
-            Console.WriteLine("1. 點擊「建立案件」打開彈窗...");
-            Invoke(proc, e => IsButton(e) && NameOf(e).Contains("建立案件", StringComparison.Ordinal), "「建立案件」按鈕");
+                Console.WriteLine("1. 點擊「建立案件」打開彈窗...");
+                Invoke(proc, e => IsButton(e) && NameOf(e).Contains("建立案件", StringComparison.Ordinal), "「建立案件」按鈕");
 
-            Console.WriteLine("2. 等待彈窗出現後點擊「建立」...");
-            Invoke(
-                proc,
-                e => IsButton(e) && (NameOf(e) == "建立" || AutomationIdOf(e) == "btn-submit-create-case"),
-                "彈窗「建立」按鈕");
+                Console.WriteLine("2. 等待彈窗出現後點擊「建立」...");
+                Invoke(
+                    proc,
+                    e => IsButton(e) && (NameOf(e) == "建立" || AutomationIdOf(e) == "btn-submit-create-case"),
+                    "彈窗「建立」按鈕");
 
-            Console.WriteLine("3. 等待案件工作台自動開啟...");
-            caseId = WaitForCaseDisplay(proc, expectedCaseId: null, ReadyTimeout);
-            Console.WriteLine($"   案件編號：{caseId}");
+                Console.WriteLine("3. 等待案件工作台自動開啟...");
+                caseId = WaitForCaseDisplay(proc, expectedCaseId: null, ReadyTimeout);
+                Console.WriteLine($"   案件編號：{caseId}");
 
-            Console.WriteLine("4. 以 ValuePattern.SetValue 寫入來源文字...");
-            SetValueAndVerify(proc, IsSourceTextarea, SourceText, "「案情輸入」文字框");
+                Console.WriteLine("4. 以 ValuePattern.SetValue 寫入來源文字...");
+                SetValueAndVerify(proc, IsSourceTextarea, SourceText, "「案情輸入」文字框");
 
-            Console.WriteLine("5. 點擊「保存案情」並等待來源渲染...");
-            Invoke(proc, e => IsButton(e) && NameOf(e).Contains("保存案情", StringComparison.Ordinal), "「保存案情」按鈕");
-            WaitForElement(
-                proc,
-                $"來源列表未顯示「{SourceText}」",
-                ActionTimeout,
-                e => NameOf(e).Contains(SourceText, StringComparison.Ordinal));
-            Console.WriteLine("[成功] 來源紀錄已新增並顯示於案件工作台。");
+                Console.WriteLine("5. 點擊「保存案情」並等待來源渲染...");
+                Invoke(proc, e => IsButton(e) && NameOf(e).Contains("保存案情", StringComparison.Ordinal), "「保存案情」按鈕");
+                WaitForElement(
+                    proc,
+                    $"來源列表未顯示「{SourceText}」",
+                    ActionTimeout,
+                    e => NameOf(e).Contains(SourceText, StringComparison.Ordinal));
+                Console.WriteLine("[成功] 來源紀錄已新增並顯示於案件工作台。");
 
-            Console.WriteLine("6. 關閉程式，準備重開驗證持久化...");
-            CloseCleanly(proc);
+                Console.WriteLine("6. 關閉程式，準備重開驗證持久化...");
+            }
+            finally
+            {
+                CloseCleanly(proc);
+            }
         }
 
         using (var proc2 = StartDesktop(desktopExe, testDir))
         {
-            WaitForReady(proc2);
+            try
+            {
+                WaitForReady(proc2);
 
-            Console.WriteLine("7. 等待重啟後自動開啟同一案件並讀回來源...");
-            // 案件總覽已移除：app.js 啟動時自動開啟最近案件（loadOverviewCases → selectAndOpenCase），
-            // 因此改為狀態驅動等待「同一案件」出現後再驗證讀回，不點擊不存在的按鈕。
-            WaitForCaseDisplay(proc2, caseId, ReadyTimeout);
-            WaitForElement(
-                proc2,
-                $"重啟後未讀回來源「{SourceText}」",
-                ActionTimeout,
-                e => NameOf(e).Contains(SourceText, StringComparison.Ordinal));
-            Console.WriteLine("[成功] 來源紀錄已新增、顯示，且重開啟後仍可讀取。");
-
-            CloseCleanly(proc2);
+                Console.WriteLine("7. 等待重啟後自動開啟同一案件並讀回來源...");
+                // 案件總覽已移除：app.js 啟動時自動開啟最近案件（loadOverviewCases → selectAndOpenCase），
+                // 因此改為狀態驅動等待「同一案件」出現後再驗證讀回，不點擊不存在的按鈕。
+                WaitForCaseDisplay(proc2, caseId, ReadyTimeout);
+                WaitForElement(
+                    proc2,
+                    $"重啟後未讀回來源「{SourceText}」",
+                    ActionTimeout,
+                    e => NameOf(e).Contains(SourceText, StringComparison.Ordinal));
+                Console.WriteLine("[成功] 來源紀錄已新增、顯示，且重開啟後仍可讀取。");
+            }
+            finally
+            {
+                CloseCleanly(proc2);
+            }
         }
 
         Console.WriteLine($"資料庫：{Path.Combine(testDir, "development.sqlite3")}");
@@ -257,24 +268,10 @@ public static class Program
         return Process.Start(psi) ?? throw new InvalidOperationException("無法啟動桌面程序。");
     }
 
-    internal static void KillLingeringDesktopProcesses()
+    internal static void EnsureNoDesktopProcess()
     {
-        foreach (Process process in Process.GetProcessesByName("Judicial3.Desktop"))
-        {
-            try
-            {
-                process.Kill();
-                process.WaitForExit(10_000);
-            }
-            catch
-            {
-            }
-            finally
-            {
-                process.Dispose();
-            }
-        }
-        WaitForNoDesktopProcess(TimeSpan.FromSeconds(30), "無法結束前次桌面程序，單一實例鎖可能仍被佔用。");
+        if (DesktopProcessCount() != 0)
+            throw new InvalidOperationException("[ACTIVE_DESKTOP] 偵測到已執行的桌面程式；為保護現有工作，測試不會啟動或終止該程序。");
     }
 
     internal static void CloseCleanly(Process proc)

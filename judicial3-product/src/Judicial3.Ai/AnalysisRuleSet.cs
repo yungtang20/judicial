@@ -29,6 +29,9 @@ public static class AnalysisRuleSet
     /// <summary>產品正式分析 prompt：假名化輸入說明加上共用規則。</summary>
     public static string AnalysisSystemPrompt => Render(PseudonymizedInputNote);
 
+    /// <summary>規則版本（ai_operation 稽核用）；prompt 契約升級時必須改值，舊產物憑此辨別規則世代。</summary>
+    public const string RuleVersion = "analysis-prompt-v2";
+
     /// <summary>以指定輸入來源說明渲染共用規則模板。</summary>
     public static string Render(string inputNote)
     {

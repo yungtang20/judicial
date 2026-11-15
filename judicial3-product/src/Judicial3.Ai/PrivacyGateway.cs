@@ -1,6 +1,40 @@
+using System.Security.Cryptography;
+using System.Text;
 using Judicial3.Privacy;
 
 namespace Judicial3.Ai;
+
+/// <summary>
+/// 本機自動處理範圍的如實聲明，隨逐次預覽揭露（SECURITY §2；PRIV-005／016／017）：
+/// 目前只替換「已登錄參與者姓名」，其餘可識別資訊仍在自動遮蔽範圍之外。
+/// 核准管線與驗收不得因此宣稱已完成完整去識別化。
+/// </summary>
+public static class EgressLimitations
+{
+    public const string RegisteredNamesOnly =
+        "本機僅將已登錄參與者姓名替換為 [P-…] 記號；未登錄的姓名、暱稱、電話、地址、帳號、車牌、案號及其他可識別資訊不在自動遮蔽範圍，可能仍留在送出的載荷中。確認前請自行檢視載荷全文。";
+
+    /// <summary>本次出站適用的限制聲明（逐次預覽與稽核皆須揭露）。</summary>
+    public static IReadOnlyList<string> Current { get; } = Array.AsReadOnly(new[] { RegisteredNamesOnly });
+}
+
+/// <summary>
+/// 出站人工確認用的預覽（SEC-DEC-20261114-01 逐次確認）：
+/// <see cref="SanitizedText"/> 為實際會外傳的假名化文字，<see cref="Tokens"/> 供人核對
+/// 「哪個記號對應誰」，<see cref="PendingApprovalFields"/> 揭露核准文件的缺件，
+/// <see cref="Scope"/> 揭露本次將被核對的用途／供應商／宣告資料類別，
+/// <see cref="Limitations"/> 揭露本機自動遮蔽的極限，
+/// <see cref="PayloadSha256"/>／<c>PseudonymizationContext.MappingSha256</c> 一起綁定
+/// <see cref="EgressTicket"/>。
+/// </summary>
+public sealed record EgressPreview(
+    string SanitizedText,
+    IReadOnlyList<(string Token, string Original)> Tokens,
+    PolicyDecision Decision,
+    IReadOnlyList<string> PendingApprovalFields,
+    string PayloadSha256,
+    EgressScope Scope,
+    IReadOnlyList<string> Limitations);
 
 /// <summary>
 /// 參與者假名化提示：本名、身分（Victim/Suspect/Witness/Other）與穩定 participant ID（T02）。
@@ -50,11 +84,53 @@ public sealed class PrivacyGateway
         return (payload, pseudonymizer.BuildContext());
     }
 
-    /// <summary>出站政策判定。未核准（真實案件無 baseline／過期）回 <see cref="PolicyDecision.Block"/>，不丟例外。</summary>
-    public PolicyDecision CheckPolicy(SanitizedPayload payload, bool isSynthetic, DateOnly? today = null)
+    /// <summary>
+    /// 準備一次出站（SEC-DEC-20261114-01 逐次確認）：假名化後回預覽、同一份載荷與本機還原資料。
+    /// 呼叫端必須複用回傳的載荷與 context——token 每次假名化隨機產生，重建載荷會得到不同雜湊而失配——
+    /// 並以 <see cref="EgressPreview.PayloadSha256"/> 與 <c>Context.MappingSha256</c> 鑄造
+    /// <see cref="EgressTicket"/>。本方法不知道出站立場（虛構／真實），
+    /// <see cref="EgressPreview.Decision"/> 以真實案件判定，呼叫端須以自身 stance 複核。
+    /// </summary>
+    public (EgressPreview Preview, SanitizedPayload Payload, PseudonymizationContext Context) PrepareEgress(
+        string text, IReadOnlyList<ParticipantHint> participants, EgressScope scope)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(text);
+        ArgumentNullException.ThrowIfNull(participants);
+        ArgumentNullException.ThrowIfNull(scope);
+        var (payload, context) = BuildPayload(text, participants);
+        var preview = new EgressPreview(
+            payload.Text,
+            [.. context.Mapping.OrderBy(entry => entry.Key, StringComparer.Ordinal).Select(entry => (entry.Key, entry.Value.Original))],
+            CheckPolicy(payload, scope, isSynthetic: false),
+            baseline?.MissingFields ?? [],
+            ComputePayloadSha256(payload.Text),
+            scope,
+            EgressLimitations.Current);
+        return (preview, payload, context);
+    }
+
+    /// <summary>假名化載荷文字的 SHA-256（大寫十六進位）；出站確認票據的比對基準。</summary>
+    public static string ComputePayloadSha256(string sanitizedText)
+    {
+        ArgumentNullException.ThrowIfNull(sanitizedText);
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sanitizedText)));
+    }
+
+    /// <summary>
+    /// 出站政策判定：逐項核對 <paramref name="scope"/> 是否落在已核准範圍（用途／供應商／資料類別）內。
+    /// 未核准（真實案件無 baseline／過期／範圍不符／分類未知）回 <see cref="PolicyDecision.Block"/>，不丟例外。
+    /// </summary>
+    public PolicyDecision CheckPolicy(SanitizedPayload payload, EgressScope scope, bool isSynthetic, DateOnly? today = null)
     {
         DateOnly day = today ?? DateOnly.FromDateTime(DateTime.Now.Date);
-        return PolicyEngine.Decide(baseline, isSynthetic, payload, day);
+        return PolicyEngine.Decide(baseline, isSynthetic, payload, day, scope);
+    }
+
+    /// <summary>出站政策判定與原因（逐次預覽／拒送訊息用；原因不含載荷文字或個資）。</summary>
+    public PolicyOutcome EvaluatePolicy(SanitizedPayload payload, EgressScope scope, bool isSynthetic, DateOnly? today = null)
+    {
+        DateOnly day = today ?? DateOnly.FromDateTime(DateTime.Now.Date);
+        return PolicyEngine.Evaluate(baseline, isSynthetic, payload, day, scope);
     }
 
     /// <summary>把 Provider 回傳的假名化結果還原為原始文字；還原資料只存在本機 context。</summary>

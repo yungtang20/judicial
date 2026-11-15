@@ -93,9 +93,10 @@ Check("E2E-01", "以虛構案建立資料：建案、改名、追加來源、分
         application.AddParticipant(caseId, "陳○華", ParticipantRole.Suspect, []);
         var reference = new SourceReference(first.Id, first.Revision, 0, 6);
         application.AddFact(caseId, "虛構事證：被害人於虛構時間交付虛構款項。", FactConfidence.Corroborated, [reference]);
-        var question = application.AddQuestion(caseId, victim.Id, "虛構問句：請描述交付虛構款項的經過。", "釐清虛構事實", [reference]);
+        var question = application.AddOpeningQuestion(caseId, victim.Id, null, null, [reference]);
         application.ReviewQuestion(caseId, question.Id, approve: true);
-        application.RecordAnswer(caseId, question.Id, "虛構回答：於虛構時間在虛構地點交付。", started.AddMinutes(3));
+        application.MarkQuestionAsked(caseId, question.Id, victim.Id);
+        application.RecordAnswer(caseId, question.Id, "虛構回答：於虛構時間在虛構地點交付。", started.AddMinutes(3), victim.Id);
         var brief = application.AddBrief(caseId, DocumentSlot.Acceptance, 2,
             [new BriefSection(0, "虛構標題", "虛構條陳內容，僅供備份還原驗證。", [reference])]);
         application.ReviewBrief(caseId, brief.Id, DraftState.Confirmed);

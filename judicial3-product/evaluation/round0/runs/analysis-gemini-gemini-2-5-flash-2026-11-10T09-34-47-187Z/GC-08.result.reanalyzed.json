@@ -1,0 +1,71 @@
+{
+ "caseId": "GC-08",
+ "title": "深夜酒後騎乘機車經攔檢（無被害人：純公共法益、無人受損害）",
+ "attempts": 0,
+ "validRuns": 0,
+ "observedRuns": 0,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第185條之3第1項第1款不能安全駕駛罪（吐氣酒精濃度達每公升0.25毫克以上）",
+    "goldNonCriminal": false,
+    "goldArticle": "185-3",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 0,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   },
+   {
+    "gold": "行政責任（僅涉交通違規之罰鍰與吊扣，不構成犯罪）〔非罪〕",
+    "goldNonCriminal": true,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 0,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "0/2",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "0/2",
+  "majorityCandidateSet": [],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [],
+  "setConsistency": {
+   "observedRuns": 0,
+   "distinctVariants": 0,
+   "modalVariant": [],
+   "modalCount": 0,
+   "modalShare": null,
+   "pairwiseJaccardMean": null,
+   "stable": false
+  }
+ },
+ "deliverableAggregate": null,
+ "attemptsDetail": []
+}

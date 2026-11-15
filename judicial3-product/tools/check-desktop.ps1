@@ -210,9 +210,13 @@ function Wait-NoDesktopProcess([string]$failureMessage) {
 
 function Start-Probe {
     $p = Start-Process -FilePath $exe -PassThru
-    # 就緒＝第一個可操作控制項出現且可用（狀態驅動；取代固定 sleep 與單次 20 秒上限）
-    $null = Wait-Step $p @{ Type = 'Button'; Match = '建立案件' } 'WebView2 就緒檢查'
-    return $p
+    try {
+        $null = Wait-Step $p @{ Type = 'Button'; Match = '建立案件' } 'WebView2 就緒檢查'
+        return $p
+    } catch {
+        Stop-Probe $p
+        throw
+    }
 }
 
 function Stop-Probe($p) {
@@ -253,9 +257,9 @@ $seqVerify = @(
 $exitCode = 0
 $p = $null
 try {
-    # 啟動前清乾淨：殘留程序會佔住單一實例鎖，讓下一次啟動只顯示 MessageBox 而逾時。
-    Get-Process -Name 'Judicial3.Desktop' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-    Wait-NoDesktopProcess '無法結束前次桌面程序，單一實例鎖可能仍被佔用'
+    if (Get-Process -Name 'Judicial3.Desktop' -ErrorAction SilentlyContinue) {
+        throw '[ACTIVE_DESKTOP] 偵測到已執行的桌面程式；為保護現有工作，測試未啟動也不會終止該程序。'
+    }
 
     $p = Start-Probe
     Invoke-Probe $p $seqCreate '第一輪'
@@ -285,6 +289,5 @@ finally {
     try { Stop-Probe $p } catch { Write-Output "WARN: 清理程序失敗：$($_.Exception.Message)" }
     Remove-Item Env:JUDICIAL3_DEV_DATA_DIRECTORY -ErrorAction SilentlyContinue
     Remove-Item Env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS -ErrorAction SilentlyContinue
-    Get-Process -Name 'Judicial3.Desktop' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 }
 exit $exitCode

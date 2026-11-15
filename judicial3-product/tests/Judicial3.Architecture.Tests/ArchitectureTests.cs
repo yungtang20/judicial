@@ -119,6 +119,29 @@ public sealed class ArchitectureTests
         Assert.False(referencesDatabase, "Judicial3.Ai 不得參考案件資料庫（Judicial3.Storage / Microsoft.Data.Sqlite）。");
     }
 
+    [Fact]
+    public void GatewayFactoryDefaultsToRealCaseAndBlocksUnapprovedEgress()
+    {
+        var keys = new Judicial3.Ai.InMemoryAiKeyProvider();
+        keys.Save("ai-api-key", "test-only");
+        using var http = new HttpClient();
+        var gateway = Judicial3.Composition.CaseHost.BuildAiGateway(Guid.NewGuid(), "Gemini", keys, http);
+
+        var prepared = gateway.PrepareAnalysis("test-model", "完全虛構的測試文字", [], "測試指令");
+
+        Assert.Equal(Judicial3.Ai.EgressStance.Real, gateway.Stance);
+        Assert.Equal(Judicial3.Ai.PolicyDecision.Block, prepared.Preview.Decision);
+    }
+
+    [Fact]
+    public void GatewayFactoryRejectsUnknownProviderInsteadOfSilentlySelectingAnother()
+    {
+        using var http = new HttpClient();
+        Assert.Throws<ArgumentException>(() =>
+            Judicial3.Composition.CaseHost.BuildAiGateway(
+                Guid.NewGuid(), "unknown", new Judicial3.Ai.InMemoryAiKeyProvider(), http));
+    }
+
     private static string Format(NetArchTest.Rules.TestResult result) =>
         result.FailingTypeNames is null ? "(no failing type names reported)" : string.Join(", ", result.FailingTypeNames);
 }

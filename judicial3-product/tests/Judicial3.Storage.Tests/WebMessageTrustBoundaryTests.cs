@@ -32,6 +32,33 @@ public sealed class WebMessageTrustBoundaryTests
     }
 
     [Fact]
+    public void ConnectionPreviewAndConfirmedSendAreAcceptedButUnconfirmedSendIsRejected()
+    {
+        Assert.Equal(WebMessageRejection.None, Check(Message("ai.prepare_connection", Id())));
+        var fields = new (string Key, string Json)[]
+        {
+            ("caseId", "\"" + Id() + "\""), ("revision", "1"), ("previewId", "\"" + Id() + "\""),
+            ("payloadSha256", "\"hash\""), ("mappingSha256", "\"hash\""), ("dataClass", "\"analysis\"")
+        };
+        Assert.NotEqual(WebMessageRejection.None, Check(Message("ai.test_connection", Id(), fields)));
+        Assert.Equal(WebMessageRejection.None, Check(Message("ai.test_connection", Id(), [.. fields, ("confirmed", "true")])));
+        Assert.Equal(WebMessageRejection.None, Check(Message("ai.send", Id(), [.. fields, ("confirmed", "true")])));
+    }
+
+    [Fact]
+    public void InterviewCommandsAcceptTheCurrentInterviewee()
+    {
+        string caseId = "\"" + Id() + "\"";
+        string targetId = "\"" + Id() + "\"";
+        string questionId = "\"" + Id() + "\"";
+        Assert.Equal(WebMessageRejection.None, Check(Message("question.add_opening", Id(), ("caseId", caseId), ("targetId", targetId), ("sources", "[]"))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("question.mark_asked", Id(), ("caseId", caseId), ("questionId", questionId), ("targetId", targetId))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("answer.add", Id(), ("caseId", caseId), ("questionId", questionId), ("text", "\"虛構回答\""), ("targetId", targetId))));
+        Assert.NotEqual(WebMessageRejection.None, Check(Message("question.mark_asked", Id(), ("caseId", caseId), ("questionId", questionId))));
+        Assert.NotEqual(WebMessageRejection.None, Check(Message("answer.add", Id(), ("caseId", caseId), ("questionId", questionId), ("text", "\"虛構回答\""))));
+    }
+
+    [Fact]
     public void ExpectedSourceIsOriginPlusTheSingleAllowedDocument() =>
         Assert.Equal(WebMessageTrustBoundary.Origin + "index.html", WebMessageTrustBoundary.ExpectedSource);
 

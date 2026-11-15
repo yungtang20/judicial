@@ -1,0 +1,122 @@
+{
+ "caseId": "GC-05",
+ "title": "拾得錢包未送交（無被害人具名情境）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "刑法第337條 侵占遺失物罪",
+      "article": "337",
+      "nonCriminal": false,
+      "status": "true"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第337條侵占遺失物罪（須先確認屬遺失物而非無主物）",
+    "goldNonCriminal": false,
+    "goldArticle": "337",
+    "strictVotes": 1,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 1,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "true": 1
+    }
+   },
+   {
+    "gold": "刑法第335條第1項（若非遺失物之定性另行檢討）",
+    "goldNonCriminal": false,
+    "goldArticle": "335",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "1/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "1/2",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "1/2",
+  "majorityCandidateSet": [
+   {
+    "offense": "刑法第337條 侵占遺失物罪",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "true": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "刑法第337條 侵占遺失物罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "刑法第337條 侵占遺失物罪"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "deliverableAggregate": null,
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "94df254a7db5bf069c675ae0b1665a17c774b3a55ea39ad6bddf9d44a6766b64",
+   "rawFile": "GC-05-r0.raw.json",
+   "offenseKeys": [
+    "art:337"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

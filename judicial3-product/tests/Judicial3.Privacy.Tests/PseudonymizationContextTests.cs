@@ -37,6 +37,18 @@ public sealed class PseudonymizationContextTests
     }
 
     [Fact]
+    public void ContextRetainsOriginalMappingWhenCallerChangesSourceDictionary()
+    {
+        var (p, payload, original) = Fixture();
+        var source = new Dictionary<string, TokenEntry>(original.Mapping);
+        var context = new PseudonymizationContext(original.CaseId, source);
+        var token = source.Keys.Single();
+        source[token] = source[token] with { Original = "王大明" };
+
+        Assert.Equal(CaseText, p.Restore(payload.Text, context));
+    }
+
+    [Fact]
     public void RestoreRejectsForeignCaseContext()
     {
         var p1 = new Pseudonymizer(Guid.NewGuid());
