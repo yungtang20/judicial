@@ -28,12 +28,16 @@ public sealed class QuestionStaleTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源文字內容", DateTimeOffset.UtcNow);
         var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
+        var opening = store.AddOpeningQuestion(id, participant.Id, OpeningQuestionTemplate.DefaultText, OpeningQuestionTemplate.DefaultPurpose, [], DateTimeOffset.UtcNow);
+        store.ReviewQuestion(id, opening.Id, true);
+        store.MarkQuestionAsked(id, opening.Id, DateTimeOffset.UtcNow, participant.Id);
 
-        var draft = store.AddQuestion(id, participant.Id, "草稿問句：你何時在場？", "釐清在場", [Ref(source)]);
-        var confirmedNoAnswer = store.AddQuestion(id, participant.Id, "已確認問句：交付細節？", "釐清交付", [Ref(source)]);
+        var draft = store.AddQuestion(id, participant.Id, null, "草稿問句：你何時在場？", "釐清在場", [Ref(source)]);
+        var confirmedNoAnswer = store.AddQuestion(id, participant.Id, null, "已確認問句：交付細節？", "釐清交付", [Ref(source)]);
         store.ReviewQuestion(id, confirmedNoAnswer.Id, true);
-        var confirmedWithAnswer = store.AddQuestion(id, participant.Id, "有回答問句：金額？", "釐清金額", [Ref(source)]);
+        var confirmedWithAnswer = store.AddQuestion(id, participant.Id, null, "有回答問句：金額？", "釐清金額", [Ref(source)]);
         store.ReviewQuestion(id, confirmedWithAnswer.Id, true);
+        store.MarkQuestionAsked(id, confirmedWithAnswer.Id, DateTimeOffset.UtcNow, participant.Id);
         store.RecordAnswer(id, confirmedWithAnswer.Id, "新台幣一萬元", DateTimeOffset.UtcNow);
 
         store.AppendSource(id, 1, "補充虛構來源", DateTimeOffset.UtcNow);
@@ -54,7 +58,7 @@ public sealed class QuestionStaleTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源文字內容", DateTimeOffset.UtcNow);
         var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
-        var unlinked = store.AddQuestion(id, participant.Id, "無來源連結問句", "釐清程序", []);
+        var unlinked = store.AddQuestion(id, participant.Id, null, "無來源連結問句", "釐清程序", []);
         store.ReviewQuestion(id, unlinked.Id, true);
 
         store.AppendSource(id, 1, "補充虛構來源", DateTimeOffset.UtcNow);
@@ -70,7 +74,7 @@ public sealed class QuestionStaleTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源文字內容", DateTimeOffset.UtcNow);
         var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
-        var question = store.AddQuestion(id, participant.Id, "虛構問句", "釐清事實", [Ref(source)]);
+        var question = store.AddQuestion(id, participant.Id, null, "虛構問句", "釐清事實", [Ref(source)]);
         store.ReviewQuestion(id, question.Id, true);
 
         // 修復點（票 07 probe A6）：Confirmed → Stale 直接 SQL 必須被允許。
@@ -98,7 +102,7 @@ public sealed class QuestionStaleTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源文字內容", DateTimeOffset.UtcNow);
         var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
-        var question = store.AddQuestion(id, participant.Id, "虛構問句", "釐清事實", [Ref(source)]);
+        var question = store.AddQuestion(id, participant.Id, null, "虛構問句", "釐清事實", [Ref(source)]);
         store.ReviewQuestion(id, question.Id, true);
         // 回寫成 v8 外觀（不移除 trigger——舊資料庫的 trigger 由 Migrate8To9 重建）。
         using (var downgrade = OpenRaw())
@@ -108,7 +112,7 @@ public sealed class QuestionStaleTests : IDisposable
         using var connection = OpenRaw();
         using var version = connection.CreateCommand();
         version.CommandText = "PRAGMA user_version";
-        Assert.Equal(11L, (long)version.ExecuteScalar()!);
+        Assert.Equal(13L, (long)version.ExecuteScalar()!);
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v8-*.bak"));
 
         // 遷移後 Confirmed → Stale 可執行（trigger 已被 v9 重建）。

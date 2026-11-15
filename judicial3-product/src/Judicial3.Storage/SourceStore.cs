@@ -226,6 +226,9 @@ public sealed partial class SourceStore : ICaseStore
                 else if (version == 8) { store.Migrate8To9(); version = 9; }
                 else if (version == 9) { store.Migrate9To10(); version = 10; }
                 else if (version == 10) { store.Migrate10To11(); version = 11; }
+                else if (version == 11) { store.Migrate11To12(); version = 12; }
+                else if (version == 12) { store.Migrate12To13(); version = 13; }
+                else if (version == 13) { store.Migrate13To14(); version = 14; }
                 else throw new InvalidDataException($"Unsupported schema version {version}.");
             }
             if (version != SchemaVersion) throw new InvalidDataException($"Unsupported schema version {version}.");
@@ -327,6 +330,15 @@ public sealed partial class SourceStore : ICaseStore
 
     /// <summary>v10 → v11（票 03）：程序身分／詢問場次／問句計畫；實作在 SourceStore.Inquiry.cs。</summary>
     private partial void Migrate10To11();
+    /// <summary>v11 → v12（票 02）：元素級構成要件分析落庫；實作在 SourceStore.Analysis.cs。</summary>
+    private partial void Migrate11To12();
+    /// <summary>
+    /// v12 → v13（票 Core 03）：開放式第一題、建立時間與「已實際提出」狀態；
+    /// 實作在 SourceStore.OpenQuestion.cs（先備份、單一交易 expand、舊問句不猜已提出狀態）。
+    /// </summary>
+    private partial void Migrate12To13();
+    /// <summary>v13 → v14（票 Core 04）：候選罪名表。實作在 SourceStore.CandidateOffense.cs。</summary>
+    private partial void Migrate13To14();
 
     public void CreateCase(CaseId id, string initialName)
     {

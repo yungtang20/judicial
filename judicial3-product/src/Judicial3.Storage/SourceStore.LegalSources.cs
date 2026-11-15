@@ -418,6 +418,19 @@ public sealed partial class SourceStore
         return GetAiOperation(connection, operationId)!;
     }
 
+    /// <summary>
+    /// 命令層用：開始一次 AI 呼叫並落庫 Pending（US-S3/S4）；回傳 operation id 與落庫 input_digest，
+    /// 供 provider 回應返回時比對——digest 不符即 <c>DiscardAiOperation(..., "Superseded")</c> 拒收，不寫產物。
+    /// </summary>
+    public (string OperationId, string InputDigest) BeginAiOperation(
+        CaseId caseId, long sourceRevision, string kind, string inputSnapshot, string? answerStateDigest,
+        string? evidenceDigest, string? legalSourceDigest, string ruleVersion, string modelVersion, DateTimeOffset recordedAt)
+    {
+        AiOperationRecord record = AddAiOperation(caseId, sourceRevision, kind, inputSnapshot, answerStateDigest,
+            evidenceDigest, legalSourceDigest, ruleVersion, modelVersion, recordedAt);
+        return (record.OperationId, record.InputDigest);
+    }
+
     /// <summary>回覆返回時重算 digest：相符才接受；不符標 Superseded（INPUT_CHANGED），晚到／取消標 Discarded。</summary>
     public void CompleteAiOperation(string operationId, string recalculatedInputDigest, string acceptedArtifactKind, string acceptedArtifactId, DateTimeOffset completedAt)
     {
@@ -450,11 +463,20 @@ public sealed partial class SourceStore
     /// 規格 §4.4：INPUT_CHANGED 標 <c>Superseded</c>；晚到／取消標 <c>Discarded</c>。</summary>
     public void DiscardAiOperation(string operationId, string reason, string status = "Discarded")
     {
+        if (!TryDiscardPendingAiOperation(operationId, reason, status))
+            throw new InvalidOperationException("AI operation is already resolved.");
+    }
+
+    /// <summary>僅在操作仍為 Pending 時原子地丟棄；已完成或已丟棄時不改寫。</summary>
+    public bool TryDiscardPendingAiOperation(string operationId, string reason, string status = "Discarded")
+    {
         ArgumentException.ThrowIfNullOrWhiteSpace(operationId);
         ArgumentException.ThrowIfNullOrWhiteSpace(reason);
         if (status is not ("Discarded" or "Superseded")) throw new ArgumentException("Discard status must be Discarded or Superseded.", nameof(status));
         using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
         using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
             UPDATE ai_operation SET status = $status, discarded_reason = $reason, completed_at = $at
             WHERE operation_id = $op AND status = 'Pending'
@@ -463,7 +485,18 @@ public sealed partial class SourceStore
         command.Parameters.AddWithValue("$reason", reason);
         command.Parameters.AddWithValue("$at", NowO(DateTimeOffset.UtcNow));
         command.Parameters.AddWithValue("$op", operationId);
-        if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is already resolved.");
+        bool discarded = command.ExecuteNonQuery() == 1;
+        if (!discarded)
+        {
+            using var check = connection.CreateCommand();
+            check.Transaction = transaction;
+            check.CommandText = "SELECT status FROM ai_operation WHERE operation_id = $op";
+            check.Parameters.AddWithValue("$op", operationId);
+            if (check.ExecuteScalar() is not string observed || observed == "Pending")
+                throw new InvalidOperationException("AI operation status could not be confirmed.");
+        }
+        transaction.Commit();
+        return discarded;
     }
 
     public AiOperationRecord? GetAiOperation(string operationId)

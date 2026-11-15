@@ -12,6 +12,9 @@ let currentBriefs = [];
 let caseFields = {};
 let briefDirty = false;
 let busy = false;
+let currentAnalysisRuns = [];
+let pendingEgress = null;
+let egressGeneration = 0;
 let uncertain = false;
 let settingsLoaded = false;
 
@@ -28,8 +31,8 @@ const SETTING_KEYS = ['unit', 'phone', 'fax', 'address', 'officer', 'email'];
 // IPC 通訊
 function call(command, parameters = {}) {
   const requestId = crypto.randomUUID();
-  // AI 生成（analysis/questions）實測需要 30–90 秒（reasoning 模型）；一般命令 15 秒足夠。
-  const timeoutMs = (command === 'analysis.generate' || command === 'questions.generate' || command === 'ai.test_connection') ? 300000 : 15000;
+  // AI 送出（ai.send，provider 推理 30–90 秒）與連線測試需長逾時；預覽（ai.prepare）純本機，15 秒足夠。
+  const timeoutMs = (command === 'ai.send' || command === 'ai.test_connection') ? 300000 : 15000;
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       pending.delete(requestId);
@@ -253,7 +256,7 @@ async function runRestore(command, parameters) {
   }
 }
 
-// AI 設定（Gemini / NVIDIA）：載入現值；Key 只以 DPAPI 存於本機，不回傳明文
+// AI 設定（Gemini / NVIDIA）：Key 僅在目前行程記憶體中，不回傳明文。
 async function loadAiSettings() {
   try {
     const s = await call('ai.get_settings', {});
@@ -271,6 +274,7 @@ async function loadAiSettings() {
 
 // 開啟案件主畫面
 async function selectAndOpenCase(caseItem) {
+  if (pendingEgress || selectedCase?.caseId !== caseItem.caseId) void cancelEgress();
   selectedCase = caseItem;
   switchView('case');
 
@@ -302,7 +306,13 @@ async function reloadCaseDetails(caseId) {
     currentQuestions = await call('question.list', { caseId });
     currentAnswers = await call('answer.list', { caseId });
     currentBriefs = await call('brief.list', { caseId });
-
+    // 元素級分析 runs（票 02）；STALE 依來源修訂即時標示。端點缺失時不影響既有草稿流。
+    try {
+      const runs = await call('analysis.runs', { caseId });
+      currentAnalysisRuns = runs?.runs ?? [];
+    } catch {
+      currentAnalysisRuns = [];
+    }
     // 每案欄位：受理日期／罪名／承辦人員（承辦人員未設定時帶入系統設定的全局承辦警員）
     let globalOfficer = '';
     try {
@@ -325,6 +335,7 @@ async function reloadCaseDetails(caseId) {
     renderSources();
     renderParticipants();
     renderAnalyses();
+    renderAnalysisRuns();
 
     // 流程輔助：有已確認分析時顯示「下一步」按鈕
     const hasConfirmed = currentAnalyses.some(d => d.state === 'Confirmed');
@@ -437,6 +448,106 @@ function renderBriefOutput() {
   const latest = confirmed[confirmed.length - 1];
   output.textContent = latest.sections.map(sec => sec.text).join('\n\n');
   meta.textContent = `條陳版本 ${latest.sourceRevision}｜狀態：已確認｜槽位：${slot}`;
+}
+
+async function cancelEgress() {
+  egressGeneration++;
+  const preview = pendingEgress;
+  pendingEgress = null;
+  const modal = document.getElementById('modal-egress-preview');
+  if (modal) modal.hidden = true;
+  if (preview) {
+    try { await call('ai.cancel', { caseId: preview.caseId, previewId: preview.previewId }); }
+    catch (err) { showToast(`無法確認取消：${err.message}`); }
+  }
+}
+
+async function prepareEgress(kind) {
+  if (!selectedCase || currentSources.length === 0) { showToast('請先開啟案件並保存案情'); return; }
+  if (kind === 'questions' && currentParticipants.length === 0) { showToast('請先加入參與者'); return; }
+  await cancelEgress();
+  const generation = egressGeneration;
+  const caseId = selectedCase.caseId;
+  const revision = currentSources[currentSources.length - 1].revision;
+  try {
+    const preview = await call('ai.prepare', { caseId, revision, kind });
+    if (generation !== egressGeneration || selectedCase?.caseId !== caseId ||
+        currentSources[currentSources.length - 1]?.revision !== revision) {
+      await call('ai.cancel', { caseId, previewId: preview.previewId });
+      return;
+    }
+    showEgressPreview({ ...preview, caseId }, `案件 ${caseId}｜版本 ${revision}｜${preview.provider}｜${preview.model}｜${kind}`);
+  } catch (err) { showToast(`預覽失敗：${err.message}`); }
+}
+
+function showEgressPreview(preview, context) {
+  pendingEgress = preview;
+  document.getElementById('egress-context').textContent = context;
+  document.getElementById('egress-payload-text').textContent = preview.egressContent;
+  document.getElementById('egress-system-prompt').textContent = preview.systemPrompt;
+  document.getElementById('egress-policy-line').textContent = `政策結果：${preview.decision}`;
+  document.getElementById('egress-revision').textContent = preview.revision;
+  document.getElementById('egress-limitations').textContent = Array.isArray(preview.limitations) && preview.limitations.length
+    ? preview.limitations.join(' ') : '自動遮蔽範圍未知；請逐字檢查本次外傳內容。';
+  document.getElementById('egress-sha').textContent = preview.payloadSha256;
+  const tokenList = document.getElementById('egress-token-list');
+  tokenList.replaceChildren();
+  for (const item of preview.tokens) {
+    const li = document.createElement('li');
+    li.textContent = `${item.token}：${item.original}`;
+    tokenList.append(li);
+  }
+  const fields = document.getElementById('egress-pending-fields');
+  fields.textContent = preview.pendingApprovalFields.join('、');
+  fields.hidden = preview.pendingApprovalFields.length === 0;
+  document.getElementById('egress-confirm-check').checked = false;
+  document.getElementById('btn-egress-confirm').disabled = true;
+  document.getElementById('egress-send-error').hidden = true;
+  document.getElementById('modal-egress-preview').hidden = false;
+}
+
+function renderAnalysisRuns() {
+  const container = document.getElementById('analysis-runs-container');
+  if (!container) return;
+  container.replaceChildren();
+  for (const run of currentAnalysisRuns) {
+    const section = document.createElement('section');
+    const heading = document.createElement('h4');
+    heading.textContent = `元素級分析草稿｜來源版本 ${run.revision}${run.isStale ? '｜STALE' : ''}｜須人工查核`;
+    section.append(heading);
+    const summary = run.candidateSummary;
+    if (!summary?.available) {
+      const unavailable = document.createElement('p');
+      unavailable.textContent = '候選罪名摘要無法由原始分析與來源重建；請人工查核，法源待核對。';
+      section.append(unavailable);
+    } else {
+      for (const candidate of summary.candidates) {
+        const item = document.createElement('p');
+        const disposition = { true: '可能符合，待查證', false: '可能不成立，待查證', unknown: '無法判定，待查證' }[candidate.status] ?? '狀態未知，待查證';
+        item.textContent = `AI 候選：${candidate.offense}｜${disposition}\n支持理由：${candidate.reasonsFor || '未提供'}\n反向理由：${candidate.reasonsAgainst || '未提供'}\n法源與適用版本待人工核對。`;
+        item.style.whiteSpace = 'pre-wrap';
+        section.append(item);
+      }
+    }
+    for (const element of run.elements) {
+      const text = document.createElement('p');
+      const quotes = element.quotes.map(q => {
+        const source = currentSources.find(s => s.id === q.sourceId && s.revision === q.revision);
+        return source ? source.text.slice(q.start, q.start + q.length) : '來源無法讀取';
+      });
+      const status = { Satisfied: '來源支持（非事實認定）', NotSatisfied: '來源不支持', Unknown: '未知', Disputed: '資料有爭議' }[element.status] ?? element.status;
+      const inference = { ConfirmedFact: '來源有記載，尚需查證', AiInference: 'AI 推論，尚需查證', SourceMissing: '來源未載明' }[element.inference] ?? element.inference;
+      text.textContent = `${element.offense}｜${element.element}｜${status}／${inference}\n支持：${element.support}\n反對：${element.against}\n來源：${quotes.join('；') || '無'}`;
+      text.style.whiteSpace = 'pre-wrap';
+      section.append(text);
+    }
+    for (const gap of run.gaps) {
+      const text = document.createElement('p');
+      text.textContent = `待查證（${gap.category}）：${gap.text}`;
+      section.append(text);
+    }
+    container.append(section);
+  }
 }
 
 // 渲染 AI 來源預覽（顯示最新案情摘要，供 AI 生成引用）
@@ -719,16 +830,30 @@ function renderQuestionsAndAnswers() {
     const answerItems = answers.map(a =>
       `<div style="margin-top: 0.35rem; padding: 0.35rem 0.5rem; background: var(--gray-100); border-radius: 4px;"><strong>回答：</strong>${escapeHtml(a.text)}<br><small style="color:var(--gray-500)">${new Date(a.recordedAt).toLocaleString()}</small></div>`
     ).join('');
+    // 升級前既有資料保留未知狀態，不由回答或確認狀態回填。
+    const originLabel = q.origin === 'Ai' ? 'AI 草稿' : q.origin === 'Manual' ? '人工建立' : '升級前既有';
+    const openingMark = q.openingState === 'Opening' ? '<span class="badge">開放式第一題</span>' : '';
+    // 升級前既有問句的 is_opening=0 只是相容預設，順序角色是未知，不可顯示成「非第一題」。
+    const roleNote = q.openingState === 'Unknown' ? '｜順序角色未記錄' : '';
+    // 票 Core 03：三態不得混用——升級前既有問句是「未知」，不可顯示成「尚未實際提出」。
+    const askedLabel = q.askedState === 'Asked'
+      ? `已實際提出：${new Date(q.askedAt).toLocaleString()}`
+      : q.askedState === 'NotAsked' ? '尚未實際提出' : '提出狀態未知（升級前既有問句，未回填）';
+    const traceLine = `<small style="color:var(--gray-500)">${originLabel}｜建立：${q.createdAt ? new Date(q.createdAt).toLocaleString() : '未記錄'}${roleNote}｜${askedLabel}</small>`;
+    const markAskedButton = q.review === 'Confirmed' && !q.askedAt
+      ? '<button type="button" class="btn-secondary btn-qa-asked" data-qid="' + q.id + '" style="font-size: 0.8rem;">標記已提出</button>'
+      : '';
     box.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
         <strong>問句：</strong>${escapeHtml(q.text)}
-        <span class="badge ${stateClass}">${reviewLabel}</span>
+        <span>${openingMark}<span class="badge ${stateClass}">${reviewLabel}</span></span>
       </div>
-      <small style="color:var(--gray-500)">目的：${escapeHtml(q.purpose)}</small>
+      <small style="color:var(--gray-500)">目的：${escapeHtml(q.purpose)}</small><br>
+      ${traceLine}
       ${staleNotice}
       ${answerItems}
       ${q.review === 'Draft' ? '<button type="button" class="btn-secondary btn-qa-confirm" data-qid="' + q.id + '" style="margin-top: 0.4rem; font-size: 0.8rem;">人工確認問句</button>' : ''}
-      ${q.review === 'Confirmed' ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;"><input type="text" class="form-control qa-answer-input" data-qid="' + q.id + '" placeholder="實際回答" aria-label="實際回答"><button type="button" class="btn-secondary btn-qa-answer" data-qid="' + q.id + '" style="font-size: 0.8rem;">記錄回答</button></div>' : ''}
+      ${q.review === 'Confirmed' ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem; align-items: center;"><input type="text" class="form-control qa-answer-input" data-qid="' + q.id + '" placeholder="實際回答" aria-label="實際回答" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '><button type="button" class="btn-secondary btn-qa-answer" data-qid="' + q.id + '" style="font-size: 0.8rem;" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '>記錄回答</button>' + markAskedButton + '</div>' : ''}
       ${q.review === 'Draft' ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem; align-items: center;"><input type="text" class="form-control qa-answer-pending-input" data-qid="' + q.id + '" placeholder="問句需先人工確認" aria-label="實際回答（待確認）" title="問句需先人工確認" disabled><button type="button" class="btn-secondary qa-answer-pending" data-qid="' + q.id + '" style="font-size: 0.8rem;" title="問句需先人工確認" disabled>待確認</button></div>' : ''}
     `;
     container.append(box);
@@ -743,18 +868,48 @@ function renderQuestionsAndAnswers() {
       } catch (err) { showToast(err.message); }
     });
   });
+  container.querySelectorAll('.btn-qa-asked').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const targetSelect = document.getElementById('qa-target-select');
+      try {
+        await call('question.mark_asked', { caseId: selectedCase.caseId, questionId: btn.dataset.qid, targetId: targetSelect ? targetSelect.value : undefined });
+        showToast('已標記為實際提出');
+        await reloadCaseDetails(selectedCase.caseId);
+      } catch (err) { showToast(err.message); }
+    });
+  });
   container.querySelectorAll('.btn-qa-answer').forEach(btn => {
     btn.addEventListener('click', async () => {
       const input = container.querySelector('.qa-answer-input[data-qid="' + btn.dataset.qid + '"]');
       const text = input ? input.value.trim() : '';
       if (!text) { showToast('請輸入實際回答'); return; }
+      const targetSelect = document.getElementById('qa-target-select');
       try {
-        await call('answer.add', { caseId: selectedCase.caseId, questionId: btn.dataset.qid, text });
+        // 票 Core 03：帶入目前受詢人；跨角色混答與「開放式第一題須先提出」由儲存層阻擋。
+        await call('answer.add', { caseId: selectedCase.caseId, questionId: btn.dataset.qid, text, targetId: targetSelect ? targetSelect.value : undefined });
         showToast('已記錄回答');
         await reloadCaseDetails(selectedCase.caseId);
       } catch (err) { showToast(err.message); }
     });
   });
+  renderOpeningStatus();
+}
+
+// 票 Core 03：顯示目前受詢人的正式詢問狀態（開放式第一題是否已建立、是否已實際提出）。
+function renderOpeningStatus() {
+  const el = document.getElementById('qa-opening-status');
+  if (!el) return;
+  const targetSelect = document.getElementById('qa-target-select');
+  const targetId = targetSelect ? targetSelect.value : '';
+  if (!targetId) { el.textContent = '請先加入詢問對象。'; return; }
+  const opening = currentQuestions.find(q => q.openingState === 'Opening' && q.targetId === targetId);
+  if (!opening) {
+    el.textContent = '正式詢問尚未開始：請先建立並提出開放式第一題（不預設罪名）；未提出前，其他問句會被阻擋。';
+  } else if (!opening.askedAt) {
+    el.textContent = '開放式第一題已建立，尚未標記已提出；其他問句在提出前會被阻擋。';
+  } else {
+    el.textContent = `開放式第一題已於 ${new Date(opening.askedAt).toLocaleString()} 標記已提出。`;
+  }
 }
 
 function escapeHtml(str) {
@@ -963,6 +1118,34 @@ function initEventListeners() {
     }
   });
 
+  // 票 Core 03：開始正式詢問——建立該受詢人的開放式第一題（問句內容留空時由後端套用中立範本，不預設罪名）。
+  document.getElementById('qa-target-select')?.addEventListener('change', () => { renderOpeningStatus(); });
+  document.getElementById('btn-start-opening-question')?.addEventListener('click', async () => {
+    if (!selectedCase) return;
+    const targetSelect = document.getElementById('qa-target-select');
+    const targetId = targetSelect ? targetSelect.value : '';
+    if (!targetId) { showToast('請先加入詢問對象'); return; }
+    const textInput = document.getElementById('qa-text-input');
+    const purposeInput = document.getElementById('qa-purpose-input');
+    const text = textInput ? textInput.value.trim() : '';
+    const purpose = purposeInput ? purposeInput.value.trim() : '';
+    const latest = currentSources.length ? currentSources[currentSources.length - 1] : null;
+    const payload = {
+      caseId: selectedCase.caseId,
+      targetId,
+      sources: latest ? [{ sourceId: latest.id, revision: latest.revision, start: 0, length: Math.min(latest.text.length, 200) }] : []
+    };
+    if (text) payload.text = text;
+    if (purpose) payload.purpose = purpose;
+    try {
+      await call('question.add_opening', payload);
+      if (textInput) textInput.value = '';
+      if (purposeInput) purposeInput.value = '';
+      showToast('已建立開放式第一題草稿；請人工確認後標記已提出');
+      await reloadCaseDetails(selectedCase.caseId);
+    } catch (err) { showToast(err.message); }
+  });
+
   document.getElementById('btn-add-question')?.addEventListener('click', async () => {
     if (!selectedCase) return;
     const targetSelect = document.getElementById('qa-target-select');
@@ -1116,49 +1299,44 @@ function initEventListeners() {
 
 
 
-  // AI 生成分析草稿：以最新案情摘要送出，假名化後出站
-  document.getElementById('btn-ai-generate')?.addEventListener('click', async () => {
-    if (!selectedCase) { showToast('請先開啟案件'); return; }
-    if (currentSources.length === 0) { showToast('尚無案情，請先在「來源與事實」輸入並保存案情'); return; }
-    const latestRev = currentSources[currentSources.length - 1].revision;
-    const status = document.getElementById('ai-generate-status');
-    const btn = document.getElementById('btn-ai-generate');
-    try {
-      if (btn) { btn.disabled = true; btn.textContent = '生成中…（約需數秒到數十秒）'; }
-      if (status) status.textContent = 'AI 生成中，先假名化再出站…';
-      await call('analysis.generate', { caseId: selectedCase.caseId, revision: latestRev, text: currentSources[currentSources.length - 1].text });
-      showToast('AI 分析草稿已產生');
-      if (status) status.textContent = 'AI 生成會先將來源文字假名化後出站；虛構案件直接允許，真實案件須機關核准。結果僅為草稿，必須人工確認。';
-      await reloadCaseDetails(selectedCase.caseId);
-    } catch (err) {
-      showToast(err.message);
-      if (status) status.textContent = `生成失敗：${err.message}`;
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '🤖 AI 生成分析草稿'; }
-    }
+  document.getElementById('btn-ai-generate')?.addEventListener('click', () => { void prepareEgress('analysis'); });
+  document.getElementById('btn-ai-generate-questions')?.addEventListener('click', () => { void prepareEgress('questions'); });
+  for (const id of ['btn-egress-cancel', 'btn-close-egress-modal'])
+    document.getElementById(id)?.addEventListener('click', () => { void cancelEgress(); });
+  document.getElementById('egress-confirm-check')?.addEventListener('change', event => {
+    const allowed = pendingEgress?.decision === 'AllowApproved' ||
+      (pendingEgress?.kind === 'connection' && pendingEgress?.decision === 'AllowSynthetic');
+    document.getElementById('btn-egress-confirm').disabled = !event.target.checked || !allowed;
   });
-
-  // F-06：AI 問句生成（questions.generate）UI 入口；草稿一律經人工確認。
-  document.getElementById('btn-ai-generate-questions')?.addEventListener('click', async () => {
-    if (!selectedCase) { showToast('請先開啟案件'); return; }
-    if (currentParticipants.length === 0) { showToast('尚無人物，請先加入參與者'); return; }
-    if (currentSources.length === 0) { showToast('尚無案情，請先輸入並保存案情'); return; }
-    const latestRev = currentSources[currentSources.length - 1].revision;
-    const status = document.getElementById('ai-questions-status');
-    const btn = document.getElementById('btn-ai-generate-questions');
-    try {
-      if (btn) { btn.disabled = true; btn.textContent = '生成中…（約需數秒到數十秒）'; }
-      if (status) status.textContent = 'AI 問句生成中，先假名化再出站…';
-      await call('questions.generate', { caseId: selectedCase.caseId, revision: latestRev, text: currentSources[currentSources.length - 1].text });
-      showToast('AI 問句草稿已產生');
-      if (status) status.textContent = 'AI 問句草稿已產生並寫入下方清單（草稿狀態）；逐題人工確認後始可使用。';
-      await reloadCaseDetails(selectedCase.caseId);
-    } catch (err) {
-      showToast(err.message);
-      if (status) status.textContent = `生成失敗：${err.message}`;
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '🤖 AI 生成問句草稿'; }
+  document.getElementById('btn-egress-confirm')?.addEventListener('click', async () => {
+    const preview = pendingEgress;
+    const connection = preview?.kind === 'connection';
+    if (!preview || !(preview.decision === 'AllowApproved' || (connection && preview.decision === 'AllowSynthetic')) ||
+        !document.getElementById('egress-confirm-check').checked) return;
+    if (!connection && (selectedCase?.caseId !== preview.caseId ||
+        currentSources[currentSources.length - 1]?.revision !== preview.revision)) {
+      await cancelEgress();
+      showToast('案件或來源已變更，請重新預覽');
+      return;
     }
+    pendingEgress = null;
+    egressGeneration++;
+    document.getElementById('modal-egress-preview').hidden = true;
+    try {
+      const result = await call(connection ? 'ai.test_connection' : 'ai.send', {
+        caseId: preview.caseId, revision: preview.revision, previewId: preview.previewId,
+        payloadSha256: preview.payloadSha256, mappingSha256: preview.mappingSha256,
+        dataClass: preview.dataClass, confirmed: true,
+      });
+      if (connection) {
+        const status = document.getElementById('ai-settings-status');
+        if (status) status.textContent = `連線成功：${result.provider}｜${result.model}`;
+        showToast('AI 連線測試成功');
+      } else {
+        showToast('AI 草稿已產生，請人工查核');
+        if (selectedCase?.caseId === preview.caseId) await reloadCaseDetails(preview.caseId);
+      }
+    } catch (err) { showToast(`送出失敗：${err.message}`); }
   });
 
   // 複製條陳輸出到剪貼簿
@@ -1230,7 +1408,7 @@ function initEventListeners() {
       const apiKey = document.getElementById('ai-key-input')?.value ?? '';
       const result = await call('ai.save_settings', { provider, model, apiKey });
       document.getElementById('ai-key-input').value = '';
-      if (status) status.textContent = `已儲存：${result.provider}｜${result.model}${result.keySaved ? '｜Key 已以 DPAPI 加密儲存' : result.hasKey ? '｜Key 維持原設定' : '｜尚未設定 Key'}`;
+      if (status) status.textContent = `已儲存：${result.provider}｜${result.model}${result.keySaved ? '｜Key 僅暫存於本次執行記憶體' : result.hasKey ? '｜Key 維持本次執行設定' : '｜尚未設定 Key'}`;
       showToast('已儲存 AI 設定');
     } catch (err) {
       if (status) status.textContent = `儲存失敗：${err.message}`;
@@ -1240,14 +1418,19 @@ function initEventListeners() {
 
   document.getElementById('btn-ai-test')?.addEventListener('click', async () => {
     const status = document.getElementById('ai-settings-status');
-    if (status) status.textContent = '測試連線中…（第一次呼叫約需數秒）';
+    await cancelEgress();
+    const generation = egressGeneration;
     try {
-      const result = await call('ai.test_connection', {});
-      if (status) status.textContent = `連線成功：${result.provider}｜${result.model}`;
-      showToast('AI 連線測試成功');
+      const preview = await call('ai.prepare_connection', {});
+      if (generation !== egressGeneration) {
+        await call('ai.cancel', { caseId: preview.caseId, previewId: preview.previewId });
+        return;
+      }
+      if (status) status.textContent = '請先確認連線測試外傳預覽';
+      showEgressPreview(preview, `虛構連線測試｜${preview.provider}｜${preview.model}`);
     } catch (err) {
-      if (status) status.textContent = `連線失敗：${err.message}`;
-      showToast('AI 連線測試失敗');
+      if (status) status.textContent = `預覽失敗：${err.message}`;
+      showToast('連線測試預覽失敗');
     }
   });
 

@@ -173,13 +173,14 @@
           </div>
           <div style="margin-top: 0.6rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
             <button type="button" id="btn-ai-generate" class="btn-primary">🤖 AI 生成分析草稿</button>
-            <span id="ai-generate-status" class="hint-text" style="margin: 0;">AI 生成會先假名化後出站；結果僅為草稿，必須人工確認。</span>
+            <span id="ai-generate-status" class="hint-text" style="margin: 0;">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
           </div>
         </div>
 
         <div class="section-divider">
           <h4 class="section-title">📋 分析紀錄（含覆核狀態）</h4>
           <div id="analysis-drafts-container"></div>
+          <div id="analysis-runs-container"></div>
           <div id="review-items-container" style="margin-top: 1rem;"></div>
         </div>
       </div>
@@ -212,6 +213,10 @@
               <input type="text" id="qa-text-input" class="form-control" placeholder="問句內容" aria-label="問句內容">
               <input type="text" id="qa-purpose-input" class="form-control" placeholder="問句目的" aria-label="問句目的">
               <button type="button" id="btn-add-question" class="btn-secondary btn-compact">加入問句</button>
+            </div>
+            <div class="input-row" style="margin-top: 0.5rem;">
+              <button type="button" id="btn-start-opening-question" class="btn-secondary btn-compact" aria-label="開始正式詢問並建立開放式第一題">▶ 開始正式詢問：開放式第一題</button>
+              <span id="qa-opening-status" class="hint-text" style="margin: 0;">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
             </div>
             <div class="input-row" style="margin-top: 0.5rem;">
               <button type="button" id="btn-ai-generate-questions" class="btn-secondary btn-compact">🤖 AI 生成問句草稿</button>
@@ -334,7 +339,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">API Key（以 DPAPI 加密儲存在本機，不上傳、不進前端明文顯示）</label>
+          <label class="form-label">API Key（僅於本次執行暫存記憶體；關閉程式後須重新輸入）</label>
           <input type="password" id="ai-key-input" class="form-control" placeholder="貼上 API Key；留空表示不變更" aria-label="AI API Key">
         </div>
         <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
@@ -342,7 +347,7 @@
           <button type="button" id="btn-ai-test" class="btn-secondary">測試 AI 連線</button>
           <button type="button" id="btn-ai-clear-key" class="btn-secondary">清除 API Key</button>
         </div>
-        <div id="ai-settings-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；虛構案件可直接測試，真實案件須機關核准文件才允許出站。</div>
+        <div id="ai-settings-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；連線測試亦須逐次預覽確認，真實案件須在核准範圍內才允許出站。</div>
       </div>
 
       <!-- 條陳格式設定卡片 -->
@@ -439,6 +444,54 @@
     <div class="modal-footer">
       <button type="button" id="btn-cancel-edit-modal" class="btn-secondary">取消</button>
       <button type="button" id="btn-save-edit-case" class="btn-primary">儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈出視窗 3：AI 出站預覽＋逐次確認 (SEC-DEC-20261114-01) -->
+<div id="modal-egress-preview" class="modal-overlay" hidden>
+  <div class="modal-dialog" style="max-width: 720px;">
+    <div class="modal-header">
+      <h3 class="modal-title">AI 出站預覽</h3>
+      <button type="button" id="btn-close-egress-modal" class="btn-close" aria-label="關閉">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint-text" style="margin-top: 0;">以下內容將送交 AI 服務。請逐段核對；確認前不會有任何資料外傳。</p>
+      <p id="egress-context" class="hint-text"></p>
+      <p id="egress-limitations" class="hint-text"></p>
+      <div class="section-divider">
+        <h4 class="section-title">本次外傳 system prompt</h4>
+        <pre id="egress-system-prompt" style="white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow: auto;"></pre>
+      </div>
+
+      <div class="section-divider">
+        <h4 class="section-title">本次實際外傳內容（自動替換已登錄姓名，可能仍含個資）</h4>
+        <pre id="egress-payload-text" style="white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; background: var(--gray-50); padding: 0.6rem; border-radius: var(--radius); font-size: 0.82rem;"></pre>
+      </div>
+
+      <div class="section-divider">
+        <h4 class="section-title">假名對照（僅本機顯示，不外傳）</h4>
+        <ul id="egress-token-list" class="item-list" style="font-size: 0.82rem;"></ul>
+      </div>
+
+      <div class="section-divider">
+        <h4 class="section-title">出站政策狀態</h4>
+        <div id="egress-policy-line" class="hint-text"></div>
+        <div id="egress-pending-fields" class="hint-text" hidden></div>
+        <div class="hint-text" style="margin-top: 0.3rem; font-size: 0.78rem;">
+          案件版本 revision＝<span id="egress-revision"></span>；載荷 SHA-256＝<code id="egress-sha" style="font-size: 0.75rem;"></code>
+        </div>
+      </div>
+
+      <label style="display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem;">
+        <input type="checkbox" id="egress-confirm-check" style="margin-top: 0.2rem;">
+        <span style="font-size: 0.85rem;">我確認以上「本次實際外傳內容」與案件版本，同意此一次送交 AI 服務（每次外傳需重新確認）。</span>
+      </label>
+      <div id="egress-send-error" class="hint-text" style="color: #b00020; margin-top: 0.4rem;" hidden></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btn-egress-cancel" class="btn-secondary">取消（不外傳）</button>
+      <button type="button" id="btn-egress-confirm" class="btn-primary" disabled>確認送出</button>
     </div>
   </div>
 </div>

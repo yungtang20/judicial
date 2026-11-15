@@ -35,6 +35,8 @@ internal sealed class Workbench : Form
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Judicial3-Development");
     private string webviewFolder = string.Empty;
     private CaseApplication? cases;
+    private readonly EgressPreviewStore egressPreviews = new();
+    private readonly object egressLock = new();
 
     private static readonly string[] AcceptanceKeywords = ["受理", "遭詐欺", "Acceptance"];
     private static readonly string[] SolvedKeywords = ["查獲", "破獲", "涉嫌", "Solved"];
@@ -98,6 +100,7 @@ internal sealed class Workbench : Form
         if (!WebMessageTrustBoundary.IsExpectedSource(e.Source) || cases is null) return;
         WebMessageInspection inspection = WebMessageTrustBoundary.Inspect(e.WebMessageAsJson, requestIds);
         Guid requestId = inspection.RequestId;
+        string? actionForLog = inspection.Request?.Action;
         try
         {
             if (inspection.Request is null) throw new ArgumentException(inspection.Rejection.ToString());
@@ -125,6 +128,9 @@ internal sealed class Workbench : Form
                 "fact.add" => AddFact(root),
                 "question.list" => ListQuestions(root),
                 "question.add" => AddQuestion(root),
+                // 票 Core 03：開放式第一題（不預設罪名）與「已實際提出」標記；兩者皆為人工命令。
+                "question.add_opening" => AddOpeningQuestion(root),
+                "question.mark_asked" => MarkQuestionAsked(root),
                 "question.review" => ReviewQuestion(root),
                 "answer.list" => ListAnswers(root),
                 "answer.add" => AddAnswer(root),
@@ -145,23 +151,32 @@ internal sealed class Workbench : Form
                 "ai.get_settings" => GetAiSettings(),
                 "ai.save_settings" => SaveAiSettings(root),
                 "ai.clear_key" => ClearAiKey(),
-                // 以下三個 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
+                // 以下 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
                 // WinForms UI SynchronizationContext 造成死結（票 03 實測 300 秒無回應）。
                 // Task.Run 讓整段在執行緒集區完成，回應再由 PostWebMessageAsJson 送回。
-                "ai.test_connection" => Task.Run(() => TestAiConnectionAsync()).GetAwaiter().GetResult(),
-                "analysis.generate" => Task.Run(() => GenerateAnalysisAsync(root)).GetAwaiter().GetResult(),
-                "questions.generate" => Task.Run(() => GenerateQuestionsAsync(root)).GetAwaiter().GetResult(),
+                "ai.prepare_connection" => PrepareAiConnection(),
+                "ai.test_connection" => Task.Run(() => TestAiConnectionAsync(root)).GetAwaiter().GetResult(),
+                // SEC-DEC-20261114-01：AI 出站兩步——預覽（純本機）→ 人工確認 → 送出（一次性票據）。
+                "ai.prepare" => PrepareEgress(root),
+                "ai.send" => Task.Run(() => SendPreparedEgress(root)).GetAwaiter().GetResult(),
+                "ai.cancel" => CancelEgress(root),
+                "analysis.runs" => AnalysisRuns(root),
                 _ => throw new ArgumentException()
             };
             Reply(new { requestId, ok = true, result });
         }
         catch (AiException ex)
         {
-            // AI 失敗（含非 JSON 輸出重試 1 次後仍失敗、HTTP 失敗）必須回報可理解的訊息，不得只回通用錯誤。
+            // AI 失敗必須回報可理解的訊息，不得只回通用錯誤。
             Reply(new { requestId, ok = false, error = ex.Message });
         }
-        catch
+        catch (AggregateException)
         {
+            Reply(new { requestId, ok = false, error = "作業失敗，且操作狀態可能未能更新；請檢查本機資料後再繼續。" });
+        }
+        catch (Exception ex)
+        {
+            try { File.AppendAllText(Path.Combine(dataDirectory, "desktop-command-errors.log"), $"{DateTimeOffset.Now:O} action={actionForLog} {ex.GetType().Name}\n"); } catch { }
             Reply(new { requestId, ok = false, error = "命令無效、資料已變更或作業失敗；請重新載入後確認。" });
         }
     }
@@ -735,7 +750,7 @@ internal sealed class Workbench : Form
         return new { id = fact.Id.Value };
     }
 
-    private object ListQuestions(JsonElement root) => cases!.ListQuestions(ReadCaseId(root))
+    private object ListQuestions(JsonElement root) => cases!.ListQuestionTraces(ReadCaseId(root))
         .Select(q => new
         {
             id = q.Id.Value,
@@ -743,6 +758,15 @@ internal sealed class Workbench : Form
             text = q.Text,
             purpose = q.Purpose,
             review = q.Review.ToString(),
+            // 票 Core 03：建立者、建立時間、實際提出時間與是否為開放式第一題。
+            // askedState 三態：Unknown（升級前既有問句，未回填）／NotAsked／Asked；askedAt 只在 Asked 時有值。
+            origin = q.Origin.ToString(),
+            isOpening = q.IsOpening,
+            // openingState 三態：Unknown（升級前既有問句，順序角色未記錄）／Opening／NotOpening。
+            openingState = q.OpeningState.ToString(),
+            createdAt = q.CreatedAt,
+            askedAt = q.AskedAt,
+            askedState = q.AskedState.ToString(),
             sources = q.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
         }).ToArray();
 
@@ -772,8 +796,69 @@ internal sealed class Workbench : Form
                 throw new ArgumentException();
             references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
         }
-        var question = cases!.AddQuestion(ReadCaseId(root), new ParticipantId(targetId), content, aim, references);
+        var question = cases!.AddQuestion(ReadCaseId(root), new ParticipantId(targetId), null, content, aim, references);
         return new { id = question.Id.Value };
+    }
+
+    /// <summary>
+    /// 票 Core 03：建立受詢人的開放式第一題。text／purpose 可省略（省略時由應用層套用不預設罪名的中立範本）；
+    /// sources 可省略或為空陣列；本命令只建立問句，不產生答句。
+    /// </summary>
+    private object AddOpeningQuestion(JsonElement root)
+    {
+        var target = root.GetProperty("targetId");
+        if (target.ValueKind != JsonValueKind.String || !Guid.TryParse(target.GetString(), out var targetId) || targetId == Guid.Empty)
+            throw new ArgumentException();
+        string? content = ReadOptionalQuestionText(root, "text");
+        string? aim = ReadOptionalQuestionText(root, "purpose");
+        var references = new List<SourceReference>();
+        if (root.TryGetProperty("sources", out var sources) && sources.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in sources.EnumerateArray())
+            {
+                if (item.ValueKind != JsonValueKind.Object) throw new ArgumentException();
+                var source = item.GetProperty("sourceId");
+                var revision = item.GetProperty("revision");
+                var start = item.GetProperty("start");
+                var length = item.GetProperty("length");
+                if (source.ValueKind != JsonValueKind.String || !Guid.TryParse(source.GetString(), out var sourceId) || sourceId == Guid.Empty ||
+                    !revision.TryGetInt64(out long rev) || !start.TryGetInt32(out int st) || !length.TryGetInt32(out int len))
+                    throw new ArgumentException();
+                references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
+            }
+        }
+        var question = cases!.AddOpeningQuestion(ReadCaseId(root), new ParticipantId(targetId), content, aim, references, DateTimeOffset.Now);
+        return new { id = question.Id.Value, text = question.Text, purpose = question.Purpose };
+    }
+
+    /// <summary>由承辦人標記問句已實際提出；必須提供目前受詢人以檢查對象與順序。</summary>
+    private object MarkQuestionAsked(JsonElement root)
+    {
+        var id = root.GetProperty("questionId");
+        if (id.ValueKind != JsonValueKind.String || !Guid.TryParse(id.GetString(), out var questionId) || questionId == Guid.Empty)
+            throw new ArgumentException();
+        var trace = cases!.MarkQuestionAsked(ReadCaseId(root), new QuestionId(questionId), DateTimeOffset.Now, ReadRequiredTarget(root));
+        return new { id = trace.Id.Value, askedAt = trace.AskedAt };
+    }
+
+    /// <summary>選填問句文字欄位：未提供或空白回傳 null（由應用層套用預設值），過長即拒收。</summary>
+    private static string? ReadOptionalQuestionText(JsonElement root, string name)
+    {
+        if (!root.TryGetProperty(name, out var element) || element.ValueKind == JsonValueKind.Null) return null;
+        if (element.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? value = element.GetString();
+        if (value is null) return null;
+        if (value.Length > 50_000) throw new ArgumentException();
+        return string.IsNullOrWhiteSpace(value) ? null : value;
+    }
+
+    /// <summary>受詢人必須明確指定，不可略過跨角色與提出順序檢查。</summary>
+    private static ParticipantId ReadRequiredTarget(JsonElement root)
+    {
+        var element = root.GetProperty("targetId");
+        if (element.ValueKind != JsonValueKind.String || !Guid.TryParse(element.GetString(), out var targetId) || targetId == Guid.Empty)
+            throw new ArgumentException();
+        return new ParticipantId(targetId);
     }
 
     private object ReviewQuestion(JsonElement root)
@@ -980,9 +1065,8 @@ internal sealed class Workbench : Form
         return new { documentId = version.Id.Value, versionNumber = version.VersionNumber, fileName, sha256, bytes = info.Length };
     }
 
-    private string SecretDirectory => Path.Combine(dataDirectory, "secrets");
-    private IAiKeyProvider? _aiKeys;
-    private IAiKeyProvider AiKeys => _aiKeys ??= CaseHost.BuildAiKeyProvider(SecretDirectory);
+    private readonly IAiKeyProvider aiKeys = new InMemoryAiKeyProvider();
+    private IAiKeyProvider AiKeys => aiKeys;
     private string AiProvider
     {
         get
@@ -1041,55 +1125,369 @@ internal sealed class Workbench : Form
         return new { removed, hasKey = false };
     }
 
-    private async Task<object> TestAiConnectionAsync()
+    private object PrepareAiConnection()
     {
         string provider = AiProvider;
         string model = AiModel;
+        Guid caseId = Guid.NewGuid();
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(180) };
+        AiGateway gateway = CaseHost.BuildAiGateway(caseId, provider, AiKeys, http, syntheticOnly: true);
+        const string text = "測試連線：虛構資料，無任何真實案件內容。";
+        const string prompt = "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"reasonsFor\":\"\",\"reasonsAgainst\":\"\",\"elements\":[{\"element\":\"test\",\"status\":\"Unknown\",\"inference\":\"SourceMissing\",\"support\":\"\",\"against\":\"\",\"basisQuotes\":[]}]}],\"evidenceGaps\":[]}";
+        PreparedEgress prepared = gateway.PrepareAnalysis(model, text, [], prompt);
+        Guid previewId = egressPreviews.Register(caseId.ToString("D"), 1, prepared, EgressDataClasses.Analysis, provider, "connection-test", new Dictionary<string, Guid>());
+        return new
+        {
+            caseId = caseId.ToString("D"), revision = 1, previewId = previewId.ToString("D"), kind = "connection",
+            provider, model, decision = prepared.Preview.Decision.ToString(),
+            pendingApprovalFields = prepared.Preview.PendingApprovalFields,
+            limitations = prepared.Preview.Limitations,
+            payloadSha256 = prepared.Preview.PayloadSha256, mappingSha256 = prepared.Context.MappingSha256,
+            dataClass = EgressDataClasses.Analysis, egressContent = prepared.Preview.SanitizedText,
+            systemPrompt = prepared.SystemPrompt, tokens = Array.Empty<object>()
+        };
+    }
 
-        // 連線測試為純虛構資料、無案件，用隨機 case id 走 gateway 同一出站路徑。
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(180) }; // glm-5.3-flash reasoning 模型實測 30–120 秒（票 03）
-        AiGateway gateway = CaseHost.BuildAiGateway(Guid.NewGuid(), provider, AiKeys, http);
-        EgressDraft draft = await gateway.GenerateAnalysisAsync(
-            model,
-            "測試連線：虛構資料，無任何真實案件內容。",
-            Array.Empty<ParticipantHint>(),
-            "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"basisQuotes\":[\"測試連線\"]}],\"evidenceGaps\":[]}",
-            CancellationToken.None);
+    private async Task<object> TestAiConnectionAsync(JsonElement root)
+    {
+        if (!root.TryGetProperty("confirmed", out var confirmed) || confirmed.ValueKind != JsonValueKind.True)
+            throw new AiUnavailableException("請先預覽並明確確認連線測試內容。");
+        var id = ReadCaseId(root);
+        if (!Guid.TryParse(ReadString(root, "previewId"), out var previewId)) throw new ArgumentException("Invalid preview ID.");
+        string provider = AiProvider;
+        string model = AiModel;
+        string payloadHash = ReadString(root, "payloadSha256");
+        string mappingHash = ReadString(root, "mappingSha256");
+        var entry = egressPreviews.Claim(id.Value.ToString("D"), 1, previewId, payloadHash, mappingHash,
+            EgressDataClasses.Analysis, provider, model, "connection-test");
+        var prepared = entry.Prepared;
+        var ticket = new EgressTicket
+        {
+            CaseId = id.Value.ToString("D"), DataClass = EgressDataClasses.Analysis,
+            Provider = provider, Model = model, Stance = EgressStance.Synthetic,
+            PayloadSha256 = payloadHash, MappingSha256 = mappingHash,
+            SystemPromptSha256 = PrivacyGateway.ComputePayloadSha256(prepared.SystemPrompt),
+            ScopeSha256 = EgressTicket.ComputeScopeSha256(prepared.Preview.Scope),
+            ConfirmedAt = DateTimeOffset.Now
+        };
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(180) };
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: true);
+        EgressDraft draft = await gateway.SendAnalysisAsync(prepared, ticket);
         return new { provider, model, ok = true, outputSha256 = draft.OutputSha256 };
     }
 
-    private async Task<object> GenerateAnalysisAsync(JsonElement root)
+    // --- SEC-DEC-20261114-01：兩步出站 -------------------------------------------
+    // 第一步 ai.prepare 純本機：假名化＋政策判定＋落 RAM 預覽（不呼叫 provider、不外傳）。
+    // 第二步 ai.send 需人工確認：一次性票據＋案件版本核對＋ai_operation 稽核＋元素級落庫。
+    // 每次外傳都要重新預覽並確認；無「同案同類別曾確認即放行」的記帳。
+
+    private static string ParticipantDigest(IReadOnlyList<Participant> participants) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(participants))));
+
+    private object CancelEgress(JsonElement root)
     {
         var id = ReadCaseId(root);
-        var revisionElement = root.GetProperty("revision");
-        var textElement = root.GetProperty("text");
-        if (!revisionElement.TryGetInt64(out long revision) || revision <= 0 || textElement.ValueKind != JsonValueKind.String)
-            throw new ArgumentException();
-        string? rawText = textElement.GetString();
-        if (string.IsNullOrWhiteSpace(rawText) || rawText.Length > 100_000) throw new ArgumentException();
+        if (!Guid.TryParse(ReadString(root, "previewId"), out var previewId)) throw new ArgumentException("Invalid preview ID.");
+        egressPreviews.Cancel(id.Value.ToString("D"), previewId);
+        return new { cancelled = true };
+    }
+
+    /// <summary>純本機預覽：算出本次將外傳的假名化載荷與政策結論，登記一次性預覽；回傳 previewId 與實際外傳內容供人工確認。不呼叫 provider。</summary>
+    private object PrepareEgress(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        long revision = ReadRevision(root);
+        string kind = ReadKind(root);
+        string dataClass = kind == "analysis" ? EgressDataClasses.Analysis : EgressDataClasses.Questions;
+
+        SourceRecord source = ResolveLatestSource(id, revision);
+        Participant[] participants = cases!.ListParticipants(id).ToArray();
+        if (kind == "questions" && participants.Length == 0)
+            throw new InvalidOperationException("案件尚無參與者；請先建立參與者再產生問句。");
 
         string provider = AiProvider;
         string model = AiModel;
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03）
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: false);
 
-        ParticipantHint[] participants = cases!.ListParticipants(id)
-            .Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value))
-            .ToArray();
+        ParticipantHint[] hints = ToHints(participants);
+        PreparedQuestionPrompt? questionPrompt = kind == "questions" ? QuestionPrompt.Prepare(gateway.Privacy, hints) : null;
+        string systemPrompt = questionPrompt?.Text ?? AnalysisRuleSet.AnalysisSystemPrompt;
+        PreparedEgress prepared = kind == "analysis"
+            ? gateway.PrepareAnalysis(model, source.Text, hints, systemPrompt)
+            : gateway.PrepareQuestions(model, source.Text, hints, systemPrompt);
 
-        // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
-        // T11：裝上逐案逐類別出站授權記帳（case:<id>:egress-auth:<class>），未授權分類在 provider 呼叫前擋下。
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http,
-            syntheticOnly: false, authorizations: CaseHost.BuildEgressAuthorizationStore(cases!));
-
-        // 分析 prompt 取自單一事實來源（Judicial3.Ai/Rules/analysis-prompt.txt），與評測管線共用同一份規則定義。
-        string systemPrompt = AnalysisRuleSet.AnalysisSystemPrompt;
-        EgressDraft draft = await gateway.GenerateAnalysisAsync(model, rawText, participants, systemPrompt, CancellationToken.None);
-
-        var record = cases!.AddAnalysisDraft(id, draft.RestoredDraft, revision);
-        AppendEgressAudit(id.Value, provider, model, "analysis", draft);
-        string sanitizedPreview = draft.SanitizedText.Length <= 200 ? draft.SanitizedText : draft.SanitizedText[..200];
-        return new { draftId = record.Id, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, sanitizedPreview };
+        Guid previewId = egressPreviews.Register(id.Value.ToString("D"), revision, prepared, dataClass, provider, ParticipantDigest(participants),
+            questionPrompt?.Targets ?? new Dictionary<string, Guid>());
+        EgressPreview preview = prepared.Preview;
+        return new
+        {
+            previewId = previewId.ToString("D"),
+            kind,
+            provider,
+            model,
+            revision,
+            decision = preview.Decision.ToString(),
+            pendingApprovalFields = preview.PendingApprovalFields,
+            limitations = preview.Limitations,
+            payloadSha256 = preview.PayloadSha256,
+            mappingSha256 = prepared.Context.MappingSha256,
+            dataClass,
+            egressContent = preview.SanitizedText,
+            systemPrompt = prepared.SystemPrompt,
+            tokens = preview.Tokens.Select(t => new { token = t.Token, original = t.Original }).ToArray(),
+        };
     }
+
+    /// <summary>人工確認後送出：一次性票據＋案件版本核對＋ai_operation 稽核；複用預覽載荷呼叫 provider，落庫結構化結果。</summary>
+    private async Task<object> SendPreparedEgress(JsonElement root)
+    {
+        if (!root.TryGetProperty("confirmed", out var confirmed) || confirmed.ValueKind != JsonValueKind.True)
+            throw new AiUnavailableException("請先預覽並明確確認外傳內容。");
+        var id = ReadCaseId(root);
+        long revision = ReadRevision(root);
+        string dataClass = ReadString(root, "dataClass");
+        string payloadSha256 = ReadString(root, "payloadSha256");
+        string mappingSha256 = ReadString(root, "mappingSha256");
+        Guid previewId = ReadString(root, "previewId") is { } pid && Guid.TryParse(pid, out var parsed) ? parsed : Guid.Empty;
+        string kind = dataClass == EgressDataClasses.Analysis ? "analysis" : "questions";
+
+        // 一次性票據：核對案件／版本／載荷雜湊／對照表雜湊／類別全數相符後移除該預覽。
+        string provider = AiProvider;
+        string model = AiModel;
+        EgressPreparedEntry entry = egressPreviews.Claim(id.Value.ToString("D"), revision, previewId, payloadSha256, mappingSha256, dataClass,
+            provider, model, ParticipantDigest(cases!.ListParticipants(id)));
+        // 案件版本核對：送出時來源必須仍在預覽綁定的版本；來源已推進即拒送、要求重新預覽。
+        SourceRecord source = ResolveLatestSource(id, revision);
+        PreparedEgress prepared = entry.Prepared;
+
+        EgressTicket ticket = new()
+        {
+            CaseId = id.Value.ToString("D"),
+            DataClass = dataClass,
+            Provider = provider,
+            Model = model,
+            Stance = EgressStance.Real,
+            SystemPromptSha256 = PrivacyGateway.ComputePayloadSha256(prepared.SystemPrompt),
+            ScopeSha256 = EgressTicket.ComputeScopeSha256(prepared.Preview.Scope),
+            PayloadSha256 = payloadSha256,
+            MappingSha256 = mappingSha256,
+            ConfirmedAt = DateTimeOffset.Now,
+        };
+
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) };
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: false);
+
+        string opKind = kind == "analysis" ? "AnalysisGenerate" : "QuestionsGenerate";
+        string auditSnapshot = JsonSerializer.Serialize(EgressAuditSummary.From(prepared, id.Value.ToString("D"), EgressStance.Real));
+        var (operationId, inputDigest) = cases!.BeginAiOperation(id, revision, opKind, auditSnapshot, null, null, null, AnalysisRuleSet.RuleVersion, model, DateTimeOffset.Now);
+
+        try
+        {
+            EgressDraft draft = kind == "analysis"
+                ? await gateway.SendAnalysisAsync(prepared, ticket, CancellationToken.None)
+                : await gateway.SendQuestionsAsync(prepared, ticket, CancellationToken.None);
+            if (ParticipantDigest(cases.ListParticipants(id)) != entry.ParticipantDigest)
+                throw new AiUnavailableException("參與者已變更；結果未寫入，請重新預覽。");
+
+            AppendEgressAudit(id.Value, provider, model, kind, draft);
+            return kind == "analysis"
+                ? SaveAnalysisResult(id, revision, source, draft, operationId, inputDigest, model)
+                : SaveQuestionsResult(id, revision, source, draft, operationId, inputDigest, entry.Targets);
+        }
+        catch (Exception error)
+        {
+            try { cases.TryDiscardPendingAiOperation(operationId, "AI operation failed before acceptance."); }
+            catch (Exception discardError)
+            {
+                throw new AggregateException("AI 操作失敗，且無法確認操作狀態；請檢查本機資料。", error, discardError);
+            }
+            throw;
+        }
+    }
+
+    /// <summary>落庫一次元素級分析 run：還原後引文在原文空間，對來源原文做結構解析＋逐字定位，任一引文未定位即整批拒收＋稽核記 Discarded。</summary>
+    private object SaveAnalysisResult(CaseId id, long revision, SourceRecord source, EgressDraft draft, string operationId, string inputDigest, string model)
+    {
+        StructuredAnalysis structured = AnalysisContract.Parse(draft.RestoredDraft, source.Text);
+
+        var elements = new List<AnalysisElementInput>();
+        foreach (var candidate in structured.Candidates)
+        {
+            foreach (var element in candidate.Elements)
+            {
+                var quotes = new List<SourceReference>(element.BasisQuotes.Count);
+                foreach (var quote in element.BasisQuotes)
+                {
+                    var (found, start, length) = QuoteLocator.Locate(source.Text, quote);
+                    if (!found)
+                    {
+                        throw new AiResponseInvalidException("分析引文在來源原文定位失敗，整批拒收（不寫半批）。");
+                    }
+                    quotes.Add(new SourceReference(source.Id, revision, start, length));
+                }
+                elements.Add(new AnalysisElementInput(
+                    candidate.Offense, element.Element, element.Support, element.Against,
+                    (ElementStatus)Enum.Parse(typeof(ElementStatus), element.Status),
+                    (ElementInference)Enum.Parse(typeof(ElementInference), element.Inference),
+                    quotes));
+            }
+        }
+        var gaps = structured.Gaps.Select(g => new AnalysisGapInput((GapCategory)Enum.Parse(typeof(GapCategory), g.Category), g.Text)).ToArray();
+
+        AnalysisRunRecord run = cases!.AddAnalysisRun(id, revision, AnalysisRuleSet.RuleVersion, model, inputDigest,
+            legalSourceDigest: null, operationId, requiresHumanReview: true, draft.RestoredDraft, elements, gaps, DateTimeOffset.Now);
+
+        return new
+        {
+            operationId,
+            runId = run.RunId.ToString("D"),
+            candidateCount = structured.Candidates.Count,
+            elementCount = elements.Count,
+            gapCount = gaps.Length,
+            inputSha256 = draft.InputSha256,
+            outputSha256 = draft.OutputSha256,
+            requiresHumanReview = structured.RequiresHumanReview,
+        };
+    }
+
+    /// <summary>落庫 AI 問句批次：還原後引文在原文空間，逐字定位來源座標；任一失敗即整批中止＋稽核記 Discarded。</summary>
+    private object SaveQuestionsResult(CaseId id, long revision, SourceRecord source, EgressDraft draft, string operationId, string inputDigest, IReadOnlyDictionary<string, Guid> targets)
+    {
+        CaseApplication currentCases = cases ?? throw new InvalidOperationException("Case store is not available.");
+        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, source.Text, targets);
+        if (contractErrors.Count > 0)
+        {
+            throw new AiResponseInvalidException("問句輸出未通過契約驗證：" + string.Join("; ", contractErrors));
+        }
+
+        var batch = new List<QuestionRecord>();
+        foreach (var q in questions)
+        {
+            var (located, _) = QuestionReferencePolicy.LocateQuotes(source.Text, q.BasisQuotes);
+            if (located is null)
+            {
+                throw new AiResponseInvalidException("basisQuote 定位失敗，問句批次中止。");
+            }
+            IReadOnlyList<SourceReference> refs = located
+                .Select(r => new SourceReference(source.Id, revision, r.Start, r.Length)).ToArray();
+            batch.Add(new QuestionRecord(QuestionId.New(), id, new ParticipantId(Guid.ParseExact(q.TargetId, "D")), null,
+                q.Text, q.Purpose, refs, DraftState.Draft));
+        }
+        var saved = currentCases.AcceptAiQuestionBatch(id, revision, batch, operationId, inputDigest)
+            .Select(q => q.Id.Value.ToString("D")).ToArray();
+        return new
+        {
+            operationId,
+            questionIds = saved,
+            count = saved.Length,
+            inputSha256 = draft.InputSha256,
+            outputSha256 = draft.OutputSha256,
+        };
+    }
+
+    /// <summary>讀回本案元素級分析 runs（含 IsStale）；UI 用於呈現結構化要件表並標示過期 run。</summary>
+    private object AnalysisRuns(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        IReadOnlyList<AnalysisRunView> views = cases!.ListAnalysisRuns(id);
+        var sources = cases.ReadSources(id).ToDictionary(source => source.Revision);
+        var runs = views.Select(r => new
+        {
+            runId = r.Run.RunId.ToString("D"),
+            revision = r.Run.SourceRevision,
+            ruleVersion = r.Run.RuleVersion,
+            modelVersion = r.Run.ModelVersion,
+            inputDigest = r.Run.InputDigest,
+            operationId = r.Run.OperationId,
+            requiresHumanReview = r.Run.RequiresHumanReview,
+            createdAt = r.Run.CreatedAt,
+            isStale = r.IsStale,
+            candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
+            elements = r.Elements.Select(e => new
+            {
+                elementId = e.ElementId.ToString("D"),
+                offense = e.Offense,
+                element = e.Element,
+                support = e.Support,
+                against = e.Against,
+                status = e.Status.ToString(),
+                inference = e.Inference.ToString(),
+                quotes = e.Quotes.Select(q => new
+                {
+                    sourceId = q.SourceId.Value.ToString("D"),
+                    revision = q.Revision,
+                    start = q.Start,
+                    length = q.Length,
+                }).ToArray(),
+            }).ToArray(),
+            gaps = r.Gaps.Select(g => new
+            {
+                category = g.Category.ToString(),
+                text = g.Text,
+            }).ToArray(),
+        }).ToArray();
+        return new { runs };
+    }
+
+    private static object ReadCandidateSummary(string rawJson, SourceRecord? source)
+    {
+        if (source is null) return new { available = false, candidates = Array.Empty<object>() };
+        try
+        {
+            StructuredAnalysis analysis = AnalysisContract.Parse(rawJson, source.Text);
+            return new
+            {
+                available = true,
+                candidates = analysis.Candidates.Select(candidate => new
+                {
+                    offense = candidate.Offense,
+                    status = candidate.Status,
+                    reasonsFor = candidate.ReasonsFor,
+                    reasonsAgainst = candidate.ReasonsAgainst
+                }).ToArray()
+            };
+        }
+        catch (AiResponseInvalidException)
+        {
+            return new { available = false, candidates = Array.Empty<object>() };
+        }
+    }
+
+    private long ReadRevision(JsonElement root)
+    {
+        if (!root.TryGetProperty("revision", out var el) || !el.TryGetInt64(out long revision) || revision <= 0)
+            throw new ArgumentException("revision must be a positive integer.");
+        return revision;
+    }
+
+    private static string ReadKind(JsonElement root)
+    {
+        string kind = root.TryGetProperty("kind", out var el) && el.ValueKind == JsonValueKind.String ? el.GetString()! : string.Empty;
+        if (kind is not ("analysis" or "questions"))
+            throw new ArgumentException("kind must be analysis or questions.");
+        return kind;
+    }
+
+    private static string ReadString(JsonElement root, string name) =>
+        root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.String ? el.GetString()! : string.Empty;
+
+    private static ParticipantHint[] ToHints(Participant[] participants) =>
+        participants.Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value)).ToArray();
+
+    /// <summary>以最新來源版本解析來源；來源已推進過請求版本即拒（要求重新預覽），否則回該版本來源記錄。</summary>
+    private SourceRecord ResolveLatestSource(CaseId id, long requestedRevision)
+    {
+        IReadOnlyList<SourceRecord> sources = cases!.ReadSources(id);
+        if (sources.Count == 0)
+            throw new AiUnavailableException("案件尚無來源文字，無法預覽或送出出站。");
+        long latest = sources.Max(s => s.Revision);
+        if (requestedRevision != latest)
+            throw new AiUnavailableException($"來源已推進至版本 {latest}；請以最新版本重新預覽並確認。");
+        return sources.First(s => s.Revision == requestedRevision);
+    }
+
 
     /// <summary>
     /// 出站稽核落地（#16 Q4）：append-only JSONL，記出站摘要與 token 對照表雜湊；
@@ -1113,89 +1511,15 @@ internal sealed class Workbench : Form
         File.AppendAllText(auditPath, line + Environment.NewLine);
     }
 
-    /// <summary>
-    /// AI 問句建議：逐參與者身分產生中立問句草稿（Draft 狀態，須人工審閱）。
-    /// 契約：q.targetId 必須是本案參與者；q.basisQuotes 必須逐字出現在輸入；不得預設犯罪成立。
-    /// </summary>
-    private async Task<object> GenerateQuestionsAsync(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var revisionElement = root.GetProperty("revision");
-        var textElement = root.GetProperty("text");
-        if (!revisionElement.TryGetInt64(out long revision) || revision <= 0 || textElement.ValueKind != JsonValueKind.String)
-            throw new ArgumentException();
-        string? rawText = textElement.GetString();
-        if (string.IsNullOrWhiteSpace(rawText) || rawText.Length > 100_000) throw new ArgumentException();
-
-        var participants = cases!.ListParticipants(id);
-        if (participants.Count == 0) throw new InvalidOperationException("案件尚無參與者；請先建立參與者再產生問句。");
-
-        string provider = AiProvider;
-        string model = AiModel;
-
-        ParticipantHint[] hints = participants
-            .Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value))
-            .ToArray();
-
-        // 出站經 gateway：取密→假名化→政策判定→provider→還原（入庫由本命令做，Q6）。
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03：glm-5.3-flash GC-01 實測 54–117 秒）
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http,
-            syntheticOnly: false, authorizations: CaseHost.BuildEgressAuthorizationStore(cases!));
-
-        string roleLines = string.Join("\n", participants.Select((p, i) =>
-            $"- id: {p.Id.Value}, 身分: {p.Role}, 假名: {gateway.Privacy.PseudonymizeParticipant(p.Name, p.Id.Value)}"));
-        string systemPrompt = $$$$"""
-            你是協助台灣司法警察的詢問問句草稿助手。輸入是已假名化的案件來源文字（人名已替換為 [P-XXX] 記號）。
-            本案參與者清單（id 與身分）：
-            {{roleLines}}
-            為上述【每一位】參與者，依其身分產生 2 至 4 題中立問句草稿：
-            - 被害人（Victim）：釐清經歷、資訊來源、行為與損害；不得誘導指認特定人。
-            - 涉嫌人（Suspect）：中立查證行程與解釋，不預設犯罪成立，保留反向可能。
-            - 證人（Witness）：區分親眼看見、聽到與推測；查證在場與時序。
-            - 其他（Other）：僅限事實與證據調查方向，不得生成對特定人之嫌疑問句。
-            只根據輸入文字設計問句，不得引入輸入以外的事實、不得捏造案情。
-            回覆 JSON：{"requiresHumanReview":true,"questions":[{"targetId":"參與者 id","text":"問句本文","purpose":"釐清事實|矛盾|反證|證據取得 之一","basisQuotes":["必須是輸入文字的逐字片段"]}]}
-            basisQuotes 必須逐字複製輸入文字的連續片段（保留括號、標點、引號原樣），不得改寫；每題 1 至 3 個。全部問句合計最多 12 題。
-            問句不得含未經證實的前提、暗示或誘導語句；不得在無涉嫌人身分時產生嫌疑問句。
-            """;
-        EgressDraft draft = await gateway.GenerateQuestionsAsync(model, rawText, hints, systemPrompt, CancellationToken.None);
-        AppendEgressAudit(id.Value, provider, model, "questions", draft);
-
-        var participantIds = participants.Select(p => p.Id.Value.ToString("D")).ToHashSet(StringComparer.Ordinal);
-        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, rawText, participantIds);
-        if (contractErrors.Count > 0)
-            throw new AiResponseInvalidException("問句輸出未通過契約驗證：" + string.Join("; ", contractErrors));
-
-        var source = cases!.ReadSources(id).Where(s => s.Revision == revision).ToArray();
-        // T03：basisQuotes 綁「確切來源座標」；無來源或任一引文在來源原文定位失敗 → 整批中止，不寫半批。
-        if (source.Length == 0)
-            throw new AiResponseInvalidException("無來源可綁定，問句批次中止（不寫半批）。");
-        SourceRecord sourceRecord = source[0];
-        var saved = new List<object>();
-        foreach (var q in questions)
-        {
-            var (located, missing) = QuestionReferencePolicy.LocateQuotes(sourceRecord.Text, q.BasisQuotes);
-            if (located is null)
-                throw new AiResponseInvalidException("basisQuote 定位失敗，問句批次中止：" + string.Join("；", missing));
-            IReadOnlyList<SourceReference> refs = located
-                .Select(r => new SourceReference(sourceRecord.Id, revision, r.Start, r.Length))
-                .ToArray();
-            var target = new ParticipantId(Guid.ParseExact(q.TargetId, "D"));
-            var record = cases!.AddQuestion(id, target, q.Text, q.Purpose, refs);
-            saved.Add(new { id = record.Id.Value, targetId = q.TargetId, text = q.Text, purpose = q.Purpose });
-        }
-        return new { count = saved.Count, provider, model, inputSha256 = draft.InputSha256, outputSha256 = draft.OutputSha256, questions = saved };
-    }
-
     private sealed record QuestionDraft(string TargetId, string Text, string Purpose, string[] BasisQuotes);
 
-    private static (List<QuestionDraft>, List<string>) ParseQuestionDraft(string draftJson, string originalText, HashSet<string> validParticipantIds)
+    private static (List<QuestionDraft>, List<string>) ParseQuestionDraft(string draftJson, string originalText, IReadOnlyDictionary<string, Guid> targets)
     {
         var errors = new List<string>();
         var questions = new List<QuestionDraft>();
         JsonDocument document;
         try { document = JsonDocument.Parse(draftJson); }
-        catch (JsonException ex) { return (questions, new List<string> { "not valid JSON: " + ex.Message }); }
+        catch (JsonException) { return (questions, new List<string> { "not valid JSON." }); }
         using (document)
         {
             var rootEl = document.RootElement;
@@ -1207,16 +1531,15 @@ internal sealed class Workbench : Form
             foreach (var q in qs.EnumerateArray())
             {
                 if (!q.TryGetProperty("targetId", out var targetEl) || targetEl.ValueKind != JsonValueKind.String ||
-                    !Guid.TryParse(targetEl.GetString(), out var targetGuid) || targetGuid == Guid.Empty)
-                { errors.Add("question missing valid targetId."); continue; }
+                    targetEl.GetString() is not string token || !targets.TryGetValue(token, out var targetGuid))
+                { errors.Add("question targetId is not in the reviewed participant list."); continue; }
                 string targetId = targetGuid.ToString("D");
-                if (!validParticipantIds.Contains(targetId)) { errors.Add($"targetId {targetId[..8]}… is not a participant of this case."); continue; }
                 if (!q.TryGetProperty("text", out var textEl) || textEl.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(textEl.GetString()))
                 { errors.Add("question missing text."); continue; }
                 string text = textEl.GetString()!.Trim();
                 if (text.Length > 500) { errors.Add("question text exceeds 500 chars."); continue; }
                 string purpose = q.TryGetProperty("purpose", out var purposeEl) && purposeEl.ValueKind == JsonValueKind.String ? purposeEl.GetString()! : "釐清事實";
-                if (purpose is not ("釐清事實" or "矛盾" or "反證" or "證據取得")) { errors.Add($"invalid purpose: {purpose}"); continue; }
+                if (purpose is not ("釐清事實" or "矛盾" or "反證" or "證據取得")) { errors.Add("invalid question purpose."); continue; }
                 if (!q.TryGetProperty("basisQuotes", out var quotesEl) || quotesEl.ValueKind != JsonValueKind.Array)
                 { errors.Add("basisQuotes must be an array."); continue; }
                 var quotes = new List<string>();
@@ -1226,7 +1549,7 @@ internal sealed class Workbench : Form
                     { errors.Add("basisQuote must be a non-empty string."); continue; }
                     // T03：引文須是「來源原文」的逐字片段（draft 已還原為原文空間）。
                     if (!originalText.Contains(value, StringComparison.Ordinal))
-                    { errors.Add($"basisQuote is not a verbatim substring of the source: \"{value[..Math.Min(value.Length, 30)]}…\""); continue; }
+                    { errors.Add("basisQuote is not a verbatim substring of the source."); continue; }
                     quotes.Add(value);
                 }
                 if (quotes.Count is < 1 or > 3)

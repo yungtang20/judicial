@@ -31,12 +31,12 @@ public sealed class NegativeContractTests : IDisposable
         var foreignReference = new SourceReference(secondSource.Id, secondSource.Revision, 0, 2);
 
         Assert.Throws<KeyNotFoundException>(() => store.AddFact(first, "甲的虛構事實", FactConfidence.Unknown, [foreignReference]));
-        Assert.Throws<KeyNotFoundException>(() => store.AddQuestion(first, firstVictim.Id, "甲的虛構問句", "釐清事實", [foreignReference]));
-        Assert.Throws<InvalidOperationException>(() => store.AddQuestion(first, secondSuspect.Id, "跨案問句", "釐清事實", []));
+        Assert.Throws<KeyNotFoundException>(() => store.AddQuestion(first, firstVictim.Id, null, "甲的虛構問句", "釐清事實", [foreignReference]));
+        Assert.Throws<InvalidOperationException>(() => store.AddQuestion(first, secondSuspect.Id, null, "跨案問句", "釐清事實", []));
         Assert.Empty(store.ListFacts(first));
         Assert.Empty(store.ListQuestions(first));
 
-        var question = store.AddQuestion(first, firstVictim.Id, "有效的虛構問句", "釐清事實", [new SourceReference(firstSource.Id, firstSource.Revision, 0, 2)]);
+        var question = store.AddQuestion(first, firstVictim.Id, null, "有效的虛構問句", "釐清事實", [new SourceReference(firstSource.Id, firstSource.Revision, 0, 2)]);
         Assert.Throws<InvalidOperationException>(() => store.ReviewQuestion(second, question.Id, true));
         Assert.Throws<KeyNotFoundException>(() => store.RecordAnswer(second, question.Id, "乙案回答", DateTimeOffset.UtcNow));
         Assert.Equal(DraftState.Draft, Assert.Single(store.ListQuestions(first)).Review);
@@ -99,9 +99,10 @@ public sealed class NegativeContractTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源文字", DateTimeOffset.UtcNow);
         var victim = store.AddParticipant(id, "虛構被害人", ParticipantRole.Victim, []);
-        var question = store.AddQuestion(id, victim.Id, "虛構問句", "釐清事實", []);
+        var question = store.AddOpeningQuestion(id, victim.Id, "虛構問句", "釐清事實", [], DateTimeOffset.UtcNow);
         store.ReviewQuestion(id, question.Id, true);
-        store.RecordAnswer(id, question.Id, "虛構回答", DateTimeOffset.UtcNow);
+        store.MarkQuestionAsked(id, question.Id, DateTimeOffset.UtcNow, victim.Id);
+        store.RecordAnswer(id, question.Id, "虛構回答", DateTimeOffset.UtcNow, victim.Id);
         store.AddFact(id, "虛構事實", FactConfidence.Unknown, [new SourceReference(source.Id, source.Revision, 0, 2)]);
         store.AddBrief(id, DocumentSlot.Acceptance, source.Revision, [new BriefSection(0, "一、案由", "虛構內容", [])]);
         store.AddDocumentVersion(id, DocumentSlot.Acceptance, "虛構.docx", "0A", 10);
@@ -144,7 +145,7 @@ public sealed class NegativeContractTests : IDisposable
         var victim = store.AddParticipant(id, "虛構被害人", ParticipantRole.Victim, []);
         var draft = store.AddAnalysisDraft(id, "虛構分析草稿", source.Revision);
         var brief = store.AddBrief(id, DocumentSlot.Acceptance, source.Revision, [new BriefSection(0, "一、案由", "虛構內容", [])]);
-        var question = store.AddQuestion(id, victim.Id, "虛構問句", "釐清事實", []);
+        var question = store.AddQuestion(id, victim.Id, null, "虛構問句", "釐清事實", []);
 
         store.ReviewAnalysis(id, draft.Id, approve: true);
         store.ReviewBrief(id, brief.Id, DraftState.Confirmed);

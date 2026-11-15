@@ -33,6 +33,103 @@ public sealed class LegalSourceOperationTests : IDisposable
         command.ExecuteNonQuery();
     }
 
+    [Fact]
+    public void AiQuestionBatchRollsBackWhenSecondInsertFails()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        var source = store.AppendSource(id, 0, "虛構來源", At(8));
+        var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
+        var operation = store.BeginAiOperation(id, 1, "QuestionsGenerate", "虛構來源", null, null, null, "v1", "test", At(9));
+        using (var connection = OpenRaw())
+            Execute(connection, "CREATE TRIGGER fail_second BEFORE INSERT ON question WHEN NEW.content = '失敗' BEGIN SELECT RAISE(ABORT, 'injected'); END;");
+        var reference = new SourceReference(source.Id, 1, 0, 2);
+        QuestionRecord[] batch =
+        [
+            new(QuestionId.New(), id, participant.Id, null, "第一題", "釐清", [reference], DraftState.Draft),
+            new(QuestionId.New(), id, participant.Id, null, "失敗", "釐清", [reference], DraftState.Draft),
+        ];
+
+        Assert.Throws<SqliteException>(() => store.AcceptAiQuestionBatch(id, 1, batch, operation.OperationId, operation.InputDigest));
+        Assert.Empty(store.ListQuestions(id));
+        Assert.Equal("Pending", store.GetAiOperation(operation.OperationId)!.Status);
+    }
+
+    [Fact]
+    public void AiQuestionBatchCommitsOnlyForCurrentPendingOperation()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        var source = store.AppendSource(id, 0, "虛構來源", At(8));
+        var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
+        var operation = store.BeginAiOperation(id, 1, "QuestionsGenerate", "虛構來源", null, null, null, "v1", "test", At(9));
+        var reference = new SourceReference(source.Id, 1, 0, 2);
+        QuestionRecord[] batch = [new(QuestionId.New(), id, participant.Id, null, "第一題", "釐清", [reference], DraftState.Draft)];
+
+        store.AcceptAiQuestionBatch(id, 1, batch, operation.OperationId, operation.InputDigest);
+        Assert.Single(store.ListQuestions(id));
+        Assert.Equal(("Ai", (long?)1), store.GetQuestionOrigin(batch[0].Id));
+        Assert.Equal("Completed", store.GetAiOperation(operation.OperationId)!.Status);
+        Assert.Throws<InvalidOperationException>(() => store.AcceptAiQuestionBatch(id, 1,
+            [batch[0] with { Id = QuestionId.New() }], operation.OperationId, operation.InputDigest));
+        Assert.Single(store.ListQuestions(id));
+    }
+
+    [Fact]
+    public void AiQuestionBatchRejectsReplyAfterSourceChanges()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        var source = store.AppendSource(id, 0, "虛構來源", At(8));
+        var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
+        var operation = store.BeginAiOperation(id, 1, "QuestionsGenerate", "虛構來源", null, null, null, "v1", "test", At(9));
+        var reference = new SourceReference(source.Id, 1, 0, 2);
+        QuestionRecord[] batch = [new(QuestionId.New(), id, participant.Id, null, "第一題", "釐清", [reference], DraftState.Draft)];
+        store.AppendSource(id, 1, "補充虛構來源", At(10));
+
+        Assert.Throws<InvalidOperationException>(() => store.AcceptAiQuestionBatch(id, 1, batch, operation.OperationId, operation.InputDigest));
+        Assert.Empty(store.ListQuestions(id));
+        Assert.NotEqual("Completed", store.GetAiOperation(operation.OperationId)!.Status);
+    }
+
+    [Fact]
+    public void AiAnalysisAcceptsRunAndCompletesOperationTogether()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        var source = store.AppendSource(id, 0, "虛構來源", At(8));
+        var operation = store.BeginAiOperation(id, 1, "AnalysisGenerate", "虛構來源", null, null, null, "v1", "test", At(9));
+        AnalysisElementInput[] elements = [new("待查", "待查", "虛構", "", ElementStatus.Satisfied, ElementInference.ConfirmedFact, [new SourceReference(source.Id, 1, 0, 2)])];
+
+        var run = store.AddAnalysisRun(id, 1, "v1", "test", operation.InputDigest, null, operation.OperationId, true, "{}", elements, [], At(10));
+
+        Assert.Single(store.ListAnalysisRuns(id));
+        var completed = store.GetAiOperation(operation.OperationId)!;
+        Assert.Equal("Completed", completed.Status);
+        Assert.Equal(run.RunId.ToString("D"), completed.AcceptedArtifactId);
+    }
+
+    [Fact]
+    public void AiAnalysisRejectsLateReplyWithoutSavingRun()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        store.AppendSource(id, 0, "虛構來源", At(8));
+        var operation = store.BeginAiOperation(id, 1, "AnalysisGenerate", "虛構來源", null, null, null, "v1", "test", At(9));
+        store.AppendSource(id, 1, "補充虛構來源", At(10));
+        AnalysisElementInput[] elements = [new("待查", "待查", "", "", ElementStatus.Unknown, ElementInference.SourceMissing, [])];
+
+        Assert.Throws<InvalidOperationException>(() => store.AddAnalysisRun(id, 1, "v1", "test", operation.InputDigest, null,
+            operation.OperationId, true, "{}", elements, [], At(10)));
+        Assert.Empty(store.ListAnalysisRuns(id));
+        Assert.NotEqual("Completed", store.GetAiOperation(operation.OperationId)!.Status);
+    }
+
     // ---- 遷移與可重入 -------------------------------------------------------
 
     [Fact]
@@ -43,9 +140,10 @@ public sealed class LegalSourceOperationTests : IDisposable
         store.CreateCase(id, "虛構案");
         var source = store.AppendSource(id, 0, "虛構來源", At(8));
         var participant = store.AddParticipant(id, "虛構甲", ParticipantRole.Witness, []);
-        var question = store.AddQuestion(id, participant.Id, "虛構問句", "釐清", []);
+        var question = store.AddOpeningQuestion(id, participant.Id, "虛構問句", "釐清", [], At(8));
         store.ReviewQuestion(id, question.Id, true);
-        store.RecordAnswer(id, question.Id, "虛構回答", At(9));
+        store.MarkQuestionAsked(id, question.Id, At(8), participant.Id);
+        store.RecordAnswer(id, question.Id, "虛構回答", At(9), participant.Id);
         store.AddDocumentVersion(id, DocumentSlot.Acceptance, "虛構.docx", "0A", 10);
         using (var downgrade = OpenRaw())
             Execute(downgrade, "PRAGMA user_version = 9");
@@ -56,7 +154,7 @@ public sealed class LegalSourceOperationTests : IDisposable
         Assert.Single(reopened.ListDocumentVersions(id));
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v9-*.bak"));
         using (var versionConnection = OpenRaw())
-            Assert.Equal(11L, ReadVersion(versionConnection));
+            Assert.Equal(13L, ReadVersion(versionConnection));
     }
 
     [Fact]
@@ -64,7 +162,7 @@ public sealed class LegalSourceOperationTests : IDisposable
     {
         SourceStore.CreateNew(Pathname);
         using (var versionConnection = OpenRaw())
-            Assert.Equal(11L, ReadVersion(versionConnection));
+            Assert.Equal(13L, ReadVersion(versionConnection));
         using var connection = OpenRaw();
         foreach (string table in new[] { "ai_operation", "legal_source", "legal_source_verification" })
         {
@@ -219,6 +317,26 @@ public sealed class LegalSourceOperationTests : IDisposable
 
         // 同一 operation_id 二次完成 → 狀態機拒絕。
         Assert.Throws<InvalidOperationException>(() => store.CompleteAiOperation(op.OperationId, op.InputDigest, "analysis_draft", Guid.NewGuid().ToString("D"), At(11)));
+    }
+
+    [Fact]
+    public void FailureCleanupDiscardsOnlyPendingOperations()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        store.AppendSource(id, 0, "虛構來源", At(8));
+        var pending = store.BeginAiOperation(id, 1, "AnalysisGenerate", "{}", null, null, null, "v1", "test", At(9));
+        var completed = store.BeginAiOperation(id, 1, "AnalysisGenerate", "{}", null, null, null, "v1", "test", At(9));
+        store.CompleteAiOperation(completed.OperationId, completed.InputDigest, "analysis_draft", Guid.NewGuid().ToString("D"), At(10));
+
+        Assert.True(store.TryDiscardPendingAiOperation(pending.OperationId, "AI operation failed before acceptance."));
+        Assert.False(store.TryDiscardPendingAiOperation(pending.OperationId, "must not overwrite reason"));
+        Assert.False(store.TryDiscardPendingAiOperation(completed.OperationId, "must not discard completed"));
+        Assert.Equal("Discarded", store.GetAiOperation(pending.OperationId)!.Status);
+        Assert.Throws<InvalidOperationException>(() => store.TryDiscardPendingAiOperation(Guid.NewGuid().ToString("D"), "unknown operation"));
+        Assert.Equal("AI operation failed before acceptance.", store.GetAiOperation(pending.OperationId)!.DiscardedReason);
+        Assert.Equal("Completed", store.GetAiOperation(completed.OperationId)!.Status);
     }
 
     [Fact]
@@ -390,7 +508,7 @@ public sealed class LegalSourceOperationTests : IDisposable
             Execute(repair, "DROP VIEW legal_source");
         var reopened = SourceStore.OpenExisting(Pathname);
         using (var versionConnection = OpenRaw())
-            Assert.Equal(11L, ReadVersion(versionConnection));
+            Assert.Equal(13L, ReadVersion(versionConnection));
         Assert.Equal("虛構來源", Assert.Single(reopened.ReadSources(id)).Text);
     }
 
