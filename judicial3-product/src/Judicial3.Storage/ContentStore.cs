@@ -135,14 +135,15 @@ public sealed partial class SourceStore
         using var insert = connection.CreateCommand();
         insert.Transaction = transaction;
         insert.CommandText = """
-            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision)
-            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual', $createdAt, $sourceRevision)
+            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision, created_by)
+            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual', $createdAt, $sourceRevision, $createdBy)
             """;
         insert.Parameters.AddWithValue("$id", question.Id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$participant", target.Value.ToString("D"));
         insert.Parameters.AddWithValue("$content", text);
         insert.Parameters.AddWithValue("$purpose", purpose);
+        insert.Parameters.AddWithValue("$createdBy", createdBy is { } cb ? cb.Value.ToString("D") : DBNull.Value);
         insert.Parameters.AddWithValue("$createdAt", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
         insert.Parameters.AddWithValue("$sourceRevision", sources.Select(s => s.Revision).DefaultIfEmpty(1L).Min());
         insert.ExecuteNonQuery();
@@ -184,7 +185,7 @@ public sealed partial class SourceStore
         using var connection = Connect();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT q.id, q.participant_id, q.content, q.purpose, q.review,
+            SELECT q.id, q.participant_id, q.content, q.purpose, q.review, q.created_by,
                    s.source_id, s.revision, s.start, s.length
             FROM question q LEFT JOIN question_source s ON s.question_id = q.id
             WHERE q.case_id = $case ORDER BY q.rowid, s.rowid
@@ -196,11 +197,11 @@ public sealed partial class SourceStore
         {
             var questionId = new QuestionId(Guid.Parse(reader.GetString(0)));
             var sources = new List<SourceReference>();
-            if (!reader.IsDBNull(5))
-                sources.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(5))), reader.GetInt64(6), reader.GetInt32(7), reader.GetInt32(8)));
+            if (!reader.IsDBNull(6))
+                sources.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(6))), reader.GetInt64(7), reader.GetInt32(8), reader.GetInt32(9)));
             var existing = result.FindIndex(q => q.Id == questionId);
             if (existing < 0)
-                result.Add(new QuestionRecord(questionId, id, new ParticipantId(Guid.Parse(reader.GetString(1))), null, reader.GetString(2), reader.GetString(3), sources, Enum.Parse<DraftState>(reader.GetString(4))));
+                result.Add(new QuestionRecord(questionId, id, new ParticipantId(Guid.Parse(reader.GetString(1))), reader.IsDBNull(5) ? null : new ParticipantId(Guid.Parse(reader.GetString(5))), reader.GetString(2), reader.GetString(3), sources, Enum.Parse<DraftState>(reader.GetString(4))));
             else
                 result[existing] = result[existing] with { Sources = result[existing].Sources.Concat(sources).ToArray() };
         }
@@ -317,8 +318,8 @@ public sealed partial class SourceStore
             using var insert = connection.CreateCommand();
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision)
-                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai', $createdAt, $sourceRevision)
+                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision, created_by)
+                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai', $createdAt, $sourceRevision, $createdBy)
                 """;
             insert.Parameters.AddWithValue("$id", question.Id.Value.ToString("D"));
             insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
@@ -327,6 +328,7 @@ public sealed partial class SourceStore
             insert.Parameters.AddWithValue("$sourceRevision", question.Sources.Select(s => s.Revision).DefaultIfEmpty(1L).Min());
             insert.Parameters.AddWithValue("$content", question.Text);
             insert.Parameters.AddWithValue("$purpose", question.Purpose);
+            insert.Parameters.AddWithValue("$createdBy", question.CreatedBy is { } cb ? cb.Value.ToString("D") : DBNull.Value);
             insert.ExecuteNonQuery();
             foreach (var reference in question.Sources)
             {

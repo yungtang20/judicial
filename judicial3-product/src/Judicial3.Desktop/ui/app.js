@@ -809,6 +809,24 @@ function renderQuestionsAndAnswers() {
     if (previous && currentParticipants.some(p => p.id === previous)) targetSelect.value = previous;
   }
 
+  // 票 Core 03：問句建立者（與受詢人分離）。未指定時送出空值，由後端存 NULL。
+  const creatorSelect = document.getElementById('qa-creator-select');
+  if (creatorSelect) {
+    const previousCreator = creatorSelect.value;
+    creatorSelect.replaceChildren();
+    const unspecified = document.createElement('option');
+    unspecified.value = '';
+    unspecified.textContent = '建立者（未指定）';
+    creatorSelect.append(unspecified);
+    currentParticipants.forEach(p => {
+      const option = document.createElement('option');
+      option.value = p.id;
+      option.textContent = `${p.name}（${p.role}）`;
+      creatorSelect.append(option);
+    });
+    if (previousCreator && currentParticipants.some(p => p.id === previousCreator)) creatorSelect.value = previousCreator;
+  }
+
   const answersByQuestion = {};
   currentAnswers.forEach(a => {
     (answersByQuestion[a.questionId] ||= []).push(a);
@@ -1130,9 +1148,11 @@ function initEventListeners() {
     const text = textInput ? textInput.value.trim() : '';
     const purpose = purposeInput ? purposeInput.value.trim() : '';
     const latest = currentSources.length ? currentSources[currentSources.length - 1] : null;
+    const creatorValue = document.getElementById('qa-creator-select')?.value ?? '';
     const payload = {
       caseId: selectedCase.caseId,
       targetId,
+      createdById: creatorValue || undefined,
       sources: latest ? [{ sourceId: latest.id, revision: latest.revision, start: 0, length: Math.min(latest.text.length, 200) }] : []
     };
     if (text) payload.text = text;
@@ -1160,9 +1180,11 @@ function initEventListeners() {
     const latest = currentSources.length ? currentSources[currentSources.length - 1] : null;
     if (!latest) { showToast('請先輸入案情，問句需引用來源。'); return; }
     try {
+      const creatorValue = document.getElementById('qa-creator-select')?.value ?? '';
       await call('question.add', {
         caseId: selectedCase.caseId,
         targetId,
+        createdById: creatorValue || undefined,
         text,
         purpose,
         sources: [{ sourceId: latest.id, revision: latest.revision, start: 0, length: Math.min(latest.text.length, 200) }]

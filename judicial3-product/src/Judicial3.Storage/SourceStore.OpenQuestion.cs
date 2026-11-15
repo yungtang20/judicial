@@ -24,12 +24,12 @@ namespace Judicial3.Storage;
 /// </summary>
 public sealed partial class SourceStore
 {
-    /// <summary>v13（票 Core 03）：開放式第一題、已提出狀態與順序防線。</summary>
-    /// <summary>v13（票 Core 03）：問句三欄 ALTER（非 re-entrant，只能空表跑一次）。</summary>
+    /// <summary>v13（票 Core 03）：問句四欄 ALTER（非 re-entrant，只能空表跑一次）：created_at／asked_at／is_opening／created_by。</summary>
     private const string ContentSchemaV13QuestionColumns = """
         ALTER TABLE question ADD COLUMN created_at TEXT;
         ALTER TABLE question ADD COLUMN asked_at TEXT;
         ALTER TABLE question ADD COLUMN is_opening INTEGER NOT NULL DEFAULT 0 CHECK(is_opening IN (0, 1));
+        ALTER TABLE question ADD COLUMN created_by TEXT REFERENCES participant(id);
         """;
 
     /// <summary>v13（票 Core 03）：answer_record respondent_id ALTER（非 re-entrant，只能空表跑一次）。</summary>
@@ -75,7 +75,7 @@ public sealed partial class SourceStore
         using (var count = connection.CreateCommand())
         {
             count.Transaction = transaction;
-            count.CommandText = "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('created_at', 'asked_at', 'is_opening')";
+            count.CommandText = "SELECT COUNT(1) FROM pragma_table_info('question') WHERE name IN ('created_at', 'asked_at', 'is_opening', 'created_by')";
             questionPresent = (long)(count.ExecuteScalar() ?? 0L);
         }
         using (var count = connection.CreateCommand())
@@ -85,7 +85,7 @@ public sealed partial class SourceStore
             answerPresent = (long)(count.ExecuteScalar() ?? 0L);
         }
         // 只有部分欄位時拒收（不補做、不覆寫），避免以不完整 schema 繼續運作。
-        if (questionPresent is not (0 or 3) || answerPresent is not (0 or 1))
+        if (questionPresent is not (0 or 4) || answerPresent is not (0 or 1))
             throw new InvalidDataException("Partial v13 schema detected; abort migration to avoid partial schema.");
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
@@ -109,7 +109,7 @@ public sealed partial class SourceStore
     }
 
     /// <summary>人工建立受詢人的開放式第一題。</summary>
-    public QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt)
+    public QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)
     {
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         if (target.Value == Guid.Empty) throw new ArgumentException("Participant ID is required.", nameof(target));
@@ -121,12 +121,22 @@ public sealed partial class SourceStore
         using var transaction = connection.BeginTransaction();
         if (HasOpeningQuestion(connection, id, target, transaction))
             throw new InvalidOperationException("該受詢人已有開放式第一題，不得重複建立。");
+        if (createdBy is { } creator)
+        {
+            using var creatorCheck = connection.CreateCommand();
+            creatorCheck.Transaction = transaction;
+            creatorCheck.CommandText = "SELECT COUNT(1) FROM participant WHERE id = $p AND case_id = $case";
+            creatorCheck.Parameters.AddWithValue("$p", creator.Value.ToString("D"));
+            creatorCheck.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+            if ((long)(creatorCheck.ExecuteScalar() ?? 0L) != 1)
+                throw new InvalidOperationException("Question creator is not a participant of this case.");
+        }
         string questionId = Guid.NewGuid().ToString("D");
         using var insert = connection.CreateCommand();
         insert.Transaction = transaction;
         insert.CommandText = """
-            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, is_opening)
-            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual', $created, 1)
+            INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, is_opening, created_by)
+            VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Manual', $created, 1, $createdBy)
             """;
         insert.Parameters.AddWithValue("$id", questionId);
         insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
@@ -134,6 +144,7 @@ public sealed partial class SourceStore
         insert.Parameters.AddWithValue("$content", text);
         insert.Parameters.AddWithValue("$purpose", purpose);
         insert.Parameters.AddWithValue("$created", recordedAt.ToString("O", CultureInfo.InvariantCulture));
+        insert.Parameters.AddWithValue("$createdBy", createdBy is { } cb ? cb.Value.ToString("D") : DBNull.Value);
         insert.ExecuteNonQuery();
         foreach (var reference in sources)
         {
@@ -148,7 +159,7 @@ public sealed partial class SourceStore
             link.ExecuteNonQuery();
         }
         transaction.Commit();
-        return new QuestionRecord(new QuestionId(Guid.Parse(questionId)), id, target, null, text, purpose, sources, DraftState.Draft);
+        return new QuestionRecord(new QuestionId(Guid.Parse(questionId)), id, target, createdBy, text, purpose, sources, DraftState.Draft);
     }
 
     /// <summary>標記問句已向受詢人實際提出。</summary>

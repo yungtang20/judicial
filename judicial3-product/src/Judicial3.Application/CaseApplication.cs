@@ -54,7 +54,7 @@ public interface ICaseStore
     void CompleteAiOperation(string operationId, string inputDigest, string acceptedArtifactKind, string acceptedArtifactId, DateTimeOffset completedAt);
     void DiscardAiOperation(string operationId, string reason, string status = "Discarded");
     bool TryDiscardPendingAiOperation(string operationId, string reason, string status = "Discarded");
-    QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt);
+    QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null);
     QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null);
     IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id);
     IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest);
@@ -173,7 +173,7 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public void CompleteAiOperation(string operationId, string inputDigest, string acceptedArtifactKind, string acceptedArtifactId, DateTimeOffset completedAt) => store.CompleteAiOperation(operationId, inputDigest, acceptedArtifactKind, acceptedArtifactId, completedAt);
     public void DiscardAiOperation(string operationId, string reason, string status = "Discarded") => store.DiscardAiOperation(operationId, reason, status);
     public bool TryDiscardPendingAiOperation(string operationId, string reason, string status = "Discarded") => store.TryDiscardPendingAiOperation(operationId, reason, status);
-    public QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt) => store.AddOpeningQuestion(id, target, text, purpose, sources, recordedAt);
+    public QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null) => store.AddOpeningQuestion(id, target, text, purpose, sources, recordedAt, createdBy);
     public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null) => store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
     public IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id) => store.ListQuestionTraces(id);
     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest) => store.AcceptAiQuestionBatch(id, revision, questions, operationId, inputDigest);

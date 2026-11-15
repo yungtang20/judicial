@@ -337,7 +337,14 @@ public sealed partial class SourceStore : ICaseStore
     /// 實作在 SourceStore.OpenQuestion.cs（先備份、單一交易 expand、舊問句不猜已提出狀態）。
     /// </summary>
     private partial void Migrate12To13();
-    /// <summary>v13 → v14（票 Core 04）：候選罪名表。實作在 SourceStore.CandidateOffense.cs。</summary>
+    /// <summary>
+    /// v13 -> v14（票 Core 04）：候選罪名表。實作在 SourceStore.CandidateOffense.cs。
+    ///
+    /// 決策（2026-11-16）：本階段明確延後。SchemaVersion 維持 13，CreateNew 不併入 ContentSchemaV14。
+    /// 理由：候選罪名的法律品質（罪名清單完整性、構成要件對應、法源版本核實）尚未經人工驗收，
+    /// 且缺少虛構案件端到端證據；先交付可驗證的 v13 問答追溯鏈，避免以「表已建立」誤報功能完成。
+    /// 遷移程式碼保留但不執行，待 Core 04 驗收證據齊備後再把 SchemaVersion 升到 14 並解除本註記。
+    /// </summary>
     private partial void Migrate13To14();
 
     public void CreateCase(CaseId id, string initialName)

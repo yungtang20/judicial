@@ -796,7 +796,7 @@ internal sealed class Workbench : Form
                 throw new ArgumentException();
             references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
         }
-        var question = cases!.AddQuestion(ReadCaseId(root), new ParticipantId(targetId), null, content, aim, references);
+        var question = cases!.AddQuestion(ReadCaseId(root), new ParticipantId(targetId), AnswerCommand.ReadOptionalParticipantId(root, "createdById"), content, aim, references);
         return new { id = question.Id.Value };
     }
 
@@ -827,7 +827,7 @@ internal sealed class Workbench : Form
                 references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
             }
         }
-        var question = cases!.AddOpeningQuestion(ReadCaseId(root), new ParticipantId(targetId), content, aim, references, DateTimeOffset.Now);
+        var question = cases!.AddOpeningQuestion(ReadCaseId(root), new ParticipantId(targetId), content, aim, references, DateTimeOffset.Now, AnswerCommand.ReadOptionalParticipantId(root, "createdById"));
         return new { id = question.Id.Value, text = question.Text, purpose = question.Purpose };
     }
 
@@ -877,14 +877,7 @@ internal sealed class Workbench : Form
 
     private object AddAnswer(JsonElement root)
     {
-        var question = root.GetProperty("questionId");
-        var text = root.GetProperty("text");
-        if (question.ValueKind != JsonValueKind.String || !Guid.TryParse(question.GetString(), out var questionId) || questionId == Guid.Empty ||
-            text.ValueKind != JsonValueKind.String)
-            throw new ArgumentException();
-        string? content = text.GetString();
-        if (string.IsNullOrWhiteSpace(content) || content.Length > 50_000) throw new ArgumentException();
-        var answer = cases!.RecordAnswer(ReadCaseId(root), new QuestionId(questionId), content, DateTimeOffset.Now);
+        var answer = AnswerCommand.Record(cases!, root);
         return new { id = answer.Id.Value };
     }
 

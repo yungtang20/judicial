@@ -65,11 +65,12 @@ public sealed class OpeningQuestionTests : IDisposable
         Execute(connection, "ALTER TABLE question DROP COLUMN asked_at");
         Execute(connection, "ALTER TABLE question DROP COLUMN created_at");
         Execute(connection, "ALTER TABLE question DROP COLUMN is_opening");
+        Execute(connection, "ALTER TABLE question DROP COLUMN created_by");
         // v11 以前建立的問句在 v11 升級時回填為 Legacy；夾具還原成同樣外觀。
         Execute(connection, "UPDATE question SET origin = 'Legacy'");
         Execute(connection, "PRAGMA user_version = 12");
         Assert.Equal(12L, ReadVersion(connection));
-        Assert.Equal(0L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening'"));
+        Assert.Equal(0L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
     }
 
     [Fact]
@@ -78,7 +79,7 @@ public sealed class OpeningQuestionTests : IDisposable
         SourceStore.CreateNew(Pathname);
         using var connection = OpenRaw();
         Assert.Equal(13L, ReadVersion(connection));
-        Assert.Equal(3L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening'"));
+        Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
     }
 
     [Fact]
@@ -211,7 +212,7 @@ public sealed class OpeningQuestionTests : IDisposable
         using (var connection = OpenRaw())
         {
             Assert.Equal(13L, ReadVersion(connection));
-            Assert.Equal(3L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening'"));
+            Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
         }
         var legacy = Assert.Single(reopened.ListQuestionTraces(id));
         Assert.Equal("舊問句：你當時在哪裡？", legacy.Text);
@@ -256,7 +257,7 @@ public sealed class OpeningQuestionTests : IDisposable
         using (var connection = OpenRaw())
         {
             Assert.Equal(13L, ReadVersion(connection));
-            Assert.Equal(3L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening'"));
+            Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
         }
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v12-*.bak"));
         Assert.Equal("虛構問句：時間？", Assert.Single(reopened.ListQuestionTraces(id)).Text);
@@ -279,6 +280,7 @@ public sealed class OpeningQuestionTests : IDisposable
             Execute(damage, "DROP INDEX IF EXISTS question_opening_unique_per_participant");
             Execute(damage, "ALTER TABLE question DROP COLUMN asked_at");
             Execute(damage, "ALTER TABLE question DROP COLUMN is_opening");
+            Execute(damage, "ALTER TABLE question DROP COLUMN created_by");
             Execute(damage, "PRAGMA user_version = 12");
         }
 
@@ -287,7 +289,7 @@ public sealed class OpeningQuestionTests : IDisposable
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v12-*.bak"));
         using var connection = OpenRaw();
         Assert.Equal(12L, ReadVersion(connection));
-        Assert.Equal(1L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening'"));
+        Assert.Equal(1L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
     }
 
     [Fact]
@@ -357,5 +359,106 @@ public sealed class OpeningQuestionTests : IDisposable
         var answer = Assert.Single(restored.ListAnswers(id));
         Assert.Equal("虛構完整陳述。", answer.Text);
         Assert.Equal(Answered, answer.RecordedAt);
+    }
+
+    /// <summary>票 Core 03：回答者識別（respondent_id）在關閉重開後仍可追溯。</summary>
+    [Fact]
+    public void RespondentIdSurvivesCloseReopen()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案：回答者追溯");
+        var source = store.AppendSource(id, 0, "虛構案情。", DateTimeOffset.UtcNow);
+        var reporter = store.AddParticipant(id, "虛構報案人", ParticipantRole.Victim, []);
+        var suspect = store.AddParticipant(id, "虛構涉嫌人", ParticipantRole.Suspect, []);
+        var reference = new SourceReference(source.Id, source.Revision, 0, 3);
+
+        var opening = store.AddOpeningQuestion(id, reporter.Id, OpeningQuestionTemplate.DefaultText, OpeningQuestionTemplate.DefaultPurpose, [reference], Created);
+        store.ReviewQuestion(id, opening.Id, true);
+        store.MarkQuestionAsked(id, opening.Id, Asked);
+        store.RecordAnswer(id, opening.Id, "他把我的機車騎走後就沒還我。", Answered, reporter.Id);
+
+        var reopened = SourceStore.OpenExisting(Pathname);
+        var answer = Assert.Single(reopened.ListAnswers(id));
+        Assert.Equal("他把我的機車騎走後就沒還我。", answer.Text);
+        Assert.Equal(reporter.Id, answer.RespondentId);
+        Assert.Equal(id, answer.CaseId);
+        Assert.Equal(opening.Id, answer.QuestionId);
+
+        // 關閉重開後仍可追溯（同一程序 instance 重新 OpenExisting，模擬 DB close/reopen）。
+        var again = SourceStore.OpenExisting(Pathname);
+        var answerAgain = Assert.Single(again.ListAnswers(id));
+        Assert.Equal(reporter.Id, answerAgain.RespondentId);
+        Assert.Equal("他把我的機車騎走後就沒還我。", answerAgain.Text);
+    }
+
+    /// <summary>回答者與問句受詢人不符即拒收（跨角色防線落在儲存層）。</summary>
+    [Fact]
+    public void RespondentIdMismatchRejected()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案：跨角色拒收");
+        var source = store.AppendSource(id, 0, "虛構案情。", DateTimeOffset.UtcNow);
+        var victim = store.AddParticipant(id, "虛構被害人", ParticipantRole.Victim, []);
+        var suspect = store.AddParticipant(id, "虛構涉嫌人", ParticipantRole.Suspect, []);
+        var reference = new SourceReference(source.Id, source.Revision, 0, 3);
+
+        var opening = store.AddOpeningQuestion(id, victim.Id, OpeningQuestionTemplate.DefaultText, OpeningQuestionTemplate.DefaultPurpose, [reference], Created);
+        store.ReviewQuestion(id, opening.Id, true);
+        store.MarkQuestionAsked(id, opening.Id, Asked);
+
+        // 宣告的回答者不是問句的受詢人（victim），應拒收。
+        Assert.Throws<InvalidOperationException>(() => store.RecordAnswer(id, opening.Id, "虛構回答", Answered, suspect.Id));
+        Assert.Empty(store.ListAnswers(id));
+
+        // 正確的回答者可正常寫入。
+        var answer = store.RecordAnswer(id, opening.Id, "虛構正確回答", Answered, victim.Id);
+        Assert.Equal(victim.Id, answer.RespondentId);
+        Assert.Single(store.ListAnswers(id));
+    }
+
+    /// <summary>票 Core 03：問句建立者（created_by）在關閉重開後仍可追溯；不同於受詢人與回答者。</summary>
+    [Fact]
+    public void QuestionCreatorSurvivesCloseReopenAndStaysDistinctFromTarget()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案：建立者追溯");
+        var source = store.AppendSource(id, 0, "虛構案情。", DateTimeOffset.UtcNow);
+        var officer = store.AddParticipant(id, "虛構承辦人", ParticipantRole.Other, []);
+        var victim = store.AddParticipant(id, "虛構被害人", ParticipantRole.Victim, []);
+        var reference = new SourceReference(source.Id, source.Revision, 0, 3);
+
+        var question = store.AddQuestion(id, victim.Id, officer.Id, "問句：請說明經過。", "釐清經過", [reference]);
+        Assert.Equal(officer.Id, question.CreatedBy);
+        Assert.Equal(victim.Id, question.Target);
+
+        var reopened = SourceStore.OpenExisting(Pathname);
+        var saved = Assert.Single(reopened.ListQuestions(id));
+        Assert.Equal(question.Id, saved.Id);
+        Assert.Equal(officer.Id, saved.CreatedBy);
+        Assert.Equal(victim.Id, saved.Target);
+        Assert.NotEqual(saved.CreatedBy, saved.Target);
+    }
+
+    /// <summary>票 Core 03：未指定建立者時 created_by 為 NULL，不得捏造成受詢人或其他參與者。</summary>
+    [Fact]
+    public void MissingQuestionCreatorStaysNullAfterReopen()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案：建立者未知");
+        var source = store.AppendSource(id, 0, "虛構案情。", DateTimeOffset.UtcNow);
+        var victim = store.AddParticipant(id, "虛構被害人", ParticipantRole.Victim, []);
+        var reference = new SourceReference(source.Id, source.Revision, 0, 3);
+
+        var question = store.AddQuestion(id, victim.Id, null, "問句：請說明經過。", "釐清經過", [reference]);
+        Assert.Null(question.CreatedBy);
+
+        var reopened = SourceStore.OpenExisting(Pathname);
+        var saved = Assert.Single(reopened.ListQuestions(id));
+        Assert.Null(saved.CreatedBy);
+        Assert.Equal(victim.Id, saved.Target);
     }
 }
