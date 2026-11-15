@@ -22,6 +22,19 @@ public sealed class PseudonymizerTests
     }
 
     [Fact]
+    public void DifferentSpellingsOfSameEntityCannotSilentlyCorruptRestoredText()
+    {
+        var p = new Pseudonymizer(Case);
+        Assert.Throws<PseudonymizationException>(() => p.Sanitize("陳小明又叫阿明", [
+            new SensitiveSpan(0, 3, "person-a"), new SensitiveSpan(5, 2, "person-a")]));
+        Assert.Empty(p.BuildContext().Mapping);
+
+        var original = p.Sanitize("陳小明報案", [new SensitiveSpan(0, 3, "person-a")]);
+        Assert.Throws<PseudonymizationException>(() => p.Sanitize("阿明到場", [new SensitiveSpan(0, 2, "person-a")]));
+        Assert.Equal("陳小明報案", p.Restore(original.Text, p.BuildContext()));
+    }
+
+    [Fact]
     public void DifferentPeopleNeverShareToken()
     {
         var p = new Pseudonymizer(Case);

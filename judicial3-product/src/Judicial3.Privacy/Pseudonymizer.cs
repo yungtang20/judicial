@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -44,7 +45,8 @@ public sealed class PseudonymizationContext
     {
         if (caseId == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         this.CaseId = caseId;
-        this.Mapping = tokens ?? throw new ArgumentNullException(nameof(tokens));
+        ArgumentNullException.ThrowIfNull(tokens);
+        this.Mapping = tokens.ToFrozenDictionary(StringComparer.Ordinal);
         this.MappingSha256 = ComputeMappingSha256(this.Mapping);
     }
 
@@ -98,6 +100,18 @@ public sealed class Pseudonymizer
         for (int i = 1; i < ordered.Length; i++)
             if (ordered[i].Start < ordered[i - 1].End)
                 throw new PseudonymizationException("Sensitive spans overlap.");
+        var originals = new Dictionary<string, SensitiveSpan>(StringComparer.Ordinal);
+        foreach (var span in ordered)
+        {
+            var current = text.AsSpan(span.Start, span.Length);
+            if (originals.TryGetValue(span.EntityId, out var previous) &&
+                !current.SequenceEqual(text.AsSpan(previous.Start, previous.Length)))
+                throw new PseudonymizationException("One entity has different original text; refusing an ambiguous restoration.");
+            if (entityToToken.TryGetValue(span.EntityId, out var existingToken) &&
+                !current.SequenceEqual(tokens[existingToken].Original.AsSpan()))
+                throw new PseudonymizationException("One entity has different original text; refusing an ambiguous restoration.");
+            originals.TryAdd(span.EntityId, span);
+        }
         var seen = new Dictionary<(int, int), string>();
         var builder = new StringBuilder(text.Length + ordered.Length * 40);
         int cursor = 0;
@@ -123,7 +137,7 @@ public sealed class Pseudonymizer
 
     /// <summary>建立本機還原資料（含本案 token 對照）；context 綁定本 case，跨 case 還原會被擋。</summary>
     public PseudonymizationContext BuildContext() =>
-        new(caseId, new Dictionary<string, TokenEntry>(tokens));
+        new(caseId, tokens);
 
 
     public string Restore(string sanitizedText, PseudonymizationContext context)
