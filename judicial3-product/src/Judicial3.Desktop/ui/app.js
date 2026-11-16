@@ -819,7 +819,13 @@ async function loadBriefTemplates() {
   for (const key of keys) {
     try {
       const rec = await call('settings.get', { key });
-      if (rec?.value) briefTemplates[key] = rec.value;
+      if (rec?.value) {
+        const saved = String(rec.value);
+        // 舊版預設模板若曾存進本機設定，應回退到最新核定的內建模板；保留其他自訂值。
+        const oldDefault = saved.includes('證明單案號：、婦幼案號：、165案號：')
+          || (key === 'brief_tpl_solved_novictim' && saved.includes('二、查獲時間：民國年月日時分'));
+        if (!oldDefault) briefTemplates[key] = saved;
+      }
     } catch { /* 未設定，使用內建 */ }
   }
 }
