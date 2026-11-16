@@ -769,7 +769,7 @@ async function renderBriefPreview() {
   preview.textContent = text;
 }
 
-// 條陳模板：來源為 DB 設定（brief_tpl_* 三鍵），未設定時用 BUILTIN_TEMPLATES 內建；不讀外部檔
+// 條陳模板：DB 自訂設定優先；未設定時採下方新版內建範本（須與 templates/brief-formats.txt 同步）
 let briefTemplates = null;
 
 const TPL_FIELDS = [
@@ -780,32 +780,34 @@ const TPL_FIELDS = [
 
 const BUILTIN_TEMPLATES = {
   '受理條陳': `{unit}報告
-一、受理案由：{offense}(受理)
-二、發生時間：{datetime}
-三、發生地點：
-四、報案時間：
+一、受理案由：{offense}案(受理)
+二、發生時間：○○○年○○月○○日○○時○○分
+三、發生地點：〇〇市〇〇區〇〇路〇號
+四、報案時間：〇〇〇年〇〇月〇〇日〇〇時〇〇分
 五、案情摘要：
+    報案人{victim}(姓別、〇〇年次)
 {sources}
 六、後續處置：
-（一）依規定陳報（證明單案號：、婦幼案號：、165案號：）
+（一）依規定陳報（證明單號：)
 （二）本案管轄：
 （三）處理員警：警員 {handler}。`,
   '破獲條陳-有被害人版': `{unit}報告
-一、受理案由：{offense}(破獲)
-二、發生時間：民國年月日時分
-三、發生地點：
-四、報案時間：
-五、破獲時間：民國年月日時分
+一、受理案由：{offense}案(破獲)
+二、發生時間：○○○年○○月○○日○○時○○分
+三、發生地點：〇〇市〇〇區〇〇路〇號
+四、報案時間：〇〇〇年〇〇月〇〇日〇〇時〇〇分
+五、破獲時間：〇〇〇年〇〇月〇〇日〇〇時〇〇分
 六、案情摘要：
+報案人{victim}(姓別、〇〇年次)
 {sources}
 七、後續處置：
-（一）依規定陳報（證明單案號：、婦幼案號：、165案號：）
-（二）本案管轄：
+（一）依規定陳報（證明單號：)
+（二）警方依規定受理後，調閱店家及公家道路監視器影像，尋線找到嫌疑人並聯繫嫌疑人至所說明，嫌於警詢筆錄中表示「涉嫌人描述案情過程」，其他內容詳如筆錄，函送偵查隊續辦。
 （三）處理員警：警員 {handler}。`,
   '破獲條陳-無被害人版': `{unit}報告
 一、查獲案由：{offense}(破獲)
-二、查獲時間：民國年月日時分
-三、查獲地點：
+二、查獲時間：〇〇〇年〇〇月〇〇日〇〇時〇〇分
+三、查獲地點：〇〇市〇〇區〇〇路〇號
 四、案情摘要：
 {sources}
 五、處理員警：警員 {handler}。`
@@ -832,8 +834,8 @@ function tplKeyToSetting(slotKey) {
 async function assembleBriefFromTemplate(slot) {
   const victim = latestParticipant('Victim');
   const suspect = latestParticipant('Suspect');
-  const offense = caseFields.offense || '○○○';
-  const handler = caseFields.handler || '○○○';
+  const offense = String(caseFields.offense || '').trim().replace(/案$/, '') || (victim ? '○○' : '〇〇');
+  const handler = caseFields.handler || '〇〇〇';
   const acceptDate = caseFields.accept_date || '';
   const datetime = acceptDate ? rocDateTime(acceptDate) : '民國年月日時分';
   const sourcesText = currentSources.length > 0
@@ -847,12 +849,12 @@ async function assembleBriefFromTemplate(slot) {
     : (victim ? '破獲條陳-有被害人版' : '破獲條陳-無被害人版');
   const template = briefTemplates?.[tplKeyToSetting(key)] ?? BUILTIN_TEMPLATES[key];
   return template
-    .replaceAll('{unit}', '○○所')
+    .replaceAll('{unit}', '〇〇所')
     .replaceAll('{offense}', offense)
     .replaceAll('{handler}', handler)
     .replaceAll('{datetime}', datetime)
-    .replaceAll('{sources}', sourcesText || '（待輸入案情）。')
-    .replaceAll('{victim}', victimName)
+    .replaceAll('{sources}', sourcesText)
+    .replaceAll('{victim}', victimName || '〇〇〇')
     .replaceAll('{suspect}', suspectName);
 }
 
