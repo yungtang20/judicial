@@ -2,6 +2,9 @@
 **/bin/
 **/obj/
 **/artifacts/
+# L0 runtime cache (single build key file; kept locally, not tracked)
+L0/l0-*.json
+
 **/publish/
 **/TestResults/
 .vs/
