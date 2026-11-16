@@ -1378,6 +1378,9 @@ internal sealed class Workbench : Form
                 throw new AiUnavailableException("參與者已變更；結果未寫入，請重新預覽。");
 
             AppendEgressAudit(id.Value, provider, model, kind, draft);
+            // S5/T11 授權記帳後端：首次出站確認後，記帳 case:<id>:egress-auth:<class>；
+            // 後續出站前由 UI 檢查該設定，首次始須人工確認。
+            cases!.SetSystemSetting($"case:{id.Value.ToString("D")}:egress-auth:{dataClass}", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
             return kind == "analysis"
                 ? SaveAnalysisResult(id, revision, source, draft, operationId, inputDigest, model)
                 : SaveQuestionsResult(id, revision, source, draft, operationId, inputDigest, entry.Targets);
