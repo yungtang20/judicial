@@ -94,6 +94,47 @@ public sealed partial class SourceStore
         BEGIN SELECT RAISE(ABORT, 'analysis gap run and case must agree'); END;
         """;
 
+    /// <summary>v15（T02）：要件法源綁定三欄；舊列以「未提供／未解析」預設值載入，不猜條號。</summary>
+    private const string ContentSchemaV15AlterArticle = """
+        ALTER TABLE analysis_element ADD COLUMN article_key TEXT NOT NULL DEFAULT '（未提供條號）'
+            CHECK(length(trim(article_key)) > 0);
+        """;
+
+    private const string ContentSchemaV15AlterLawVersion = """
+        ALTER TABLE analysis_element ADD COLUMN law_version_id TEXT NOT NULL DEFAULT 'UNRESOLVED'
+            CHECK(length(trim(law_version_id)) > 0);
+        """;
+
+    private const string ContentSchemaV15AlterVerification = """
+        ALTER TABLE analysis_element ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'LEGAL_SOURCE_UNVERIFIED'
+            CHECK(verification_status IN ('VERIFIED', 'LEGAL_SOURCE_UNVERIFIED'));
+        """;
+
+    /// <summary>v15（T02）：要件↔事實多對多；只記呼叫端已結構化的事實，不由引文座標推導。</summary>
+    private const string ContentSchemaV15Objects = """
+        CREATE TABLE IF NOT EXISTS analysis_element_fact (
+            element_id TEXT NOT NULL REFERENCES analysis_element(element_id),
+            fact_id TEXT NOT NULL REFERENCES fact(id),
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (element_id, fact_id)
+        );
+        CREATE INDEX IF NOT EXISTS analysis_element_fact_fact_idx ON analysis_element_fact(fact_id);
+        CREATE TRIGGER IF NOT EXISTS analysis_element_fact_no_update BEFORE UPDATE ON analysis_element_fact
+        BEGIN SELECT RAISE(ABORT, 'analysis element fact link is append only'); END;
+        CREATE TRIGGER IF NOT EXISTS analysis_element_fact_no_delete BEFORE DELETE ON analysis_element_fact
+        BEGIN SELECT RAISE(ABORT, 'analysis element fact link is append only'); END;
+        CREATE TRIGGER IF NOT EXISTS analysis_element_fact_same_case BEFORE INSERT ON analysis_element_fact
+        WHEN (SELECT case_id FROM analysis_element WHERE element_id = NEW.element_id) IS NULL
+          OR (SELECT case_id FROM fact WHERE id = NEW.fact_id) IS NULL
+          OR (SELECT case_id FROM analysis_element WHERE element_id = NEW.element_id)
+             <> (SELECT case_id FROM fact WHERE id = NEW.fact_id)
+        BEGIN SELECT RAISE(ABORT, 'analysis element and fact must belong to the same case'); END;
+        """;
+
+    /// <summary>新資料庫用：先補三欄再建 v15 物件。</summary>
+    private const string ContentSchemaV15 =
+        ContentSchemaV15AlterArticle + ContentSchemaV15AlterLawVersion + ContentSchemaV15AlterVerification + ContentSchemaV15Objects;
+
     /// <summary>v11 → v12（票 02）：元素級分析表。實作在本檔；可重入（皆 IF NOT EXISTS）。</summary>
     private partial void Migrate11To12()
     {
@@ -104,6 +145,29 @@ public sealed partial class SourceStore
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = ContentSchemaV12 + "PRAGMA user_version = 12;";
+        command.ExecuteNonQuery();
+        transaction.Commit();
+    }
+
+    /// <summary>
+    /// v14 → v15（T02）。先備份，三欄與 fact 連結表收在同一交易內；可重入
+    /// （夾具可能已有物理欄位，只把版本號降回 14）。
+    /// </summary>
+    private partial void Migrate14To15()
+    {
+        string backup = databasePath + ".migrate-v14-" + DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + ".bak";
+        BackupSqliteToNewFile(backup);
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        var sql = new System.Text.StringBuilder();
+        if (!ColumnExists(connection, transaction, "analysis_element", "article_key")) sql.Append(ContentSchemaV15AlterArticle);
+        if (!ColumnExists(connection, transaction, "analysis_element", "law_version_id")) sql.Append(ContentSchemaV15AlterLawVersion);
+        if (!ColumnExists(connection, transaction, "analysis_element", "verification_status")) sql.Append(ContentSchemaV15AlterVerification);
+        sql.Append(ContentSchemaV15Objects);
+        sql.Append("PRAGMA user_version = 15;");
+        command.CommandText = sql.ToString();
         command.ExecuteNonQuery();
         transaction.Commit();
     }
@@ -120,6 +184,21 @@ public sealed partial class SourceStore
         bool requiresHumanReview, string rawJson,
         IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
         DateTimeOffset recordedAt)
+        => AddAnalysisRun(caseId, sourceRevision, ruleVersion, modelVersion, inputDigest, legalSourceDigest,
+            operationId, requiresHumanReview, rawJson, elements, gaps, [], recordedAt);
+
+    /// <summary>
+    /// 同前，並在同一交易內把 AI 候選罪名寫入 <c>candidate_offense</c>（T01）。
+    /// 每個候選都帶 run_id／source_revision／input_digest；有引文座標者另寫來源座標。
+    /// 無任何引文座標的候選（全部要件皆 SourceMissing）不落候選列，避免偽造來源。
+    /// </summary>
+    public AnalysisRunRecord AddAnalysisRun(
+        CaseId caseId, long sourceRevision, string ruleVersion, string modelVersion,
+        string inputDigest, string? legalSourceDigest, string? operationId,
+        bool requiresHumanReview, string rawJson,
+        IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
+        IReadOnlyList<CandidateOffenseInput> candidates,
+        DateTimeOffset recordedAt)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         if (sourceRevision <= 0) throw new ArgumentOutOfRangeException(nameof(sourceRevision));
@@ -131,6 +210,7 @@ public sealed partial class SourceStore
         if (elements is null || elements.Count == 0)
             throw new ArgumentException("An analysis run requires at least one element.", nameof(elements));
         gaps ??= [];
+        candidates ??= [];
 
         var run = new AnalysisRunRecord(
             Guid.NewGuid(), caseId, sourceRevision, ruleVersion, modelVersion, inputDigest,
@@ -168,11 +248,14 @@ public sealed partial class SourceStore
                 var element = elements[i];
                 var elementId = Guid.NewGuid();
                 elementIds[i] = elementId;
+                (string articleKey, string lawVersionId) = NormalizeLegalBinding(element);
                 using var elementCommand = connection.CreateCommand();
                 elementCommand.Transaction = transaction;
                 elementCommand.CommandText = """
-                    INSERT INTO analysis_element(element_id, run_id, case_id, offense, element, support, against, status, inference, created_at)
-                    VALUES ($el, $run, $case, $offense, $element, $support, $against, $status, $inference, $at)
+                    INSERT INTO analysis_element(element_id, run_id, case_id, offense, element, support, against, status, inference,
+                        article_key, law_version_id, verification_status, created_at)
+                    VALUES ($el, $run, $case, $offense, $element, $support, $against, $status, $inference,
+                        $article, $lawVersion, $verification, $at)
                     """;
                 elementCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
                 elementCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
@@ -183,8 +266,28 @@ public sealed partial class SourceStore
                 elementCommand.Parameters.AddWithValue("$against", element.Against ?? "");
                 elementCommand.Parameters.AddWithValue("$status", element.Status.ToString());
                 elementCommand.Parameters.AddWithValue("$inference", element.Inference.ToString());
+                elementCommand.Parameters.AddWithValue("$article", articleKey);
+                elementCommand.Parameters.AddWithValue("$lawVersion", lawVersionId);
+                elementCommand.Parameters.AddWithValue("$verification", element.VerificationStatus.ToStorageValue());
                 elementCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
                 elementCommand.ExecuteNonQuery();
+
+                if (element.FactIds is { Count: > 0 })
+                {
+                    foreach (var factId in element.FactIds.Distinct())
+                    {
+                        using var factCommand = connection.CreateCommand();
+                        factCommand.Transaction = transaction;
+                        factCommand.CommandText = """
+                            INSERT INTO analysis_element_fact(element_id, fact_id, created_at)
+                            VALUES ($el, $fact, $at)
+                            """;
+                        factCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
+                        factCommand.Parameters.AddWithValue("$fact", factId.Value.ToString("D"));
+                        factCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
+                        factCommand.ExecuteNonQuery();
+                    }
+                }
 
                 if (element.Quotes is { Count: > 0 })
                 {
@@ -228,6 +331,47 @@ public sealed partial class SourceStore
                 gapCommand.ExecuteNonQuery();
             }
 
+            for (int c = 0; c < candidates.Count; c++)
+            {
+                var candidate = candidates[c];
+                if (candidate.Sources is null || candidate.Sources.Count == 0) continue;
+                var candidateId = Guid.NewGuid();
+                using var candidateCommand = connection.CreateCommand();
+                candidateCommand.Transaction = transaction;
+                candidateCommand.CommandText = """
+                    INSERT INTO candidate_offense(id, case_id, run_id, source_revision, input_digest, offense, status,
+                        reasons_for, reasons_against, origin, created_at)
+                    VALUES ($id, $case, $run, $rev, $digest, $offense, $status, $reasonsFor, $reasonsAgainst, 'Ai', $at)
+                    """;
+                candidateCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
+                candidateCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+                candidateCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
+                candidateCommand.Parameters.AddWithValue("$rev", sourceRevision);
+                candidateCommand.Parameters.AddWithValue("$digest", inputDigest);
+                candidateCommand.Parameters.AddWithValue("$offense", candidate.Offense);
+                candidateCommand.Parameters.AddWithValue("$status", (object?)candidate.Status ?? DBNull.Value);
+                candidateCommand.Parameters.AddWithValue("$reasonsFor", (object?)candidate.ReasonsFor ?? DBNull.Value);
+                candidateCommand.Parameters.AddWithValue("$reasonsAgainst", (object?)candidate.ReasonsAgainst ?? DBNull.Value);
+                candidateCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
+                candidateCommand.ExecuteNonQuery();
+
+                foreach (var source in candidate.Sources)
+                {
+                    using var sourceCommand = connection.CreateCommand();
+                    sourceCommand.Transaction = transaction;
+                    sourceCommand.CommandText = """
+                        INSERT INTO candidate_offense_source(candidate_id, source_id, revision, start, length)
+                        VALUES ($id, $source, $revision, $start, $length)
+                        """;
+                    sourceCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
+                    sourceCommand.Parameters.AddWithValue("$source", source.SourceId.Value.ToString("D"));
+                    sourceCommand.Parameters.AddWithValue("$revision", source.Revision);
+                    sourceCommand.Parameters.AddWithValue("$start", source.Start);
+                    sourceCommand.Parameters.AddWithValue("$length", source.Length);
+                    sourceCommand.ExecuteNonQuery();
+                }
+            }
+
             if (operationId is not null)
             {
                 using var complete = connection.CreateCommand();
@@ -257,6 +401,28 @@ public sealed partial class SourceStore
         }
 
         return run;
+    }
+
+    /// <summary>
+    /// 將要件的法源綁定正規化為落庫值。已核驗者必須帶合法條號格式與非 UNRESOLVED 版本；
+    /// 未核驗者保留模型原字串，缺值以明示哨兵值落庫，不以空白或臆測條號填空。
+    /// </summary>
+    private static (string ArticleKey, string LawVersionId) NormalizeLegalBinding(AnalysisElementInput element)
+    {
+        string? articleKey = string.IsNullOrWhiteSpace(element.ArticleKey) ? null : element.ArticleKey.Trim();
+        string? lawVersionId = string.IsNullOrWhiteSpace(element.LawVersionId) ? null : element.LawVersionId.Trim();
+        if (element.VerificationStatus == LegalVerificationStatus.Verified)
+        {
+            if (articleKey is null || lawVersionId is null ||
+                articleKey == AnalysisElementInput.UnspecifiedArticleKey ||
+                lawVersionId == AnalysisElementInput.UnresolvedLawVersionId)
+                throw new ArgumentException("Verified element requires a resolved article key and law version.", nameof(element));
+            if (!LegalArticleKeyFormat.IsWellFormed(articleKey))
+                throw new ArgumentException("Verified element article key is not in 法規#條號 format.", nameof(element));
+            return (articleKey, lawVersionId);
+        }
+        return (articleKey ?? AnalysisElementInput.UnspecifiedArticleKey,
+                lawVersionId ?? AnalysisElementInput.UnresolvedLawVersionId);
     }
 
     /// <summary>讀回本案所有元素級分析 run，含元素／引文／缺口；IsStale 依案件目前修訂計算（來源前進即過期）。</summary>
@@ -314,7 +480,8 @@ public sealed partial class SourceStore
         var elements = new List<AnalysisElementRecord>();
         using var elementReader = connection.CreateCommand();
         elementReader.CommandText = """
-            SELECT element_id, offense, element, support, against, status, inference
+            SELECT element_id, offense, element, support, against, status, inference,
+                   article_key, law_version_id, verification_status
             FROM analysis_element WHERE run_id = $run ORDER BY rowid
             """;
         elementReader.Parameters.AddWithValue("$run", runId.ToString("D"));
@@ -323,12 +490,26 @@ public sealed partial class SourceStore
         {
             Guid elementId = Guid.Parse(er.GetString(0));
             var quotes = ReadElementQuotes(connection, elementId, caseId);
+            var facts = ReadElementFacts(connection, elementId);
             elements.Add(new AnalysisElementRecord(
                 elementId, runId, er.GetString(1), er.GetString(2), er.GetString(3), er.GetString(4),
                 (ElementStatus)Enum.Parse<ElementStatus>(er.GetString(5)),
-                (ElementInference)Enum.Parse<ElementInference>(er.GetString(6)), quotes));
+                (ElementInference)Enum.Parse<ElementInference>(er.GetString(6)), quotes,
+                er.GetString(7), er.GetString(8),
+                LegalVerificationStatusValues.ParseStorageValue(er.GetString(9)), facts));
         }
         return elements.AsReadOnly();
+    }
+
+    private static IReadOnlyList<FactId> ReadElementFacts(SqliteConnection connection, Guid elementId)
+    {
+        var facts = new List<FactId>();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT fact_id FROM analysis_element_fact WHERE element_id = $el ORDER BY rowid";
+        command.Parameters.AddWithValue("$el", elementId.ToString("D"));
+        using var reader = command.ExecuteReader();
+        while (reader.Read()) facts.Add(new FactId(Guid.Parse(reader.GetString(0))));
+        return facts.AsReadOnly();
     }
 
     private static IReadOnlyList<SourceReference> ReadElementQuotes(SqliteConnection connection, Guid elementId, CaseId caseId)

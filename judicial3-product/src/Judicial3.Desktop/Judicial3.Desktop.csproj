@@ -20,5 +20,8 @@
     <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
     <ProjectReference Include="../Judicial3.Composition/Judicial3.Composition.csproj" />
     <Content Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- T02：凍結法源 manifest 隨程式部署；解析器只讀 articles[]，不連網、不代填條文。 -->
+    <Content Include="..\..\evaluation\legal-sources\manifest.json" Link="evaluation\legal-sources\manifest.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

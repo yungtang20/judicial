@@ -28,7 +28,8 @@ public sealed record CandidateElement(
     string Inference,
     string Support,
     string Against,
-    IReadOnlyList<string> BasisQuotes);
+    IReadOnlyList<string> BasisQuotes,
+    string? LegalArticleKey = null);
 
 /// <summary>候選罪名：罪名＋整體 status＋逐要件涵攝。</summary>
 public sealed record CandidateOffense(
@@ -149,6 +150,7 @@ public static class AnalysisContract
                 throw new AiResponseInvalidException("element inference must be ConfirmedFact, AiInference or SourceMissing.");
             string support = element.TryGetProperty("support", out var s) && s.ValueKind == JsonValueKind.String ? s.GetString()! : "";
             string against = element.TryGetProperty("against", out var a) && a.ValueKind == JsonValueKind.String ? a.GetString()! : "";
+            string? legalArticleKey = ReadLegalArticleKey(element);
             if (!element.TryGetProperty("basisQuotes", out var quotes) || quotes.ValueKind != JsonValueKind.Array)
                 throw new AiResponseInvalidException("element basisQuotes must be an array.");
             if (quotes.GetArrayLength() > 3)
@@ -173,8 +175,27 @@ public static class AnalysisContract
                 throw new AiResponseInvalidException("ConfirmedFact element (non-Unknown) requires at least one basisQuote.");
             if (inferenceValue == "SourceMissing" && quoteList.Count > 0)
                 throw new AiResponseInvalidException("SourceMissing element must not carry basisQuotes.");
-            parsedElements.Add(new CandidateElement(name.GetString()!.Trim(), statusValue, inferenceValue, support, against, quoteList.AsReadOnly()));
+            parsedElements.Add(new CandidateElement(name.GetString()!.Trim(), statusValue, inferenceValue, support, against, quoteList.AsReadOnly(), legalArticleKey));
         }
         return new CandidateOffense(offense.GetString()!.Trim(), status.GetString()!, reasonsFor, reasonsAgainst, parsedElements.AsReadOnly());
+    }
+
+    /// <summary>
+    /// 選用欄位 <c>legalArticleKey</c>：缺省或 null 代表模型未主張條號；只要出現就必須是
+    /// <c>法規#條號</c> 格式，非法格式整批拒收（避免模糊字串被誤當成可解析鍵）。
+    /// 格式合法但 manifest 無此條文者，由呼叫端標未核驗，不在契約層拒收。
+    /// </summary>
+    private static string? ReadLegalArticleKey(JsonElement element)
+    {
+        if (!element.TryGetProperty("legalArticleKey", out var value) || value.ValueKind == JsonValueKind.Null)
+            return null;
+        if (value.ValueKind != JsonValueKind.String)
+            throw new AiResponseInvalidException("element legalArticleKey must be a string.");
+        string key = value.GetString()!.Trim();
+        if (key.Length == 0)
+            throw new AiResponseInvalidException("element legalArticleKey must not be empty.");
+        if (!LegalSourceCatalog.IsWellFormedClaim(key))
+            throw new AiResponseInvalidException("element legalArticleKey must use 法規#條號 format.");
+        return key;
     }
 }

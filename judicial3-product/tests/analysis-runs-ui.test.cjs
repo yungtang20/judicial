@@ -33,3 +33,47 @@ test('missing candidate source is explicitly unavailable', () => {
   assert.match(output, /無法由原始分析與來源重建/);
   assert.match(output, /STALE/);
 });
+
+function element(overrides) {
+  return Object.assign({
+    offense: '虛構罪名', element: '虛構要件', support: '支持內容', against: '反對內容',
+    status: 'Unknown', inference: 'AiInference', quotes: [], facts: [],
+    articleKey: '（未提供條號）', lawVersionId: 'UNRESOLVED', verificationStatus: 'LEGAL_SOURCE_UNVERIFIED'
+  }, overrides);
+}
+
+test('verified and unverified element law binding counts stay separate', () => {
+  const output = fixture({
+    revision: 1, isStale: false, legalSourceDigest: 'a'.repeat(64), legalSourceLegacy: false,
+    candidateSummary: { available: true, candidates: [] }, gaps: [],
+    elements: [
+      element({ verificationStatus: 'VERIFIED', articleKey: '中華民國刑法#339#1', lawVersionId: '2026-07-22',
+        facts: [{ id: 'fact-1', text: '報案人稱遭詐欺' }] }),
+      element({ articleKey: '中華民國刑法#999' })
+    ]
+  }).join('\n');
+
+  assert.match(output, /已核驗 1 件／未核驗 1 件/);
+  assert.match(output, /法源：中華民國刑法#339#1｜版本 2026-07-22｜已核對/);
+  assert.match(output, /事實連結：報案人稱遭詐欺/);
+  assert.match(output, /法源：待核對（模型主張：中華民國刑法#999；查無凍結快照）/);
+});
+
+test('element without structured facts says source-only instead of inventing facts', () => {
+  const output = fixture({
+    revision: 1, isStale: false, legalSourceDigest: 'a'.repeat(64), legalSourceLegacy: false,
+    candidateSummary: { available: true, candidates: [] }, gaps: [], elements: [element({})]
+  }).join('\n');
+
+  assert.match(output, /事實連結：僅來源座標（未結構化為事實）/);
+  assert.match(output, /模型主張：未提供條號/);
+});
+
+test('legacy run without a legal source digest is labelled legacy', () => {
+  const output = fixture({
+    revision: 1, isStale: false, legalSourceDigest: null, legalSourceLegacy: true,
+    candidateSummary: { available: true, candidates: [] }, gaps: [], elements: [element({})]
+  }).join('\n');
+
+  assert.match(output, /法源摘要：legacy（舊 run 未記錄法源）｜已核驗 0 件／未核驗 1 件/);
+});

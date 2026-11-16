@@ -21,11 +21,17 @@ public interface ICaseStore
         CaseId id, long sourceRevision, string ruleVersion, string modelVersion, string inputDigest,
         string? legalSourceDigest, string? operationId, bool requiresHumanReview, string rawJson,
         IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps, DateTimeOffset recordedAt);
+    AnalysisRunRecord AddAnalysisRun(
+        CaseId id, long sourceRevision, string ruleVersion, string modelVersion, string inputDigest,
+        string? legalSourceDigest, string? operationId, bool requiresHumanReview, string rawJson,
+        IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
+        IReadOnlyList<CandidateOffenseInput> candidates, DateTimeOffset recordedAt);
     IReadOnlyList<AnalysisRunView> ListAnalysisRuns(CaseId id);
     string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length);
     Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases);
     IReadOnlyList<Participant> ListParticipants(CaseId id);
     FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources);
+    FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources);
     IReadOnlyList<FactRecord> ListFacts(CaseId id);
     QuestionRecord AddQuestion(CaseId id, ParticipantId target, ParticipantId? createdBy, string text, string purpose, IReadOnlyList<SourceReference> sources);
     void ReviewQuestion(CaseId id, QuestionId questionId, bool approve);
@@ -42,11 +48,16 @@ public interface ICaseStore
     IReadOnlyList<SystemSetting> ListSystemSettings();
     SystemSetting GetSystemSetting(string key);
     void SetSystemSetting(string key, string value);
-    CandidateOffense AddCandidateOffense(CaseId id, string offense, string? status, string? reasonsFor, string? reasonsAgainst, DateTimeOffset recordedAt);
-    CandidateOffense AdoptCandidateOffense(Guid offenseId, DateTimeOffset adoptedAt, string? adoptedBy);
-    CandidateOffense ExcludeCandidateOffense(Guid offenseId, DateTimeOffset excludedAt, string? excludedBy);
-    CandidateOffense RestoreCandidateOffense(Guid offenseId, DateTimeOffset restoredAt, string? restoredBy);
+    CandidateOffense AddCandidateOffense(CaseId id, string runId, long sourceRevision, string inputDigest,
+        string offense, string? status, string? reasonsFor, string? reasonsAgainst,
+        IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt);
+    CandidateOffense DecideCandidateOffense(CaseId id, Guid candidateId, OffenseDisposition decision,
+        string decidedBy, string reason, DateTimeOffset decidedAt);
     IReadOnlyList<CandidateOffense> ListCandidateOffenses(CaseId id);
+    IReadOnlyList<CandidateOffenseDecision> ListCandidateOffenseHistory(CaseId id);
+    ReporterClaimedOffense AddReporterClaimedOffense(CaseId id, ParticipantId participantId, string offenseText,
+        SourceReference source, DateTimeOffset recordedAt);
+    IReadOnlyList<ReporterClaimedOffense> ListReporterClaimedOffenses(CaseId id);
     (string OperationId, string InputDigest) BeginAiOperation(
         CaseId id, long sourceRevision, string kind, string inputSnapshot,
         string? answerStateDigest, string? evidenceDigest, string? legalSourceDigest,
@@ -140,11 +151,18 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         string? legalSourceDigest, string? operationId, bool requiresHumanReview, string rawJson,
         IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps, DateTimeOffset recordedAt) =>
         store.AddAnalysisRun(id, sourceRevision, ruleVersion, modelVersion, inputDigest, legalSourceDigest, operationId, requiresHumanReview, rawJson, elements, gaps, recordedAt);
+    public AnalysisRunRecord AddAnalysisRun(
+        CaseId id, long sourceRevision, string ruleVersion, string modelVersion, string inputDigest,
+        string? legalSourceDigest, string? operationId, bool requiresHumanReview, string rawJson,
+        IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
+        IReadOnlyList<CandidateOffenseInput> candidates, DateTimeOffset recordedAt) =>
+        store.AddAnalysisRun(id, sourceRevision, ruleVersion, modelVersion, inputDigest, legalSourceDigest, operationId, requiresHumanReview, rawJson, elements, gaps, candidates, recordedAt);
     public IReadOnlyList<AnalysisRunView> ListAnalysisRuns(CaseId id) => store.ListAnalysisRuns(id);
     public string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length) => store.VerifySourceQuote(id, sourceId, revision, start, length);
     public Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases) => store.AddParticipant(id, name, role, aliases);
     public IReadOnlyList<Participant> ListParticipants(CaseId id) => store.ListParticipants(id);
     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, sources);
+    public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, kind, sources);
     public IReadOnlyList<FactRecord> ListFacts(CaseId id) => store.ListFacts(id);
     public QuestionRecord AddQuestion(CaseId id, ParticipantId target, ParticipantId? createdBy, string text, string purpose, IReadOnlyList<SourceReference> sources) => store.AddQuestion(id, target, createdBy, text, purpose, sources);
     public void ReviewQuestion(CaseId id, QuestionId questionId, bool approve) => store.ReviewQuestion(id, questionId, approve);
@@ -160,11 +178,18 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public IReadOnlyList<SystemSetting> ListSystemSettings() => store.ListSystemSettings();
     public SystemSetting GetSystemSetting(string key) => store.GetSystemSetting(key);
     public void SetSystemSetting(string key, string value) => store.SetSystemSetting(key, value);
-    public CandidateOffense AddCandidateOffense(CaseId id, string offense, string? status, string? reasonsFor, string? reasonsAgainst, DateTimeOffset recordedAt) => store.AddCandidateOffense(id, offense, status, reasonsFor, reasonsAgainst, recordedAt);
-    public CandidateOffense AdoptCandidateOffense(Guid offenseId, DateTimeOffset adoptedAt, string? adoptedBy) => store.AdoptCandidateOffense(offenseId, adoptedAt, adoptedBy);
-    public CandidateOffense ExcludeCandidateOffense(Guid offenseId, DateTimeOffset excludedAt, string? excludedBy) => store.ExcludeCandidateOffense(offenseId, excludedAt, excludedBy);
-    public CandidateOffense RestoreCandidateOffense(Guid offenseId, DateTimeOffset restoredAt, string? restoredBy) => store.RestoreCandidateOffense(offenseId, restoredAt, restoredBy);
+    public CandidateOffense AddCandidateOffense(CaseId id, string runId, long sourceRevision, string inputDigest,
+        string offense, string? status, string? reasonsFor, string? reasonsAgainst,
+        IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt) =>
+        store.AddCandidateOffense(id, runId, sourceRevision, inputDigest, offense, status, reasonsFor, reasonsAgainst, sources, recordedAt);
+    public CandidateOffense DecideCandidateOffense(CaseId id, Guid candidateId, OffenseDisposition decision,
+        string decidedBy, string reason, DateTimeOffset decidedAt) =>
+        store.DecideCandidateOffense(id, candidateId, decision, decidedBy, reason, decidedAt);
     public IReadOnlyList<CandidateOffense> ListCandidateOffenses(CaseId id) => store.ListCandidateOffenses(id);
+    public IReadOnlyList<CandidateOffenseDecision> ListCandidateOffenseHistory(CaseId id) => store.ListCandidateOffenseHistory(id);
+    public ReporterClaimedOffense AddReporterClaimedOffense(CaseId id, ParticipantId participantId, string offenseText,
+        SourceReference source, DateTimeOffset recordedAt) => store.AddReporterClaimedOffense(id, participantId, offenseText, source, recordedAt);
+    public IReadOnlyList<ReporterClaimedOffense> ListReporterClaimedOffenses(CaseId id) => store.ListReporterClaimedOffenses(id);
     public (string OperationId, string InputDigest) BeginAiOperation(
         CaseId id, long sourceRevision, string kind, string inputSnapshot,
         string? answerStateDigest, string? evidenceDigest, string? legalSourceDigest,

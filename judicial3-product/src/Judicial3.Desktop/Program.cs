@@ -37,6 +37,7 @@ internal sealed class Workbench : Form
     private CaseApplication? cases;
     private readonly EgressPreviewStore egressPreviews = new();
     private readonly object egressLock = new();
+    private LegalSourceCatalog? legalSourceCatalog;
 
     private static readonly string[] AcceptanceKeywords = ["受理", "遭詐欺", "Acceptance"];
     private static readonly string[] SolvedKeywords = ["查獲", "破獲", "涉嫌", "Solved"];
@@ -126,6 +127,11 @@ internal sealed class Workbench : Form
                 "participant.add" => AddParticipant(root),
                 "fact.list" => ListFacts(root),
                 "fact.add" => AddFact(root),
+                "reporter.list" => ListReporterClaims(root),
+                "reporter.add" => AddReporterClaim(root),
+                "candidate.list" => ListCandidateOffenses(root),
+                "candidate.decide" => DecideCandidateOffense(root),
+                "candidate.history" => ListCandidateOffenseHistory(root),
                 "question.list" => ListQuestions(root),
                 "question.add" => AddQuestion(root),
                 // 票 Core 03：開放式第一題（不預設罪名）與「已實際提出」標記；兩者皆為人工命令。
@@ -647,7 +653,7 @@ internal sealed class Workbench : Form
     }
 
     private object ListSources(JsonElement root) => cases!.ReadSources(ReadCaseId(root))
-        .Select(s => new { id = s.Id.Value, revision = s.Revision, text = s.Text, recordedAt = s.RecordedAt }).ToArray();
+        .Select(s => new { id = s.Id.Value, revision = s.Revision, kind = s.Kind.ToString(), text = s.Text, recordedAt = s.RecordedAt }).ToArray();
 
     private object AppendSource(JsonElement root)
     {
@@ -720,6 +726,7 @@ internal sealed class Workbench : Form
             id = f.Id.Value,
             text = f.Text,
             confidence = f.Confidence.ToString(),
+            kind = f.Kind.ToString(),
             sources = f.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
         }).ToArray();
 
@@ -733,6 +740,14 @@ internal sealed class Workbench : Form
         string? content = text.GetString();
         if (string.IsNullOrWhiteSpace(content) || content.Length > 50_000) throw new ArgumentException();
         if (!Enum.TryParse<FactConfidence>(confidence.GetString(), out var factConfidence)) throw new ArgumentException();
+        var factKind = FactKind.Unknown;
+        if (root.TryGetProperty("kind", out var kindElement))
+        {
+            if (kindElement.ValueKind != JsonValueKind.String || !Enum.TryParse(kindElement.GetString(), out factKind)) throw new ArgumentException();
+            // 回應只到「陳述」層級；KnownFact 只能由人工在事實表建立，不由此命令自動升級。
+            if (factKind == FactKind.PartyStatement && factConfidence == FactConfidence.Corroborated)
+                throw new ArgumentException("當事人陳述不得直接標為已補強。");
+        }
         var references = new List<SourceReference>();
         foreach (var item in sources.EnumerateArray())
         {
@@ -746,8 +761,86 @@ internal sealed class Workbench : Form
                 throw new ArgumentException();
             references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
         }
-        var fact = cases!.AddFact(ReadCaseId(root), content, factConfidence, references);
+        var fact = cases!.AddFact(ReadCaseId(root), content, factConfidence, factKind, references);
         return new { id = fact.Id.Value };
+    }
+
+    private object ListReporterClaims(JsonElement root) => cases!.ListReporterClaimedOffenses(ReadCaseId(root))
+        .Select(r => new
+        {
+            id = r.Id,
+            participantId = r.ParticipantId.Value,
+            offenseText = r.OffenseText,
+            recordedAt = r.RecordedAt,
+            source = new { id = r.Source.SourceId.Value, revision = r.Source.Revision, start = r.Source.Start, length = r.Source.Length }
+        }).ToArray();
+
+    private object AddReporterClaim(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        var participant = root.GetProperty("participantId");
+        var offenseText = root.GetProperty("offenseText");
+        var source = root.GetProperty("source");
+        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
+            throw new ArgumentException();
+        if (offenseText.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? text = offenseText.GetString();
+        if (string.IsNullOrWhiteSpace(text) || text.Length > 500) throw new ArgumentException();
+        if (source.ValueKind != JsonValueKind.Object) throw new ArgumentException();
+        var claim = cases!.AddReporterClaimedOffense(caseId, new ParticipantId(participantId), text, ReadSourceReference(source), DateTimeOffset.Now);
+        return new { id = claim.Id };
+    }
+
+    private object ListCandidateOffenses(JsonElement root) => cases!.ListCandidateOffenses(ReadCaseId(root))
+        .Select(c => new
+        {
+            id = c.Id,
+            offense = c.Offense,
+            status = c.Status,
+            reasonsFor = c.ReasonsFor,
+            reasonsAgainst = c.ReasonsAgainst,
+            disposition = c.Disposition.ToString(),
+            origin = c.Origin,
+            runId = c.RunId,
+            sourceRevision = c.SourceRevision,
+            inputDigest = c.InputDigest,
+            createdAt = c.CreatedAt,
+            decidedAt = c.AdoptedAt ?? c.ExcludedAt ?? c.RestoredAt,
+            decidedBy = c.AdoptedBy ?? c.ExcludedBy ?? c.RestoredBy,
+            decisionReason = c.LastDecisionReason,
+            sources = (c.SourceReferences ?? []).Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
+        }).ToArray();
+
+    private object ListCandidateOffenseHistory(JsonElement root) => cases!.ListCandidateOffenseHistory(ReadCaseId(root))
+        .Select(d => new
+        {
+            id = d.Id,
+            candidateId = d.CandidateOffenseId,
+            decision = d.Decision.ToString(),
+            decidedBy = d.DecidedBy,
+            decidedAt = d.DecidedAt,
+            reason = d.Reason,
+            supersedesDecisionId = d.SupersedesDecisionId
+        }).ToArray();
+
+    private object DecideCandidateOffense(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        var candidate = root.GetProperty("candidateId");
+        var decision = root.GetProperty("decision");
+        var decidedBy = root.GetProperty("decidedBy");
+        var reason = root.GetProperty("reason");
+        if (candidate.ValueKind != JsonValueKind.String || !Guid.TryParse(candidate.GetString(), out var candidateId) || candidateId == Guid.Empty)
+            throw new ArgumentException();
+        if (decision.ValueKind != JsonValueKind.String || !Enum.TryParse<OffenseDisposition>(decision.GetString(), out var disposition) ||
+            disposition is not (OffenseDisposition.Adopted or OffenseDisposition.Excluded or OffenseDisposition.Restored))
+            throw new ArgumentException();
+        if (decidedBy.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(decidedBy.GetString()) || decidedBy.GetString()!.Length > 200)
+            throw new ArgumentException();
+        if (reason.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(reason.GetString()) || reason.GetString()!.Length > 2000)
+            throw new ArgumentException();
+        var updated = cases!.DecideCandidateOffense(caseId, candidateId, disposition, decidedBy.GetString()!, reason.GetString()!, DateTimeOffset.Now);
+        return new { id = updated.Id, disposition = updated.Disposition.ToString() };
     }
 
     private object ListQuestions(JsonElement root) => cases!.ListQuestionTraces(ReadCaseId(root))
@@ -1304,10 +1397,14 @@ internal sealed class Workbench : Form
     private object SaveAnalysisResult(CaseId id, long revision, SourceRecord source, EgressDraft draft, string operationId, string inputDigest, string model)
     {
         StructuredAnalysis structured = AnalysisContract.Parse(draft.RestoredDraft, source.Text);
+        LegalSourceCatalog legalSources = CurrentLegalSourceCatalog();
 
         var elements = new List<AnalysisElementInput>();
+        var candidateInputs = new List<CandidateOffenseInput>();
+        var citedSnapshots = new Dictionary<string, LegalArticleSnapshot>(StringComparer.Ordinal);
         foreach (var candidate in structured.Candidates)
         {
+            var candidateQuotes = new List<SourceReference>();
             foreach (var element in candidate.Elements)
             {
                 var quotes = new List<SourceReference>(element.BasisQuotes.Count);
@@ -1318,19 +1415,34 @@ internal sealed class Workbench : Form
                     {
                         throw new AiResponseInvalidException("分析引文在來源原文定位失敗，整批拒收（不寫半批）。");
                     }
-                    quotes.Add(new SourceReference(source.Id, revision, start, length));
+                    var reference = new SourceReference(source.Id, revision, start, length);
+                    quotes.Add(reference);
+                    candidateQuotes.Add(reference);
                 }
+                LegalCitation citation = legalSources.Resolve(element.LegalArticleKey);
+                if (citation.Snapshot is not null) citedSnapshots[citation.Snapshot.ArticleKey] = citation.Snapshot;
                 elements.Add(new AnalysisElementInput(
                     candidate.Offense, element.Element, element.Support, element.Against,
                     (ElementStatus)Enum.Parse(typeof(ElementStatus), element.Status),
                     (ElementInference)Enum.Parse(typeof(ElementInference), element.Inference),
-                    quotes));
+                    quotes, FactIds: [],
+                    ArticleKey: citation.ArticleKey ?? AnalysisElementInput.UnspecifiedArticleKey,
+                    LawVersionId: citation.LawVersionId ?? AnalysisElementInput.UnresolvedLawVersionId,
+                    VerificationStatus: citation.IsVerified
+                        ? LegalVerificationStatus.Verified
+                        : LegalVerificationStatus.LegalSourceUnverified));
             }
+            candidateInputs.Add(new CandidateOffenseInput(
+                candidate.Offense, candidate.Status, candidate.ReasonsFor, candidate.ReasonsAgainst,
+                candidateQuotes.Distinct().ToArray()));
         }
         var gaps = structured.Gaps.Select(g => new AnalysisGapInput((GapCategory)Enum.Parse(typeof(GapCategory), g.Category), g.Text)).ToArray();
+        // 新 run 一律寫實際摘要；即使無已核驗條文也寫空集合的 SHA-256，不以 null 冒充 legacy。
+        string legalSourceDigest = LegalSourceCatalog.ComputeDigest(citedSnapshots.Values);
 
         AnalysisRunRecord run = cases!.AddAnalysisRun(id, revision, AnalysisRuleSet.RuleVersion, model, inputDigest,
-            legalSourceDigest: null, operationId, requiresHumanReview: true, draft.RestoredDraft, elements, gaps, DateTimeOffset.Now);
+            legalSourceDigest, operationId, requiresHumanReview: true, draft.RestoredDraft, elements, gaps,
+            candidateInputs, DateTimeOffset.Now);
 
         return new
         {
@@ -1339,10 +1451,33 @@ internal sealed class Workbench : Form
             candidateCount = structured.Candidates.Count,
             elementCount = elements.Count,
             gapCount = gaps.Length,
+            verifiedElementCount = elements.Count(e => e.VerificationStatus == LegalVerificationStatus.Verified),
+            unverifiedElementCount = elements.Count(e => e.VerificationStatus != LegalVerificationStatus.Verified),
+            legalSourceDigest,
+            legalSourceCatalogAvailable = legalSources.IsAvailable,
             inputSha256 = draft.InputSha256,
             outputSha256 = draft.OutputSha256,
             requiresHumanReview = structured.RequiresHumanReview,
         };
+    }
+
+    /// <summary>
+    /// 凍結 manifest 隨程式部署；載入失敗時 fail-open 成空目錄（所有引用標未核驗），
+    /// 依 S7 不阻斷本機作業，也不以程式內硬編條文代替。
+    /// </summary>
+    private LegalSourceCatalog CurrentLegalSourceCatalog()
+    {
+        if (legalSourceCatalog is not null) return legalSourceCatalog;
+        string path = Path.Combine(AppContext.BaseDirectory, "evaluation", "legal-sources", "manifest.json");
+        try
+        {
+            legalSourceCatalog = File.Exists(path) ? LegalSourceCatalog.LoadFromFile(path) : LegalSourceCatalog.Empty;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            legalSourceCatalog = LegalSourceCatalog.Empty;
+        }
+        return legalSourceCatalog;
     }
 
     /// <summary>落庫 AI 問句批次：還原後引文在原文空間，逐字定位來源座標；任一失敗即整批中止＋稽核記 Discarded。</summary>
@@ -1386,6 +1521,10 @@ internal sealed class Workbench : Form
         var id = ReadCaseId(root);
         IReadOnlyList<AnalysisRunView> views = cases!.ListAnalysisRuns(id);
         var sources = cases.ReadSources(id).ToDictionary(source => source.Revision);
+        var factsById = cases.ListFacts(id).ToDictionary(fact => fact.Id.Value, fact => fact.Text);
+        var candidatesByRun = cases.ListCandidateOffenses(id)
+            .Where(c => c.RunId is not null)
+            .ToLookup(c => c.RunId!, StringComparer.Ordinal);
         var runs = views.Select(r => new
         {
             runId = r.Run.RunId.ToString("D"),
@@ -1395,9 +1534,24 @@ internal sealed class Workbench : Form
             inputDigest = r.Run.InputDigest,
             operationId = r.Run.OperationId,
             requiresHumanReview = r.Run.RequiresHumanReview,
+            legalSourceDigest = r.Run.LegalSourceDigest,
+            legalSourceLegacy = r.Run.IsLegalSourceLegacy,
             createdAt = r.Run.CreatedAt,
             isStale = r.IsStale,
             candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
+            candidates = candidatesByRun[r.Run.RunId.ToString("D")].Select(c => new
+            {
+                id = c.Id,
+                offense = c.Offense,
+                status = c.Status,
+                disposition = c.Disposition.ToString(),
+                origin = c.Origin,
+                sourceRevision = c.SourceRevision,
+                inputDigest = c.InputDigest,
+                decidedBy = c.AdoptedBy ?? c.ExcludedBy ?? c.RestoredBy,
+                decisionReason = c.LastDecisionReason,
+                sources = (c.SourceReferences ?? []).Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
+            }).ToArray(),
             elements = r.Elements.Select(e => new
             {
                 elementId = e.ElementId.ToString("D"),
@@ -1407,6 +1561,14 @@ internal sealed class Workbench : Form
                 against = e.Against,
                 status = e.Status.ToString(),
                 inference = e.Inference.ToString(),
+                articleKey = e.ArticleKey,
+                lawVersionId = e.LawVersionId,
+                verificationStatus = e.VerificationStatus.ToStorageValue(),
+                facts = e.FactIds.Select(factId => new
+                {
+                    id = factId.Value.ToString("D"),
+                    text = factsById.GetValueOrDefault(factId.Value, ""),
+                }).ToArray(),
                 quotes = e.Quotes.Select(q => new
                 {
                     sourceId = q.SourceId.Value.ToString("D"),
@@ -1465,6 +1627,19 @@ internal sealed class Workbench : Form
 
     private static string ReadString(JsonElement root, string name) =>
         root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.String ? el.GetString()! : string.Empty;
+
+    private static SourceReference ReadSourceReference(JsonElement item)
+    {
+        if (item.ValueKind != JsonValueKind.Object) throw new ArgumentException();
+        var source = item.GetProperty("sourceId");
+        var revision = item.GetProperty("revision");
+        var start = item.GetProperty("start");
+        var length = item.GetProperty("length");
+        if (source.ValueKind != JsonValueKind.String || !Guid.TryParse(source.GetString(), out var sourceId) || sourceId == Guid.Empty ||
+            !revision.TryGetInt64(out long rev) || !start.TryGetInt32(out int st) || !length.TryGetInt32(out int len))
+            throw new ArgumentException();
+        return new SourceReference(new SourceId(sourceId), rev, st, len);
+    }
 
     private static ParticipantHint[] ToHints(Participant[] participants) =>
         participants.Select(p => new ParticipantHint(p.Name, p.Role.ToString(), p.Id.Value)).ToArray();

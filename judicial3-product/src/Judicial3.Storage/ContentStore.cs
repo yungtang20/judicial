@@ -54,22 +54,29 @@ public sealed partial class SourceStore
     }
 
     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources)
+        => AddFact(id, text, confidence, FactKind.Unknown, sources);
+
+    public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources)
     {
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
         ArgumentNullException.ThrowIfNull(sources);
         if (sources.Count == 0) throw new ArgumentException("A fact requires at least one source reference.", nameof(sources));
+        // 當事人陳述不得在同一筆直接升格為「已補強」；補強須另立已知事實並保留原陳述。
+        if (kind == FactKind.PartyStatement && confidence == FactConfidence.Corroborated)
+            throw new ArgumentException("A party statement cannot be recorded as corroborated.", nameof(confidence));
         foreach (var reference in sources) VerifySourceQuote(id, reference.SourceId, reference.Revision, reference.Start, reference.Length);
-        var fact = new FactRecord(FactId.New(), id, text, confidence, sources);
+        var fact = new FactRecord(FactId.New(), id, text, confidence, sources, kind);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
         using var insert = connection.CreateCommand();
         insert.Transaction = transaction;
-        insert.CommandText = "INSERT INTO fact(id, case_id, content, confidence) VALUES ($id, $case, $content, $confidence)";
+        insert.CommandText = "INSERT INTO fact(id, case_id, content, confidence, kind) VALUES ($id, $case, $content, $confidence, $kind)";
         insert.Parameters.AddWithValue("$id", fact.Id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
         insert.Parameters.AddWithValue("$content", text);
         insert.Parameters.AddWithValue("$confidence", confidence.ToString());
+        insert.Parameters.AddWithValue("$kind", kind.ToString());
         insert.ExecuteNonQuery();
         foreach (var reference in sources)
         {
@@ -93,7 +100,7 @@ public sealed partial class SourceStore
         using var connection = Connect();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT f.id, f.content, f.confidence, s.source_id, s.revision, s.start, s.length
+            SELECT f.id, f.content, f.confidence, f.kind, s.source_id, s.revision, s.start, s.length
             FROM fact f LEFT JOIN fact_source s ON s.fact_id = f.id
             WHERE f.case_id = $case ORDER BY f.rowid, s.rowid
             """;
@@ -104,11 +111,11 @@ public sealed partial class SourceStore
         {
             var factId = new FactId(Guid.Parse(reader.GetString(0)));
             var sources = new List<SourceReference>();
-            if (!reader.IsDBNull(3))
-                sources.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(3))), reader.GetInt64(4), reader.GetInt32(5), reader.GetInt32(6)));
+            if (!reader.IsDBNull(4))
+                sources.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(4))), reader.GetInt64(5), reader.GetInt32(6), reader.GetInt32(7)));
             var existing = result.FindIndex(f => f.Id == factId);
             if (existing < 0)
-                result.Add(new FactRecord(factId, id, reader.GetString(1), Enum.Parse<FactConfidence>(reader.GetString(2)), sources));
+                result.Add(new FactRecord(factId, id, reader.GetString(1), Enum.Parse<FactConfidence>(reader.GetString(2)), sources, Enum.Parse<FactKind>(reader.GetString(3))));
             else
                 result[existing] = result[existing] with { Sources = result[existing].Sources.Concat(sources).ToArray() };
         }

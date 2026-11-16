@@ -16,7 +16,7 @@ public readonly record struct SourceId
 
 public enum DraftState { Draft, Confirmed, Rejected, Stale }
 
-public sealed record SourceRecord(SourceId Id, string Text, long Revision, DateTimeOffset RecordedAt);
+public sealed record SourceRecord(SourceId Id, string Text, long Revision, DateTimeOffset RecordedAt, SourceKind Kind = SourceKind.Narrative);
 
 public sealed record AnalysisDraft(Guid Id, string Text, long SourceRevision, DraftState State);
 

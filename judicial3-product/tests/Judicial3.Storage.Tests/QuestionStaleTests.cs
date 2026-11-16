@@ -112,7 +112,7 @@ public sealed class QuestionStaleTests : IDisposable
         using var connection = OpenRaw();
         using var version = connection.CreateCommand();
         version.CommandText = "PRAGMA user_version";
-        Assert.Equal(13L, (long)version.ExecuteScalar()!);
+        Assert.Equal(15L, (long)version.ExecuteScalar()!);
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v8-*.bak"));
 
         // 遷移後 Confirmed → Stale 可執行（trigger 已被 v9 重建）。

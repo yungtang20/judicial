@@ -32,9 +32,15 @@ public enum ParticipantRole { Victim, Suspect, Witness, Other }
 
 public enum FactConfidence { Asserted, Corroborated, Disputed, Unknown }
 
+/// <summary>四類事實：已知事實／當事人陳述／AI 推論／未知。AI 只能產生推論與未知；回答只到陳述。</summary>
+public enum FactKind { Unknown, KnownFact, PartyStatement, AiInference }
+
+/// <summary>來源種類：敘事（案情輸入）或陳述（由回答經人工確認後追加）。</summary>
+public enum SourceKind { Narrative, Statement }
+
 public sealed record Participant(ParticipantId Id, CaseId CaseId, string Name, ParticipantRole Role, IReadOnlyList<string> Aliases);
 
-public sealed record FactRecord(FactId Id, CaseId CaseId, string Text, FactConfidence Confidence, IReadOnlyList<SourceReference> Sources);
+public sealed record FactRecord(FactId Id, CaseId CaseId, string Text, FactConfidence Confidence, IReadOnlyList<SourceReference> Sources, FactKind Kind = FactKind.Unknown);
 
 public sealed record QuestionRecord(QuestionId Id, CaseId CaseId, ParticipantId Target, ParticipantId? CreatedBy, string Text, string Purpose, IReadOnlyList<SourceReference> Sources, DraftState Review);
 
@@ -70,12 +76,12 @@ public sealed class CaseContent
         return participant;
     }
 
-    public FactRecord AddFact(string text, FactConfidence confidence, IEnumerable<SourceReference> sources)
+    public FactRecord AddFact(string text, FactConfidence confidence, IEnumerable<SourceReference> sources, FactKind kind = FactKind.Unknown)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
         ArgumentNullException.ThrowIfNull(sources);
         if (sources.Count() == 0) throw new ArgumentException("A fact requires at least one source reference.", nameof(sources));
-        var fact = new FactRecord(FactId.New(), CaseId, text, confidence, sources.ToArray());
+        var fact = new FactRecord(FactId.New(), CaseId, text, confidence, sources.ToArray(), kind);
         facts.Add(fact);
         return fact;
     }

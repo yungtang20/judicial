@@ -9,7 +9,7 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore : ICaseStore
 {
     private const int ApplicationId = 1244877363;
-    private const int SchemaVersion = 13;
+    private const int SchemaVersion = 15;
 
     private const string ContentSchemaV1 = """
         CREATE TABLE IF NOT EXISTS case_record (
@@ -185,8 +185,8 @@ public sealed partial class SourceStore : ICaseStore
             command.Transaction = transaction;
             command.CommandText = """
                 PRAGMA application_id = 1244877363;
-                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + """
-                PRAGMA user_version = 13;
+                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + """
+                PRAGMA user_version = 15;
                 """;
             command.ExecuteNonQuery();
             transaction.Commit();
@@ -229,6 +229,7 @@ public sealed partial class SourceStore : ICaseStore
                 else if (version == 11) { store.Migrate11To12(); version = 12; }
                 else if (version == 12) { store.Migrate12To13(); version = 13; }
                 else if (version == 13) { store.Migrate13To14(); version = 14; }
+                else if (version == 14) { store.Migrate14To15(); version = 15; }
                 else throw new InvalidDataException($"Unsupported schema version {version}.");
             }
             if (version != SchemaVersion) throw new InvalidDataException($"Unsupported schema version {version}.");
@@ -338,14 +339,16 @@ public sealed partial class SourceStore : ICaseStore
     /// </summary>
     private partial void Migrate12To13();
     /// <summary>
-    /// v13 -> v14（票 Core 04）：候選罪名表。實作在 SourceStore.CandidateOffense.cs。
-    ///
-    /// 決策（2026-11-16）：本階段明確延後。SchemaVersion 維持 13，CreateNew 不併入 ContentSchemaV14。
-    /// 理由：候選罪名的法律品質（罪名清單完整性、構成要件對應、法源版本核實）尚未經人工驗收，
-    /// 且缺少虛構案件端到端證據；先交付可驗證的 v13 問答追溯鏈，避免以「表已建立」誤報功能完成。
-    /// 遷移程式碼保留但不執行，待 Core 04 驗收證據齊備後再把 SchemaVersion 升到 14 並解除本註記。
+    /// v13 → v14（T01）：事實分類、來源種類、候選罪名（含來源軌跡與決策歷史）、報案人主張罪名。
+    /// 實作在 SourceStore.CandidateOffense.cs（先備份、單一交易、可重入）。
+    /// v14 為本階段的中繼版本；CreateNew 併入 ContentSchemaV14 後再由 ContentSchemaV15 補齊。
     /// </summary>
     private partial void Migrate13To14();
+    /// <summary>
+    /// v14 → v15（T02）：要件法源鍵／版本／核驗狀態與要件↔事實連結。
+    /// 實作在 SourceStore.Analysis.cs（先備份、單一交易、可重入）。
+    /// </summary>
+    private partial void Migrate14To15();
 
     public void CreateCase(CaseId id, string initialName)
     {
@@ -547,12 +550,13 @@ public sealed partial class SourceStore : ICaseStore
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         using var connection = Connect();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT id, content, revision, recorded_at FROM source_record WHERE case_id = $id ORDER BY revision";
+        command.CommandText = "SELECT id, content, revision, recorded_at, kind FROM source_record WHERE case_id = $id ORDER BY revision";
         command.Parameters.AddWithValue("$id", id.Value.ToString("D"));
         using var reader = command.ExecuteReader();
         var result = new List<SourceRecord>();
         while (reader.Read())
-            result.Add(new SourceRecord(new SourceId(Guid.Parse(reader.GetString(0))), reader.GetString(1), reader.GetInt64(2), DateTimeOffset.ParseExact(reader.GetString(3), "O", CultureInfo.InvariantCulture)));
+            result.Add(new SourceRecord(new SourceId(Guid.Parse(reader.GetString(0))), reader.GetString(1), reader.GetInt64(2),
+                DateTimeOffset.ParseExact(reader.GetString(3), "O", CultureInfo.InvariantCulture), Enum.Parse<SourceKind>(reader.GetString(4))));
         return result.AsReadOnly();
     }
 

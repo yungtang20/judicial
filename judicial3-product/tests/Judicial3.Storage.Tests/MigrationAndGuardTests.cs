@@ -89,7 +89,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         foreach (string version in new[] { "v2", "v3", "v4", "v5", "v6", "v12" })
             Assert.NotEmpty(Directory.GetFiles(directory, $"*.migrate-{version}-*.bak"));
         using var connection = OpenRaw();
-        Assert.Equal(13L, ReadVersion(connection));
+        Assert.Equal(15L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
         using var bad = connection.CreateCommand();
         bad.CommandText = "UPDATE case_record SET revision = 100";
@@ -114,7 +114,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         Assert.Equal("虛構甲", Assert.Single(reopened.ListParticipants(id)).Name);
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v6-*.bak"));
         using var connection = OpenRaw();
-        Assert.Equal(13L, ReadVersion(connection));
+        Assert.Equal(15L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
     }
 
@@ -129,7 +129,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         store.AddFact(id, "虛構事實", FactConfidence.Asserted, [new SourceReference(source.Id, source.Revision, 0, 3)]);
 
         using var connection = OpenRaw();
-        Assert.Equal(13L, ReadVersion(connection));
+        Assert.Equal(15L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
     }
 

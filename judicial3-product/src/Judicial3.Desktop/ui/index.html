@@ -150,6 +150,31 @@
             <button type="button" id="btn-append-source" class="btn-secondary" style="margin-top: 0.5rem;">保存案情</button>
             <div id="sources-list" class="item-list"></div>
           </div>
+
+          <div class="section-divider">
+            <h4 class="section-title">🧾 事實（分類與來源）</h4>
+            <label for="fact-text-input" class="hint-text">事實只追加；AI 推論與當事人陳述不得逕行標成已補強的已知事實。引用文字須逐字出現在最新案情中。</label>
+            <div class="input-row">
+              <input type="text" id="fact-text-input" class="form-control" placeholder="事實描述" aria-label="事實描述">
+              <select id="fact-kind-select" class="form-control" style="width: 130px;" aria-label="事實分類">
+                <option value="KnownFact">已知事實</option>
+                <option value="PartyStatement">當事人陳述</option>
+                <option value="AiInference">AI 推論</option>
+                <option value="Unknown">未分類</option>
+              </select>
+              <select id="fact-confidence-select" class="form-control" style="width: 110px;" aria-label="事實可信度">
+                <option value="Asserted">主張</option>
+                <option value="Corroborated">已補強</option>
+                <option value="Disputed">有爭議</option>
+                <option value="Unknown">未知</option>
+              </select>
+            </div>
+            <div class="input-row" style="margin-top: 0.4rem;">
+              <input type="text" id="fact-quote-input" class="form-control" placeholder="引用文字（須出現在最新案情中）" aria-label="事實引用文字">
+              <button type="button" id="btn-add-fact" class="btn-secondary btn-compact">加入事實</button>
+            </div>
+            <ul id="facts-list" class="item-list"></ul>
+          </div>
         </div>
       </div>
     </div>
@@ -181,6 +206,12 @@
           <h4 class="section-title">📋 分析紀錄（含覆核狀態）</h4>
           <div id="analysis-drafts-container"></div>
           <div id="analysis-runs-container"></div>
+          <div class="section-divider">
+            <h4 class="section-title">🧪 候選罪名與人工處分</h4>
+            <p class="hint-text">候選罪名是 AI 提出或人工新增的「候選」，不是成立結論；採納／排除／恢復只追加決策歷史，不覆寫原候選。</p>
+            <div id="candidate-list"></div>
+            <div id="candidate-history-list" class="hint-text" style="margin-top: 0.6rem;"></div>
+          </div>
           <div id="review-items-container" style="margin-top: 1rem;"></div>
         </div>
       </div>
@@ -205,6 +236,18 @@
               <button type="button" id="btn-add-participant" class="btn-secondary btn-compact">加入人物</button>
             </div>
             <ul id="participant-list" class="item-list"></ul>
+
+            <h4 class="section-title" style="margin-top: 1rem;">🗣 報案人主張的罪名</h4>
+            <p class="hint-text">報案人主張與 AI 候選分開保存，互不覆寫；引用文字須逐字出現在最新案情中。</p>
+            <div class="input-row">
+              <select id="reporter-participant-select" class="form-control" style="width: 120px;" aria-label="報案人"></select>
+              <input type="text" id="reporter-offense-input" class="form-control" placeholder="報案人主張罪名（原文）" aria-label="報案人主張罪名">
+            </div>
+            <div class="input-row" style="margin-top: 0.4rem;">
+              <input type="text" id="reporter-quote-input" class="form-control" placeholder="引用文字（須出現在最新案情中）" aria-label="報案人主張引用文字">
+              <button type="button" id="btn-add-reporter-claim" class="btn-secondary btn-compact">記錄主張</button>
+            </div>
+            <ul id="reporter-list" class="item-list"></ul>
           </div>
           <div class="interview-col">
             <h4 class="section-title">❓ 筆錄問句與實際回答</h4>

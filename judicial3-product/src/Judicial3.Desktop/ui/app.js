@@ -5,6 +5,10 @@ let currentCases = [];
 let selectedCase = null;
 let currentSources = [];
 let currentParticipants = [];
+let currentFacts = [];
+let currentReporterClaims = [];
+let currentCandidates = [];
+let currentCandidateHistory = [];
 let currentAnalyses = [];
 let currentQuestions = [];
 let currentAnswers = [];
@@ -302,6 +306,16 @@ async function reloadCaseDetails(caseId) {
   try {
     currentSources = await call('source.list', { caseId });
     currentParticipants = await call('participant.list', { caseId });
+    currentFacts = await call('fact.list', { caseId });
+    try { currentReporterClaims = await call('reporter.list', { caseId }); }
+    catch { currentReporterClaims = []; }
+    try {
+      currentCandidates = await call('candidate.list', { caseId });
+      currentCandidateHistory = await call('candidate.history', { caseId });
+    } catch {
+      currentCandidates = [];
+      currentCandidateHistory = [];
+    }
     currentAnalyses = await call('analysis.list', { caseId });
     currentQuestions = await call('question.list', { caseId });
     currentAnswers = await call('answer.list', { caseId });
@@ -334,6 +348,9 @@ async function reloadCaseDetails(caseId) {
 
     renderSources();
     renderParticipants();
+    renderFacts();
+    renderReporterClaims();
+    renderCandidates();
     renderAnalyses();
     renderAnalysisRuns();
 
@@ -424,10 +441,160 @@ function renderSources() {
     const li = document.createElement('li');
     li.style.padding = '0.35rem 0';
     li.style.borderBottom = '1px solid var(--gray-100)';
-    li.textContent = `來源 ${s.revision}｜${s.recordedAt}｜${s.text}`;
+    const kind = s.kind === 'Statement' ? '陳述' : s.kind === 'Narrative' ? '敘事' : '';
+    li.textContent = `來源 ${s.revision}${kind ? `｜${kind}` : ''}｜${s.recordedAt}｜${s.text}`;
     ul.append(li);
   });
   container.append(ul);
+}
+
+const FACT_KIND_LABEL = { KnownFact: '已知事實', PartyStatement: '當事人陳述', AiInference: 'AI 推論', Unknown: '未分類' };
+const FACT_CONFIDENCE_LABEL = { Asserted: '主張', Corroborated: '已補強', Disputed: '有爭議', Unknown: '未知' };
+const DISPOSITION_LABEL = { Undecided: '未處分', Adopted: '已採納', Excluded: '已排除', Restored: '已恢復' };
+
+function latestSource() {
+  return currentSources.length ? currentSources[currentSources.length - 1] : null;
+}
+
+// 只接受逐字出現在最新來源中的引用；回傳命令層要求的座標，找不到則回 null。
+function locateQuoteInLatestSource(quote) {
+  const source = latestSource();
+  if (!source || !quote) return null;
+  const start = source.text.indexOf(quote);
+  if (start < 0) return null;
+  return { sourceId: source.id, revision: source.revision, start, length: quote.length };
+}
+
+function excerptAt(sourceId, revision, start, length) {
+  const source = currentSources.find(s => s.id === sourceId && s.revision === revision);
+  if (!source) return '（來源版本無法讀取）';
+  return source.text.slice(start, start + length);
+}
+
+function renderFacts() {
+  const container = document.getElementById('facts-list');
+  if (!container) return;
+  container.replaceChildren();
+  if (currentFacts.length === 0) {
+    container.textContent = '尚無事實紀錄。';
+    return;
+  }
+  for (const fact of currentFacts) {
+    const li = document.createElement('li');
+    const kind = FACT_KIND_LABEL[fact.kind] ?? fact.kind ?? '未分類';
+    const confidence = FACT_CONFIDENCE_LABEL[fact.confidence] ?? fact.confidence;
+    const excerpt = fact.sources.length
+      ? excerptAt(fact.sources[0].id, fact.sources[0].revision, fact.sources[0].start, fact.sources[0].length)
+      : '（無來源）';
+    li.textContent = `【${kind}／${confidence}】${fact.text}\n來源：${excerpt}`;
+    li.style.whiteSpace = 'pre-wrap';
+    li.style.padding = '0.35rem 0';
+    li.style.borderBottom = '1px solid var(--gray-100)';
+    container.append(li);
+  }
+}
+
+function renderReporterClaims() {
+  const container = document.getElementById('reporter-list');
+  const select = document.getElementById('reporter-participant-select');
+  if (select) {
+    const previous = select.value;
+    select.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '報案人';
+    select.append(placeholder);
+    for (const participant of currentParticipants) {
+      const option = document.createElement('option');
+      option.value = participant.id;
+      option.textContent = participant.name;
+      select.append(option);
+    }
+    if (currentParticipants.some(p => p.id === previous)) select.value = previous;
+  }
+  if (!container) return;
+  container.replaceChildren();
+  if (currentReporterClaims.length === 0) {
+    container.textContent = '尚無報案人主張紀錄。';
+    return;
+  }
+  for (const claim of currentReporterClaims) {
+    const li = document.createElement('li');
+    const participant = currentParticipants.find(p => p.id === claim.participantId);
+    const quote = excerptAt(claim.source.id, claim.source.revision, claim.source.start, claim.source.length);
+    li.textContent = `${participant ? participant.name : '未知人物'}主張：${claim.offenseText}\n出處：${quote}`;
+    li.style.whiteSpace = 'pre-wrap';
+    li.style.padding = '0.35rem 0';
+    li.style.borderBottom = '1px solid var(--gray-100)';
+    container.append(li);
+  }
+}
+
+function renderCandidates() {
+  const container = document.getElementById('candidate-list');
+  const historyContainer = document.getElementById('candidate-history-list');
+  if (!container) return;
+  container.replaceChildren();
+  if (currentCandidates.length === 0) {
+    container.textContent = '尚無候選罪名。AI 候選會在分析落庫後出現在此；亦可由人工另行建立。';
+  }
+  for (const candidate of currentCandidates) {
+    const block = document.createElement('div');
+    block.style.padding = '0.4rem 0';
+    block.style.borderBottom = '1px solid var(--gray-100)';
+    const text = document.createElement('p');
+    const origin = candidate.origin === 'Ai' ? 'AI 候選' : '人工候選';
+    const disposition = DISPOSITION_LABEL[candidate.disposition] ?? candidate.disposition;
+    const sources = (candidate.sources ?? []).map(s => excerptAt(s.id, s.revision, s.start, s.length)).join('；');
+    text.textContent = `${origin}：${candidate.offense}｜${disposition}\n支持理由：${candidate.reasonsFor || '未提供'}\n反向理由：${candidate.reasonsAgainst || '未提供'}\n來源：${sources || '無'}\n法源與適用版本待人工核對。`;
+    text.style.whiteSpace = 'pre-wrap';
+    block.append(text);
+
+    const actions = document.createElement('div');
+    actions.className = 'input-row';
+    const decisions = [];
+    if (candidate.disposition !== 'Adopted') decisions.push(['Adopted', '採納']);
+    if (candidate.disposition !== 'Excluded') decisions.push(['Excluded', '排除']);
+    if (candidate.disposition === 'Excluded') decisions.push(['Restored', '恢復']);
+    for (const [value, label] of decisions) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn-secondary btn-compact';
+      button.textContent = label;
+      button.addEventListener('click', () => { void decideCandidate(candidate.id, value); });
+      actions.append(button);
+    }
+    block.append(actions);
+    container.append(block);
+  }
+  if (historyContainer) {
+    historyContainer.replaceChildren();
+    if (currentCandidateHistory.length === 0) {
+      historyContainer.textContent = '尚無人工處分歷史。';
+    } else {
+      const lines = currentCandidateHistory.map(record => {
+        const candidate = currentCandidates.find(c => c.id === record.candidateId);
+        return `${candidate ? candidate.offense : record.candidateId}｜${DISPOSITION_LABEL[record.decision] ?? record.decision}｜${record.decidedBy}｜${record.decidedAt}｜${record.reason}`;
+      });
+      historyContainer.textContent = `人工處分歷史（只追加）：\n${lines.join('\n')}`;
+      historyContainer.style.whiteSpace = 'pre-wrap';
+    }
+  }
+}
+
+async function decideCandidate(candidateId, decision) {
+  if (!selectedCase) return;
+  const decidedBy = window.prompt('承辦人（決策者）', caseFields.handler || '');
+  if (!decidedBy) return;
+  const reason = window.prompt('決策理由（必填）');
+  if (!reason) return;
+  try {
+    await call('candidate.decide', { caseId: selectedCase.caseId, candidateId, decision, decidedBy, reason });
+    await reloadCaseDetails(selectedCase.caseId);
+    showToast('已記錄候選罪名處分');
+  } catch (err) {
+    showToast(`處分失敗：${err.message}`);
+  }
 }
 
 // 渲染條陳輸出（唯讀顯示已確認條陳）
@@ -515,6 +682,14 @@ function renderAnalysisRuns() {
     const heading = document.createElement('h4');
     heading.textContent = `元素級分析草稿｜來源版本 ${run.revision}${run.isStale ? '｜STALE' : ''}｜須人工查核`;
     section.append(heading);
+    const verifiedCount = run.elements.filter(e => e.verificationStatus === 'VERIFIED').length;
+    const unverifiedCount = run.elements.length - verifiedCount;
+    const legalSummary = document.createElement('p');
+    const digest = run.legalSourceDigest ? `${run.legalSourceDigest.slice(0, 12)}…` : '未產生';
+    legalSummary.textContent = run.legalSourceLegacy
+      ? `法源摘要：legacy（舊 run 未記錄法源）｜已核驗 ${verifiedCount} 件／未核驗 ${unverifiedCount} 件`
+      : `法源摘要：${digest}｜已核驗 ${verifiedCount} 件／未核驗 ${unverifiedCount} 件`;
+    section.append(legalSummary);
     const summary = run.candidateSummary;
     if (!summary?.available) {
       const unavailable = document.createElement('p');
@@ -537,7 +712,14 @@ function renderAnalysisRuns() {
       });
       const status = { Satisfied: '來源支持（非事實認定）', NotSatisfied: '來源不支持', Unknown: '未知', Disputed: '資料有爭議' }[element.status] ?? element.status;
       const inference = { ConfirmedFact: '來源有記載，尚需查證', AiInference: 'AI 推論，尚需查證', SourceMissing: '來源未載明' }[element.inference] ?? element.inference;
-      text.textContent = `${element.offense}｜${element.element}｜${status}／${inference}\n支持：${element.support}\n反對：${element.against}\n來源：${quotes.join('；') || '無'}`;
+      const legal = element.verificationStatus === 'VERIFIED'
+        ? `法源：${element.articleKey}｜版本 ${element.lawVersionId}｜已核對`
+        : `法源：待核對（模型主張：${element.articleKey && element.articleKey !== '（未提供條號）' ? element.articleKey : '未提供條號'}；查無凍結快照）`;
+      const linkedFacts = Array.isArray(element.facts) ? element.facts : [];
+      const factLine = linkedFacts.length > 0
+        ? `事實連結：${linkedFacts.map(fact => fact.text || `（事實 ${fact.id}）`).join('；')}`
+        : '事實連結：僅來源座標（未結構化為事實）';
+      text.textContent = `${element.offense}｜${element.element}｜${status}／${inference}\n${legal}\n${factLine}\n支持：${element.support}\n反對：${element.against}\n來源：${quotes.join('；') || '無'}`;
       text.style.whiteSpace = 'pre-wrap';
       section.append(text);
     }
@@ -1087,6 +1269,65 @@ function initEventListeners() {
       showToast('已保存案情');
       await reloadCaseDetails(selectedCase.caseId);
       document.getElementById('btn-ai-generate')?.focus();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // 加入事實：只接受逐字出現在最新來源的引用，座標由前端定位、後端再驗。
+  document.getElementById('btn-add-fact')?.addEventListener('click', async () => {
+    if (!selectedCase) return;
+    const textInput = document.getElementById('fact-text-input');
+    const kindSelect = document.getElementById('fact-kind-select');
+    const confidenceSelect = document.getElementById('fact-confidence-select');
+    const quoteInput = document.getElementById('fact-quote-input');
+    const text = textInput.value.trim();
+    const quote = quoteInput.value.trim();
+    if (!text) { showToast('請輸入事實描述'); return; }
+    if (!quote) { showToast('請輸入引用文字'); return; }
+    const source = locateQuoteInLatestSource(quote);
+    if (!source) { showToast('引用文字未逐字出現在最新案情中'); return; }
+    try {
+      await call('fact.add', {
+        caseId: selectedCase.caseId,
+        text,
+        confidence: confidenceSelect.value,
+        kind: kindSelect.value,
+        sources: [source]
+      });
+      textInput.value = '';
+      quoteInput.value = '';
+      showToast('已加入事實');
+      await reloadCaseDetails(selectedCase.caseId);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // 記錄報案人主張罪名（與 AI 候選分離）
+  document.getElementById('btn-add-reporter-claim')?.addEventListener('click', async () => {
+    if (!selectedCase) return;
+    const participantSelect = document.getElementById('reporter-participant-select');
+    const offenseInput = document.getElementById('reporter-offense-input');
+    const quoteInput = document.getElementById('reporter-quote-input');
+    if (!participantSelect.value) { showToast('請先選擇報案人'); return; }
+    const offenseText = offenseInput.value.trim();
+    const quote = quoteInput.value.trim();
+    if (!offenseText) { showToast('請輸入報案人主張罪名'); return; }
+    if (!quote) { showToast('請輸入引用文字'); return; }
+    const source = locateQuoteInLatestSource(quote);
+    if (!source) { showToast('引用文字未逐字出現在最新案情中'); return; }
+    try {
+      await call('reporter.add', {
+        caseId: selectedCase.caseId,
+        participantId: participantSelect.value,
+        offenseText,
+        source
+      });
+      offenseInput.value = '';
+      quoteInput.value = '';
+      showToast('已記錄報案人主張');
+      await reloadCaseDetails(selectedCase.caseId);
     } catch (err) {
       showToast(err.message);
     }
