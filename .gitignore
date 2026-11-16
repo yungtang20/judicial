@@ -26,3 +26,11 @@ __pycache__/
 # OS
 Thumbs.db
 .DS_Store
+
+# Reverse-engineering work dirs removed from git history (Chrome profile carried live cookies/passwords)
+M0_check/
+M1_diagnostics/
+M2_research/
+M3_observations/
+product/rea/
+**/chrome-profile/
