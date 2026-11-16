@@ -33,3 +33,17 @@ Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+
+## 文件責任與優先順序（PLAN-01 T05，2026-11-16）
+
+*與 codex/pi Agent 的「最深層 AGENTS.md 優先」規則相容：越靠近工作區越優先，平行文件只連結，不另寫不同標準。*
+
+1. 本檔 `AGENTS.md`（根層）：資產地圖、硬規則、技能歸屬，本工作區最高規範。
+2. `product/AGENTS.md`（開發契約，AGENT-001）：動 `judicial3-product/` 前先讀。
+3. `product/` 各規格 Markdown（SCOPE/ARCHITECTURE/TECHNICAL_DESIGN/DATA_MODEL/rule/process/SECURITY/ACCEPTANCE/todo/README）：唯一負責的產品領域。
+4. `product/six-stage/SIX_STAGE_SPEC.md`：現行 V0 切片規格（T00–T06，草稿 v1.1）。
+5. `product/gold/`：**已退役**，逆向工程獨立後不作為核心產品依據（索引註記見 product/README.md）。
+6. `docs/adr/`、`GLOSSARY.md`、`docs/agents/*`：ADR 與領域詞彙。
+
+不建立第二套制度：Goal→Plan→Ticket 唯一流程為 `judicial3_goal_v1.1/docs/goals/LEGAL_INTELLIGENCE_GOAL.md` → `product/six-stage/SIX_STAGE_SPEC.md` → `product/six-stage/TICKET_INDEX.md`（本地草稿，待使用者核准後再發布為 GitHub Issue）。
+

@@ -6,15 +6,19 @@ version: 1.5
 last_verified_date: 2026-11-14
 baseline_repository: yungtang20/judicial1
 baseline_remote_branch: main
-baseline_remote_commit: fa03b1c902f4d088d8faef7c778f2d571a693a52
-reported_local_commit: ebc334a878a3196b695798a5f0035d9103ac34ef
-reported_local_commit_verification: NOT_VERIFIED
+baseline_remote_commit: e91be64e240797a455213fb1f269e2f509df408c
+baseline_remote_commit_note: 2026-11-16 歷史基線：先前版本曾以 fa03b1c902f4d088d8faef7c778f2d571a693a52 與 PR #7（head b70f289dba7b6d14e6e7ea709ea3b5454403be17）為基準；該歷史於 2026-11-16 因憑證清除重寫，舊 commit 不可解析。
+reported_local_commit:
+reported_local_commit_verification:
+reported_local_commit_note: 2026-11-16 先前版本曾以 ebc334a878a3196b695798a5f0035d9103ac34ef 做為 reported_local_commit；該歷史於 2026-11-16 因憑證清除重寫，舊 commit 不可解析。
 candidate_pr: 7
 candidate_pr_reported_head: b70f289dba7b6d14e6e7ea709ea3b5454403be17
+candidate_pr_note: 2026-11-16 PR #7 已重寫（head 10bc720f23750110cb9c6382720d2544d82ac6ce），不再回溯指向 fa03b1c 基線。
 runtime_verification: NOT_VERIFIED
 deidentification_candidate: dean9703111/data-deidentification
 deidentification_candidate_commit: 1f7b9298f94a9728cf6d181f84cfcce48c39d968
 deidentification_candidate_implementation: NOT_IMPLEMENTED
+
 ssot_references:
   - ./ACCEPTANCE.md
   - ./Architecture.md

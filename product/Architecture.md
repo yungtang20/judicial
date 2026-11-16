@@ -6,16 +6,20 @@ version: 1.6
 last_verified_date: 2026-11-14
 baseline_repository: yungtang20/judicial1
 baseline_remote_branch: main
-baseline_remote_commit: fa03b1c902f4d088d8faef7c778f2d571a693a52
-reported_local_commit: ebc334a878a3196b695798a5f0035d9103ac34ef
-reported_local_commit_verification: NOT_VERIFIED
+baseline_remote_commit: e91be64e240797a455213fb1f269e2f509df408c
+baseline_remote_commit_note: 2026-11-16 歷史基線：先前版本曾以 fa03b1c902f4d088d8faef7c778f2d571a693a52 與 PR #7（head b70f289dba7b6d14e6e7ea709ea3b5454403be17）為基準；該歷史於 2026-11-16 因憑證清除重寫，舊 commit 不可解析。
+reported_local_commit:
+reported_local_commit_verification:
+reported_local_commit_note: 2026-11-16 先前版本曾以 ebc334a878a3196b695798a5f0035d9103ac34ef 做為 reported_local_commit；該歷史於 2026-11-16 因憑證清除重寫，舊 commit 不可解析。
 candidate_pr: 7
 candidate_pr_branch: fix/matt-privacy-traceability-20261113
 candidate_pr_reported_head: b70f289dba7b6d14e6e7ea709ea3b5454403be17
+candidate_pr_note: 2026-11-16 PR #7 已重寫（head 10bc720f23750110cb9c6382720d2544d82ac6ce），不再回溯指向 fa03b1c 基線。
 runtime_verification: NOT_VERIFIED
 deidentification_candidate: dean9703111/data-deidentification
 deidentification_candidate_commit: 1f7b9298f94a9728cf6d181f84cfcce48c39d968
 deidentification_candidate_implementation: NOT_IMPLEMENTED
+
 source_scope: GitHub main/PR7 原始碼與設定、GitHub Issue/PR、使用者上傳的 Architecture(1).md
 ssot_references:
   - ./ACCEPTANCE.md
@@ -96,7 +100,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | `Judicial3.Domain` | `judicial3-product/src/Judicial3.Domain/` | CaseId、來源、人物、事實、證據、問句、條陳及狀態不變量 | 不依賴桌面、資料庫、模型 |
 | `Judicial3.Application` | `judicial3-product/src/Judicial3.Application/` | `CaseApplication`、`ICaseStore`、`ICaseStoreFactory`、固定 WebMessage 命令契約 | 不依賴 `Judicial3.Storage` 具體型別 |
-| `Judicial3.Storage` | `judicial3-product/src/Judicial3.Storage/` | `SourceStore`：SQLite、版本遷移、跨案約束、STALE、備份 | 不認識 WebView2／Desktop |
+| `Judicial3.Storage` | `judicial3-product/src/Judicial3.Storage/` | `SourceStore`：SQLite、版本遷移、跨案約束、STALE、備份；**依賴 Judicial3.Application 的 ICaseStore/ICaseStoreFactory 命名空間契約（csproj ProjectReference）** | 不認識 WebView2／Desktop |
 | `Judicial3.Desktop` | `judicial3-product/src/Judicial3.Desktop/` | UI 命令入口，將審核後的 AI 產物透過 Application 入庫 | 不繞過信任邊界、不得直接接 Storage |
 | `Judicial3.Composition` | `judicial3-product/src/Judicial3.Composition/` | `CaseHost` 組裝 seam、儲存實作、AI Provider、密鑰 | 不複製領域規則 |
 | `Judicial3.Ai` | `judicial3-product/src/Judicial3.Ai/` | `IAiClient` 兩個 adapter、`AiGateway`、輸出與引文驗證 | 不讀寫案件資料庫、不做草稿入庫 |
