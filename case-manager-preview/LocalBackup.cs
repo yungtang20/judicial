@@ -78,6 +78,15 @@ public static class LocalBackup
         }
         if (manifest.Entries.GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
             throw new InvalidDataException("備份清單重複路徑。");
+        // Extract only a completely accounted-for ZIP; hidden or injected entries are forbidden.
+        var declared = new HashSet<string>(manifest.Entries.Select(x => x.Name), StringComparer.OrdinalIgnoreCase)
+            { "manifest.json" };
+        var actual = zip.Entries.Where(x => !string.IsNullOrEmpty(x.Name)).ToList();
+        if (actual.Any(x => !SafeRelative(x.FullName))
+            || actual.GroupBy(x => x.FullName, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1)
+            || actual.Count != declared.Count
+            || actual.Any(x => !declared.Contains(x.FullName)))
+            throw new InvalidDataException("備份含有未列入 SHA-256 清單、重複或不安全的檔案。");
         return manifest;
     }
 

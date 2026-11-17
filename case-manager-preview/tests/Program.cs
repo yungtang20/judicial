@@ -150,6 +150,21 @@ static class Checks
                 "Restored cases are isolated and never refer to original case folder paths");
             Expect(restored.All(x => File.Exists(Path.Combine(x.CaseFolder, ".judicial3-case-id"))),
                 "Restored folder CaseID markers survive backup/restore");
+            // Injecting an undeclared ZIP member must invalidate verification and restore.
+            string tampered = Path.Combine(storageRoot, "tampered.zip");
+            File.Copy(archive, tampered);
+            using (var z = System.IO.Compression.ZipFile.Open(tampered, System.IO.Compression.ZipArchiveMode.Update))
+            {
+                using var writer = new StreamWriter(z.CreateEntry("unlisted.txt").Open());
+                writer.Write("injected");
+            }
+            try
+            {
+                LocalBackup.VerifyBackup(tampered);
+                throw new Exception("Undeclared ZIP entry passed verification");
+            }
+            catch (InvalidDataException) { Console.WriteLine("PASS: Backup rejects undeclared archive members"); }
+
             try
             {
                 LocalBackup.RestoreToNewDirectory(archive, restore);
