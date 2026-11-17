@@ -56,6 +56,17 @@ static class Checks
         issue.Elements.Add(new LegalElement { ElementName = "不法所有意圖", Assessment = "待釐清", Rationale = "現有陳述不足" });
         CaseWorkflow.ConfirmLegalIssue(issue);
         Expect(issue.Confirmed && issue.ConfirmedUtc.HasValue, "Human-completed element review records confirmation");
+        var duplicateIssue = CaseWorkflow.AddLegalIssue(caseFile, suspect.Id, "另一候選罪名", "法條草稿");
+        duplicateIssue.Elements.Add(new LegalElement { ElementName = "不法所有意圖", Assessment = "待釐清", Rationale = "同元素測試" });
+        CaseWorkflow.ConfirmLegalIssue(duplicateIssue);
+        var candidateInterview = CaseWorkflow.AddInterview(caseFile, suspect.Id, "涉嫌人", "2026-11-18");
+        int skeletonCount = QuestionScaffolder.AddFromConfirmedElements(caseFile, candidateInterview);
+        Expect(skeletonCount == 1 && candidateInterview.Questions.Count == 1,
+            "Confirmed elements produce one editing scaffold per unique element, even across offenses");
+        Expect(!candidateInterview.Questions[0].ActuallyAsked && candidateInterview.Questions[0].Reason.Contains("非AI", StringComparison.Ordinal) == false,
+            "Auto-created scaffold is not falsely recorded as an actual interview answer");
+        Expect(QuestionScaffolder.AddFromConfirmedElements(caseFile, candidateInterview) == 0,
+            "Re-run does not duplicate existing question scaffolds");
 
         var session = CaseWorkflow.AddInterview(caseFile, victim.Id, "被害人", "2026-11-17");
         session.Questions.Add(new InterviewQA { Question = "借款經過為何？", Answer = "於月底前返還。", ActuallyAsked = true });

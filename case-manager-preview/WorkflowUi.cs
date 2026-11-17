@@ -240,6 +240,20 @@ internal sealed partial class CaseManagerForm
 
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, AutoScroll = true };
         var addQuestion = MakeButton("＋ 新增問句"); addQuestion.Click += (_, _) => AddQa(false);
+        var suggestSkeleton = MakeButton("按已確認構成要件產生問句骨架（非AI）");
+        suggestSkeleton.Click += (_, _) =>
+        {
+            if (!Writable() || SelectedInterview() is not InterviewSession s) return;
+            try
+            {
+                int n = QuestionScaffolder.AddFromConfirmedElements(current!, s);
+                RefreshQuestionGrid();
+                WorkflowSave();
+                MessageBox.Show("已新增 " + n + " 道不重複的問句骨架。\n這不是 AI 智慧問句，也未核對法源、前案說法或法定權利，必須人工修正。");
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "加入草稿失敗"); }
+        };
+
         var followup = MakeButton("追問"); followup.Click += (_, _) => AddQa(true);
         var remove = MakeButton("刪除問句"); remove.Click += (_, _) =>
         {
@@ -286,7 +300,7 @@ internal sealed partial class CaseManagerForm
             s.Status = "由其他同事製作"; s.CompletedUtc = null;
             WorkflowSave(); interviewGrid.Refresh(); interviewState.Text = "此場次由其他同事製作：請自行核對來源與真實日期。";
         };
-        actions.Controls.Add(addQuestion); actions.Controls.Add(followup); actions.Controls.Add(remove); actions.Controls.Add(exportDraft);
+        actions.Controls.Add(addQuestion); actions.Controls.Add(suggestSkeleton); actions.Controls.Add(followup); actions.Controls.Add(remove); actions.Controls.Add(exportDraft);
         actions.Controls.Add(completed); actions.Controls.Add(colleague);
         layout.Controls.Add(actions, 0, 2);
 

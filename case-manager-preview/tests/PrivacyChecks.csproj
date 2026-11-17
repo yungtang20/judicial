@@ -18,5 +18,6 @@
     <Compile Include="../LocalBackup.cs" Link="LocalBackup.cs" />
     <Compile Include="../LocalStore.cs" Link="LocalStore.cs" />
     <Compile Include="../DraftWordExporter.cs" Link="DraftWordExporter.cs" />
+    <Compile Include="../QuestionScaffolder.cs" Link="QuestionScaffolder.cs" />
   </ItemGroup>
 </Project>

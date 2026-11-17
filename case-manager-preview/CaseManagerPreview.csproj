@@ -23,5 +23,6 @@
     <Compile Include="LocalBackup.cs" />
     <Compile Include="BackupUi.cs" />
     <Compile Include="DraftWordExporter.cs" />
+    <Compile Include="QuestionScaffolder.cs" />
   </ItemGroup>
 </Project>
