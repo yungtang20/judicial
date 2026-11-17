@@ -38,6 +38,17 @@ public sealed class CaseRecord
     public int NextAliasNumber { get; set; } = 1;
     public List<PersonRecord> People { get; set; } = new();
     public List<ManualCorrection> Corrections { get; set; } = new();
+
+    // 工作流程資料僅於本機儲存；本預覽版不外送任何資料。
+    public string WorkMode { get; set; } = "自行承辦";
+    public string WorkPhases { get; set; } = "受理與破獲";
+    public List<LegalIssue> LegalIssues { get; set; } = new();
+    public List<InterviewSession> Interviews { get; set; } = new();
+    public List<BriefDraft> Briefs { get; set; } = new();
+    public bool IsArchived { get; set; }
+    public string CaseFolder { get; set; } = "";
+    public string LastDetectedReceptionPdf { get; set; } = "";
+    public string LastDetectedSolvedPdf { get; set; } = "";
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
     public string CreateAlias()
     {

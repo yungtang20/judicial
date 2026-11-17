@@ -15,5 +15,7 @@
     <Compile Include="PrivacyEngine.cs" />
     <Compile Include="ApprovalGate.cs" />
     <Compile Include="LocalStore.cs" />
+    <Compile Include="WorkflowModels.cs" />
+    <Compile Include="CaseWorkflow.cs" />
   </ItemGroup>
 </Project>

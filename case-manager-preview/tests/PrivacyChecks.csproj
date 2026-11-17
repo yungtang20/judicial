@@ -11,5 +11,7 @@
     <Compile Include="../Models.cs" Link="Models.cs" />
     <Compile Include="../PrivacyEngine.cs" Link="PrivacyEngine.cs" />
     <Compile Include="../ApprovalGate.cs" Link="ApprovalGate.cs" />
+    <Compile Include="../WorkflowModels.cs" Link="WorkflowModels.cs" />
+    <Compile Include="../CaseWorkflow.cs" Link="CaseWorkflow.cs" />
   </ItemGroup>
 </Project>
