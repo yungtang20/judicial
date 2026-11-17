@@ -13,5 +13,6 @@
     <Compile Include="../ApprovalGate.cs" Link="ApprovalGate.cs" />
     <Compile Include="../WorkflowModels.cs" Link="WorkflowModels.cs" />
     <Compile Include="../CaseWorkflow.cs" Link="CaseWorkflow.cs" />
+    <Compile Include="../CaseFileScanner.cs" Link="CaseFileScanner.cs" />
   </ItemGroup>
 </Project>

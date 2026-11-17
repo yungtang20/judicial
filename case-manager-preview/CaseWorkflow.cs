@@ -21,7 +21,9 @@ public static class CaseWorkflow
         if (issue.Elements.Count == 0) throw new InvalidOperationException("必須先列出構成要件。");
         if (issue.Elements.Any(e => string.IsNullOrWhiteSpace(e.ElementName)
             || string.IsNullOrWhiteSpace(e.Assessment)
-            || string.IsNullOrWhiteSpace(e.Rationale)))
+            || string.IsNullOrWhiteSpace(e.Rationale)
+            || ((!string.IsNullOrWhiteSpace(e.SupportingFacts) || !string.IsNullOrWhiteSpace(e.OpposingFacts))
+                && (string.IsNullOrWhiteSpace(e.ExactSourceQuote) || string.IsNullOrWhiteSpace(e.Citation)))))
             throw new InvalidOperationException("各構成要件的評估與理由必須填寫。");
         issue.Confirmed = true;
         issue.ConfirmedUtc = DateTime.UtcNow;
