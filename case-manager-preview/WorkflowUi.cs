@@ -432,10 +432,14 @@ internal sealed partial class CaseManagerForm
             if (!Writable() || current is null) return;
             using var dialog = new FolderBrowserDialog { Description = "選擇本案的資料夾；此操作不會移動或刪除檔案" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            current.CaseFolder = dialog.SelectedPath;
-            caseFolderText.Text = current.CaseFolder;
-            WorkflowSave();
-            ScanCaseFolder();
+            try
+            {
+                CaseFolderService.RelinkFolder(current, dialog.SelectedPath);
+                caseFolderText.Text = current.CaseFolder;
+                WorkflowSave();
+                ScanCaseFolder();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "案件資料夾拒絕連結"); }
         };
         var scan = MakeButton("重新掃描 PDF"); scan.Click += (_, _) => ScanCaseFolder();
         row.Controls.Add(choose); row.Controls.Add(scan);

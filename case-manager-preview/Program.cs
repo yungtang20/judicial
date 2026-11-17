@@ -106,6 +106,7 @@ internal sealed partial class CaseManagerForm : Form
         tabs.TabPages.Add(BuildInterviewPage());
         tabs.TabPages.Add(BuildBriefPage());
         tabs.TabPages.Add(BuildFilePage());
+        tabs.TabPages.Add(BuildBackupPage());
         root.Controls.Add(tabs, 0, 1);
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
         bottom.Controls.Add(footer);

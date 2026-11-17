@@ -19,5 +19,8 @@
     <Compile Include="CaseWorkflow.cs" />
     <Compile Include="WorkflowUi.cs" />
     <Compile Include="CaseFileScanner.cs" />
+    <Compile Include="CaseFolderService.cs" />
+    <Compile Include="LocalBackup.cs" />
+    <Compile Include="BackupUi.cs" />
   </ItemGroup>
 </Project>

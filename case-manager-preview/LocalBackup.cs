@@ -101,6 +101,17 @@ public static class LocalBackup
                 Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                 e.ExtractToFile(dest, overwrite: false);
             }
+            // Rewrite paths inside restored database so copies never point back at original evidence.
+            string db = Path.Combine(full, "cases.json");
+            var restoredCases = JsonSerializer.Deserialize<List<CaseRecord>>(File.ReadAllText(db)) ?? new();
+            foreach (CaseRecord c in restoredCases)
+            {
+                if (string.IsNullOrWhiteSpace(c.CaseFolder)) continue;
+                string restored = Path.Combine(full, "folders", c.Id.ToString("N"));
+                if (!Directory.Exists(restored)) throw new InvalidDataException("還原缺少對應案件資料夾。");
+                c.CaseFolder = restored;
+            }
+            File.WriteAllText(db, JsonSerializer.Serialize(restoredCases, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch
         {

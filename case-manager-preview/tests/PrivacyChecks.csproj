@@ -14,5 +14,8 @@
     <Compile Include="../WorkflowModels.cs" Link="WorkflowModels.cs" />
     <Compile Include="../CaseWorkflow.cs" Link="CaseWorkflow.cs" />
     <Compile Include="../CaseFileScanner.cs" Link="CaseFileScanner.cs" />
+    <Compile Include="../CaseFolderService.cs" Link="CaseFolderService.cs" />
+    <Compile Include="../LocalBackup.cs" Link="LocalBackup.cs" />
+    <Compile Include="../LocalStore.cs" Link="LocalStore.cs" />
   </ItemGroup>
 </Project>
