@@ -89,6 +89,73 @@ static class Checks
             Expect(scan.Message.Contains("未驗證 PDF 內文"), "File scan clearly disclaims document content verification");
         }
         finally { Directory.Delete(dir, recursive: true); }
-        Console.WriteLine("ALL PRIVACY AND WORKFLOW CHECKS PASSED");
+        // Fictitious filename/import and backup tests use a temporary isolated root.
+        string storageRoot = Path.Combine(Path.GetTempPath(), "judicial3-casefolder-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(storageRoot);
+        try
+        {
+            var first = new CaseRecord { Name = "暫存案件一" };
+            first.People.Add(new PersonRecord { Name = "陳測試", Relationship = "被害人" });
+            var second = new CaseRecord { Name = "暫存案件二" };
+            second.People.Add(new PersonRecord { Name = "陳測試", Relationship = "被害人" });
+            foreach (CaseRecord item in new[] { first, second })
+            {
+                string pending = Path.Combine(storageRoot, item.Id.ToString("D"));
+                Directory.CreateDirectory(pending);
+                File.WriteAllText(Path.Combine(pending, ".judicial3-case-id"), item.Id.ToString("D"));
+                item.CaseFolder = pending;
+            }
+            string incoming = Path.Combine(storageRoot, "incoming");
+            Directory.CreateDirectory(incoming);
+            string fakePdf = Path.Combine(incoming, "1151117陳測試遭詐欺案（測試員警）.pdf");
+            File.WriteAllText(fakePdf, "synthetic PDF placeholder; no OCR");
+            string pdfA = CaseFolderService.ImportOfficialPdf(first, fakePdf, new[] { first, second });
+            string pdfB = CaseFolderService.ImportOfficialPdf(second, fakePdf, new[] { first, second });
+            Expect(File.Exists(pdfA) && File.Exists(pdfB) && first.Name != second.Name,
+                "First imported PDF names both case folder and case entry, with collision-safe suffix");
+            Expect(second.Name.Contains("案-1（"), "Collision suffix occurs between 案 and officer parentheses");
+            Expect(Path.GetFileName(pdfB).Contains("案-1（"), "First PDF is renamed consistently with case folder");
+            Expect(CaseFolderService.GetActiveRoot().Length != 0, "Active root policy has a default");
+            try
+            {
+                CaseFolderService.RelinkFolder(first, second.CaseFolder);
+                throw new Exception("Cross-case re-linking was allowed");
+            }
+            catch (InvalidOperationException) { Console.WriteLine("PASS: Folder CaseID mismatch is rejected"); }
+            try
+            {
+                CaseFolderService.ImportOfficialPdf(first, fakePdf, new[] { first, second });
+                throw new Exception("Duplicate PDF overwrite was allowed");
+            }
+            catch (IOException) { Console.WriteLine("PASS: Duplicate imported PDF cannot overwrite evidence"); }
+
+            string archive = Path.Combine(storageRoot, "backup.zip");
+            string result = LocalBackup.CreateVerifiedBackup(new[] { first, second }, archive);
+            var manifest = LocalBackup.VerifyBackup(result);
+            Expect(manifest.Entries.Count >= 5, "Verified backup includes local case records and registered folder files");
+            string restore = Path.Combine(storageRoot, "restored");
+            LocalBackup.RestoreToNewDirectory(archive, restore);
+            var restored = System.Text.Json.JsonSerializer.Deserialize<List<CaseRecord>>(
+                File.ReadAllText(Path.Combine(restore, "cases.json"))) ?? throw new Exception("Missing cases");
+            Expect(restored.Count == 2 &&
+                restored.All(x => x.CaseFolder.StartsWith(restore, StringComparison.OrdinalIgnoreCase)),
+                "Restored cases are isolated and never refer to original case folder paths");
+            Expect(restored.All(x => File.Exists(Path.Combine(x.CaseFolder, ".judicial3-case-id"))),
+                "Restored folder CaseID markers survive backup/restore");
+            try
+            {
+                LocalBackup.RestoreToNewDirectory(archive, restore);
+                throw new Exception("Overwrite of restored directory was allowed");
+            }
+            catch (IOException) { Console.WriteLine("PASS: Restore refuses to overwrite an existing directory"); }
+            try
+            {
+                LocalBackup.CreateVerifiedBackup(new[] { first, second }, archive);
+                throw new Exception("Existing backup was overwritten");
+            }
+            catch (IOException) { Console.WriteLine("PASS: Backup does not overwrite an existing archive"); }
+        }
+        finally { Directory.Delete(storageRoot, recursive: true); }
+        Console.WriteLine("ALL PRIVACY, WORKFLOW, FOLDER AND BACKUP CHECKS PASSED");
     }
 }
