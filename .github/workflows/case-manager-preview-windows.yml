@@ -3,6 +3,7 @@ name: case-manager-preview-windows
 on:
   push:
     branches:
+      - main
       - feature/case-manager-preview-20261117
     paths:
       - 'case-manager-preview/**'
