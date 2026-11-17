@@ -18,13 +18,69 @@ public static class PrivacyEngine
     public static string BuildOriginal(CaseRecord c)
     {
         var b = new StringBuilder();
-        b.AppendLine("【本案案情摘要】").AppendLine(c.Summary ?? "");
+        b.AppendLine("【本案案情摘要｜人工輸入，尚未核驗】").AppendLine(c.Summary ?? "");
         foreach (PersonRecord p in c.People)
         {
-            b.AppendLine().Append(p.Name).Append("（").Append(p.Relationship).AppendLine("）案情說明：")
+            b.AppendLine().Append(p.Name).Append("（").Append(p.Relationship).AppendLine("）案情說明｜人工輸入：")
              .AppendLine(p.CaseStatement ?? "");
         }
+        // Only prior relevant, completed locally entered QAs or explicitly labeled colleague excerpts.
+        // Never silently equate a manual excerpt with a verified original Word record.
+        foreach (InterviewSession interview in c.Interviews)
+        {
+            PersonRecord? p = c.People.FirstOrDefault(x => x.Id == interview.PersonId);
+            if (p is null) continue;
+            b.AppendLine().Append(p.Name).Append("（").Append(interview.Role).Append(' ')
+                .Append(interview.InterviewDate).Append(" 第").Append(interview.SessionNumber)
+                .Append("次，").Append(interview.Status).AppendLine("）");
+            if (interview.Status == "由其他同事製作")
+            {
+                b.Append("【他人筆錄之人工摘錄，未在本系統核驗 Word 原件；來源：")
+                    .Append(interview.ExcerptProvenance).AppendLine("】");
+                b.AppendLine(interview.ColleagueExcerpt);
+            }
+            else if (interview.Status == "已完成筆錄")
+            {
+                b.AppendLine("【本機人工標記完成之問答草稿，正式 Word 未核驗】");
+                foreach (InterviewQA qa in interview.Questions.Where(x => x.ActuallyAsked && x.CaseRelevance == "本案相關"))
+                {
+                    b.Append("問：").AppendLine(qa.Question);
+                    b.Append("答：").AppendLine(qa.Answer);
+                }
+            }
+        }
         return b.ToString();
+    }
+
+    /// <summary>
+    /// Secondary fail-closed scan of the final human-edited payload.
+    /// Not a complete PII detector: a human must still check unregistered identities.
+    /// </summary>
+    public static IReadOnlyList<string> CheckResidualPii(CaseRecord c, string payload)
+    {
+        var warnings = new List<string>();
+        if (string.IsNullOrWhiteSpace(payload)) { warnings.Add("待送出文字為空"); return warnings; }
+        foreach (PersonRecord p in c.People)
+        {
+            if (!string.IsNullOrWhiteSpace(p.Name) && payload.Contains(p.Name.Trim(), StringComparison.Ordinal))
+                warnings.Add("仍包含人物總表姓名");
+            if (!string.IsNullOrWhiteSpace(p.NationalId) && payload.Contains(p.NationalId.Trim(), StringComparison.Ordinal))
+                warnings.Add("仍包含人物總表身分證");
+            if (!string.IsNullOrWhiteSpace(p.Phone) && payload.Contains(p.Phone.Trim(), StringComparison.Ordinal))
+                warnings.Add("仍包含人物總表電話");
+            if (!string.IsNullOrWhiteSpace(p.RegisteredAddress) && payload.Contains(p.RegisteredAddress.Trim(), StringComparison.Ordinal))
+                warnings.Add("仍包含人物總表戶籍地");
+            if (!string.IsNullOrWhiteSpace(p.CurrentAddress) && payload.Contains(p.CurrentAddress.Trim(), StringComparison.Ordinal))
+                warnings.Add("仍包含人物總表現住地");
+        }
+        if (NationalId.IsMatch(payload)) warnings.Add("疑似身分證字號");
+        if (Mobile.IsMatch(payload)) warnings.Add("疑似行動電話");
+        if (Phone.IsMatch(payload)) warnings.Add("疑似市話");
+        if (Email.IsMatch(payload)) warnings.Add("疑似電子郵件");
+        foreach (ManualCorrection correction in c.Corrections)
+            if (correction.Original.Length >= 2 && payload.Contains(correction.Original, StringComparison.Ordinal))
+                warnings.Add("仍包含已登記人工補漏原文");
+        return warnings.Distinct(StringComparer.Ordinal).ToArray();
     }
 
     public static PreviewResult Create(CaseRecord c)

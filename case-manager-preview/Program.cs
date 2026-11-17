@@ -439,8 +439,15 @@ internal sealed partial class CaseManagerForm : Form
             MessageBox.Show("請先產生目前案件的去識別化預覽。");
             return;
         }
-        approval = ApprovalGate.Approve(current.Id, redacted.Text, reviewed.Checked, preview.Warnings.Count != 0);
-        if (approval is null) { MessageBox.Show("尚未勾選逐字檢查，或仍有無法確定的同名人物，禁止核准。"); return; }
+        var residual = PrivacyEngine.CheckResidualPii(current, redacted.Text);
+        approval = ApprovalGate.Approve(current.Id, redacted.Text, reviewed.Checked, preview.Warnings.Count != 0 || residual.Count > 0);
+        if (approval is null)
+        {
+            MessageBox.Show(residual.Count > 0
+                ? "待傳送內容仍包含可自動辨識的敏感資訊，禁止核准：" + string.Join("、", residual)
+                : "尚未勾選人工檢查，或仍有無法確定的同名人物，禁止核准。");
+            return;
+        }
         reviewStatus.Text = "本次已人工核准（僅本機），SHA-256：" + approval.PayloadHash[..16] + "…；任何修改都必須重新核准。";
         UpdateButtons();
     }

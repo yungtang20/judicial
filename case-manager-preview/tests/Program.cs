@@ -17,6 +17,10 @@ static class Checks
         Expect(a.Redacted.Contains("人物甲") && a.Redacted.Contains("人物乙"), "Known persons receive stable distinct aliases");
         Expect(!a.Redacted.Contains("王虛構") && !a.Redacted.Contains("陳範例"), "Known real names do not remain in outbound preview");
         Expect(!a.Redacted.Contains("0900000000") && !a.Redacted.Contains("A100000000"), "Phone and ID are fully masked");
+        Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted).Count == 0, "Clean anonymized preview has no recognized residual PII");
+        Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " 王虛構").Count > 0, "Human undoing known name mask must block approval");
+        Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " 0912345678").Count > 0, "Unmasked extra telephone in edited payload must block approval");
+        Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " test@example.com").Count > 0, "Unmasked email in edited payload must block approval");
         Expect(a.Marks.Count >= 4, "All redactions include highlight ranges");
         Expect(ApprovalGate.Approve(c.Id, a.Redacted, reviewed: false, blocked: false) is null, "No silent approval");
         ApprovalTicket? ticket = ApprovalGate.Approve(c.Id, a.Redacted, reviewed: true, blocked: false);
@@ -53,6 +57,9 @@ static class Checks
         colleague.Status = "由其他同事製作";
         colleague.ExcerptProvenance = "2026-11-17 涉嫌人第1次筆錄（人工核對）";
         colleague.ColleagueExcerpt = "只登錄承辦人摘錄，不等同本機正式 Word。";
+        string privacyPreview = PrivacyEngine.BuildOriginal(caseFile);
+        Expect(privacyPreview.Contains("人工摘錄") && privacyPreview.Contains("借款經過為何？"), "Outbound text distinguishes source reliability and includes prior relevant interview");
+        Expect(!privacyPreview.Contains("案外與鄰居爭執？"), "Incidental unrelated questions are not automatically included in AI context");
         string receipt = CaseWorkflow.ComposeBrief(caseFile, "受理");
         string solved = CaseWorkflow.ComposeBrief(caseFile, "破獲");
         Expect(receipt.Contains("借款經過為何？") && !receipt.Contains("案外與鄰居爭執？"), "Incidental questions excluded from case brief");
