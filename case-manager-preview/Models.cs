@@ -47,6 +47,7 @@ public sealed class CaseRecord
     public List<BriefDraft> Briefs { get; set; } = new();
     public bool IsArchived { get; set; }
     public string CaseFolder { get; set; } = "";
+    public string FirstOfficialPdfName { get; set; } = "";
     public string LastDetectedReceptionPdf { get; set; } = "";
     public string LastDetectedSolvedPdf { get; set; } = "";
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
