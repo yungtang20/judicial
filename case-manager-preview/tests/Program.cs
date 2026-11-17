@@ -21,6 +21,14 @@ static class Checks
         Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " 王虛構").Count > 0, "Human undoing known name mask must block approval");
         Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " 0912345678").Count > 0, "Unmasked extra telephone in edited payload must block approval");
         Expect(PrivacyEngine.CheckResidualPii(c, a.Redacted + " test@example.com").Count > 0, "Unmasked email in edited payload must block approval");
+        var expandedPii = new CaseRecord { Summary = "聯絡地址為臺北市信義區松仁路100號，銀行帳號：123456789012，LINE ID:case_1234，法院在臺北市。" };
+        var maskedExpanded = PrivacyEngine.Create(expandedPii);
+        Expect(!maskedExpanded.Redacted.Contains("松仁路100號"), "Unregistered full Taiwan street address is redacted");
+        Expect(!maskedExpanded.Redacted.Contains("123456789012"), "Bank account in labeled context is redacted");
+        Expect(!maskedExpanded.Redacted.Contains("case_1234"), "Labeled LINE identifier is redacted");
+        Expect(maskedExpanded.Redacted.Contains("法院在臺北市"), "City-level case location is not automatically removed");
+        Expect(PrivacyEngine.CheckResidualPii(expandedPii, maskedExpanded.Redacted).Count == 0, "Expanded redacted payload passes known PII scanner");
+        Expect(PrivacyEngine.CheckResidualPii(expandedPii, maskedExpanded.Redacted + " 臺北市信義區松仁路100號").Count != 0, "Reinserted street address invalidates approval");
         Expect(a.Marks.Count >= 4, "All redactions include highlight ranges");
         Expect(ApprovalGate.Approve(c.Id, a.Redacted, reviewed: false, blocked: false) is null, "No silent approval");
         ApprovalTicket? ticket = ApprovalGate.Approve(c.Id, a.Redacted, reviewed: true, blocked: false);

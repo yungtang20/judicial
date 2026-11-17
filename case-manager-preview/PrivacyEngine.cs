@@ -15,6 +15,18 @@ public static class PrivacyEngine
     private static readonly Regex Email = new(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", RegexOptions.Compiled);
     private static readonly Regex Phone = new(@"(?<![0-9])0[2-8][- ]?[0-9]{7,8}(?![0-9])", RegexOptions.Compiled);
 
+    // Known Taiwan address starts anchored by a city/county; deliberately narrow, not a zero-leak guarantee.
+    private static readonly Regex StreetAddress = new(
+        @"(?:臺北市|台北市|新北市|桃園市|臺中市|台中市|臺南市|台南市|高雄市|基隆市|新竹市|嘉義市|新竹縣|苗栗縣|彰化縣|南投縣|雲林縣|嘉義縣|屏東縣|宜蘭縣|花蓮縣|臺東縣|台東縣|澎湖縣|金門縣|連江縣)[^\s，。；：\r\n]{1,55}?[0-9０-９一二三四五六七八九十百]+號(?:[0-9０-９一二三四五六七八九十百]+樓)?",
+        RegexOptions.Compiled);
+    private static readonly Regex AccountContext = new(
+        @"(?:銀行帳號|匯款帳號|帳戶號碼|收款帳號|金融帳戶|銀行帳戶)[：:\s]*[0-9][0-9 -]{6,22}[0-9]",
+        RegexOptions.Compiled);
+    private static readonly Regex LineIdentifier = new(
+        @"(?i:LINE(?:\s*ID)?)[：:\s]*[A-Za-z][A-Za-z0-9._-]{3,24}",
+        RegexOptions.Compiled);
+
+
     public static string BuildOriginal(CaseRecord c)
     {
         var b = new StringBuilder();
@@ -77,6 +89,9 @@ public static class PrivacyEngine
         if (Mobile.IsMatch(payload)) warnings.Add("疑似行動電話");
         if (Phone.IsMatch(payload)) warnings.Add("疑似市話");
         if (Email.IsMatch(payload)) warnings.Add("疑似電子郵件");
+        if (StreetAddress.IsMatch(payload)) warnings.Add("疑似完整地址");
+        if (AccountContext.IsMatch(payload)) warnings.Add("疑似金融帳號");
+        if (LineIdentifier.IsMatch(payload)) warnings.Add("疑似 LINE 帳號");
         foreach (ManualCorrection correction in c.Corrections)
             if (correction.Original.Length >= 2 && payload.Contains(correction.Original, StringComparison.Ordinal))
                 warnings.Add("仍包含已登記人工補漏原文");
@@ -122,6 +137,9 @@ public static class PrivacyEngine
         AddRegex(hits, Mobile, raw, "[電話已遮蔽]");
         AddRegex(hits, Phone, raw, "[電話已遮蔽]");
         AddRegex(hits, Email, raw, "[Email已遮蔽]");
+        AddRegex(hits, StreetAddress, raw, "[地址已遮蔽]");
+        AddRegex(hits, AccountContext, raw, "[帳號已遮蔽]");
+        AddRegex(hits, LineIdentifier, raw, "[LINE識別碼已遮蔽]");
 
         // Longest and highest-priority candidates win; no partial overlapping replacements.
         var occupied = new bool[raw.Length];
