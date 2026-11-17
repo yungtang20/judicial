@@ -247,6 +247,23 @@ internal sealed partial class CaseManagerForm
             if (qa.IsMandatory) { MessageBox.Show("法定固定問句不可刪除。"); return; }
             s.Questions.Remove(qa); RefreshQuestionGrid(); WorkflowSave();
         };
+        var exportDraft = MakeButton("匯出問答草稿 DOCX（非正式）");
+        exportDraft.Click += (_, _) =>
+        {
+            if (current is null || SelectedInterview() is not InterviewSession s) return;
+            using var picker = new SaveFileDialog
+            {
+                Filter = "Word 草稿|*.docx", DefaultExt = "docx", AddExtension = true,
+                FileName = "問答草稿-" + (current.People.FirstOrDefault(p => p.Id == s.PersonId)?.Alias ?? "未知人物") + "-" + s.SessionNumber + ".docx"
+            };
+            if (picker.ShowDialog(this) != DialogResult.OK) return;
+            try
+            {
+                string path = DraftWordExporter.Export(current, s, picker.FileName);
+                MessageBox.Show("已匯出非正式 Word 草稿：" + path + "\\n不包含任何正式警詢告知、簽章或原始公版欄位。");
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "匯出失敗"); }
+        };
         var completed = MakeButton("確認此份筆錄已完成");
         completed.Click += (_, _) =>
         {
@@ -269,7 +286,7 @@ internal sealed partial class CaseManagerForm
             s.Status = "由其他同事製作"; s.CompletedUtc = null;
             WorkflowSave(); interviewGrid.Refresh(); interviewState.Text = "此場次由其他同事製作：請自行核對來源與真實日期。";
         };
-        actions.Controls.Add(addQuestion); actions.Controls.Add(followup); actions.Controls.Add(remove);
+        actions.Controls.Add(addQuestion); actions.Controls.Add(followup); actions.Controls.Add(remove); actions.Controls.Add(exportDraft);
         actions.Controls.Add(completed); actions.Controls.Add(colleague);
         layout.Controls.Add(actions, 0, 2);
 

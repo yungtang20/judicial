@@ -17,5 +17,6 @@
     <Compile Include="../CaseFolderService.cs" Link="CaseFolderService.cs" />
     <Compile Include="../LocalBackup.cs" Link="LocalBackup.cs" />
     <Compile Include="../LocalStore.cs" Link="LocalStore.cs" />
+    <Compile Include="../DraftWordExporter.cs" Link="DraftWordExporter.cs" />
   </ItemGroup>
 </Project>

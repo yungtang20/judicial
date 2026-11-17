@@ -22,5 +22,6 @@
     <Compile Include="CaseFolderService.cs" />
     <Compile Include="LocalBackup.cs" />
     <Compile Include="BackupUi.cs" />
+    <Compile Include="DraftWordExporter.cs" />
   </ItemGroup>
 </Project>

@@ -164,6 +164,25 @@ static class Checks
             catch (IOException) { Console.WriteLine("PASS: Backup does not overwrite an existing archive"); }
         }
         finally { Directory.Delete(storageRoot, recursive: true); }
-        Console.WriteLine("ALL PRIVACY, WORKFLOW, FOLDER AND BACKUP CHECKS PASSED");
+
+        string draftRoot = Path.Combine(Path.GetTempPath(), "judicial3-docx-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(draftRoot);
+        try
+        {
+            string draftPath = Path.Combine(draftRoot, "qa-draft.docx");
+            session.Questions.Add(new InterviewQA { Question = "證據 <A&B> 如何？", Answer = "沒有 <重要> 原文" });
+            DraftWordExporter.Export(caseFile, session, draftPath);
+            using var word = System.IO.Compression.ZipFile.OpenRead(draftPath);
+            var doc = word.GetEntry("word/document.xml") ?? throw new Exception("Word document XML missing");
+            using var stream = doc.Open();
+            var parsed = System.Xml.Linq.XDocument.Load(stream);
+            string visible = string.Join("", parsed.Descendants().Where(x => x.Name.LocalName == "t").Select(x => x.Value));
+            Expect(visible.Contains("非正式警詢筆錄") && visible.Contains("證據 <A&B> 如何？"), "Word draft is parseable OOXML, XML special characters safely escaped");
+            Expect(visible.Contains("草稿結束") && visible.Contains("正式警詢"), "Draft explicitly prohibits impersonation of official transcript");
+            try { DraftWordExporter.Export(caseFile, session, draftPath); throw new Exception("Word overwritten"); }
+            catch (IOException) { Console.WriteLine("PASS: Word draft export refuses overwriting"); }
+        }
+        finally { Directory.Delete(draftRoot, recursive: true); }
+        Console.WriteLine("ALL PRIVACY, WORKFLOW, FOLDER, BACKUP AND WORD DRAFT CHECKS PASSED");
     }
 }
