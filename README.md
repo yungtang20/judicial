@@ -20,6 +20,10 @@ judicial3 是開發中的 Windows 桌面程式，目標是協助承辦人整理�
 
 ## 目前已提交版本
 
+**主線更新（2026-11-17）：** `main` 已快轉納入 [`case-manager-preview/`](case-manager-preview/) Windows 案件管理測試介面。此獨立原型可操作人物表、去識別化人工補漏、司法分析與問句草稿、純文字條陳、資料夾與備份；詳細限制與下載步驟請閱讀 [測試版 README](case-manager-preview/README.md)。可從 [GitHub Actions 的 case-manager-preview-windows](../../actions/workflows/case-manager-preview-windows.yml) 下載最新成功編譯的 Windows ZIP。
+
+**注意：** `case-manager-preview/` 尚未正式整合 `judicial3-product/` 的 SQLite 與 AI Gateway，外部 AI 僅提供不連網模擬操作；WORD 匯出是非正式問答草稿，不能視為已完成法定警詢筆錄。兩者均僅限虛構資料測試。原始主線可由 `archive/main-before-rebuild-20261117` 追溯。
+
 主要程式在 [`judicial3-product/`](judicial3-product/)，採 C#、.NET 10、WinForms、WebView2 與 SQLite。既有程式包含案件建立、來源追加、草稿審查、來源變更後的 STALE 標記、備份與還原，以及 AI 分析與問句相關功能。
 
 目前 `main` **尚未完成**本專案要求的逐次 AI 外傳確認流程。既有版本包含同案同類別授權記帳；不得據此認為每次外傳都已逐次確認。正式的法源版本追溯、動態追問及偵查品質檢查也尚未完成端到端驗收。
