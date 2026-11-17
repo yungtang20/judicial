@@ -6,6 +6,14 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>CaseManagerPreview</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Models.cs" />
+    <Compile Include="PrivacyEngine.cs" />
+    <Compile Include="ApprovalGate.cs" />
+    <Compile Include="LocalStore.cs" />
+  </ItemGroup>
 </Project>
