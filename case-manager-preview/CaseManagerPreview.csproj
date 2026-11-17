@@ -17,5 +17,7 @@
     <Compile Include="LocalStore.cs" />
     <Compile Include="WorkflowModels.cs" />
     <Compile Include="CaseWorkflow.cs" />
+    <Compile Include="WorkflowUi.cs" />
+    <Compile Include="CaseFileScanner.cs" />
   </ItemGroup>
 </Project>

@@ -14,7 +14,7 @@ internal static class Program
     }
 }
 
-internal sealed class CaseManagerForm : Form
+internal sealed partial class CaseManagerForm : Form
 {
     private readonly List<CaseRecord> cases;
     private CaseRecord? current;
@@ -102,9 +102,10 @@ internal sealed class CaseManagerForm : Form
 
         tabs.TabPages.Add(BuildPeoplePage());
         tabs.TabPages.Add(BuildPrivacyPage());
-        tabs.TabPages.Add(Placeholder("司法分析", "本版尚未整合司法分析引擎。僅測試案件資料與去識別化出站邊界。"));
-        tabs.TabPages.Add(Placeholder("智慧問句／筆錄", "正式詢問筆錄、法定權利告知及公司 Word 範本尚未接入。"));
-        tabs.TabPages.Add(Placeholder("受理／破獲條陳", "此頁預留後續整合；本版不宣稱產出可使用的正式條陳。"));
+        tabs.TabPages.Add(BuildLegalPage());
+        tabs.TabPages.Add(BuildInterviewPage());
+        tabs.TabPages.Add(BuildBriefPage());
+        tabs.TabPages.Add(BuildFilePage());
         root.Controls.Add(tabs, 0, 1);
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
         bottom.Controls.Add(footer);
@@ -305,6 +306,7 @@ internal sealed class CaseManagerForm : Form
         }
         finally { loading = false; }
         LoadSelectedPerson();
+        RefreshWorkflowViews();
         InvalidatePreview();
     }
 
