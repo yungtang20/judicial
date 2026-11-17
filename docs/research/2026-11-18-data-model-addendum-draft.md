@@ -79,3 +79,43 @@ ALTER TABLE legal_source ADD COLUMN legislative_history_ref TEXT;
 2. `effective_at` 的填補規則：查該法「施行」條文、查中央法規標準法、或一律留 null 待人工。**建議先留 null**，不要用推算值。
 3. `history` 自由文本是否要做結構化解析器（民國年→西元年、抽出「修正第 X 條」、抽出施行語句）。成本不低，建議等 I4 真的擋下案件時再做。
 4. 條文層級 `stopped_applying` 目前無工具支援，是否需要自建維護表。
+
+## 7. 附錄：ALR-TW 實機回傳（2026-11-18，WSL 交叉驗證）
+
+原判定「ALR-TW 不在原生 Windows 安裝」已改變：改裝在 WSL2（Ubuntu 26.04.1 LTS、Python 3.14.4），
+安裝檔 `alr_tw-1.0.0-py3-none-any.whl` 先以 `SHA256SUMS` 驗章（`b0a57d46…4443`，一致）才安裝。
+
+驗證結果：
+
+| 項目 | 實測 |
+|---|---|
+| `alr-tw doctor`（synthetic） | `ok: true`、`external_query_enabled: false` |
+| `alr-tw doctor --live` | `live_ready: true`、`tls_backend: system_truststore`；`official_moj_laws`／`official_constitutional_court`／`official_judicial_yuan_judgments` 全部 `healthy` |
+| MCP stdio | `initialize` → `alr-tw 1.0.0`、protocol `2025-06-18`；`demo` profile 29 工具、`verified` profile 15 工具 |
+
+`lookup_legal_source("勞動基準法第54條")`（`official_only`）實際回傳，正好落在本草案的欄位上：
+
+```json
+{"source_key": "law:N0030001:54",
+ "source_version_id": "N0030001:54:20240731",
+ "source_tier": "official",
+ "trust_status": "evidence_eligible",
+ "content_hash": "sha256:c044ed72…f7260a",
+ "normalized_content_hash": "sha256:c044ed72…f7260a",
+ "fetched_at": "2026-11-17T22:46:53Z",
+ "verified_at": "2026-11-17T22:46:55Z",
+ "expires_at": "2026-11-18T22:46:53Z",
+ "metadata.law_modified_date": "20240731",
+ "metadata.law_effective_date": ""}
+```
+
+四點直接影響本草案：
+
+1. **`law_effective_date` 是空字串**——與第 1 節「公布日 ≠ 施行日」的實測一致，I4（`effective_at = null` 不得評價行為時點）成立，不是紙上假設。
+2. `content_hash` 與 `normalized_content_hash` **分開提供**（本筆兩者相同）——未決 1「正規化基準」有了可對照的實作樣本，不必自己發明。
+3. `expires_at` 預設 TTL 24 小時（`ALR_TW_RETENTION`）——I6 要求的「快取到期」有現成來源。
+4. 證據層是 `evidence-span/v1`，含 `text_hash`、`section_type`、`eligible_for_claim_support`；法條類 `start_offset`／`end_offset` 為 `null`（整條即 span），裁判類才有字元位移。
+
+維運備註（踩過的坑）：`ALR_TW_DATA_MODE` 直接設在 `wsl.exe` 的環境變數**不會**傳進 Linux 端，
+必須寫成 `wsl -d Ubuntu -u yungtang -- env ALR_TW_DATA_MODE=official_only … alr-tw-mcp`，或用 `WSLENV`。
+
