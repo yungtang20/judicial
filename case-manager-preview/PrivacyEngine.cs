@@ -1,0 +1,145 @@
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace CaseManagerPreview;
+
+public sealed record RedactionMark(int Start, int Length, string Replacement);
+public sealed record PreviewResult(string Original, string Redacted, IReadOnlyList<RedactionMark> Marks, IReadOnlyList<string> Warnings);
+internal sealed record RedactionRule(string Original, string Replacement, int Priority);
+internal sealed record RedactionHit(int Start, int Length, string Replacement, int Priority);
+
+public static class PrivacyEngine
+{
+    private static readonly Regex NationalId = new(@"(?<![A-Za-z0-9])[A-Z][12][0-9]{8}(?![0-9])", RegexOptions.Compiled);
+    private static readonly Regex Mobile = new(@"(?<![0-9])(?:09[0-9]{8}|\+886[- ]?9[0-9]{8})(?![0-9])", RegexOptions.Compiled);
+    private static readonly Regex Email = new(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", RegexOptions.Compiled);
+    private static readonly Regex Phone = new(@"(?<![0-9])0[2-8][- ]?[0-9]{7,8}(?![0-9])", RegexOptions.Compiled);
+
+    public static string BuildOriginal(CaseRecord c)
+    {
+        var b = new StringBuilder();
+        b.AppendLine("【本案案情摘要】").AppendLine(c.Summary ?? "");
+        foreach (PersonRecord p in c.People)
+        {
+            b.AppendLine().Append(p.Name).Append("（").Append(p.Relationship).AppendLine("）案情說明：")
+             .AppendLine(p.CaseStatement ?? "");
+        }
+        return b.ToString();
+    }
+
+    public static PreviewResult Create(CaseRecord c)
+    {
+        string raw = BuildOriginal(c);
+        var warnings = new List<string>();
+        var rules = new List<RedactionRule>();
+        foreach (PersonRecord p in c.People)
+        {
+            if (!string.IsNullOrWhiteSpace(p.Name))
+                rules.Add(new(p.Name.Trim(), p.Alias, 300));
+            Add(rules, p.NationalId, "[身分證已遮蔽]", 200);
+            Add(rules, p.Phone, "[電話已遮蔽]", 200);
+            Add(rules, p.RegisteredAddress, "[地址已遮蔽]", 200);
+            Add(rules, p.CurrentAddress, "[地址已遮蔽]", 200);
+            Add(rules, p.BirthDate, "[出生日期已遮蔽]", 160);
+        }
+        foreach (var group in c.People.Where(p => !string.IsNullOrWhiteSpace(p.Name))
+                     .GroupBy(p => p.Name.Trim(), StringComparer.Ordinal))
+            if (group.Count() > 1)
+                warnings.Add("同案存在同名人物「" + group.Key + "」：不可自行推定姓名與人物代稱的對應，請修正資料或重新確認。");
+        foreach (ManualCorrection patch in c.Corrections)
+            Add(rules, patch.Original, patch.Replacement, 400);
+
+        var hits = new List<RedactionHit>();
+        foreach (RedactionRule rule in rules)
+        {
+            if (string.IsNullOrWhiteSpace(rule.Original) || string.IsNullOrWhiteSpace(rule.Replacement)) continue;
+            int offset = 0;
+            while (offset < raw.Length)
+            {
+                int index = raw.IndexOf(rule.Original, offset, StringComparison.Ordinal);
+                if (index < 0) break;
+                hits.Add(new(index, rule.Original.Length, rule.Replacement, rule.Priority));
+                offset = index + rule.Original.Length;
+            }
+        }
+        AddRegex(hits, NationalId, raw, "[身分證已遮蔽]");
+        AddRegex(hits, Mobile, raw, "[電話已遮蔽]");
+        AddRegex(hits, Phone, raw, "[電話已遮蔽]");
+        AddRegex(hits, Email, raw, "[Email已遮蔽]");
+
+        // Longest and highest-priority candidates win; no partial overlapping replacements.
+        var occupied = new bool[raw.Length];
+        var accepted = new List<RedactionHit>();
+        foreach (RedactionHit h in hits.OrderByDescending(h => h.Priority)
+                     .ThenByDescending(h => h.Length).ThenBy(h => h.Start))
+        {
+            bool overlap = false;
+            for (int i = h.Start; i < h.Start + h.Length; i++)
+                if (occupied[i]) { overlap = true; break; }
+            if (overlap) continue;
+            for (int i = h.Start; i < h.Start + h.Length; i++) occupied[i] = true;
+            accepted.Add(h);
+        }
+        var output = new StringBuilder();
+        var marks = new List<RedactionMark>();
+        int cursor = 0;
+        foreach (RedactionHit h in accepted.OrderBy(h => h.Start))
+        {
+            output.Append(raw, cursor, h.Start - cursor);
+            int begin = output.Length;
+            output.Append(h.Replacement);
+            marks.Add(new(begin, h.Replacement.Length, h.Replacement));
+            cursor = h.Start + h.Length;
+        }
+        output.Append(raw, cursor, raw.Length - cursor);
+        return new(raw, output.ToString(), marks, warnings);
+    }
+
+    private static void Add(List<RedactionRule> rules, string? value, string replacement, int priority)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+            rules.Add(new(value.Trim(), replacement, priority));
+    }
+
+    private static void AddRegex(List<RedactionHit> hits, Regex regex, string raw, string replacement)
+    {
+        foreach (Match m in regex.Matches(raw))
+            hits.Add(new(m.Index, m.Length, replacement, 100));
+    }
+
+    // A single, unambiguous text substitution can be learned without exporting a raw excerpt.
+    // Multi-site edits deliberately require explicit selection; never infer a global regex.
+    public static bool TryLearnSingleEdit(CaseRecord c, string before, string after, out string message)
+    {
+        message = "";
+        if (before == after) { message = "沒有可記憶的修改。"; return false; }
+        int prefix = 0;
+        while (prefix < Math.Min(before.Length, after.Length) && before[prefix] == after[prefix]) prefix++;
+        int suffix = 0;
+        while (suffix < before.Length - prefix && suffix < after.Length - prefix
+               && before[before.Length - 1 - suffix] == after[after.Length - 1 - suffix]) suffix++;
+        string original = before.Substring(prefix, before.Length - prefix - suffix);
+        string replacement = after.Substring(prefix, after.Length - prefix - suffix);
+        bool allowed = replacement.StartsWith("人物", StringComparison.Ordinal)
+                       || replacement.StartsWith("第三人", StringComparison.Ordinal)
+                       || (replacement.StartsWith("[", StringComparison.Ordinal) && replacement.EndsWith("]", StringComparison.Ordinal));
+        if (original.Length < 2 || original.Length > 64 || replacement.Length == 0 || replacement.Length > 64
+            || original.Contains('\n') || replacement.Contains('\n') || !allowed)
+        {
+            message = "無法安全判定這次修改是否為單一去識別化替換；請選取漏抓文字並使用「補抓所選」。";
+            return false;
+        }
+        Remember(c, original, replacement);
+        message = "本案已記住「" + original + "」的替換規則；重新預覽時會自動標黃。";
+        return true;
+    }
+
+    public static void Remember(CaseRecord c, string original, string replacement)
+    {
+        if (string.IsNullOrWhiteSpace(original) || string.IsNullOrWhiteSpace(replacement))
+            throw new ArgumentException("修正的原文與代稱不可空白。");
+        c.Corrections.RemoveAll(x => string.Equals(x.Original, original, StringComparison.Ordinal));
+        c.Corrections.Add(new ManualCorrection { Original = original, Replacement = replacement });
+        c.UpdatedUtc = DateTime.UtcNow;
+    }
+}
