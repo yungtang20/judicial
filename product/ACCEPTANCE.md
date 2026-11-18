@@ -356,7 +356,11 @@ flowchart TD
 | P1 — ACC-TODO-05 | Windows WebView2 條陳複製及不同槽位、剪貼簿、保存/確認/STALE E2E | `ACC-M0-06/07`；mock Node PASS 不等於實機 |
 | P1 — ACC-TODO-06 | 官方法源/時態與構成要件、問句盲評報告 | `ACC-G1-*`、`ACC-B0-*`；必須有人工法律審查者 |
 | P1 — ACC-TODO-07 | 公司環境 L0 現況/豁免紀錄與受控測試 | `ACC-L0-*`；業務豁免不等於 PASS |
-| P1 — ACC-TODO-08 | 正式文書原件/公司端 Word、移送、還原及保密政策驗收 | `ACC-M0-08/09`；正式範本、程序未核定 |
+| P1 — ACC-TODO-08 | WebUI 現代化：以 toSorted() / Object.groupBy() 取代 legacy array pattern（`app.js`）| `ACC-L0-02`；虛構案件資料行為一致性測試 PASS，實機 WebView2 版本與 CSP 影響未驗 |
+| P1 — ACC-TODO-09 | WebUI CSP 硬化：移除 `script-src 'unsafe-inline'`（`index.html`）| `ACC-L0-02`、`SEC-T01`；實機 WebView2 內聯樣式與事件綁定未驗 |
+| P1 — ACC-TODO-10 | WebUI 前端行為一致性測試證據（`tests/modern-web-p0.test.cjs`）| `ACC-L0-02`、`ACC-G0-01`；證據 manifest 已產出，等待人工審查 |
+| P2 — ACC-TODO-11 | WebUI 內聯樣式重構為 CSS 類別（`index.html` 41 處 `style=`、`app.js` `box.style.*`）| `ACC-L0-02`；P2 非阻斷，不修改產品程式 |
+| P2 — ACC-TODO-12 | WebUI 完整 Windows 迴歸測試（功能、中文輸入、鍵盤導航、效能、安全邊界、可攜式包）| `ACC-M0-12`；需目標機實機，NOT VERIFIED |
 
 **更新責任**：只有驗收結果/規格改變才修本文件；`todo.md` 應維護工作進度與 Issue 狀態，不反過來重新定義此處通過條件。當 `main`、本機或 PR7 更新時先做版本差異表，再重新執行受影響案例，不得僅改 Metadata 日期。
 
