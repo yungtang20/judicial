@@ -1,6 +1,6 @@
 ---
 doc_id: AGENT-001
-title: judicial3 開發 Agent 執行契約
+title: 案件管理系統開發 Agent 執行契約
 status: DRAFT
 version: 1.1
 last_verified_date: 2026-11-14
@@ -32,9 +32,9 @@ ssot_references:
   - ../judicial3_goal_v1.1/docs/goals/annex/RE_v1.2.md
 ---
 
-# judicial3 — AGENTS.md
+# 案件管理系統 — AGENTS.md
 
-> **定位**：本檔規範「協助開發 judicial3 的代理」要如何安全施工、怎麼取得可查證成果。不是讓 AI 代替承辦人決定嫌疑成立，也不是授權其處理真實案件。本文約束施工行為；法律/業務/外傳政策由對應 SSOT 決定，不在此重寫。
+> **定位**：本檔規範「協助開發案件管理系統的代理」要如何安全施工、怎麼取得可查證成果。不是讓 AI 代替承辦人決定嫌疑成立，也不是授權其處理真實案件。本文約束施工行為；法律/業務/外傳政策由對應 SSOT 決定，不在此重寫。
 >
 > **重要**：此版由遠端 `main@fa03b1c`、Draft PR #7 `b70f289` 以及既有文件編成。使用者本機 `D:\工作用\judicial` 的 HEAD/dirty worktree 無法在此環境驗證。**不得不經確認直接覆寫本機，亦不可將 Agent 自測成功當作正式驗收。**
 
