@@ -28,16 +28,22 @@
       "result": "PASS"
     },
     {
-      "timestamp": "2026-11-18T18:28:41.068Z",
+      "timestamp": "2026-11-18T18:29:56.465Z",
       "item": "P1-5-index-html-structure-local",
       "result": "PASS",
-      "detail": "index.html inline style count: 0; style.css lines: 555; HTML structure valid (no unclosed tags)."
+      "detail": "index.html inline style count: 0; style.css lines: 555; HTML structure valid; all 103 HTML classes defined in CSS (173 CSS classes)."
     },
     {
-      "timestamp": "2026-11-18T18:28:41.068Z",
+      "timestamp": "2026-11-18T18:29:56.465Z",
       "item": "P2-1-appjs-inline-js-remaining",
       "result": "NOT_VERIFIED",
       "detail": "app.js still has 21 template literal style= occurrences and 33 box.style.* assignments in dynamic JS. Listed as P2 candidate, not modified in this pass."
+    },
+    {
+      "timestamp": "2026-11-18T18:29:56.465Z",
+      "item": "appjs-syntax",
+      "result": "PASS",
+      "detail": "node --check app.js: syntax OK."
     }
   ],
   "user": "yungtang",
