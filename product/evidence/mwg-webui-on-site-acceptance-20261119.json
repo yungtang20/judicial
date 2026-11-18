@@ -26,6 +26,18 @@
       "detail": "CSP：script-src='self'=True，connect-src='none'=True，未移除 unsafe-inline=False",
       "item": "P1-5-CSP-Static",
       "result": "PASS"
+    },
+    {
+      "timestamp": "2026-11-18T18:28:41.068Z",
+      "item": "P1-5-index-html-structure-local",
+      "result": "PASS",
+      "detail": "index.html inline style count: 0; style.css lines: 555; HTML structure valid (no unclosed tags)."
+    },
+    {
+      "timestamp": "2026-11-18T18:28:41.068Z",
+      "item": "P2-1-appjs-inline-js-remaining",
+      "result": "NOT_VERIFIED",
+      "detail": "app.js still has 21 template literal style= occurrences and 33 box.style.* assignments in dynamic JS. Listed as P2 candidate, not modified in this pass."
     }
   ],
   "user": "yungtang",
