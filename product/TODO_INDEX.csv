@@ -24,3 +24,7 @@ TODO-022,P1,S4,票務衝突清算與關閉票回歸條件,OPEN,PROPOSED,DOC_ONLY
 TODO-023,P2,S5,刪除候選盤點與 CI 產物污染防治,OPEN,PROPOSED,PR7_CI_PRESENT_CLEANUP_PENDING,NOT_VERIFIED,NOT_ACCEPTED,6 33 34,TODO-002 TODO-019,ACC-G0-10 ACC-L0-01,Repo 維護者,先列追蹤檔及領域資產保留清單，逐項書面核准後才刪，永不改 git 歷史,
 TODO-024,P2,S5,AGENTS.md、SCOPE.md 與第八階段一致性審查,OPEN,PROPOSED,NOT_STARTED,NOT_RUN,NOT_ACCEPTED,12 25,TODO-012 TODO-022,ACC-M0-12 ACC-B0-10,整合負責人,完成 agents 操作契約、產品範圍、規則↔測試↔票↔commit 一致性與失效檢查,
 TODO-025,P1,S4,Provider 失敗、日誌與金鑰不外洩的回歸,OPEN,PROPOSED,PARTIAL_CODE,NOT_RUN_THIS_CYCLE,NOT_ACCEPTED,11 16,TODO-003 TODO-004,ACC-G0-09 ACC-G0-10 ACC-M0-10,安全測試負責人,403/timeout/斷線不改供應商或洩漏原文，debug catch 與剪貼簿/日誌稽核通過,
+TODO-026,P0,S0,WebUI 現代化：以 toSorted() 取代拷貝排序（app.js:136）,OPEN,PROPOSED,IMPLEMENTED_BRANCH,CI_PASS,NOT_ACCEPTED,,,ACC-L0-02 ACC-M0-12,整合負責人,行為一致性檢查通過；來源陣列未變更，product/evidence/modern-web-p0-20261119.json
+TODO-027,P0,S0,WebUI 現代化：以 Object.groupBy() 取代手動分組迴圈（app.js:1012-1015）,OPEN,PROPOSED,IMPLEMENTED_BRANCH,CI_PASS,NOT_ACCEPTED,,,ACC-L0-02 ACC-M0-12,整合負責人,分組結果相同且為 null-prototype，product/evidence/modern-web-p0-20261119.json
+TODO-028,P1,S1,CSP 硬化：移除 script-src 'unsafe-inline'（index.html）,OPEN,PROPOSED,IMPLEMENTED_BRANCH,CI_PASS,NOT_ACCEPTED,,,ACC-L0-02 SEC-T01,整合負責人，無 inline 腳本/事件處理器，實機 WebView2 影響未驗，product/evidence/modern-web-p0-20261119.json
+TODO-029,P1,S1,前端行為一致性測試（虛構案件資料；tests/modern-web-p0.test.cjs）,OPEN,PROPOSED,IMPLEMENTED_BRANCH,CI_PASS,NOT_ACCEPTED,,,ACC-L0-02 ACC-G0-01,整合負責人,2/2 通過；證據 manifest 已產出，product/evidence/modern-web-p0-20261119.json
