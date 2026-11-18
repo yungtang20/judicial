@@ -133,7 +133,7 @@ async function loadOverviewCases(filterKeyword = '') {
     placeholder.textContent = '— 選擇案件 —';
     selector.append(placeholder);
 
-    const sorted = [...currentCases].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+    const sorted = currentCases.toSorted((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
     sorted.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c.caseId;
@@ -1009,10 +1009,7 @@ function renderQuestionsAndAnswers() {
     if (previousCreator && currentParticipants.some(p => p.id === previousCreator)) creatorSelect.value = previousCreator;
   }
 
-  const answersByQuestion = {};
-  currentAnswers.forEach(a => {
-    (answersByQuestion[a.questionId] ||= []).push(a);
-  });
+  const answersByQuestion = Object.groupBy(currentAnswers, a => a.questionId);
 
   currentQuestions.forEach(q => {
     const box = document.createElement('div');

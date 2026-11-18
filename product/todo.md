@@ -174,7 +174,10 @@ ssot_references:
 | `TODO-022` | `TODO-003`, `TODO-010` | 整合負責人 | 逐張列 main/PR7/本機證據；新逐次政策對 #32 amendment 需批准，不擅改 Issue |
 | `TODO-023` | `TODO-002`, `TODO-019` | Repo 維護者 | 先列追蹤檔及領域資產保留清單，逐項書面核准後才刪，永不改 git 歷史 |
 | `TODO-024` | `TODO-012`, `TODO-022` | 整合負責人 | 完成 agents 操作契約、產品範圍、規則↔測試↔票↔commit 一致性與失效檢查 |
-| `TODO-025` | `TODO-003`, `TODO-004` | 安全測試負責人 | 403/timeout/斷線不改供應商或洩漏原文，debug catch 與剪貼簿/日誌稽核通過 |
+| `TODO-026` | **P0** | S0 | WebUI 現代化：以 toSorted() 取代拷貝排序（`app.js:136`）| — | `ACC-L0-02`、`ACC-M0-12`（建議） |
+| `TODO-027` | **P0** | S0 | WebUI 現代化：以 Object.groupBy() 取代手動分組迴圈（`app.js:1012-1015`）| — | `ACC-L0-02`、`ACC-M0-12`（建議） |
+| `TODO-028` | **P1** | S1 | CSP 硬化：移除 `script-src 'unsafe-inline'`（`index.html`）| — | `ACC-L0-02`、`SEC-T01`（建議） |
+| `TODO-029` | **P1** | S1 | 前端行為一致性測試（虛構案件資料；`tests/modern-web-p0.test.cjs`）| — | `ACC-L0-02`、`ACC-G0-01`（建議） |
 
 ## 5. 誰先做：避免把計畫跑得比產品快
 

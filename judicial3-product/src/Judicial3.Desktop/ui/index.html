@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Judicial3 司法案件工作台</title>
 <link rel="stylesheet" href="style.css">
@@ -38,10 +38,10 @@
   <main id="view-case" class="workspace-view" hidden>
     <div class="workspace-header">
       <div class="workspace-nav-bar">
-        <select id="case-selector" class="form-control" style="max-width: 420px;" aria-label="切換案件">
+        <select id="case-selector" class="form-control w-max-420" aria-label="切換案件">
           <option value="">— 選擇案件 —</option>
         </select>
-        <span style="flex: 1;"></span>
+        <span class="flex-1"></span>
         <button type="button" id="btn-workspace-create" class="btn-primary" aria-label="建立案件">
           <span>+</span> 建立案件
         </button>
@@ -99,7 +99,7 @@
         <button type="button" class="tab-btn" data-tab="photos" aria-label="相片紀錄表">
           <span>📷</span> 相片紀錄表
         </button>
-        <button type="button" class="tab-btn" data-tab="system-settings" aria-label="系統設定" style="margin-left: auto;">
+        <button type="button" class="tab-btn ml-auto" data-tab="system-settings" aria-label="系統設定">
           <span>⚙</span> 設定
         </button>
       </nav>
@@ -114,10 +114,10 @@
           <span id="slot-1-badge" class="badge badge-missing">受理資料：尚未放入</span>
           <span id="slot-2-badge" class="badge badge-missing">查獲資料：尚未放入</span>
           <span id="slot-3-badge" class="badge badge-missing">移送書：尚未放入</span>
-          <span style="flex: 1;"></span>
-          <span id="slot-1-name" class="file-name" style="display: none;"></span>
-          <span id="slot-2-name" class="file-name" style="display: none;"></span>
-          <span id="slot-3-name" class="file-name" style="display: none;"></span>
+          <span class="flex-1"></span>
+          <span id="slot-1-name" class="file-name d-none"></span>
+          <span id="slot-2-name" class="file-name d-none"></span>
+          <span id="slot-3-name" class="file-name d-none"></span>
           <button type="button" id="btn-rescan-files" class="btn-secondary btn-compact">🔄 重新掃描</button>
           <button type="button" id="btn-open-case-folder" class="btn-secondary btn-compact">📂 開啟資料夾</button>
         </div>
@@ -141,13 +141,13 @@
           <div id="brief-preview-meta" class="item-meta">尚未選擇案件</div>
           <div id="brief-preview" contenteditable="true" spellcheck="false" class="editor-area">尚未選擇案件</div>
           <div id="brief-edit-hint" class="hint-text">可直接編輯上方條陳文字；修改後按「保存條陳」會建立草稿版本（不自動確認）。人工確認請於「條陳輸出」頁籤按「確認條陳」。</div>
-          <button type="button" id="btn-save-brief" class="btn-primary" style="margin-top: 0.4rem;" hidden>保存條陳（建立草稿版本）</button>
+          <button type="button" id="btn-save-brief" class="btn-primary mt-0-4" hidden>保存條陳（建立草稿版本）</button>
 
           <div class="section-divider">
             <h4 class="section-title">📝 案情輸入</h4>
             <label for="source-text" class="hint-text">輸入案件事實或補充陳述（只追加、不可修改；AI 分析引用此內容）</label>
             <textarea id="source-text" aria-label="案情輸入" class="form-control" rows="3" placeholder="貼上或輸入案情文字..."></textarea>
-            <button type="button" id="btn-append-source" class="btn-secondary" style="margin-top: 0.5rem;">保存案情</button>
+          <button type="button" id="btn-append-source" class="btn-secondary mt-0-5">保存案情</button>
             <div id="sources-list" class="item-list"></div>
           </div>
 
@@ -156,20 +156,20 @@
             <label for="fact-text-input" class="hint-text">事實只追加；AI 推論與當事人陳述不得逕行標成已補強的已知事實。引用文字須逐字出現在最新案情中。</label>
             <div class="input-row">
               <input type="text" id="fact-text-input" class="form-control" placeholder="事實描述" aria-label="事實描述">
-              <select id="fact-kind-select" class="form-control" style="width: 130px;" aria-label="事實分類">
+                <select id="fact-kind-select" class="form-control w-130" aria-label="事實分類">
                 <option value="KnownFact">已知事實</option>
                 <option value="PartyStatement">當事人陳述</option>
                 <option value="AiInference">AI 推論</option>
                 <option value="Unknown">未分類</option>
               </select>
-              <select id="fact-confidence-select" class="form-control" style="width: 110px;" aria-label="事實可信度">
+                <select id="fact-confidence-select" class="form-control w-110" aria-label="事實可信度">
                 <option value="Asserted">主張</option>
                 <option value="Corroborated">已補強</option>
                 <option value="Disputed">有爭議</option>
                 <option value="Unknown">未知</option>
               </select>
             </div>
-            <div class="input-row" style="margin-top: 0.4rem;">
+            <div class="input-row mt-0-4">
               <input type="text" id="fact-quote-input" class="form-control" placeholder="引用文字（須出現在最新案情中）" aria-label="事實引用文字">
               <button type="button" id="btn-add-fact" class="btn-secondary btn-compact">加入事實</button>
             </div>
@@ -196,9 +196,9 @@
             <div class="source-preview-label">來源：最新案情摘要</div>
             <div id="ai-source-preview" class="source-preview-content">尚未載入案情。請先在「來源與事實」頁籤輸入案情並按「保存案情」。</div>
           </div>
-          <div style="margin-top: 0.6rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div class="mt-0-6 flex-center-wrap">
             <button type="button" id="btn-ai-generate" class="btn-primary">🤖 AI 生成分析草稿</button>
-            <span id="ai-generate-status" class="hint-text" style="margin: 0;">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
+            <span id="ai-generate-status" class="hint-text m-0">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
           </div>
         </div>
 
@@ -210,9 +210,9 @@
             <h4 class="section-title">🧪 候選罪名與人工處分</h4>
             <p class="hint-text">候選罪名是 AI 提出或人工新增的「候選」，不是成立結論；採納／排除／恢復只追加決策歷史，不覆寫原候選。</p>
             <div id="candidate-list"></div>
-            <div id="candidate-history-list" class="hint-text" style="margin-top: 0.6rem;"></div>
+            <div id="candidate-history-list" class="hint-text mt-0-6"></div>
           </div>
-          <div id="review-items-container" style="margin-top: 1rem;"></div>
+          <div id="review-items-container" class="mt-1"></div>
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@
             <h4 class="section-title">👥 當事人人物清單</h4>
             <div class="input-row">
               <input type="text" id="participant-name-input" aria-label="虛構姓名" class="form-control" placeholder="人物姓名">
-              <select id="participant-role-select" class="form-control" style="width: 110px;">
+              <select id="participant-role-select" class="form-control w-110">
                 <option value="Victim">被害人</option>
                 <option value="Suspect">涉嫌人</option>
                 <option value="Witness">證人</option>
@@ -237,13 +237,13 @@
             </div>
             <ul id="participant-list" class="item-list"></ul>
 
-            <h4 class="section-title" style="margin-top: 1rem;">🗣 報案人主張的罪名</h4>
+            <h4 class="section-title mt-1">🗣 報案人主張的罪名</h4>
             <p class="hint-text">報案人主張與 AI 候選分開保存，互不覆寫；引用文字須逐字出現在最新案情中。</p>
             <div class="input-row">
-              <select id="reporter-participant-select" class="form-control" style="width: 120px;" aria-label="報案人"></select>
+              <select id="reporter-participant-select" class="form-control w-120" aria-label="報案人"></select>
               <input type="text" id="reporter-offense-input" class="form-control" placeholder="報案人主張罪名（原文）" aria-label="報案人主張罪名">
             </div>
-            <div class="input-row" style="margin-top: 0.4rem;">
+            <div class="input-row mt-0-4">
               <input type="text" id="reporter-quote-input" class="form-control" placeholder="引用文字（須出現在最新案情中）" aria-label="報案人主張引用文字">
               <button type="button" id="btn-add-reporter-claim" class="btn-secondary btn-compact">記錄主張</button>
             </div>
@@ -252,19 +252,19 @@
           <div class="interview-col">
             <h4 class="section-title">❓ 筆錄問句與實際回答</h4>
             <div class="input-row">
-              <select id="qa-target-select" class="form-control" style="width: 120px;" aria-label="詢問對象"></select>
-              <select id="qa-creator-select" class="form-control" style="width: 130px;" aria-label="問句建立者"><option value="">建立者（未指定）</option></select>
+              <select id="qa-target-select" class="form-control w-120" aria-label="詢問對象"></select>
+              <select id="qa-creator-select" class="form-control w-130" aria-label="問句建立者"><option value="">建立者（未指定）</option></select>
               <input type="text" id="qa-text-input" class="form-control" placeholder="問句內容" aria-label="問句內容">
               <input type="text" id="qa-purpose-input" class="form-control" placeholder="問句目的" aria-label="問句目的">
               <button type="button" id="btn-add-question" class="btn-secondary btn-compact">加入問句</button>
             </div>
-            <div class="input-row" style="margin-top: 0.5rem;">
+            <div class="input-row mt-0-5">
               <button type="button" id="btn-start-opening-question" class="btn-secondary btn-compact" aria-label="開始正式詢問並建立開放式第一題">▶ 開始正式詢問：開放式第一題</button>
-              <span id="qa-opening-status" class="hint-text" style="margin: 0;">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
+              <span id="qa-opening-status" class="hint-text m-0">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
             </div>
-            <div class="input-row" style="margin-top: 0.5rem;">
+            <div class="input-row mt-0-5">
               <button type="button" id="btn-ai-generate-questions" class="btn-secondary btn-compact">🤖 AI 生成問句草稿</button>
-              <span id="ai-questions-status" class="hint-text" style="margin: 0;">依人物清單與最新案情生成中立問句草稿；結果僅為草稿，必須人工確認。</span>
+              <span id="ai-questions-status" class="hint-text m-0">依人物清單與最新案情生成中立問句草稿；結果僅為草稿，必須人工確認。</span>
             </div>
             <div id="qa-container"></div>
           </div>
@@ -285,7 +285,7 @@
         </div>
         <p class="hint-text">顯示已確認的條陳全文；已確認條陳可整段複製到剪貼簿（純文字，不產 Word）。</p>
         <div id="brief-output-meta" class="item-meta">尚未有已確認條陳。</div>
-        <div id="brief-output" class="editor-area" style="background: white;">尚未選擇案件。</div>
+        <div id="brief-output" class="editor-area bg-white">尚未選擇案件。</div>
 
         <div class="section-divider">
           <h4 class="section-title">📎 移送書存卷登記</h4>
@@ -293,7 +293,7 @@
             <input type="text" id="transfer-file-name" class="form-control" placeholder="移送書檔名（例：移送書.pdf）" aria-label="移送書檔名">
             <button type="button" id="btn-register-transfer" class="btn-secondary btn-compact">登記移送書版本</button>
           </div>
-          <div id="transfer-list" class="item-meta" style="margin-top: 0.5rem;"></div>
+          <div id="transfer-list" class="item-meta mt-0-5"></div>
         </div>
       </div>
     </div>
@@ -344,32 +344,32 @@
           <label class="form-label">電子郵件</label>
           <input type="email" id="sys-setting-email" class="form-control" placeholder="um1520@gov.taipei">
         </div>
-        <div style="margin-top: 1rem;">
+        <div class="mt-1">
           <button type="button" id="btn-save-system-settings" class="btn-primary">儲存系統設定</button>
           <button type="button" id="btn-create-backup" class="btn-secondary">建立資料備份</button>
         </div>
-        <div id="system-settings-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);"></div>
-        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border, #e2e8f0);">
-          <h4 style="margin-bottom: 0.5rem; font-size: 0.95rem;">從備份還原（不覆蓋目前資料）</h4>
-          <p class="hint-text" style="margin-bottom: 0.5rem;">只接受本程式產生的備份檔名；外部備份檔請以檔案對話框挑選。還原目標資料夾由對話框選擇且必須為空，原資料庫與原目錄不會被修改。</p>
-          <div style="display: flex; gap: 0.5rem;">
+        <div id="system-settings-status" class="mt-0-5 fs-0-85 text-gray-500"></div>
+        <div class="mt-1 py-0-4 border-bottom-gray-100">
+          <h4 class="fs-0-95 mb-0-5">從備份還原（不覆蓋目前資料）</h4>
+          <p class="hint-text mb-0-75">只接受本程式產生的備份檔名；外部備份檔請以檔案對話框挑選。還原目標資料夾由對話框選擇且必須為空，原資料庫與原目錄不會被修改。</p>
+          <div class="flex-gap-0-5">
             <select id="restore-backup-select" class="form-control" aria-label="備份清單"></select>
             <button type="button" id="btn-restore-refresh" class="btn-secondary btn-compact">🔄 重新整理</button>
             <button type="button" id="btn-restore-selected" class="btn-primary">還原所選備份</button>
           </div>
-          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+          <div class="flex-gap-0-5 mt-0-5">
             <button type="button" id="btn-restore-from-file" class="btn-secondary">從外部備份檔還原（檔案對話框）</button>
           </div>
-          <div id="restore-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);">還原不會覆蓋目前資料庫；完成後請關閉程式，將還原資料夾作為新的資料位置開啟。</div>
+          <div id="restore-status" class="mt-0-5 fs-0-85 text-gray-500">還原不會覆蓋目前資料庫；完成後請關閉程式，將還原資料夾作為新的資料位置開啟。</div>
         </div>
       </div>
 
       <!-- AI 設定卡片 -->
-      <div class="card" style="margin-top: 1.5rem;">
+      <div class="card card-mt-1-5">
         <div class="card-header">
           <h3 class="card-title"><span>🤖</span> AI 設定（Gemini / NVIDIA）</h3>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="grid-2">
           <div class="form-group">
             <label class="form-label">AI 提供者</label>
             <select id="ai-provider-select" class="form-control">
@@ -386,16 +386,16 @@
           <label class="form-label">API Key（僅於本次執行暫存記憶體；關閉程式後須重新輸入）</label>
           <input type="password" id="ai-key-input" class="form-control" placeholder="貼上 API Key；留空表示不變更" aria-label="AI API Key">
         </div>
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+        <div class="flex-gap-0-5 mt-0-5">
           <button type="button" id="btn-ai-save" class="btn-primary">儲存 AI 設定與 Key</button>
           <button type="button" id="btn-ai-test" class="btn-secondary">測試 AI 連線</button>
           <button type="button" id="btn-ai-clear-key" class="btn-secondary">清除 API Key</button>
         </div>
-        <div id="ai-settings-status" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray-500);">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；連線測試亦須逐次預覽確認，真實案件須在核准範圍內才允許出站。</div>
+        <div id="ai-settings-status" class="mt-0-5 fs-0-85 text-gray-500">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；連線測試亦須逐次預覽確認，真實案件須在核准範圍內才允許出站。</div>
       </div>
 
       <!-- 條陳格式設定卡片 -->
-      <div class="card" style="margin-top: 1.5rem;">
+      <div class="card card-mt-1-5">
         <div class="card-header">
           <h3 class="card-title"><span>📄</span> 條陳格式設定</h3>
           <div class="card-actions">
@@ -403,22 +403,22 @@
             <button type="button" id="btn-reset-brief-templates" class="btn-secondary">還原預設</button>
           </div>
         </div>
-        <p style="color: var(--gray-500); font-size: 0.85rem; margin-bottom: 0.75rem;">
+        <p class="text-gray-500 fs-0-85 mb-0-75">
           可用佔位符：{unit} 機關、{offense} 罪名、{handler} 承辦員警、{datetime} 民國時間、{sources} 案情輸入內容。修改後按儲存，重開案件即套用。
         </p>
         <div class="form-group">
           <label class="form-label">受理條陳（被害人條陳）</label>
-          <textarea id="tpl-acceptance" class="form-control" rows="8" style="white-space: pre; font-family: Consolas, monospace; font-size: 0.85rem;"></textarea>
+          <textarea id="tpl-acceptance" class="form-control pre-mono-fs-0-85" rows="8"></textarea>
         </div>
         <div class="form-group">
           <label class="form-label">破獲條陳（有被害人版）</label>
-          <textarea id="tpl-solved-victim" class="form-control" rows="9" style="white-space: pre; font-family: Consolas, monospace; font-size: 0.85rem;"></textarea>
+          <textarea id="tpl-solved-victim" class="form-control pre-mono-fs-0-85" rows="9"></textarea>
         </div>
         <div class="form-group">
           <label class="form-label">破獲條陳（無被害人版）</label>
-          <textarea id="tpl-solved-novictim" class="form-control" rows="7" style="white-space: pre; font-family: Consolas, monospace; font-size: 0.85rem;"></textarea>
+          <textarea id="tpl-solved-novictim" class="form-control pre-mono-fs-0-85" rows="7"></textarea>
         </div>
-        <div id="brief-tpl-status" style="font-size: 0.85rem; color: var(--gray-500);"></div>
+        <div id="brief-tpl-status" class="fs-0-85 text-gray-500"></div>
       </div>
     </div>
 
@@ -494,44 +494,40 @@
 
 <!-- 彈出視窗 3：AI 出站預覽＋逐次確認 (SEC-DEC-20261114-01) -->
 <div id="modal-egress-preview" class="modal-overlay" hidden>
-  <div class="modal-dialog" style="max-width: 720px;">
+  <div class="modal-dialog modal-w-max-720">
     <div class="modal-header">
       <h3 class="modal-title">AI 出站預覽</h3>
       <button type="button" id="btn-close-egress-modal" class="btn-close" aria-label="關閉">✕</button>
     </div>
     <div class="modal-body">
-      <p class="hint-text" style="margin-top: 0;">以下內容將送交 AI 服務。請逐段核對；確認前不會有任何資料外傳。</p>
+      <p class="hint-text m-0">以下內容將送交 AI 服務。請逐段核對；確認前不會有任何資料外傳。</p>
       <p id="egress-context" class="hint-text"></p>
       <p id="egress-limitations" class="hint-text"></p>
       <div class="section-divider">
         <h4 class="section-title">本次外傳 system prompt</h4>
-        <pre id="egress-system-prompt" style="white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow: auto;"></pre>
+        <pre id="egress-system-prompt" class="pre-wrap-break-200"></pre>
       </div>
 
       <div class="section-divider">
         <h4 class="section-title">本次實際外傳內容（自動替換已登錄姓名，可能仍含個資）</h4>
-        <pre id="egress-payload-text" style="white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; background: var(--gray-50); padding: 0.6rem; border-radius: var(--radius); font-size: 0.82rem;"></pre>
+        <pre id="egress-payload-text" class="pre-wrap-break-260"></pre>
       </div>
 
       <div class="section-divider">
         <h4 class="section-title">假名對照（僅本機顯示，不外傳）</h4>
-        <ul id="egress-token-list" class="item-list" style="font-size: 0.82rem;"></ul>
+        <ul id="egress-token-list" class="item-list fs-0-82"></ul>
       </div>
 
       <div class="section-divider">
         <h4 class="section-title">出站政策狀態</h4>
         <div id="egress-policy-line" class="hint-text"></div>
         <div id="egress-pending-fields" class="hint-text" hidden></div>
-        <div class="hint-text" style="margin-top: 0.3rem; font-size: 0.78rem;">
-          案件版本 revision＝<span id="egress-revision"></span>；載荷 SHA-256＝<code id="egress-sha" style="font-size: 0.75rem;"></code>
-        </div>
-      </div>
-
-      <label style="display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem;">
-        <input type="checkbox" id="egress-confirm-check" style="margin-top: 0.2rem;">
-        <span style="font-size: 0.85rem;">我確認以上「本次實際外傳內容」與案件版本，同意此一次送交 AI 服務（每次外傳需重新確認）。</span>
+        <div class="hint-text mt-0-3 fs-0-75"></div>
+      <label class="flex-align-start-gap-0-5 mt-0-5">
+        <input type="checkbox" id="egress-confirm-check" class="mt-0-2">
+        <span class="fs-0-85">我確認以上「本次實際外傳內容」與案件版本，同意此一次送交 AI 服務（每次外傳需重新確認）。</span>
       </label>
-      <div id="egress-send-error" class="hint-text" style="color: #b00020; margin-top: 0.4rem;" hidden></div>
+      <div id="egress-send-error" class="hint-text text-red-900 mt-0-4" hidden></div>
     </div>
     <div class="modal-footer">
       <button type="button" id="btn-egress-cancel" class="btn-secondary">取消（不外傳）</button>
