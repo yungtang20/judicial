@@ -44,6 +44,18 @@
       "item": "appjs-syntax",
       "result": "PASS",
       "detail": "node --check app.js: syntax OK."
+    },
+    {
+      "timestamp": "2026-11-18T18:33:41.737Z",
+      "item": "P1-5-DOM-sim-local",
+      "result": "PASS",
+      "detail": "app.js 在 Node DOM 模擬中載入成功；loadOverviewCases() 執行 currentCases.toSorted() 排序；renderQuestionsAndAnswers() 執行 Object.groupBy(currentAnswers, a => a.questionId) 分組；前端邏輯在本機 Node 執行正確。"
+    },
+    {
+      "timestamp": "2026-11-18T18:33:41.738Z",
+      "item": "P2-2-appjs-syntax-local",
+      "result": "PASS",
+      "detail": "node --check app.js 語法通過；index.html inline style 計數：0；103/103 HTML 類別在 CSS 中定義。"
     }
   ],
   "user": "yungtang",
