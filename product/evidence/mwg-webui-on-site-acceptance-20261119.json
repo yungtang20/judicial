@@ -1,33 +1,33 @@
 {
+  "machine": "DESKTOP-K1GKNHQ",
+  "runId": "mwg-webui-on-site-20261119",
+  "timestamp": "2026-11-19T02:37:15",
   "results": [
     {
       "detail": "版本：157.0.4341.60",
-      "timestamp": "2026-11-19T02:36:45",
       "result": "PASS",
+      "timestamp": "2026-11-19T02:37:14",
       "item": "P1-3-WebView2-Version"
     },
     {
       "detail": "toSorted 與 Object.groupBy 在目標機 Node 執行正確。輸出：{\"sortedOk\":true,\"sourceOk\":true,\"groupOk\":true}",
-      "timestamp": "2026-11-19T02:36:45",
       "result": "PASS",
+      "timestamp": "2026-11-19T02:37:14",
       "item": "P1-4-JS-APIs"
     },
     {
       "detail": "請在目標機以 WebView2 殼（Judicial3.Desktop.exe）開啟 ui/index.html，確認：(1) 案件下拉選單排序正常；(2) 問答依 questionId 分組正常；(3) 中文輸入無遺失；(4) Tab 鍵盤導航可達；(5) 無 CSP 阻擋錯誤。",
-      "timestamp": "2026-11-19T02:36:45",
       "result": "NOT_VERIFIED",
+      "timestamp": "2026-11-19T02:37:14",
       "item": "P1-5-CSP-RealShell"
     },
     {
       "detail": "CSP：script-src='self'=True，connect-src='none'=True，未移除 unsafe-inline=False",
-      "timestamp": "2026-11-19T02:36:45",
       "result": "PASS",
+      "timestamp": "2026-11-19T02:37:14",
       "item": "P1-5-CSP-Static"
     }
   ],
-  "user": "yungtang",
   "schemaVersion": "1.0",
-  "runId": "mwg-webui-on-site-20261119",
-  "machine": "DESKTOP-K1GKNHQ",
-  "timestamp": "2026-11-19T02:36:45"
+  "user": "yungtang"
 }
