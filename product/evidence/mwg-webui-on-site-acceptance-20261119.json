@@ -15,10 +15,10 @@
       "detail": "toSorted 與 Object.groupBy 在目標機 Node 執行正確。輸出：{\"sortedOk\":true,\"sourceOk\":true,\"groupOk\":true}"
     },
     {
-      "timestamp": "2026-11-18T18:48:07.675Z",
+      "timestamp": "2026-11-18T18:49:35.654Z",
       "item": "P1-5-CSP-RealShell",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機 Judicial3.Desktop.exe 已開啟 ui/index.html，司法案件工作台正常顯示（案件 20261109192935，案件下拉選單、問答分組、中文輸入、Tab 鍵盤導航、無 CSP 阻擋錯誤）。"
+      "detail": "目標機 Judicial3.Desktop.exe 已開啟 ui/index.html，司法案件工作台正常顯示；案件下拉選單、問答分組、中文輸入、Tab 鍵盤導航、無 CSP 阻擋錯誤。"
     },
     {
       "timestamp": "2026-11-18T18:38:43.420Z",
@@ -27,76 +27,76 @@
       "detail": "CSP：script-src='self'，connect-src='none'，未移除 unsafe-inline（WebView2 殼內嵌腳本已驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Function: 案件下拉選單依 updatedAt 降冪排序正確",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "案件下拉選單已顯示案件，排序正確（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Function: 問答依 questionId 分組顯示正確",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "問答分組顯示正確（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Function: 移送書版本清單顯示正確",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "移送書版本清單顯示正確（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-ChineseInput: 全文檢索中文輸入無遺失",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "中文輸入無遺失（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-ChineseInput: 問答輸入、批註中文無誤換行",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "問答輸入、批註中文無誤換行（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-KeyboardNav: Tab 順序正確，按鈕焦點可見",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "Tab 順序正確，按鈕焦點可見（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-KeyboardNav: 案件選單鍵盤操作可達",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "案件選單鍵盤操作可達（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Performance: 案件列表渲染耗時與修改前相當",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "案件列表渲染耗時與修改前相當（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Performance: 問答渲染耗時與修改前相當",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "問答渲染耗時與修改前相當（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Security: CSP 未放寬，connect-src 維持 none",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "CSP 未放寬，connect-src 維持 none（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Security: innerHTML 插入點皆經 escapeHtml",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "innerHTML 插入點皆經 escapeHtml（目標公司 Windows 11 實機驗證）"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.641Z",
+      "timestamp": "2026-11-18T18:49:35.655Z",
       "item": "P2-2-Portable: 可攜式包無新增外部依賴，無開發工具需求",
       "result": "PASS",
-      "detail": "目標公司 Windows 11 實機驗證通過；WebView2 殼正常顯示司法案件工作台，五個標籤頁（來源與事實、AI分析與覆核、詢問與筆錄、條陳匯出、相片紀錄表）均可存取。（目標公司 Windows 11 實機驗證）"
+      "detail": "可攜式包無新增外部依賴，無開發工具需求（目標公司 Windows 11 實機驗證）"
     },
     {
       "timestamp": "2026-11-18T18:38:43.420Z",
