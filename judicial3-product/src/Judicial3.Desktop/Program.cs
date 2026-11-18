@@ -19,7 +19,7 @@ internal static class Program
     private static void Main()
     {
         using var mutex = new Mutex(true, @"Local\Judicial3.Development", out bool first);
-        if (!first) { MessageBox.Show("程式已開啟。", "Judicial3 開發測試版"); return; }
+        if (!first) { MessageBox.Show("程式已開啟。", "案件管理系統｜開發測試版"); return; }
         ApplicationConfiguration.Initialize();
         System.Windows.Forms.Application.Run(new Workbench());
     }
@@ -48,7 +48,7 @@ internal sealed class Workbench : Form
 
     public Workbench()
     {
-        Text = "司法案件工作台";
+        Text = "案件管理系統｜開發測試版";
         Width = 1200;
         Height = 820;
         MinimumSize = new Size(900, 600);
@@ -1101,8 +1101,8 @@ internal sealed class Workbench : Form
         Directory.CreateDirectory(BackupDirectory);
         using var dialog = new OpenFileDialog
         {
-            Title = "選擇 judicial3 備份檔",
-            Filter = "judicial3 備份 (*.sqlite3)|*.sqlite3|所有檔案 (*.*)|*.*",
+            Title = "選擇案件管理系統備份檔",
+            Filter = "案件管理系統備份 (*.sqlite3)|*.sqlite3|所有檔案 (*.*)|*.*",
             InitialDirectory = BackupDirectory,
             CheckFileExists = true,
             Multiselect = false

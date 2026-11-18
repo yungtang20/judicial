@@ -1,6 +1,6 @@
 ---
 doc_id: INDEX-001
-title: judicial3 product 規格全集索引
+title: 案件管理系統－產品規格全集索引
 status: DRAFT
 version: 1.1
 last_verified_date: 2026-11-14
@@ -30,7 +30,7 @@ ssot_references:
   - ./CONSISTENCY_AUDIT.md
 ---
 
-# judicial3 — 規格全集索引（2026-11-14）
+# 案件管理系統 — 規格全集索引（原始規格基準 2026-11-14）
 
 **本包已一次交付全部十份核心 Markdown**，另有本索引與一致性審查報告。使用這一整版作為相同基準，不要混搭之前逐份交付的 ZIP。所有文件目前都是 `DRAFT`：表示規格寫好、原始 GitHub 靜態資料已核對的部分可以追溯；**不代表 Windows 實機、司法法律品質或資安正式驗收通過**。
 
