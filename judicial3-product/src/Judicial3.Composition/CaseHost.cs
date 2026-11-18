@@ -35,6 +35,7 @@ public static class CaseHost
         {
             "NVIDIA" => new NvidiaClient(http, keySupplier),
             "Gemini" => new GeminiClient(http, keySupplier),
+            "LightVela" => new LightVelaClient(http, keySupplier),
             _ => throw new ArgumentException("未知 AI 供應商。", nameof(providerName))
         };
         return new AiGateway(keys, privacy, client, caseId.ToString("D"), syntheticOnly);

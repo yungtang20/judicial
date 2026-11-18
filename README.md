@@ -37,7 +37,7 @@ AI 分析、問句與追問均為草稿。案件資料、引用及法律評價�
 需要 Windows、.NET 10 SDK 及 WebView2 Runtime。以下命令從 `judicial3-product/` 執行：
 
 ```powershell
-dotnet restore Judicial3.sln --locked-mode
+dotnet restore Judicial3.sln
 dotnet build Judicial3.sln -c Release --no-restore
 dotnet test Judicial3.sln -c Release --no-build
 ```

@@ -12,7 +12,7 @@ reported_local_commit:
 reported_local_commit_verification:
 reported_local_commit_note: 2026-11-16 先前版本曾以 ebc334a878a3196b695798a5f0035d9103ac34ef 做為 reported_local_commit；該歷史於 2026-11-16 因憑證清除重寫，舊 commit 不可解析。
 candidate_pr: 7
-candidate_pr_head: b70f289dba7b6d14e6e7ea709ea3b5454403be17
+candidate_pr_head: 10bc720f23750110cb9c6382720d2544d82ac6ce
 candidate_pr_note: 2026-11-16 PR #7 已重寫（head 10bc720f23750110cb9c6382720d2544d82ac6ce），不再回溯指向 fa03b1c 基線。
 runtime_verification: NOT_VERIFIED
 policy_decision: SEC-DEC-20261114-01

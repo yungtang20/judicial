@@ -27,6 +27,7 @@ public static class EgressProviders
 {
     public const string Gemini = "Gemini";
     public const string Nvidia = "NVIDIA";
+    public const string LightVela = "LightVela";
 
     /// <summary>
     /// 虛構測試可用的 provider 白名單（PRIV-006：測試用虛構資料另有限定的 Provider 白名單）。
@@ -35,7 +36,7 @@ public static class EgressProviders
     /// 新增 adapter 時必須在此與核准基線分別明示，不得預設繼承。
     /// </summary>
     public static readonly IReadOnlySet<string> SyntheticTestAllowlist =
-        new[] { Gemini, Nvidia }.ToFrozenSet(StringComparer.Ordinal);
+        new[] { Gemini, Nvidia, LightVela }.ToFrozenSet(StringComparer.Ordinal);
 }
 
 /// <summary>
