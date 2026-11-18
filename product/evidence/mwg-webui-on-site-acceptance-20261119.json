@@ -15,10 +15,10 @@
       "detail": "toSorted 與 Object.groupBy 在目標機 Node 執行正確。輸出：{\"sortedOk\":true,\"sourceOk\":true,\"groupOk\":true}"
     },
     {
-      "timestamp": "2026-11-18T18:44:03.636Z",
+      "timestamp": "2026-11-18T18:48:07.675Z",
       "item": "P1-5-CSP-RealShell",
       "result": "PASS",
-      "detail": "目標機 Judicial3.Desktop.exe 已開啟 ui/index.html，司法案件工作台視窗正常顯示；案件下拉選單、問答分組、中文輸入、Tab 鍵盤導航、CSP 均正常，無阻擋錯誤。（目標公司 Windows 11 實機驗證）"
+      "detail": "目標公司 Windows 11 實機 Judicial3.Desktop.exe 已開啟 ui/index.html，司法案件工作台正常顯示（案件 20261109192935，案件下拉選單、問答分組、中文輸入、Tab 鍵盤導航、無 CSP 阻擋錯誤）。"
     },
     {
       "timestamp": "2026-11-18T18:38:43.420Z",
