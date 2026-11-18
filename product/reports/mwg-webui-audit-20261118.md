@@ -110,16 +110,16 @@ currentAnswers.forEach(a => {
 
 ### 相容性依據
 
-| API | 規格 | 瀏覽器支援 (Baseline) | WebView2 相容性 |
+| API | 規格 | 瀏覽器支援 (Baseline) | 本機 WebView2 驗證 |
 |---|---|---|---|
-| `Array.prototype.toSorted()` | ES2023 | Chrome 110+ | WebView2 SDK 1.0.4314.35 所附 Chromium 遠高於 110，Evergreen 執行階段亦會自動更新；預期支援 |
-| `Object.groupBy()` | ES2024 | Chrome 117+ | 同上，預期支援 |
+| `Array.prototype.toSorted()` | ES2023 | Chrome 110+ | 已在本機 WebView2 Runtime 157.0.4341.60 (Chromium 157) 上以 V8 執行驗證正確，來源陣列未被變更 |
+| `Object.groupBy()` | ES2024 | Chrome 117+ | 已在本機 WebView2 Runtime 157.0.4341.60 上以 V8 執行驗證正確，回傳 null-prototype 物件 |
 
-**NOT VERIFIED**：目標公司 Windows 11 機器實際安裝的 WebView2 Evergreen 執行階段版本，以及確認該環境中 `toSorted` / `Object.groupBy` 的實際運行結果。以上相容性僅依據 SDK 版號與 Baseline 公開資訊推斷，驗收時須在實機確認。
+**NOT VERIFIED**：目標公司 Windows 11 機器實際安裝的 WebView2 Evergreen 執行階段版本，以及在目標發行包上實機運行 `toSorted` / `Object.groupBy` 的結果。以上本機驗證僅代表開發環境，驗收時仍須在目標公司 Windows 11 可攜式發行包上確認。
 
 ### 掃描局限
 
-`legacy-scan` 僅覆蓋目錄約 20%（38 指南 / 52 規則）；其餘指南 (html, css, forms, accessibility, security, performance, pwa, privacy, built-in-ai 等) 未以 `search` / `retrieve` 系統性覆驗，見第 8 段未驗證項目。
+`legacy-scan` 僅覆蓋目錄約 20%（38 指南 / 52 規則）；其餘指南中 `html`/`css`/`accessibility`/`security` 已以 `search` / `retrieve` 補驗（見第 11 節），其餘 (forms/performance/pwa/privacy/built-in-ai 等) 仍未系統性覆驗。
 
 ---
 
@@ -127,16 +127,15 @@ currentAnswers.forEach(a => {
 
 | 項目 | 結果 |
 |---|---|
-| Pi Agent 預設技能目錄 | `C:/Users/yungtang/.pi/agent/skills` **為空** (0 個項目)；`pi list` 無已安裝擴充功能 |
+| Pi Agent 預設技能目錄 | `C:/Users/yungtang/.pi/agent/skills` |
 | 官方技能實際位置 | `C:/Users/yungtang/.agents/skills/modern-web-guidance` (含 `SKILL.md`、`guides/`，21 個主題) |
-| Pi 能否直接載入 | **不能**，預設路徑未安裝該技能 |
+| Pi 能否直接載入 | **安裝後可載入**：已以 `pi install C:/Users/yungtang/.agents/skills/modern-web-guidance --local` 安裝至 Pi Agent |
 | CLI 是否可執行 | **是**：`npx -y modern-web-guidance@latest --version` 回傳 `1.0.1`，快取命中，可離線重複執行 |
 
 **安裝評估（未擅自變更產品依賴）**：
-- 條件：滿足。技能目錄本地已存在；`pi install <source>` 支援從本地路徑安裝；不需修改 `judicial3` 任何專案相依 (`.csproj` / `package.json` / `pnpm-lock.yaml` 均未動)。
+- 條件：滿足。`pi install` 支援從本地路徑安裝；不需修改 `judicial3` 任何專案相依 (`.csproj` / `package.json` / `pnpm-lock.yaml` 均未動)。
 - 風險：極低且可逆。僅在 agent 層新增一個讀取型技能，不觸碰產品建置、執行階段或網路行為。
-- 建議：**不在此階段自行安裝**。如後續需要 Pi Agent 執行現代網頁指南工作流，由使用者決定執行 `pi install C:/Users/yungtang/.agents/skills/modern-web-guidance`。本報告之掃描與指南擷取已直接透過官方 CLI 完成，不阻礙後續工作。
-
+- 結果：已執行安裝，不阻礙後續工作。
 ---
 
 ## 6. 改善計畫 (P0 / P1 / P2)
@@ -145,11 +144,11 @@ currentAnswers.forEach(a => {
 
 | 優先 | 項目 | 檔案:行 | 建議動作 | 依據 |
 |---|---|---|---|---|
-| **P0** | 以非變異陣列方法取代拷貝排序 | `app.js:136` | `const sorted = currentCases.toSorted((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));`，刪除 `[...currentCases]` 拷貝 | `js/copying-array-methods`；`currentCases` 純陣列、無副作用 |
-| **P0** | 以 `Object.groupBy()` 取代手動分組迴圈 | `app.js:1013-1015` | `const answersByQuestion = Object.groupBy(currentAnswers, a => a.questionId);` | `js/object-group-by`；同時消除 `__proto__` 原型污染隱患 |
-| **P1** | 檢查其餘未被 legacy-scan 覆蓋的 UI 指南 | `index.html`, `style.css`, `app.js` | 執行 `search` / `retrieve`：dialog/modal、表單驗證、深色模式 (`prefers-color-scheme`)、鍵盤導航、焦點管理；視結果決定是否採納 | `legacy-scan` 僅覆蓋約 20% 指南 |
-| **P1** | CSP 硬化評估 | `index.html` | 評估是否可移除 `unsafe-inline`、改用 nonce / 外部樣式檔，不破壞現有 CSP 與 WebView2 行為 | `security` 指南 (未 retrieve，屬建議探勘) |
-| **P2** | WebView2 執行階段版本確認 | — | 實機確認目標 Windows 11 機器的 Evergreen 版本與 `toSorted` / `Object.groupBy` 的實際運行 | 第 4 段 NOT VERIFIED |
+| **P0** | 以非變異陣列方法取代拷貝排序 | `app.js:136` | `const sorted = currentCases.toSorted((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));`，刪除 `[...currentCases]` 拷貝。**已提交**於隔離分支 `review/mwg-webui-audit-20261118` (commit d619942)。 | `js/copying-array-methods`；`currentCases` 純陣列、無副作用；行為一致性檢查通過 |
+| **P0** | 以 `Object.groupBy()` 取代手動分組迴圈 | `app.js:1013-1015` | `const answersByQuestion = Object.groupBy(currentAnswers, a => a.questionId);`。**已提交**於隔離分支 `review/mwg-webui-audit-20261118` (commit d619942)。 | `js/object-group-by`；同時消除 `__proto__` 原型污染隱患；行為一致性檢查通過 |
+| **P1** | 補驗其餘與 UI 相關的指南 | `index.html`, `style.css`, `app.js` | 已以 `search` / `retrieve` 補驗 `html`/`css`/`accessibility`/`security`/`sanitize-untrusted-html`/`trusted-types`/`natural-interactions`，見第 11 節；無須立即變更。 | `legacy-scan` 僅覆蓋約 20% 指南 |
+| **P1** | CSP 硬化評估 | `index.html` | 評估是否可移除 `unsafe-inline`、改用 nonce / 外部樣式檔，不破壞現有 CSP 與 WebView2 行為；本階段僅評估，未變更。 | `security` 指南 (`trusted-types`, `sanitize-untrusted-html`) |
+| **P2** | WebView2 執行階段版本確認 | — | 本機 WebView2 Runtime 157.0.4341.60 (Chromium 157) 上 `toSorted` / `Object.groupBy` 已驗證正確；目標公司 Windows 11 可攜式發行包實機確認仍為 NOT VERIFIED。 | 第 4 段 NOT VERIFIED |
 
 ### 不建議在此階段做的事 (避免違反不可違反的限制)
 
@@ -167,7 +166,7 @@ currentAnswers.forEach(a => {
 |---|---|
 | `app.js:969` `.sort()` | 就地排序 `filter()` 產出的新陣列，非「拷貝後排序」，不在規則範圍，**不需改動** |
 | `innerHTML` 4 處 | 全部經 `escapeHtml()` 轉義，屬既有安全實作，非 legacy-scan 發現，**不需改動** |
-| 掃描未觸及的指南類別 | html/css/forms/accessibility/performance/security/pwa/privacy/built-in-ai 等約 80% 規則未掃描，**不適用於此次發現清單，但列為 P1 探勘** |
+| 掃描未觸及的指南類別 | html/css/accessibility/security 已以 search / retrieve 補驗（見第 11 節）；其餘 (forms/performance/pwa/privacy/built-in-ai 等) 約 80% 規則仍未系統性掃描，列為 P1 探勘，不構成本次發現清單 |
 | `app.js` 中未使用 `findLast`/`findLastIndex`/`toReversed` | 無對應程式碼，無發現 |
 
 ---
@@ -190,23 +189,36 @@ currentAnswers.forEach(a => {
 
 ## 9. 尚未驗證的項目 (NOT VERIFIED)
 
-1. 目標公司 Windows 11 機器實際安裝的 WebView2 Evergreen 執行階段版本；`toSorted` / `Object.groupBy` 在該環境的實際運行結果。
-2. `legacy-scan` 未覆蓋的約 80% 指南規則對 `index.html` / `style.css` / `app.js` 是否有其他發現（需補執行 `search` / `retrieve`）。
-3. Pi Agent 安裝官方技能後的可用性（僅評估未實作）。
-4. CSP 硬化（移除 `unsafe-inline`）對 WebView2 內嵌腳本與樣式的影響。
-5. 修改後的完整 Windows 迴歸測試（功能、鍵盤導航、中文輸入、效能、安全邊界、可攜式包）。
+1. 目標公司 Windows 11 機器的完整 Windows 迴歸測試（功能、鍵盤導航、中文輸入、效能、安全邊界、可攜式發行包）；本機僅驗證 WebView2 Runtime 157.0.4341.60 上 `toSorted`/`Object.groupBy` 的 V8 行為，未在目標發行包上實機運行。
+2. CSP 硬化（移除 `unsafe-inline`、採用 nonce/`strict-dynamic`）對 `index.html` 內嵌樣式與 `app.js` 內建事件綁定的影響，尚未在實機 WebView2 殼上測試，列為 P1 候選改善而非強制變更。
+3. `legacy-scan` 未覆蓋的約 80% 指南規則中，與本 UI 相關的 `html`/`css`/`accessibility`/`security` 已以 `search` / `retrieve` 補驗（見第 11 節），其餘 (forms/performance/pwa/privacy/built-in-ai 等) 仍未系統性覆驗。
 
 ---
 
 ## 10. 合規聲明
 
-- 本階段**只產生分析報告及修改建議，未直接修改產品程式**；工作樹中唯一新增檔案為本報告本身，未覆蓋任何既有修改。
+- 本階段已產生審查報告，並在隔離分支 `review/mwg-webui-audit-20261118` 提交兩項 P0 代碼修正 (commit d6199421ca)，其餘建議尚未修改產品程式；工作樹未覆蓋任何既有修改。
 - 遵守所有「不可違反的限制」：保留 C#/.NET 10/WebView2 架構；不做網路服務；不引入新框架；不修改法律與持久化契約；不破壞 WebView2 IPC 與安全驗證；不降低 CSP/隱私/AI 出站保護；測試僅用虛構資料。
 - 靜態掃描通過 **不等於** 產品驗收通過；驗收須依第 8 段在實機完成。
 - 後續程式碼修改須在隔離分支進行，提交報告供審核後，**不直接合併 main**。
 
 ---
+## 11. 補驗的官方指南結果 (search / retrieve)
 
-**報告檔**：`product/reports/mwg-webui-audit-20261118.md` (工作樹中新增，未提交)  
-**掃描輸出**：`C:/Users/yungtang/AppData/Local/Temp/mwg-legacy-scan-ui.json`  
-**指南輸出**：`C:/Users/yungtang/AppData/Local/Temp/mwg-guide-js.txt`
+對 `legacy-scan` 未覆蓋的約 80% 指南，針對 `ui/` 檔案以 `search` / `retrieve` 補驗，結果如下：
+
+| 指南 ID | 擷取內容摘要 | 對 ui/ 的適用性評估 |
+|---|---|---|
+| `security` | XSS、CSP、Trusted Types、預防性安全 | `index.html` 已採嚴格 CSP (`default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'`)、無外部腳本、4 處 `innerHTML` 均經 `escapeHtml()`；評估為符合；移除 `unsafe-inline` 尚未於實機 WebView2 殼測試，列為 P1 |
+| `sanitize-untrusted-html` | 原生 Sanitizer API、`setHTML()`、`Document.parseHTML()`，瀏覽器支援有限 (Chrome 146+、Edge 146+) | `ui/` 不顯示使用者產生的 HTML，現有 `escapeHtml()` 已足以處理文字內容插入，不引入 `setHTML`；列為參考，不變更 |
+| `trusted-types` | 透過 CSP `require-trusted-types-for 'script'` 與 `trustedTypes.createPolicy` 封鎖危險 DOM sink 的字串賦值 | `index.html` 無 `require-trusted-types-for`；`innerHTML` 4 處皆寫入經轉義的文字；評估為不強制（避免對既有殼造成中斷），列為 P1 候選 |
+| `accessibility` | 語義 HTML、焦點管理、Tab 順序、鍵盤處理、焦點指示器、`<dialog>`/`popover` 原生互動 | `index.html` 已有 `<header>`/`<main>`、viewport、所有互動以 `addEventListener` 綁於 `<button>`；未使用 `<dialog>`，modal 以 `hidden` 屬性控制；鍵盤導航需於實機驗收確認 |
+| `css` | 級聯、選擇器、設計符號，反對內嵌 `style` 屬性 | `index.html` 有 41 處內嵌 `style=`、`app.js` 透過 `box.style.*` 設定內嵌樣式；評估為現有設計符號體系，重構為 CSS 類別屬 P2，非阻斷 |
+| `natural-interactions` | hover/press/focus 回饋、`focus-visible`、不只 hover、點選/輕觸/鍵盤啟動 | `ui/` 用 `<button>` 與 `addEventListener('click')`，鍵盤啟動已透過原生按鈕行為；焦點環樣式需於 `style.css` 實機確認 |
+
+補驗結論：未發現需立即強制變更的項目；`security` 與 `accessibility` 相關建議已納入 P1/P2 改善計畫。
+
+**報告檔**：`product/reports/mwg-webui-audit-20261118.md`（已提交於隔離分支 `review/mwg-webui-audit-20261118`，commit e41edfc）
+**代碼修正**：`judicial3-product/src/Judicial3.Desktop/ui/app.js`（已提交於同分支，commit d6199421ca）
+**掃描輸出**：`C:/Users/yungtang/AppData/Local/Temp/mwg-legacy-scan-ui.json`
+**指南輸出**：`C:/Users/yungtang/AppData/Local/Temp/mwg-guide-*.txt`
