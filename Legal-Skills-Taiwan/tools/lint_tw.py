@@ -84,6 +84,7 @@ def load_allowlist() -> dict[str, set[str]]:
             a, b = int(m.group(1)), int(m.group(2))
             if a <= b:
                 allow.setdefault(statute, set()).update(f"第{n}條" for n in range(a, b + 1))
+                allow[statute].add(f"第{a}-{b}條")
             return
         arts = ARTICLE_RE.findall(cleaned)
         if arts:
@@ -91,10 +92,12 @@ def load_allowlist() -> dict[str, set[str]]:
 
     section1 = text.split("## 二、")[0]
     for line in section1.splitlines():
-        if not line.startswith("|") or line.startswith("|:") or "條號" in line:
+        if not line.startswith("|") or line.startswith("|:"):
             continue
         cells = [c.strip() for c in line.strip("|").split("|")]
         if len(cells) < 2:
+            continue
+        if cells[1] == "條號" or cells[1].startswith("條號（"):  # 表頭
             continue
         add_articles(cells[0], cells[1])
 
@@ -191,8 +194,10 @@ def check_file(path: Path, allow, blacklist) -> list[str]:
                 if len(b) == 1 and len(a) >= 3 or int(a) > int(b):
                     continue  # 「第191-1條」屬條之形式
                 law_m = re.search(r"《([^》]{2,20})》", line)
-                if law_m and f"第{a}-{b}條" in allow.get(law_m.group(1), set()):
-                    continue
+                if law_m:
+                    allow_set = allow.get(law_m.group(1), set())
+                    if f"第{a}-{b}條" in allow_set or (f"第{a}條" in allow_set and f"第{b}條" in allow_set):
+                        continue
                 violations.append(f"CIT-002:{i}: 未查核條號區間：{rm.group(0)}")
         for v in check_prc(line):
             if ALLOW_MARKER not in line:
