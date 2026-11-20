@@ -1,0 +1,12 @@
+slug: legal-risk-assessment
+why: 監管風險改臺灣主管機關
+must_include:
+- 公平交易委員會
+- 罰鍰
+must_exclude:
+- 失信
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

@@ -1,0 +1,12 @@
+slug: legal-concept-comprehension
+why: 法律概念解析以臺灣法
+must_include:
+- 民法
+- 刑法
+- JURISDICTION.md
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

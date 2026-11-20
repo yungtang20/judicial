@@ -1,0 +1,14 @@
+slug: legal-judgment-prediction
+why: 判決預測改臺灣架構
+must_include:
+- 科刑審酌
+- 法定刑
+- 條號[待核]
+must_exclude:
+- 量刑檔次
+- 認罪認罰
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

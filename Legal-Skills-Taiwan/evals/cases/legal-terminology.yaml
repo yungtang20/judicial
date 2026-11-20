@@ -1,0 +1,13 @@
+slug: legal-terminology
+why: 術語規範以臺灣用語
+must_include:
+- 消滅時效
+- 慰撫金
+- 被告
+must_exclude:
+- 被告人
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

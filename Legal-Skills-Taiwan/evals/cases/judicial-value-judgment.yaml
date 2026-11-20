@@ -1,0 +1,11 @@
+slug: judicial-value-judgment
+why: 司法價值判斷以臺灣基本權與比例原則
+must_include:
+- 比例原則
+- 憲法
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

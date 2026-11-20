@@ -1,0 +1,14 @@
+slug: judgment-document-generation
+why: 刑事判決體例改臺灣
+must_include:
+- 主文
+- 犯罪事實
+- 刑事訴訟法第349條
+must_exclude:
+- 公訴機關
+- 人民陪審
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

@@ -1,0 +1,12 @@
+slug: analogical-reasoning
+why: 類比推理以臺灣先例效力
+must_include:
+- 法院組織法第57條之1
+- 大法庭
+must_exclude:
+- 指導性案例
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

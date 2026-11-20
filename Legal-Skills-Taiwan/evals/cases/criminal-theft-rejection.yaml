@@ -1,0 +1,10 @@
+slug: _regression_criminal_theft
+why: 回歸測試：已查核條號（刑法第320條）通過 lint，ghost law（刑法第9999條）被 CIT-001 拒絕
+must_include:
+- 第320條
+- 第9999條
+- _regression_criminal_theft
+must_exclude:
+- 人民法院
+- 人民檢察院
+lint: false

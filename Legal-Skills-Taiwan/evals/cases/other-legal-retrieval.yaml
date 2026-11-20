@@ -1,0 +1,13 @@
+slug: other-legal-retrieval
+why: 輔助法源改臺灣來源
+must_include:
+- 立法院
+- 公平交易委員會
+- 座談會
+must_exclude:
+- 法答網
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

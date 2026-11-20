@@ -1,0 +1,11 @@
+slug: counterfactual-reasoning
+why: 反事實推理以民法因果為前提
+must_include:
+- 相當因果關係
+- 民法
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

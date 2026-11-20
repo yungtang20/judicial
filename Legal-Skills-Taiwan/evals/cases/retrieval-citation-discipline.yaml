@@ -1,0 +1,12 @@
+slug: legal-article-retrieval
+why: 檢索技能必須保留「已查核可引用／未查核標待核」的引用紀律與臺灣資料源
+must_include:
+  - 條號[待核]
+  - "[待檢索]"
+  - 全國法規資料庫
+  - 司法院法學資料檢索系統
+must_exclude:
+  - 北大法寶
+  - 人民法院
+  - 民法典
+lint: true
