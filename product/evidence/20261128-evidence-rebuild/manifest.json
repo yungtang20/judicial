@@ -1,0 +1,95 @@
+{
+  "schema": "judicial3-evidence-rebuild/v1",
+  "evidence_id": "EV-REBUILD-20261128-01",
+  "created_on": "2026-11-28",
+  "decision_ref": "product/evidence/GOVERNANCE_DECISION_2026-11-28-02.md",
+  "governance_item": "HR-18",
+  "option": "B",
+  "purpose": "保留原登錄與失效註記，以固定 HEAD、環境與命令重建建置與完整測試證據。",
+  "repository": {
+    "path": "D:/工作用/judicial",
+    "branch": "main",
+    "head": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+    "dirty_worktree": true,
+    "worktree_status_sha256": "f9593b59ce67ec879955530345099303b07a5fb2885b88d80038425253f9b81e",
+    "worktree_status_hash_scope": "git status --porcelain=v1 輸出（UTF-8）"
+  },
+  "environment": {
+    "os": "Windows 10.0.26200",
+    "architecture": "x64",
+    "dotnet_sdk": "10.0.403",
+    "dotnet_runtime": "10.0.14",
+    "target_framework": "net10.0-windows",
+    "powershell": "7.6.9"
+  },
+  "executions": [
+    {
+      "name": "build",
+      "command": "dotnet build Judicial3.sln -c Release --nologo",
+      "working_directory": "judicial3-product",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "warning_detail": "MSB3277 WindowsBase 版本衝突（測試專案參考），既有已知警告",
+      "log": "build.log",
+      "log_sha256": "bbeb58211e24d3b81e335f909f2c5eaef92f07aa917400e69d5710f3ed174efd"
+    },
+    {
+      "name": "full-test",
+      "command": "dotnet test Judicial3.sln -c Release --no-build --nologo",
+      "working_directory": "judicial3-product",
+      "exit_code": 0,
+      "projects": 7,
+      "tests": 492,
+      "passed": 492,
+      "failed": 0,
+      "skipped": 0,
+      "breakdown": {
+        "Judicial3.Legal.Tests": 99,
+        "Judicial3.Ai.Tests": 133,
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Storage.Tests": 206,
+        "Judicial3.Architecture.Tests": 21,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.TemplateCheck.Tests": 6
+      },
+      "log": "full-test.log",
+      "log_sha256": "6e651841bac4a5598823e06ca5e4cfc191191f047c8ab6a1fb7792065890291b"
+    }
+  ],
+  "invalidated_evidence": [
+    {
+      "path": "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log",
+      "registered_sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+      "current_sha256": "a692cde69557bcf57da67d2a129fcec0ff6163233c7d773d4986fb137fe91395",
+      "archived_copy": "product/evidence/_invalidated-20261128/legal-skill-goal-baseline-20261128.dotnet-test.log",
+      "status": "INVALIDATED_HASH_MISMATCH"
+    },
+    {
+      "path": "product/evidence/20261128-p0-reconcile.build.log",
+      "registered_sha256": "e18d9e6015a406709b729aa2252a150248828df35ae67e4bea22a5035b090a72",
+      "current_sha256": "8c8904944ff21af4bb7ce1b9731c33e580fc18bcfa0a481978c29e526351bf4e",
+      "archived_copy": "product/evidence/_invalidated-20261128/20261128-p0-reconcile.build.log",
+      "status": "INVALIDATED_HASH_MISMATCH"
+    },
+    {
+      "path": "product/evidence/20261128-p0-reconcile.dotnet-test.log",
+      "registered_sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+      "current_sha256": "eeebe736d8a84fd8303f052652ec4f393de0862e68c3620f2f6d142e0bc51233",
+      "archived_copy": "product/evidence/_invalidated-20261128/20261128-p0-reconcile.dotnet-test.log",
+      "status": "INVALIDATED_HASH_MISMATCH"
+    }
+  ],
+  "recovery_attempt": {
+    "git_tracked": false,
+    "git_history": "no commits for these paths",
+    "duplicate_search": "repo 內無同名副本；_archive 無對應備份",
+    "result": "BLOCKED_SOURCE_UNAVAILABLE",
+    "note": "不推測原因、不補造內容；以新證據取代，不修改原登錄。"
+  },
+  "independent_confirmation": {
+    "status": "PENDING_INDEPENDENT_REVIEWER",
+    "required_by": "HR-18 B5",
+    "note": "需由非實作者依相同命令重跑並確認新雜湊與取代關係。"
+  }
+}

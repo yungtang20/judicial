@@ -37,3 +37,8 @@ M2_research/
 M3_observations/
 product/rea/
 **/chrome-profile/
+
+# Legal skill private research cache: descriptor only, never data
+/legal-skill/knowledge/private/*
+!/legal-skill/knowledge/private/.gitignore
+!/legal-skill/knowledge/private/PRIVATE_SOURCE.json

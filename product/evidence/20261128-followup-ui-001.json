@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "FOLLOWUP-UI-001-20261128",
+  "runId": "FOLLOWUP-UI-001-20261128",
+  "recordedAtUtc": "2026-11-27T20:27:52Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0",
+    "node": "24.22.1"
+  },
+  "scope": "G05 FOLLOWUP-UI-001 follow-up application, schema v18 persistence, Desktop commands and interview-panel UI; engineering evidence only",
+  "expected": "First-round follow-up drafts can be proposed from element gaps without an answer, persisted to schema v18, reviewed by a human (accept/modify/reject/end), answered with unverified-statement classification, restored after reopen, and shown in the Desktop interview panel; stale runs, unknown targets, ended sessions, duplicate questions and append-only violations are rejected fail-closed; all solution tests pass.",
+  "observed": "7 test projects, 444 tests, 0 failed; Judicial3.Legal.Tests 62 passed including 4 new Propose tests; Judicial3.Storage.Tests 206 passed including 6 new FollowUpPersistenceTests (start persistence/reopen, review+answer+append-only triggers, next-round generation, rights stop, stale/missing-run/unknown-target rejection, v17→v18 migration with backup). Desktop adds followup.list/start/answer/review/end commands and the interview-tab follow-up panel. Node UI test asserts drafts render as UNAPPROVED_RESEARCH_DRAFT with WITHHELD legal conclusion and answers as unverified statements (3 passed). FollowUpApplication.Start previously committed a session with no drafts; it now calls FollowUpEngine.Propose and persists drafts and events in the same transaction.",
+  "commands": [
+    {
+      "command": "dotnet test Judicial3.sln -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 444,
+      "failed": 0,
+      "projects": {
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Legal.Tests": 62,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.Ai.Tests": 130,
+        "Judicial3.Architecture.Tests": 13,
+        "Judicial3.Storage.Tests": 206
+      }
+    },
+    {
+      "command": "dotnet test tests/Judicial3.Storage.Tests/Judicial3.Storage.Tests.csproj -c Release --filter FullyQualifiedName~FollowUp",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 6,
+      "failed": 0
+    },
+    {
+      "command": "node --test tests/followup-ui.test.cjs",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 3,
+      "failed": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/20261128-followup-ui-001.dotnet-test.log",
+      "sha256": "28c06869f36451d99ec1154afd5f92fae7a14d6c2420970902b74d0f24b5455b",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-ui-001.dotnet-test.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-ui-001.followup-tests.log",
+      "sha256": "178ba1d268463c3a8b0e5486ad94ec66e35f1ba51e4de27589b9fc5c43398b79",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-ui-001.followup-tests.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-ui-001.ui-test.log",
+      "sha256": "79046b005df0d1ccd15dd130ce6be24f6cf6d4b85b17827a8e6a7f8a8aefc917",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-ui-001.ui-test.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "testResult": "PASS",
+  "acceptanceState": "NOT_ACCEPTED",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "limitations": [
+    "Worktree is dirty; not a clean checkout baseline.",
+    "Desktop panel was verified by DOM-level Node tests and C# command tests, not by a human-driven GUI session in this environment.",
+    "Engineering tests do not complete the GATE-05 legal review of follow-up appropriateness (FOLLOWUP-REVIEW-001).",
+    "Answer classification is a conservative lexical signal, not a semantic or legal determination.",
+    "All legal conclusions remain WITHHELD; no answer is promoted to a verified fact."
+  ],
+  "blockers": []
+}

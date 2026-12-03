@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "GOAL-BASELINE-20261128",
+  "runId": "GOAL-BASELINE-20261128",
+  "recordedAtUtc": "2026-11-27T18:55:09Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0-windows"
+  },
+  "scope": "G01 baseline inventory; engineering evidence only",
+  "expected": "Full solution tests pass; public source text and PROVENANCE hashes are consistent; coverage bases resolve.",
+  "observed": "7 test projects, 383 tests, 0 failed; 5 catalogs, 60 source rows, 56 unique IDs; 12 coverage items (10 PROVIDED, 2 PENDING); 1 additional area; missing_basis empty; RESULT PASS.",
+  "commands": [
+    {
+      "command": "dotnet test Judicial3.sln -c Release",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "projects": {
+        "Judicial3.Legal.Tests": 7,
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Ai.Tests": 130,
+        "Judicial3.Architecture.Tests": 13,
+        "Judicial3.Storage.Tests": 200
+      },
+      "total": 383,
+      "failed": 0
+    },
+    {
+      "command": "integrity/provenance script from legal-skill/LEGAL_AGENT_PLAN.md §9.1",
+      "workingDirectory": "D:/工作用/judicial/legal-skill/knowledge/public",
+      "exitCode": 0,
+      "result": "PASS",
+      "catalogs": 5,
+      "sourceRows": 60,
+      "uniqueSourceIds": 56,
+      "coverageItems": 12,
+      "provided": 10,
+      "pending": 2,
+      "additionalAreas": 1,
+      "missingBasis": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log",
+      "sha256": "a692cde69557bcf57da67d2a129fcec0ff6163233c7d773d4986fb137fe91395",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
+      "sha256": "6a60226caf8d4e95cfb87ef8a7cf0cb71adba7e2243e9594cfb7d9c7afe65998",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "testResult": "PASS",
+  "acceptanceState": "NOT_ACCEPTED",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "limitations": [
+    "Worktree is dirty; not a clean checkout baseline.",
+    "Engineering tests do not prove legal correctness or operational approval.",
+    "No authorized Provider live probe was run.",
+    "No clean-environment install, desktop E2E, or portability test was run.",
+    "All legal conclusions remain WITHHELD; event_date_applicability remains NOT_VERIFIED unless separately verified."
+  ],
+  "blockers": []
+}

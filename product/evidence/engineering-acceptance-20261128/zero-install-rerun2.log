@@ -1,0 +1,37 @@
+µo¦æ self-contained ¸ê®Æ§¨ª©¡GC:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-c15491d07ed64bd492ad792b0de83cd2
+  æ­£åœ¨åˆ¤æ–·è¦é‚„åŸçš„å°ˆæ¡ˆ...
+  æ‰€æœ‰å°ˆæ¡ˆéƒ½åœ¨æœ€æ–°ç‹€æ…‹ï¼Œå¯é€²è¡Œé‚„åŸã€‚
+  Judicial3.Legal -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\win-x64\Judicial3.Legal.dll
+  Judicial3.Privacy -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\win-x64\Judicial3.Privacy.dll
+  Judicial3.Domain -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\win-x64\Judicial3.Domain.dll
+  Judicial3.Application -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\win-x64\Judicial3.Application.dll
+  Judicial3.Ai -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\win-x64\Judicial3.Ai.dll
+  Judicial3.Storage -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\win-x64\Judicial3.Storage.dll
+  Judicial3.Composition -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\win-x64\Judicial3.Composition.dll
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(648,30): warning CS8600: æ­£åœ¨å°‡ Null å¸¸å€¼æˆ–å¯èƒ½çš„ Null å€¼è½‰æ›ç‚ºä¸å¯ç‚º Null çš„å‹åˆ¥ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,97): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' ä¸­çš„åƒæ•¸ 'text' å¯èƒ½æœ‰ Null åƒè€ƒå¼•æ•¸ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,106): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' ä¸­çš„åƒæ•¸ 'purpose' å¯èƒ½æœ‰ Null åƒè€ƒå¼•æ•¸ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+  Judicial3.Desktop -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\win-x64\Judicial3.Desktop.dll
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-c15491d07ed64bd492ad792b0de83cd2\
+PASS ZI-01 µo¦æ¥]¬° self-contained ¸ê®Æ§¨ª©¡]¦Û±a .NET °õ¦æ¶¥¬q¡AµL»İ¨t²Î¦w¸Ë¡^ ¡X includedFrameworks¡GMicrosoft.NETCore.App 10.0.14¡BMicrosoft.WindowsDesktop.App 10.0.14
+PASS ZI-02 µo¦æ¥] SHA-256 ²M³æ¡]¤£§t .pdb¡^»PÀÉ®×²Î­p ¡X 297 ­ÓÀÉ®×¡B137652630 bytes¡FJudicial3.Desktop.exe SHA-256 41be976b0bec8474¡K
+PASS ZI-03 WebView2 Runtime ¬°¾÷¾¹¬J¦³¤¸¥ó¡]Win11 ¤º«Ø¡F¤£±o­n¨D¦w¸Ë¡^ ¡X WebView2 Runtime ª©¥» 158.0.4370.45¡F¸ê®Æ§¨¦s¦b=True
+PASS ZI-04 ¸ê®Æ§¨ª©¥iª½±µ°õ¦æ¡G¥»¾÷ HTML ¸g WebView2 µêÀÀ¥D¾÷¸ü¤J¨Ã´è¬V ¡X µ{¦¡ 8804 ¥Ñ C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-c15491d07ed64bd492ad792b0de83cd2 ª½±µ°õ¦æ¡Fµe­±¤¸¯À¡u«Ø¥ß®×¥ó¡v¡B¡u®×¥óºŞ²z¨t²Î¡v
+PASS ZI-05 °õ¦æ´Á¶¡¥Dµ{§ÇµL¤J¯¸ TCP ºÊÅ¥¡]UDP »P¤lµ{§Ç¥t¦C¥¼ÅçÃÒ¡^ ¡X ¥Dµ{§Ç TCP LISTENING 0 ±ø¡Fnetstat ¬Û²Å¦C 0 ±ø¤w¦sÃÒ
+PASS ZI-06 DPAPI CurrentUser ¥»¾÷°ò·Ç©¹ªğ¡]PowerShell¡FT8 ¤½¥q¾÷¶µ¥Øªº¥»¾÷¹ï·Ó¡^ ¡X Protect/Unprotect ©¹ªğ¤@­P¡]±K¤å 262 bytes¡^
+PASS ZI-07 µo¦æ¥]¤£¦Û°Ê¸ü¤JºÏºĞ¤Wªº DPAPI ±K¤å¡]API Key ºû«ù°O¾ĞÅé¡^ ¡X ºÏºĞ¦s¦b DPAPI ±K¤å¡A¦ıµo¦æ¥]¥¼¦Û°Ê¸ü¤J¡AÅã¥Ü¡u¥Ø«e´£¨ÑªÌ¡GGemini¡U¼Ò«¬¡Ggemini-2.5-flash¡UAPI Key¡G¥¼³]©w¡v
+FAIL ZI-08 µo¦æ¥]Àx¦s API Key ¶È¼È¦s¥»¦¸°õ¦æ°O¾ĞÅé¡A¤£¼g¤JºÏºĞ ¡X RuntimeException: µ{¦¡´£«eµ²§ô¡A¥N½X 1
+FAIL ZI-09 ²M°£ API Key «áª¬ºAÅã¥Ü¥¼³]©w ¡X RuntimeException: µ{¦¡´£«eµ²§ô¡A¥N½X 1
+PASS ZI-10 Ãö³¬«áµL´İ¯dµ{§Ç¡]³æ¤@¹ê¨ÒÂê¤wÄÀ©ñ¡^ ¡X ¦P¤@µo¦æ¥]ªº°õ¦æ­ÓÅé¤w¥ş³¡µ²§ô
+PASS ZI-11 ¸ê®Æ§¨ª©¦bÁ{®É¸ê®Æ§¨¹ê»Ú²£¥X¥i¥Îªº judicial3 ¸ê®Æ®w¡]¹s¦w¸Ë¡B¥¼¨Ï¥Î¨t²Î .NET¡^ ¡X ¸ê®Æ®w 405504 bytes¡BSHA-256 80f44798113e5d73¡K¡]½Æ¥»¦s©óÃÒ¾Ú¥Ø¿ı¡^
+
+ÀË¬d¶µ¥Ø¡G11 ¶µ¡A³q¹L 9 ¶µ¡A¥¼³q¹L 2 ¶µ¡C
+  FAIL ZI-08 µo¦æ¥]Àx¦s API Key ¶È¼È¦s¥»¦¸°õ¦æ°O¾ĞÅé¡A¤£¼g¤JºÏºĞ¡GRuntimeException: µ{¦¡´£«eµ²§ô¡A¥N½X 1
+  FAIL ZI-09 ²M°£ API Key «áª¬ºAÅã¥Ü¥¼³]©w¡GRuntimeException: µ{¦¡´£«eµ²§ô¡A¥N½X 1
+ÃÒ¾Ú¡GD:\¤u§@¥Î\judicial\product\evidence\engineering-acceptance-20261128\zero-install-rerun2\zero-install-evidence.json
+¥¼²[»\¡]¤£±oµø¬°³q¹L¡^¡G
+ - ¤½¥q¾÷¹ê¾÷¡G¥¼Ã±³¹ EXE ¬Fµ¦¡]AppLocker¡şSmartScreen¡ş¥Õ¦W³æ¡^¡BWord ¶}ÀÉ¡BUSB ©Î¤º³¡¦@¥Î·h¤J¡B¹w©wµ{¦¡¸ê®Æ§¨¥i¼g
+ - ¤lµ{§Ç»P UDP ºÊÅ¥¡B§N±Ò°Ê®É¶¡»P°O¾ĞÅéµ¥¨ä¾l L0 ÀË¬d¶µ
+ - WebView2 ¦bµL Runtime ¾÷¾¹ªº­°¯Å¦æ¬°¡]¥»¾÷¦³ Runtime¡^
+ - WebView2 µêÀÀ¥D¾÷ URL ¥»¨­¤£¸g UIA Åª¨ú¡F¥»ÀË¬d¥H¥»¾÷ HTML ¤¸¯À½T¹ê´è¬V¬°ÃÒ
+ZI_EXIT=1

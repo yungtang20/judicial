@@ -1,0 +1,80 @@
+  正在判斷要還原的專案...
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tools\Judicial3.TemplateCheck\Judicial3.TemplateCheck.csproj (730 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Privacy\Judicial3.Privacy.csproj (645 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj (645 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Ai\Judicial3.Ai.csproj (732 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tools\Judicial3.SourceCheck\Judicial3.SourceCheck.csproj (768 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Legal\Judicial3.Legal.csproj (766 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Storage\Judicial3.Storage.csproj (767 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Application\Judicial3.Application.csproj (767 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj (768 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Composition\Judicial3.Composition.csproj (768 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Domain.Tests\Judicial3.Domain.Tests.csproj (257 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj (1.03 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Privacy.Tests\Judicial3.Privacy.Tests.csproj (1.03 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Storage.Tests\Judicial3.Storage.Tests.csproj (1.03 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.TemplateCheck.Tests\Judicial3.TemplateCheck.Tests.csproj (1.03 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Legal.Tests\Judicial3.Legal.Tests.csproj (1.03 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj (1.03 秒 內)。
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Domain\CaseContent.cs(67,47): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj]
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Domain -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\Judicial3.Domain.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Domain.Tests\CaseContentTests.cs(37,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Domain.Tests\Judicial3.Domain.Tests.csproj]
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+  Judicial3.TemplateCheck -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tools\Judicial3.TemplateCheck\bin\Release\net10.0\Judicial3.TemplateCheck.dll
+  Judicial3.Application -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\Judicial3.Application.dll
+  Judicial3.Privacy.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Privacy.Tests\bin\Release\net10.0\Judicial3.Privacy.Tests.dll
+  Judicial3.Domain.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Domain.Tests\bin\Release\net10.0\Judicial3.Domain.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Domain.Tests\bin\Release\net10.0\Judicial3.Domain.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Privacy.Tests\bin\Release\net10.0\Judicial3.Privacy.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+  Judicial3.Legal.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(15,25): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(64,148): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+總共有 1 個測試檔案與指定的模式相符。總共有 1 個測試檔案與指定的模式相符。
+
+  Judicial3.Storage -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\Judicial3.Storage.dll
+總共有 1 個測試檔案與指定的模式相符。
+  Judicial3.Ai.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+  Judicial3.Composition -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\Judicial3.Composition.dll
+  Judicial3.Storage.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:    15，略過:     0，總計:    15，持續時間: 762 ms - Judicial3.Privacy.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:    12，略過:     0，總計:    12，持續時間: 953 ms - Judicial3.Domain.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:   147，略過:     0，總計:   147，持續時間: 686 ms - Judicial3.Ai.Tests.dll (net10.0)
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Program.cs(666,30): warning CS8600: 正在將 Null 常值或可能的 Null 值轉換為不可為 Null 的型別。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Program.cs(1185,97): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'text' 可能有 Null 參考引數。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Program.cs(1185,106): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'purpose' 可能有 Null 參考引數。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.dll
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277: 不同版本的 "WindowsBase" 之間發生無法解決的衝突。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277: "WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 和 "WindowsBase, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 之間發生衝突。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:     已選擇 "WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"，因為它是主要組件，而 "WindowsBase, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 不是。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:     相依於 "WindowsBase, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" [C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\10.0.14\ref\net10.0\WindowsBase.dll] 的參考。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:         C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\10.0.14\ref\net10.0\WindowsBase.dll [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:           專案檔項目 Include 造成參考 "C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\10.0.14\ref\net10.0\WindowsBase.dll" 的項目。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:             C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\10.0.14\ref/net10.0/WindowsBase.dll [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:     依賴或已整合至 "WindowsBase, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" [] 的參考。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:         C:\Users\yungtang\.nuget\packages\microsoft.web.webview2\1.0.4314.35\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:           專案檔項目 Include 造成參考 "C:\Users\yungtang\.nuget\packages\microsoft.web.webview2\1.0.4314.35\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll" 的項目。 [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+C:\Program Files\dotnet\sdk\10.0.403\Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277:             C:\Users\yungtang\.nuget\packages\microsoft.web.webview2\1.0.4314.35\buildTransitive\..\\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll [C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj]
+
+已通過! - 失敗:     0，通過:   155，略過:     0，總計:   155，持續時間: 2 s - Judicial3.Legal.Tests.dll (net10.0)
+  Judicial3.Architecture.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\bin\Release\net10.0-windows\Judicial3.Architecture.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.Architecture.Tests\bin\Release\net10.0-windows\Judicial3.Architecture.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+  Judicial3.TemplateCheck.Tests -> C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.TemplateCheck.Tests\bin\Release\net10.0\Judicial3.TemplateCheck.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\tmp.sGu2On7sUf\judicial3-product\tests\Judicial3.TemplateCheck.Tests\bin\Release\net10.0\Judicial3.TemplateCheck.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:     6，略過:     0，總計:     6，持續時間: 2 s - Judicial3.TemplateCheck.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:    25，略過:     0，總計:    25，持續時間: 4 s - Judicial3.Architecture.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:   210，略過:     0，總計:   210，持續時間: 20 s - Judicial3.Storage.Tests.dll (net10.0)

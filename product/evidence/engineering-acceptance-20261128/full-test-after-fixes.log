@@ -1,0 +1,29 @@
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Domain.Tests\bin\Release\net10.0\Judicial3.Domain.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+D:\工作用\judicial\judicial3-product\tests\Judicial3.TemplateCheck.Tests\bin\Release\net10.0\Judicial3.TemplateCheck.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Privacy.Tests\bin\Release\net10.0\Judicial3.Privacy.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Architecture.Tests\bin\Release\net10.0-windows\Judicial3.Architecture.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+總共有 1 個測試檔案與指定的模式相符。
+總共有 1 個測試檔案與指定的模式相符。
+總共有 1 個測試檔案與指定的模式相符。
+總共有 1 個測試檔案與指定的模式相符。
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:    15，略過:     0，總計:    15，持續時間: 249 ms - Judicial3.Privacy.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:    99，略過:     0，總計:    99，持續時間: 1 s - Judicial3.Legal.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:   133，略過:     0，總計:   133，持續時間: 186 ms - Judicial3.Ai.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:    12，略過:     0，總計:    12，持續時間: 396 ms - Judicial3.Domain.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:     6，略過:     0，總計:     6，持續時間: 947 ms - Judicial3.TemplateCheck.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:    21，略過:     0，總計:    21，持續時間: 1 s - Judicial3.Architecture.Tests.dll (net10.0)
+
+已通過! - 失敗:     0，通過:   206，略過:     0，總計:   206，持續時間: 15 s - Judicial3.Storage.Tests.dll (net10.0)
+TEST_EXIT=0

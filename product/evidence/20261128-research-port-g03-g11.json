@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "ANALYSIS-QUESTIONS-001-20261128 + GATE-09-INTERFACE-20261128 + G11-NEGATIVE-20261128",
+  "runId": "RESEARCH-PORT-G03-G11-20261128",
+  "recordedAtUtc": "2026-11-27T21:24:41Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0-windows"
+  },
+  "scope": "Research-only C# port of police procedure/powers screens, law history verification, fraud-debt element analysis, trace graph, question planner, evidence staleness, architecture guard, GATE-09 integration path and G11 negative cases. Engineering evidence only; no legal or field-use approval.",
+  "expected": "Synthetic callers drive the Legal modules through the composition root; every element remains NOT_DETERMINED and every legal conclusion WITHHELD; police screens stay RESEARCH_ONLY/NOT_PERMITTED; unconfirmed or unapproved AI egress performs zero provider calls; audit and database contain no API key, participant name or injected source text; cited police text matches the public catalog.",
+  "observed": "Added Judicial3.Legal.Police (ProcedureReview, PolicePowersScreen), Sources.LawHistory, Analysis (FraudDebtCatalog, FraudDebtAnalyzer, EvidenceInvalidation), Trace.TraceGraph, Questions.QuestionPlanner and Ai.QuestionPrompt focus sections. Tests: 12 police (including 3 public-catalog cross-checks and police_powers impact-target registration), 6 law-history, 10 analysis/trace/questions, 3 question-focus, 1 non-Sources purity architecture guard, 2 GATE-09 integration, 4 G11 negative cases. Full solution 7 test projects / 492 tests, 0 failed. All input data is synthetic; no official endpoint or AI provider was contacted.",
+  "commands": [
+    {
+      "command": "dotnet test Judicial3.sln -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 492,
+      "failed": 0,
+      "projects": {
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Legal.Tests": 99,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.Ai.Tests": 133,
+        "Judicial3.Architecture.Tests": 21,
+        "Judicial3.Storage.Tests": 206
+      }
+    },
+    {
+      "command": "dotnet test tests/Judicial3.Legal.Tests -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 99,
+      "failed": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/20261128-research-port-g03-g11.dotnet-test.log",
+      "sha256": "35e25d8a008864dc5c2dbdbddc872bc373eaee7f2d9da4f78a9504f999b3caa8",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-research-port-g03-g11.dotnet-test.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-research-port-g03-g11.legal-tests.log",
+      "sha256": "d1b85088b937956637e8d99aaf1c61558a4d633b7d079a0e5952d0d410afbb24",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-research-port-g03-g11.legal-tests.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "codeArtifacts": [
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Police/ProcedureReview.cs",
+      "sha256": "b114a51c295ffc4edb25174506f35121ce88ed9efe74226ff6f9b5b978232598"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Police/PolicePowersScreen.cs",
+      "sha256": "7c8fc4e2694d71b109a80417c8c8a36941742452ebd5babacff5b71f917c4f04"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Sources/LawHistory.cs",
+      "sha256": "9bd0fcda6b940e259ea3e0ce496a00523d440f8a329642ff78d14bed5288b2f0"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Analysis/FraudDebtCatalog.cs",
+      "sha256": "13e74b399e149ea1641a735dec68f863094c940c119dc65e5c2326c2b23430ca"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Analysis/FraudDebtAnalyzer.cs",
+      "sha256": "bb9b2424975e40b2b7197760fd8f2f4b4b80c816f37e6fdc49fb73d725359dbb"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
+      "sha256": "360d847f3a8c35276768ad1adc1ffb888e9019a6a35cabe4cdb69782d87bc98a"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Trace/TraceGraph.cs",
+      "sha256": "7c595211316c78b8f5b3377c74bd8c5fe8687b141d0304eaa266dd6e1ff29fa2"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Questions/QuestionPlanner.cs",
+      "sha256": "75f3af94f0382d1dda15deac2673706c7c95c82cd888ba8cb5c264f74127b399"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Ai/QuestionPrompt.cs",
+      "sha256": "dc844e47a4173396818aed8b54c9ecdaf3d0124532752b2573922b70119b298f"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Legal.Tests/PoliceReviewTests.cs",
+      "sha256": "85f6955ce1b515cced8d7e21532b7c9897692d8dd63ebd9a3029c1318dcaf890"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Legal.Tests/LawHistoryTests.cs",
+      "sha256": "271d9ffe8b248b6f7cca91bc779b2b2c5ba5375f335a92f4c4e4a649341bc922"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
+      "sha256": "f990d1023df1bd3f85eddd6d1356fd0273e8def9e66784a737f57dda7ce0c0e5"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Legal.Tests/PoliceCatalogCrossCheckTests.cs",
+      "sha256": "85bf2fab1e32d15317f340a4bc59d9855a1460963d6f733e7b72241bc32380ae"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Ai.Tests/QuestionFocusPromptTests.cs",
+      "sha256": "459898593193414331d307836e39c14fdd486287d052c3adc3324c4235fac9d4"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Architecture.Tests/ArchitectureTests.cs",
+      "sha256": "194a63d9df26354e96348ad0dcdedf9c7865d9b693fd93c88f335647fe80b081"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs",
+      "sha256": "a0ce3076b42fe68fa96dd8616c75a54287e2cd363a98ed61520fe87518ceaa25"
+    },
+    {
+      "path": "judicial3-product/tests/Judicial3.Architecture.Tests/SecurityNegativeCaseTests.cs",
+      "sha256": "7ac6609ed5df70afa23371e79da5da8d33b9d993e965d3a4e0f214b61054eb1b"
+    },
+    {
+      "path": "judicial3-product/src/Judicial3.Legal/Sources/ImpactTargetRegistry.cs",
+      "sha256": "df7a4bc59953a475c16f8a46deb6f7110260570dadd260e90fee67f6a274d1f0"
+    }
+  ],
+  "negativeCaseObservations": [
+    {
+      "threat": "unconfirmed egress",
+      "observedProviderCalls": 0,
+      "evidence": "EgressTicketTests, FictionalAnalysisFlowTests, SecurityNegativeCaseTests"
+    },
+    {
+      "threat": "prompt injection changes system instructions",
+      "observedHttpCalls": 0,
+      "evidence": "SecurityNegativeCaseTests.InjectedSourceIsDataAndTheRealStanceBlocksBeforeAnyHttpRequest"
+    },
+    {
+      "threat": "unapproved provider fallback",
+      "observedHttpCalls": 0,
+      "evidence": "SecurityNegativeCaseTests.UnapprovedProviderNamesAreRejectedWithoutAnyNetworkFallback"
+    },
+    {
+      "threat": "key or participant name in audit/database",
+      "observedOccurrences": 0,
+      "evidence": "SecurityNegativeCaseTests.AuditSummaryAndDatabaseCarryNoKeyOrRawText"
+    },
+    {
+      "threat": "forged model quote satisfies an element",
+      "observedAccepted": 0,
+      "evidence": "SecurityNegativeCaseTests.UntrustedModelOutputCannotSatisfyAnElementWithoutAVerbatimQuote"
+    },
+    {
+      "threat": "invented police article text",
+      "observedMismatches": 0,
+      "evidence": "PoliceCatalogCrossCheckTests"
+    }
+  ],
+  "blockers": [
+    "GAP-013 GATE-02 live provider probe: BLOCKED_AUTHORIZATION",
+    "GAP-016 independent review: BLOCKED_HUMAN_REVIEW",
+    "GATE-10 Windows E2E, GATE-11 portability: NOT_RUN",
+    "GAP-018 event-date applicability: NOT_VERIFIED",
+    "legal conclusions: WITHHELD"
+  ]
+}

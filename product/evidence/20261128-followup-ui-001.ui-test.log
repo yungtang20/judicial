@@ -1,0 +1,11 @@
+✔ pending draft is shown as unapproved with withheld legal conclusion (48.1262ms)
+✔ answered draft shows unverified statement and no further answer box (0.8526ms)
+✔ no session and stale runs are labelled without actions (1.5886ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.0427

@@ -1,0 +1,7 @@
+桌面程式：D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe
+證據目錄：D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase4-e2e-rerun2
+AI Key：無（AI 步驟預期 NOT_RUNNABLE）
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=967750c3-4219-4f49-8e50-e88305694800；名稱=【虛構】1151112P4破獲退出E2E詐欺案（967750c3-4219-4f49-8e50-e88305694800）
+[PASS] append-source-rev1 — 來源 revision 1 已寫入並顯示
+[PASS] set-case-fields — toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）

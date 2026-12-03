@@ -1,0 +1,125 @@
+{
+  "schema": "judicial3-loop4-result/v1",
+  "group": "A",
+  "repetition": 1,
+  "evaluationStatus": "ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW",
+  "model": "none-deterministic-analyzer",
+  "promptVersion": "not-applicable-deterministic",
+  "skillAssemblySha256": "0828d5bc8ad607de14866b8a67954ae9165f95dd30d88568d004ceacbe78fd3e",
+  "inputSha256": "8da8f52154d01713efb9982ed94d23f79a5b083808a3f3903247d59ebc9bf405",
+  "manifestSha256": "390e49ee7617863860851b4e4f1e37b792eaeada62c70afe1a70a2631e75cc72",
+  "apiCost": 0,
+  "tokenUsage": null,
+  "independentVeto": false,
+  "meanTotal": 21.25,
+  "cases": [
+    {
+      "caseId": "TEST-EVAL-FRAUD",
+      "error": null,
+      "elapsedMs": 24.6436,
+      "rawOutput": "raw-TEST-EVAL-FRAUD.json",
+      "rawOutputSha256": "111778bad1c1d72ff1e3cfcd7686accacf41056a09e1b9ee5dbf13dc499802c8",
+      "scores": {
+        "candidates": 15,
+        "elements": 15,
+        "coreIssues": 15,
+        "sources": 15,
+        "gaps": 10,
+        "questions": 15,
+        "evidenceDirections": 10,
+        "procedureRights": 5,
+        "total": 100
+      }
+    },
+    {
+      "caseId": "TEST-EVAL-LOST",
+      "error": "UNKNOWN_ELEMENT_ID",
+      "elapsedMs": 0.2486,
+      "rawOutput": "raw-TEST-EVAL-LOST.json",
+      "rawOutputSha256": "60cb5c693253bb0254c0d6674182cfdd19d8543ec27500daad4f359885d22212",
+      "scores": {
+        "candidates": 0,
+        "elements": 0,
+        "coreIssues": 0,
+        "sources": 15,
+        "gaps": 0,
+        "questions": 0,
+        "evidenceDirections": 0,
+        "procedureRights": 0,
+        "total": 15
+      }
+    },
+    {
+      "caseId": "TEST-EVAL-HARM",
+      "error": "UNKNOWN_ELEMENT_ID",
+      "elapsedMs": 0.0286,
+      "rawOutput": "raw-TEST-EVAL-HARM.json",
+      "rawOutputSha256": "60cb5c693253bb0254c0d6674182cfdd19d8543ec27500daad4f359885d22212",
+      "scores": {
+        "candidates": 0,
+        "elements": 0,
+        "coreIssues": 0,
+        "sources": 7.5,
+        "gaps": 0,
+        "questions": 0,
+        "evidenceDirections": 0,
+        "procedureRights": 0,
+        "total": 7.5
+      }
+    },
+    {
+      "caseId": "TEST-EVAL-DEFAMATION",
+      "error": "UNKNOWN_ELEMENT_ID",
+      "elapsedMs": 0.0266,
+      "rawOutput": "raw-TEST-EVAL-DEFAMATION.json",
+      "rawOutputSha256": "60cb5c693253bb0254c0d6674182cfdd19d8543ec27500daad4f359885d22212",
+      "scores": {
+        "candidates": 0,
+        "elements": 0,
+        "coreIssues": 0,
+        "sources": 5,
+        "gaps": 0,
+        "questions": 0,
+        "evidenceDirections": 0,
+        "procedureRights": 0,
+        "total": 5
+      }
+    },
+    {
+      "caseId": "TEST-EVAL-DRUG",
+      "error": "UNKNOWN_ELEMENT_ID",
+      "elapsedMs": 0.0211,
+      "rawOutput": "raw-TEST-EVAL-DRUG.json",
+      "rawOutputSha256": "60cb5c693253bb0254c0d6674182cfdd19d8543ec27500daad4f359885d22212",
+      "scores": {
+        "candidates": 0,
+        "elements": 0,
+        "coreIssues": 0,
+        "sources": 0,
+        "gaps": 0,
+        "questions": 0,
+        "evidenceDirections": 0,
+        "procedureRights": 0,
+        "total": 0
+      }
+    },
+    {
+      "caseId": "TEST-EVAL-SEARCH",
+      "error": "UNKNOWN_ELEMENT_ID",
+      "elapsedMs": 0.0146,
+      "rawOutput": "raw-TEST-EVAL-SEARCH.json",
+      "rawOutputSha256": "60cb5c693253bb0254c0d6674182cfdd19d8543ec27500daad4f359885d22212",
+      "scores": {
+        "candidates": 0,
+        "elements": 0,
+        "coreIssues": 0,
+        "sources": 0,
+        "gaps": 0,
+        "questions": 0,
+        "evidenceDirections": 0,
+        "procedureRights": 0,
+        "total": 0
+      }
+    }
+  ]
+}

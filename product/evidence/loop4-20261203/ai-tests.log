@@ -1,0 +1,11 @@
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+  Judicial3.Privacy -> D:\工作用\judicial\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Ai -> D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(15,25): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(64,148): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+  Judicial3.Ai.Tests -> D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll
+D:\工作用\judicial\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:   147，略過:     0，總計:   147，持續時間: 204 ms - Judicial3.Ai.Tests.dll (net10.0)

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "FOLLOWUP-001-20261128",
+  "runId": "FOLLOWUP-001-20261128",
+  "recordedAtUtc": "2026-11-27T19:42:04Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0"
+  },
+  "scope": "G05 FOLLOWUP-001 dynamic follow-up contract and engine; engineering evidence only",
+  "expected": "Answer-driven follow-up decisions, explicit stop conditions, round cap, duplicate detection, append-only history, human accept/modify/reject/end, WITHHELD drafts, and no answer-to-fact promotion; all solution tests pass.",
+  "observed": "7 test projects, 431 tests, 0 failed; Judicial3.Legal.Tests 55 passed; FollowUpEngineTests 25 passed (18 facts plus 7 theory cases); engine rejects rights/empty/no-open/round-limit/duplicate stops, unknown/pending/rejected/mismatched answers, missing basis is flagged as NOT_PROVIDED, and answer text is never reused as question text.",
+  "commands": [
+    {
+      "command": "dotnet test Judicial3.sln -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 431,
+      "failed": 0,
+      "projects": {
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Legal.Tests": 55,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.Ai.Tests": 130,
+        "Judicial3.Architecture.Tests": 13,
+        "Judicial3.Storage.Tests": 200
+      }
+    },
+    {
+      "command": "dotnet test tests/Judicial3.Legal.Tests/Judicial3.Legal.Tests.csproj -c Release --filter FullyQualifiedName~FollowUpEngineTests",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 25,
+      "failed": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/20261128-followup-001.dotnet-test.log",
+      "sha256": "7783810f4298472c585ce8ba73a0bf97d1b8706a6aff5bfc1824a40268013a73",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-001.engine-tests.log",
+      "sha256": "80e8430052ab16363e61f198d9915c49dcacf50ae59ae0ea10cade49fc9f6029",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-001.dotnet-test.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-followup-001.engine-tests.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "testResult": "PASS",
+  "acceptanceState": "NOT_ACCEPTED",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "limitations": [
+    "Worktree is dirty; not a clean checkout baseline.",
+    "Engineering tests do not complete the GATE-05 legal review of follow-up appropriateness.",
+    "Desktop/Application integration for accepting, persisting, and displaying follow-up drafts is not implemented in this run.",
+    "Answer classification is a conservative lexical signal, not a semantic or legal determination.",
+    "All legal conclusions remain WITHHELD; no answer is promoted to a verified fact."
+  ],
+  "blockers": []
+}

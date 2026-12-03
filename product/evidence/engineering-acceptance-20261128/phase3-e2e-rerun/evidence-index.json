@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "ai-unavailable",
+    "status": "FAIL",
+    "detail": "InvalidOperationException: 無法聚焦輸入元素：#participant-name-input",
+    "startedAtUtc": "2026-11-28T13:40:36.6122218+00:00",
+    "finishedAtUtc": "2026-11-28T13:40:45.5693514+00:00",
+    "desktopExe": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Release\\net10.0-windows\\Judicial3.Desktop.exe",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-7ebea582c7744d8f88d007d583825448",
+    "caseId": "dc488074-a037-4e42-be49-98dd0c6f1665",
+    "sourceOrigin": "GOLD_CASES_v1.0.json:GC-01（核定虛構案例）",
+    "aiState": "no-key-preview-failed",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 4271
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=dc488074-a037-4e42-be49-98dd0c6f1665；名稱=【虛構】1151111E2E詐欺測試案（dc488074-a037-4e42-be49-98dd0c6f1665）",
+        "ms": 1592
+      },
+      {
+        "step": "append-source",
+        "status": "PASS",
+        "detail": "來源 1｜敘事｜2026-11-28T21:40:43.1258429+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。",
+        "ms": 464
+      },
+      {
+        "step": "ai-generate-analysis",
+        "status": "PASS",
+        "detail": "NOT_RUNNABLE：預覽失敗：Cannot set properties of null (setting 'textContent')（未外傳、未產生草稿）",
+        "ms": 316
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "FAIL",
+        "detail": "無法聚焦輸入元素：#participant-name-input",
+        "ms": 28
+      }
+    ],
+    "findings": [
+      "AI 預覽未開啟，UI 以 toast 回報：預覽失敗：Cannot set properties of null (setting 'textContent')；未外傳、未產生草稿。"
+    ],
+    "sqlChain": []
+  },
+  {
+    "scenario": "ai-available",
+    "status": "NOT_RUNNABLE",
+    "detail": "環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。",
+    "startedAtUtc": "2026-11-28T13:40:45.5795656+00:00",
+    "finishedAtUtc": "",
+    "desktopExe": "",
+    "dataDirectory": "",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [],
+    "findings": [],
+    "sqlChain": []
+  }
+]

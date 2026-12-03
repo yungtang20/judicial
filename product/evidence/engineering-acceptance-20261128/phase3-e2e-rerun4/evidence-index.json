@@ -1,0 +1,64 @@
+[
+  {
+    "scenario": "ai-unavailable",
+    "status": "FAIL",
+    "detail": "TimeoutException: 元素不可點擊：#participant-name-input（最後觀察：0x0 hidden=False disabled=False）",
+    "startedAtUtc": "2026-11-28T13:43:12.8469157+00:00",
+    "finishedAtUtc": "2026-11-28T13:43:46.9241976+00:00",
+    "desktopExe": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Release\\net10.0-windows\\Judicial3.Desktop.exe",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-2527b99351c24e08a9903613af432522",
+    "caseId": "a0cb4ec3-fed0-40ba-86c2-07cfc028975c",
+    "sourceOrigin": "GOLD_CASES_v1.0.json:GC-01（核定虛構案例）",
+    "aiState": "no-key-egress-cancelled",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 620
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=a0cb4ec3-fed0-40ba-86c2-07cfc028975c；名稱=【虛構】1151111E2E詐欺測試案（a0cb4ec3-fed0-40ba-86c2-07cfc028975c）",
+        "ms": 280
+      },
+      {
+        "step": "append-source",
+        "status": "PASS",
+        "detail": "來源 1｜敘事｜2026-11-28T21:43:15.9980125+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。",
+        "ms": 231
+      },
+      {
+        "step": "ai-generate-analysis",
+        "status": "PASS",
+        "detail": "未提供 Key：已顯示外傳預覽（policy=政策結果：Block）並取消；未外傳、未產生草稿",
+        "ms": 318
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "FAIL",
+        "detail": "元素不可點擊：#participant-name-input（最後觀察：0x0 hidden=False disabled=False）",
+        "ms": 30094
+      }
+    ],
+    "findings": [],
+    "sqlChain": []
+  },
+  {
+    "scenario": "ai-available",
+    "status": "NOT_RUNNABLE",
+    "detail": "環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。",
+    "startedAtUtc": "2026-11-28T13:43:46.9313518+00:00",
+    "finishedAtUtc": "",
+    "desktopExe": "",
+    "dataDirectory": "",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [],
+    "findings": [],
+    "sqlChain": []
+  }
+]

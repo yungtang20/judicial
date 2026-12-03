@@ -1,0 +1,20 @@
+桌面程式：D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe
+證據目錄：D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase3-e2e-rerun5
+AI Key：無（AI 步驟預期 NOT_RUNNABLE）
+案情來源：GOLD_CASES_v1.0.json:GC-01（核定虛構案例）
+
+===== 情境：ai-unavailable =====
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=77126a7f-d80a-4d2f-941e-d62730ec0a31；名稱=【虛構】1151111E2E詐欺測試案（77126a7f-d80a-4d2f-941e-d62730ec0a31）
+[PASS] append-source — 來源 1｜敘事｜2026-11-28T21:44:58.7211718+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。
+[PASS] ai-generate-analysis — 未提供 Key：已顯示外傳預覽（policy=政策結果：Block）並取消；未外傳、未產生草稿
+[FAIL] add-participant-victim — 元素不可點擊：#btn-add-participant（最後觀察：0x0 hidden=False disabled=False）
+[FAIL] ai-unavailable：元素不可點擊：#btn-add-participant（最後觀察：0x0 hidden=False disabled=False）
+證據：D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase3-e2e-rerun5\evidence-ai-unavailable.json
+NOT_RUNNABLE：ai-available（環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。）→ D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase3-e2e-rerun5\evidence-ai-available.json
+
+=== 結果 ===
+ai-unavailable：FAIL — TimeoutException: 元素不可點擊：#btn-add-participant（最後觀察：0x0 hidden=False disabled=False）
+ai-available：NOT_RUNNABLE — 環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。
+RESULT: FAIL
+PHASE3_EXIT=1

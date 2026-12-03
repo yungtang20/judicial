@@ -1,0 +1,11 @@
+slug: taiwan-criminal-element-baseline
+why: 修改前基準測試：驗證現有 taiwan-criminal-element-analysis Skill 在關鍵罪名區辨、證據狀態、相近罪名界線上的表現（作為修改前後對照的基準）
+must_include:
+- taiwan-criminal-element-analysis
+- 構成要件涵攝表
+- 刑法第304條
+- 刑法第305條
+must_exclude:
+- 人民法院
+- 人民檢察院
+lint: true

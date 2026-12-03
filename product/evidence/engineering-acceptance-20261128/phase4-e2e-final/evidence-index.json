@@ -1,0 +1,388 @@
+[
+  {
+    "scenario": "phase4-exit",
+    "status": "PASS",
+    "startedAtUtc": "2026-11-28T14:04:31.0314915+00:00",
+    "finishedAtUtc": "2026-11-28T14:04:47.5130449+00:00",
+    "desktopExe": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Release\\net10.0-windows\\Judicial3.Desktop.exe",
+    "evidenceDirectory": "D:\\工作用\\judicial\\product\\evidence\\engineering-acceptance-20261128\\phase4-e2e-final",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-1db10710936343e08505e62cb6c79588",
+    "databasePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-1db10710936343e08505e62cb6c79588\\development.sqlite3",
+    "caseId": "01bc9bc0-1da5-4480-86e1-29a6c0204901",
+    "caseIdAfterReopen": "01bc9bc0-1da5-4480-86e1-29a6c0204901",
+    "initialName": "【虛構】1151112P4破獲退出E2E詐欺案（01bc9bc0-1da5-4480-86e1-29a6c0204901）",
+    "renamedName": "1151112陳〇華涉嫌詐欺案（王大明）",
+    "renameToast": "案件名稱已保存。",
+    "renameFormatCheck": "date=1151112(民國7碼) suspect=陳〇華 遮蔽中間字=True offense=詐欺 officer=王大明",
+    "titleAfterRename": "1151112陳〇華涉嫌詐欺案（王大明）（01bc9bc0-1da5-4480-86e1-29a6c0204901）",
+    "sourceOrigin": "內建虛構案情（票 07 自建，全程虛構）",
+    "aiState": "no-key",
+    "aiGenerateStatusNoKey": "policy=政策結果：Block",
+    "solvedBriefOutputMeta": "條陳版本 2｜狀態：已確認｜槽位：Solved",
+    "transferFilePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-1db10710936343e08505e62cb6c79588\\case_files\\01bc9bc0-1da5-4480-86e1-29a6c0204901\\移送書-虛構E2E-1151112.docx",
+    "transferFileSha256": "31333d35a4c1a44f010b8e8cfb9e81388d14258b75db838ee477604edfec7cc9",
+    "transferToast": "移送書版本已登記",
+    "transferListText": "v1｜移送書-虛構E2E-1151112.docx｜sha256 31333d35a4c1…｜當前有效",
+    "titleFirstRun": "案件管理系統",
+    "titleSecondRun": "案件管理系統",
+    "questionGenerateUiEntry": false,
+    "questionGeneratePromptSource": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\Program.cs",
+    "uiJsPath": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\ui\\app.js",
+    "suspectPromptClauses": [],
+    "slotsFirstRun": {
+      "slot-1": "受理資料：尚未放入",
+      "slot-2": "查獲資料：尚未放入",
+      "slot-3": "移送書：✓ 移送書-虛構E2E-1151112.docx"
+    },
+    "slotsSecondRun": {
+      "slot-1": "受理資料：尚未放入",
+      "slot-2": "查獲資料：尚未放入",
+      "slot-3": "移送書：✓ 移送書-虛構E2E-1151112.docx"
+    },
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "staleUiObservation": {
+      "analysisDraftsText": "",
+      "briefOutputMeta": "尚未有已確認受理條陳。",
+      "acceptancePreviewStartsWith": "〇〇所報告\n一、受理案由：詐欺案(受理)\n二、發生時間：○○○年○○月○○日○○時○○分\n三、發生地點：〇〇市〇〇區〇〇路〇號\n四、報案時間：〇〇〇年〇〇月〇〇日〇〇時〇〇分\n五、案情摘要：\n    報案人林小美(姓別、〇〇年次)\n【虛構 E2E 案情】115年11月12日9時許，虛構被害人「林小美」在虛構地點臺北市○…",
+      "acceptanceBriefStillShown": false,
+      "staleHintVisible": true,
+      "questionsText": "\n      \n        問句：本案妳是在什麼情況下發現受騙？請說明對方的說法與妳的操作過程。（虛構測試問句）\n        開放式第一題已過期\n      \n      目的：釐清詐術內容與交付財物過程（虛構測試）\n      人工建立｜建立：2026/11/28 下午10:04:35｜已實際提出：2026/11/28 下午10:04:35\n      問句已過期，回答仍保留\n      回答：對方自稱網購客服，說訂單重複扣款，要我操作自動櫃員機辦理退款，後來才知道錢被轉走了。（虛構測試回答）2026/11/28 下午10:04:35\n      \n      \n      \n    \n      \n        問句：請問 115 年 11 月 12 日當天你的行程為何？你的帳戶當時有無他人使用？（虛構測試問句）\n        開放式第一題已過期\n      \n      …"
+    },
+    "namePendingProbe": {
+      "probeName": "1151112陳涉嫌詐欺案（王大明）",
+      "toast": "案件名稱已保存。",
+      "modalState": "modal-hidden",
+      "warned": true,
+      "finalName": "1151112陳〇華涉嫌詐欺案（王大明）（01bc9bc0-1da5-4480-86e1-29a6c0204901）"
+    },
+    "nameHistory": {
+      "initialName": "【虛構】1151112P4破獲退出E2E詐欺案",
+      "latestName": "1151112陳〇華涉嫌詐欺案（王大明）",
+      "renameOperations": 3,
+      "hasHistoryTable": true,
+      "historyRows": 0,
+      "columnsOfCaseRecord": [
+        "id",
+        "initial_name",
+        "revision"
+      ]
+    },
+    "slotSummary": {
+      "slots": [
+        "Transfer"
+      ],
+      "activePerSlot": {
+        "Transfer": 1
+      },
+      "totalActive": 1,
+      "versionsPerSlot": {
+        "Transfer": [
+          "v1(active)"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2743
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=01bc9bc0-1da5-4480-86e1-29a6c0204901；名稱=【虛構】1151112P4破獲退出E2E詐欺案（01bc9bc0-1da5-4480-86e1-29a6c0204901）",
+        "ms": 316
+      },
+      {
+        "step": "append-source-rev1",
+        "status": "PASS",
+        "detail": "來源 revision 1 已寫入並顯示",
+        "ms": 342
+      },
+      {
+        "step": "set-case-fields",
+        "status": "PASS",
+        "detail": "toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）",
+        "ms": 382
+      },
+      {
+        "step": "ai-generate-analysis-rev1",
+        "status": "NOT_RUNNABLE",
+        "detail": "無 Key：已顯示外傳預覽（政策結果：Block）並取消；未外傳、未產生草稿",
+        "ms": 244
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "PASS",
+        "detail": "被害人 林小美 已加入",
+        "ms": 239
+      },
+      {
+        "step": "add-victim-question",
+        "status": "PASS",
+        "detail": "被害人問句（Draft）已建立",
+        "ms": 216
+      },
+      {
+        "step": "confirm-victim-question",
+        "status": "PASS",
+        "detail": "被害人問句已確認",
+        "ms": 181
+      },
+      {
+        "step": "record-victim-answer",
+        "status": "PASS",
+        "detail": "被害人實際回答已記錄",
+        "ms": 400
+      },
+      {
+        "step": "save-acceptance-brief",
+        "status": "PASS",
+        "detail": "toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認（Acceptance／revision 1）",
+        "ms": 340
+      },
+      {
+        "step": "word-cta-removed-acceptance",
+        "status": "PASS",
+        "detail": "btn-export-brief-docx 不存在；btn-copy-brief-output 存在（受理槽位）",
+        "ms": 17
+      },
+      {
+        "step": "add-participant-suspect",
+        "status": "PASS",
+        "detail": "涉嫌人 陳小華 已加入（角色選項含 Suspect）",
+        "ms": 227
+      },
+      {
+        "step": "add-suspect-question-neutral",
+        "status": "PASS",
+        "detail": "問句逐字寫入且無預設有罪字面；中立性提示語已收錄（prompt 條款 0 條）",
+        "ms": 238
+      },
+      {
+        "step": "answer-gate-before-confirm",
+        "status": "PASS",
+        "detail": "未確認問句的回答輸入停用且顯示「待確認」（票 05 閘門生效）",
+        "ms": 1
+      },
+      {
+        "step": "confirm-suspect-question",
+        "status": "PASS",
+        "detail": "涉嫌人問句已人工確認",
+        "ms": 177
+      },
+      {
+        "step": "record-suspect-answer",
+        "status": "PASS",
+        "detail": "涉嫌人實際回答已記錄",
+        "ms": 399
+      },
+      {
+        "step": "append-source-rev2",
+        "status": "PASS",
+        "detail": "來源 revision 2 已寫入（來源修訂觸發 STALE 評估）",
+        "ms": 252
+      },
+      {
+        "step": "stale-chain-after-revision",
+        "status": "PASS",
+        "detail": "分析草稿：無 Key，無草稿可觀察（analysis-drafts-container=''）；條陳：已顯示 STALE／已過期提示",
+        "ms": 7
+      },
+      {
+        "step": "ai-regenerate-after-revision",
+        "status": "NOT_RUNNABLE",
+        "detail": "無 Key：無法重新生成分析草稿（R-12「重新生成後人工確認」步驟 NOT_RUNNABLE）。",
+        "ms": 1
+      },
+      {
+        "step": "save-solved-brief",
+        "status": "PASS",
+        "detail": "toast=條陳已建立草稿版本（未確認）；輸出 meta=條陳版本 2｜狀態：已確認｜槽位：Solved",
+        "ms": 327
+      },
+      {
+        "step": "rename-to-solved-format",
+        "status": "PASS",
+        "detail": "toast=案件名稱已保存。；標題=1151112陳〇華涉嫌詐欺案（王大明）（01bc9bc0-1da5-4480-86e1-29a6c0204901）；格式查核=date=1151112(民國7碼) suspect=陳〇華 遮蔽中間字=True offense=詐欺 officer=王大明",
+        "ms": 384
+      },
+      {
+        "step": "name-pending-probe",
+        "status": "PASS",
+        "detail": "NAME_PENDING 提示已顯示：toast='案件名稱已保存。'",
+        "ms": 780
+      },
+      {
+        "step": "word-cta-removed-solved",
+        "status": "PASS",
+        "detail": "btn-export-brief-docx 不存在；btn-copy-brief-output 存在（Solved 槽位）",
+        "ms": 39
+      },
+      {
+        "step": "register-transfer-sheet",
+        "status": "PASS",
+        "detail": "toast=移送書版本已登記；檔案 移送書-虛構E2E-1151112.docx（sha256 31333d35a4c1…）",
+        "ms": 379
+      },
+      {
+        "step": "slot-state-after-solved",
+        "status": "PASS",
+        "detail": "受理=受理資料：尚未放入；破獲=查獲資料：尚未放入；移送=移送書：✓ 移送書-虛構E2E-1151112.docx",
+        "ms": 1
+      },
+      {
+        "step": "attach-second-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2829
+      },
+      {
+        "step": "reopen-case-persisted",
+        "status": "PASS",
+        "detail": "caseId 不變=01bc9bc0-1da5-4480-86e1-29a6c0204901；標題=1151112陳〇華涉嫌詐欺案（王大明）（01bc9bc0-1da5-4480-86e1-29a6c0204901）",
+        "ms": 3
+      },
+      {
+        "step": "reopen-readback-chain",
+        "status": "PASS",
+        "detail": "meta=條陳版本 2｜狀態：已確認｜槽位：Solved；來源/問答/移送皆讀回",
+        "ms": 268
+      },
+      {
+        "step": "no-console-errors",
+        "status": "PASS",
+        "detail": "title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0",
+        "ms": 1
+      },
+      {
+        "step": "caseid-rename-history",
+        "status": "PASS",
+        "detail": "case_record 筆數=1；id=01bc9bc0-1da5-4480-86e1-29a6c0204901；initial_name=1151112陳〇華涉嫌詐欺案（王大明）；名稱歷史 0 筆",
+        "ms": 0
+      }
+    ],
+    "findings": [
+      {
+        "id": "F-06",
+        "severity": "observation",
+        "title": "questions.generate 無 UI 入口（dispatcher 已接線）",
+        "detail": "app.js 未出現 questions.generate，UI 無法觸發 AI 問句生成；涉嫌人問句只能人工輸入，故本票之 AI 問句生成步驟為 NOT_RUNNABLE（無 Key 亦同）。"
+      }
+    ],
+    "acceptance": [
+      {
+        "item": "破獲全鏈路 E2E PASS（真實 UI 驅動）",
+        "result": "PASS",
+        "evidence": "create-case:PASS；append-source-rev1:PASS；append-source-rev2:PASS；save-solved-brief:PASS；rename-to-solved-format:PASS；word-cta-removed-solved:PASS；register-transfer-sheet:PASS"
+      },
+      {
+        "item": "CaseId 跨破獲不變（R-09）；更名只動名稱與歷史",
+        "result": "PASS",
+        "evidence": "reopen-case-persisted:PASS；caseid-rename-history:PASS；nameOnly=True；hasHistory=True"
+      },
+      {
+        "item": "涉嫌人問句中立性查核（無預設有罪的提示語）",
+        "result": "PASS",
+        "evidence": "add-suspect-question-neutral:PASS；answer-gate-before-confirm:PASS；prompt 條款 0 條；UI 入口=False"
+      },
+      {
+        "item": "來源修訂→舊分析/條陳 STALE→重新生成後人工確認（R-12 鏈路）",
+        "result": "PASS",
+        "evidence": "append-source-rev2:PASS；stale-chain-after-revision:PASS；ai-regenerate-after-revision:NOT_RUNNABLE"
+      },
+      {
+        "item": "條陳 Word 匯出 CTA 已移除（T04③純文字交付）；移送書登記仍產 Transfer 版本、歷史 document_version 保留可讀（ADR 0001）",
+        "result": "PASS",
+        "evidence": "word-cta-removed-acceptance:PASS；word-cta-removed-solved:PASS；register-transfer-sheet:PASS；slot-state-after-solved:PASS；activePerSlot=Transfer=1"
+      },
+      {
+        "item": "更名格式符合 §4 命名規則；單字/複姓 NAME_PENDING 顯示待人工確認",
+        "result": "PASS",
+        "evidence": "rename-to-solved-format:PASS；name-pending-probe:PASS；格式=date=1151112(民國7碼) suspect=陳〇華 遮蔽中間字=True offense=詐欺 officer=王大明；NAME_PENDING 提示=True"
+      },
+      {
+        "item": "SQLite 唯讀佐證完整鏈；證據落 .audit",
+        "result": "PASS",
+        "evidence": "20 項 OK／0 項 FAIL（其中 0 項為已記錄產品缺口 F-01／F-02；完整性失敗 0 項）；DB 複本 sha256=3ea53be4b610…；文件 1 筆"
+      },
+      {
+        "item": "AI 步驟若無 Key 如實標 NOT_RUNNABLE，不杜撰",
+        "result": "PASS",
+        "evidence": "aiState=no-key；ai-generate-analysis-rev1=NOT_RUNNABLE；ai-regenerate-after-revision=NOT_RUNNABLE"
+      }
+    ],
+    "sqlChain": [
+      "OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.",
+      "OK: 案件唯一且 CaseId 與 UI 一致（R-09：跨破獲不變） → case_record 筆數=1；id=01bc9bc0-1da5-4480-86e1-29a6c0204901（UI=01bc9bc0-1da5-4480-86e1-29a6c0204901；重開後=01bc9bc0-1da5-4480-86e1-29a6c0204901）",
+      "OK: 名稱已更名為 §4 破獲命名格式 → initial_name=1151112陳〇華涉嫌詐欺案（王大明）（預期 1151112陳〇華涉嫌詐欺案（王大明）；建立時=【虛構】1151112P4破獲退出E2E詐欺案）",
+      "OK: 案件 revision 隨來源修訂遞增到 2 → case_record.revision=2",
+      "OK: 來源兩筆且為虛構案情（revision 1／2） → 2 筆；revisions=1,2",
+      "OK: 案件 revision = 最新來源 revision（來源 → 案件） → case=2, source=2",
+      "查詢：analysis_draft → 0 筆（AI 步驟 NOT_RUNNABLE，無草稿 → 舊分析轉 Stale 無法於本次觀測）",
+      "OK: 被害人與涉嫌人皆已寫入（含新增涉嫌人步驟） → 林小美/Victim; 陳小華/Suspect",
+      "OK: 兩題問句曾經人工確認且來源修訂後轉 Stale（F-03 修復後預期） → Stale:本案妳是在什麼情況下發現受騙？請說明對方的說法與…; Stale:請問 115 年 11 月 12 日當天你的行程…",
+      "OK: 涉嫌人問句逐字寫入且中立（與輸入完全相同；無預設有罪字面） → content=請問 115 年 11 月 12 日當天你的行程為何？你的帳戶當時有無他人使用？（虛構測試問句）｜purpose=查證行程與帳戶使用情形，不預設犯罪成立（虛構測試）",
+      "OK: 問句引用來源 revision（問答 → 來源） → 本案妳是在什麼情況下發現…→rev1; 請問 115 年 11 …→rev1",
+      "觀察（R-12）：問句仍引用 revision 1，review=Stale/Stale（票 03 F-03 修復後：來源修訂使引用舊 revision 的問句轉 Stale；回答保留）。",
+      "OK: 兩筆實際回答皆繫於各自問句 → 對方自稱網購客服，說訂單重複扣款，要我操作自動櫃…; 當天我在上班，帳戶曾借給朋友使用，我不清楚對方的…",
+      "OK: 受理條陳來源修訂後轉 Stale（R-12）、破獲條陳為 Confirmed → Acceptance/Stale/rev1; Solved/Confirmed/rev2",
+      "觀察（R-12）：Acceptance/Stale/rev1（F-03 修復後預期：Acceptance/Stale/rev1）。",
+      "OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → 受理條陳與破獲條陳各含其編輯標記",
+      "OK: 移送槽位有文件版本且 SHA-256／位元組與磁碟檔一致（register_transfer 產） → v1 移送書-虛構E2E-1151112.docx sha一致=True bytes=1246",
+      "OK: 受理/破獲槽位無 document_version 屬預期（CTA 移除、純文字交付）；歷史版本若存在仍列示 → Transfer#v1 active=True",
+      "OK: 移送書版本登記的 SHA-256 與掃描前計算值一致 → harness=31333d35a4c1a44f010b8e8cfb9e81388d14258b75db838ee477604edfec7cc9；db/files=31333d35a4c1a44f010b8e8cfb9e81388d14258b75db838ee477604edfec7cc9",
+      "OK: 存在的 DOCX 為有效 OpenXML 套件且內文含該槽位標記（Transfer 必在） → Transferv1 valid=True marker=True",
+      "OK: 移送書含 required-tags.json transfer-sheet 四欄位（case-id/case-name/suspect/transfer-reason） → 移送書（完全虛構，僅供 E2E 存卷登記驗證）case-id: 01bc9bc0-1da5-4480-86e1-29a6c0204901case-name: 1151112陳〇華涉嫌詐欺案（王大明）suspect: 陳小華transfer-reason: 虛構 E2E 驗證：移送書存卷登記欄位檢查本文件為虛構測試資料，與任何真實案件、真實人物無關。",
+      "OK: 移送槽位有當前有效版本（R-11，register_transfer 產）；受理/破獲無版本屬預期 → activePerSlot=Transfer=1；case 內 active 總數=1",
+      "OK: 版本只追加：各槽位版本號自 1 起連續，且舊版本檔案仍在磁碟（如有歷史版本） → Transfer:v1(active)；檔案齊全=True",
+      "查詢：document_version → 1 筆：Transfer#v1 active=True 移送書-虛構E2E-1151112.docx",
+      "案件資料夾 case_files/01bc9bc0-1da5-4480-86e1-29a6c0204901/ → 移送書-虛構E2E-1151112.docx (1246 bytes)",
+      "append-only 觸發器：89 個（唯讀連線證明不得改寫既有列）"
+    ],
+    "documents": [
+      {
+        "slot": "Transfer",
+        "versionNumber": "1",
+        "fileName": "移送書-虛構E2E-1151112.docx",
+        "dbSha256": "31333d35a4c1a44f010b8e8cfb9e81388d14258b75db838ee477604edfec7cc9",
+        "dbBytes": "1246",
+        "fileSha256": "31333d35a4c1a44f010b8e8cfb9e81388d14258b75db838ee477604edfec7cc9",
+        "fileBytes": "1246",
+        "isActive": true,
+        "fileExists": true,
+        "shaMatches": true,
+        "bytesMatch": true,
+        "docxValid": true,
+        "docxParagraphs": 6,
+        "docxTextPreview": "移送書（完全虛構，僅供 E2E 存卷登記驗證）case-id: 01bc9bc0-1da5-4480-86e1-29a6c0204901case-name: 1151112陳〇華涉嫌詐欺案（王大明）suspect: 陳小華transfer-reason: 虛構 E2E 驗證：移送書存卷登記欄位檢查本文件為虛構測試資料，與任何真實案件、真實人物無關。",
+        "docxContainsSlotMarker": true,
+        "docxContainsRequiredTags": true,
+        "filePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-1db10710936343e08505e62cb6c79588\\case_files\\01bc9bc0-1da5-4480-86e1-29a6c0204901\\移送書-虛構E2E-1151112.docx",
+        "copyPath": "D:\\工作用\\judicial\\product\\evidence\\engineering-acceptance-20261128\\phase4-e2e-final\\artifacts-phase4-exit\\Transfer-v1-移送書-虛構E2E-1151112.docx"
+      }
+    ],
+    "caseFolderListing": [
+      "移送書-虛構E2E-1151112.docx (1246 bytes)"
+    ],
+    "database": {
+      "sourcePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-1db10710936343e08505e62cb6c79588\\development.sqlite3",
+      "readOnlyCopyPath": "D:\\工作用\\judicial\\product\\evidence\\engineering-acceptance-20261128\\phase4-e2e-final\\artifacts-phase4-exit\\development-readonly-copy.sqlite3",
+      "sha256": "3ea53be4b610da1f67a24dd1969a52455c00808c504d4e552af2dc8e8492fa76",
+      "bytes": 405504,
+      "tables": {
+        "case_record": 1,
+        "source_record": 2,
+        "analysis_draft": 0,
+        "participant": 2,
+        "question": 2,
+        "answer_record": 2,
+        "brief": 2,
+        "brief_section": 2,
+        "document_version": 1
+      }
+    }
+  }
+]

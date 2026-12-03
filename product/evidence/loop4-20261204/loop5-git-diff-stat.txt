@@ -1,0 +1,11 @@
+ .../src/Judicial3.Application/CaseApplication.cs   | 103 +++
+ .../WebMessageTrustBoundary.cs                     |  19 +-
+ judicial3-product/src/Judicial3.Desktop/Program.cs | 755 ++++++++++++++++++++-
+ judicial3-product/src/Judicial3.Desktop/ui/app.js  | 558 ++++++++++++++-
+ .../src/Judicial3.Desktop/ui/index.html            | 248 ++++++-
+ .../Judicial3.UiHarness/Judicial3.UiHarness.csproj |   4 +
+ .../tools/Judicial3.UiHarness/Phase3E2E.cs         | 173 ++++-
+ .../tools/Judicial3.UiHarness/Phase4E2E.cs         |  65 +-
+ .../tools/Judicial3.UiHarness/Program.cs           |   2 +
+ .../tools/Judicial3.UiHarness/packages.lock.json   |  15 +
+ 10 files changed, 1857 insertions(+), 85 deletions(-)

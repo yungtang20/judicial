@@ -1,0 +1,42 @@
+manifest: evaluation/legal-sources/manifest.json
+laws: 中華民國刑法(C0000001 @ 2026-11-20), 洗錢防制法(G0380131 @ 2024-07-31), 毒品危害防制條例(C0000008 @ 2022-05-04), 刑事訴訟法(C0010001 @ 2026-05-13)
+articles verified: 34
+  - 中華民國刑法#339 p1 | 版本 2014-06-18 (rec#31) | 施行 2014-06-18 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 洗錢防制法#15 p- | 版本 2024-07-31 (rec#11) | 施行 2024-07-31 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#320 p1 | 版本 2019-05-29 (rec#38) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#277 p1 | 版本 2019-05-29 (rec#38) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#335 p1 | 版本 2019-12-25 (rec#40) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#337 p- | 版本 2019-12-25 (rec#40) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#354 p- | 版本 2019-12-25 (rec#40) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#309 p1 | 版本 2019-12-25 (rec#40) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 洗錢防制法#19 p- | 版本 2024-07-31 (rec#11) | 施行 2024-07-31 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#10 p- | 版本 2023-02-08 (rec#50) | 施行 2023-02-08 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#13 p- | 版本 1935-01-01 (rec#1) | 施行 1935-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#23 p- | 版本 1935-01-01 (rec#1) | 施行 1935-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#25 p- | 版本 2005-02-02 (rec#17) | 施行 2006-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#278 p- | 版本 2019-05-29 (rec#38) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#310 p- | 版本 2019-12-25 (rec#40) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 中華民國刑法#311 p- | 版本 1935-01-01 (rec#1) | 施行 1935-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 毒品危害防制條例#2 p- | 版本 2020-01-15 (rec#12) | 施行 2021-05-01 [STATED_IN_SOURCE] | LawAll 一致=null
+  - 毒品危害防制條例#4 p- | 版本 2020-01-15 (rec#12) | 施行 2021-05-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 毒品危害防制條例#10 p- | 版本 2003-07-09 (rec#5) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 毒品危害防制條例#11 p- | 版本 2020-01-15 (rec#12) | 施行 2021-05-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 毒品危害防制條例#11-1 p- | 版本 2009-05-20 (rec#7) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#122 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#128 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#130 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#131 p- | 版本 2002-02-08 (rec#17) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#131-1 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#132 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#133 p- | 版本 2016-06-22 (rec#37) | 施行 2016-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#136 p- | 版本 2016-06-22 (rec#37) | 施行 2016-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#137 p- | 版本 2016-06-22 (rec#37) | 施行 2016-07-01 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#139 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#140 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#142 p- | 版本 2020-01-15 (rec#45) | 施行 2020-01-15 [STATED_IN_SOURCE] | LawAll 一致=true
+  - 刑事訴訟法#152 p- | 版本 1967-01-28 (rec#4) | 施行 NOT_STATED [NOT_STATED_IN_SOURCE] | LawAll 一致=true
+unverified: 1
+  ! 指認之程序與補強法則：警政署指認作業規定（點次與條件待人工核定） :: 非法律／法規命令條文（黃金案例標記為人工核定之程序規範），全國法規資料庫無法以條文 URL 取得內容；未取得來源即不代填內容。
+external docs: doc-gemini-structured-output @ 2026-12-03T15:16:46.989Z (https://aistudio.google.com/docs/structured-output)
+cnBanCheck: PASS | hosts: aistudio.google.com, law.moj.gov.tw
+caseDataLeakCheck: PASS (checked 203 fragments over 47 requests)

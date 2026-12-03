@@ -1,0 +1,13 @@
+slug: taiwan-criminal-element-verification
+why: 獨立驗證案例：用未參與 Skill 規則修改的案件，比較修改前與修改後 Skill 在罪名區辨、構成要件完整性、證據缺口指認、相近罪名界別上的表現
+must_include:
+- taiwan-criminal-element-analysis
+- 構成要件涵攝表
+- 刑法第304條
+- 刑法第305條
+- 刑法第55條
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 刑法第56條
+lint: true

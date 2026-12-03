@@ -1,0 +1,235 @@
+{
+  "schema": "legal-skill-acceptance-criteria/v1",
+  "revision": "1.1",
+  "updated_on": "2026-11-28",
+  "authority": "GOAL.md",
+  "status_source": "PROGRESS.json",
+  "decision_records": [
+    "product/evidence/GOVERNANCE_DECISION_2026-11-28-02.md"
+  ],
+  "status_vocabulary": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "NOT_RUN",
+    "BLOCKED"
+  ],
+  "rules": [
+    "PASS 必須註明檢查、命令、版本與證據位置；沒有證據不得記 PASS。",
+    "工程驗收、法律審查、正式勤務核准是三層不同事實，不得互相替代。",
+    "不得為通過而刪測試、降低 assertion、任意 skip/xfail、改門檻或繞過安全檢查。",
+    "P0 缺口不得以具名接受替代關閉；正式驗收前所有 P0 必須關閉（GOV-DEC-2026-11-28-02，GAP-028）。",
+    "變更通過條件須新增版本與決策紀錄，不得事後改寫既有結果。",
+    "法律結論一律 WITHHELD；event_date_applicability 未核對者維持 NOT_VERIFIED。"
+  ],
+  "layers": {
+    "ENGINEERING": {
+      "question": "程式是否依契約運作，失敗是否 fail closed？",
+      "evidence": ["command", "exit code", "test output", "version/SHA", "artifact hash"],
+      "cannot_prove": ["法律正確", "正式勤務核准"]
+    },
+    "LEGAL_REVIEW": {
+      "question": "法源、要件、問句、程序與結論是否正確？",
+      "evidence": ["official source text/url", "locked case", "reviewer", "disagreement record"],
+      "cannot_prove": ["程式沒有缺陷", "機關核准使用"]
+    },
+    "OPERATIONAL_APPROVAL": {
+      "question": "是否可在指定機關、環境與用途使用？",
+      "evidence": ["authorized approver", "environment", "accepted residual risk", "scope/expiry"],
+      "cannot_prove": ["法律品質", "其他環境可移植"]
+    }
+  },
+  "gates": [
+    {
+      "id": "GATE-01",
+      "name": "官方法源",
+      "goal": "G02",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW"],
+      "pass_when": [
+        "所有 runtime 與涵蓋圖使用的法源都有官方 URL、條號、來源類型、效力層級與取得時間。",
+        "每筆來源文字與官方頁逐字相符；新增或重查來源完成兩輪獨立比對。",
+        "PROVIDED 的每個 basis 均可解析；PENDING 的 legal_basis 為空且有已查範圍、缺口、下一步。",
+        "公布日、施行日、有效期間未知時明確標 NOT_VERIFIED，不以推測補值。",
+        "PROVENANCE 雜湊、筆數與涵蓋統計一致，完整性腳本 RESULT PASS。"
+      ],
+      "evidence": [
+        "legal-skill/knowledge/public/*.json",
+        "legal-skill/knowledge/public/PROVENANCE.json",
+        "product/evidence/ 的完整性與兩輪比對紀錄"
+      ],
+      "existing_mapping": ["ACC-G1-01", "ACC-G1-02", "ACC-G1-03", "ACC-G1-04", "ACC-G1-05", "ACC-G1-06"],
+      "not_proven_by": ["檔案存在", "text_sha256 一致", "模型引用看起來合理"]
+    },
+    {
+      "id": "GATE-02",
+      "name": "模型介接（早期必要）",
+      "goal": "G09",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "已授權 Provider、Base URL、API Key、Model 四項以合成資料實際驗證可用，並保存請求與回應證據。",
+        "每次外傳前顯示精確 payload 與 system prompt，經使用者逐次確認；未確認、取消、換案、換模型或重播時呼叫數為 0。",
+        "去識別化與隱私 gateway 在實際路徑生效；日誌不含原文、密鑰或可逆對照。",
+        "逾時、額度、錯誤、重試、取消與格式錯誤 fail closed，不自動改用未核准 Provider。",
+        "禁止中國大陸模型、服務及第三方 API 轉接。"
+      ],
+      "evidence": [
+        "judicial3-product/src/Judicial3.Ai/",
+        "judicial3-product/src/Judicial3.Privacy/",
+        "product/SECURITY.md",
+        "product/evidence/ 的即時探針與負例紀錄"
+      ],
+      "existing_mapping": ["ACC-G0-01", "ACC-G0-02", "ACC-G0-03", "ACC-G0-04", "ACC-G0-05", "ACC-G0-06", "ACC-G0-07", "ACC-G0-08", "ACC-G0-09", "ACC-G0-10", "ACC-G0-11", "ACC-G0-12"],
+      "not_proven_by": ["設定檔存在", "mock client 通過", "單元測試通過", "其他 Provider 可用"]
+    },
+    {
+      "id": "GATE-03",
+      "name": "法律分析",
+      "goal": "G03",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW"],
+      "pass_when": [
+        "虛構案例可產生候選罪名、逐項要件、支持／反證／UNKNOWN、證據缺口與逐字引文。",
+        "每個引用可回溯至來源版本；UNKNOWN 不得轉成已證實；不得捏造事實、證據或法源。",
+        "正例、反例、證據不足、法源缺失與矛盾案例可重現。",
+        "法律審查者對指定案例完成審查並記錄分歧。"
+      ],
+      "evidence": ["judicial3-product/evaluation/", "Judicial3.Ai 分析契約與測試", "法律審查紀錄"],
+      "existing_mapping": ["ACC-B0-01", "ACC-B0-02", "ACC-B0-03", "ACC-B0-04", "ACC-B0-07"],
+      "not_proven_by": ["輸出流暢", "候選罪名有命中", "測試數量"]
+    },
+    {
+      "id": "GATE-04",
+      "name": "智慧問句",
+      "goal": "G04",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW"],
+      "pass_when": [
+        "被害人、涉嫌人、證人、其他身分之問句對應要件與待查事實，覆蓋率可量測。",
+        "問句中立、無誘導、無未證實前提、無越權權利告知，且有逐字依據。",
+        "重複、角色混淆與無涉嫌人卻產生嫌疑問句等負例被阻擋。",
+        "法律審查者完成問句品質與程序風險審查。"
+      ],
+      "evidence": ["judicial3-product/src/Judicial3.Ai/QuestionPrompt.cs", "QuestionsPathTests", "法律審查紀錄"],
+      "existing_mapping": ["ACC-B0-05", "ACC-B0-06", "ACC-B0-07"],
+      "not_proven_by": ["題數", "關鍵字命中", "UI 可顯示"]
+    },
+    {
+      "id": "GATE-05",
+      "name": "動態追問",
+      "goal": "G05",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW"],
+      "pass_when": [
+        "系統依回答、仍缺事實、矛盾與證據狀態產生下一輪問句，不是固定題庫。",
+        "有輪次上限、停止條件、重複偵測與完整歷史；不得無限追問。",
+        "追問理由、依據與缺口可追溯；人工可修改、拒絕或結束。",
+        "回答不得自動變成已證實事實。",
+        "法律審查者完成追問適切性審查。"
+      ],
+      "evidence": ["Judicial3.Domain/CaseContent.cs 的 QuestionRecord", "Judicial3.Storage/SourceStore.Inquiry.cs 的 question_meta", "Judicial3.Legal/Interview/FollowUpEngine.cs 與 FollowUpContract.cs", "FollowUpEngineTests（25 項）", "product/evidence/20261128-followup-001.json"],
+      "existing_mapping": ["ACC-M0-05（僅涵蓋詢問紀錄，不足以代替本 Gate）"],
+      "not_proven_by": ["存在 follow_up_round 欄位", "UI 有追問按鈕", "固定題庫"]
+    },
+    {
+      "id": "GATE-06",
+      "name": "證據分析",
+      "goal": "G06",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW"],
+      "pass_when": [
+        "可指出證據支持／不足以支持哪個要件、矛盾所在、仍缺什麼證據與來源版本。",
+        "不得虛構證物、供述、時間、因果或未揭示資料。",
+        "證據新增、撤回或變更時，相關分析與問句標記失效或待重算。",
+        "正例、反例、矛盾與證據缺口案例可重現並完成法律審查。"
+      ],
+      "evidence": ["分析契約與證據缺口測試", "來源版本與失效機制", "法律審查紀錄"],
+      "existing_mapping": ["ACC-B0-02", "ACC-B0-03", "ACC-B0-04", "ACC-B0-07"],
+      "not_proven_by": ["有 evidenceGaps 欄位", "模型摘要"]
+    },
+    {
+      "id": "GATE-07",
+      "name": "程序合法性",
+      "goal": "G07",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "12 個涵蓋流程與特殊程序（少年、性侵害、家暴、跟蹤騷擾、毒品、組織犯罪等）有官方法源或明確缺口。",
+        "表單、例稿與手冊的版本、機關與授權可追溯；不自動當成法源。",
+        "程序檢查不代替承辦人決定；權利告知、時間、管轄與移送邊界有審查。",
+        "程序審查者完成指定案例審查；正式勤務核准另由有權人員簽認。"
+      ],
+      "evidence": ["legal-skill/knowledge/public/police_coverage_map.json", "legal-skill/references/police-procedure.md", "程序案例與審查紀錄"],
+      "existing_mapping": ["ACC-G1-01", "ACC-G1-03", "ACC-B0-06"],
+      "not_proven_by": ["手冊存在", "內部慣例", "表單連結可開"]
+    },
+    {
+      "id": "GATE-08",
+      "name": "安全性",
+      "goal": "G11",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "有威脅模型，涵蓋隱私、外傳、提示注入、資料污染、密鑰、依賴供應鏈與模型輸出不可信。",
+        "負例證明未確認外傳為 0、未核准 Provider 為 0、最終 payload 無已知識別子、日誌與證據無密鑰。",
+        "失敗、逾時、取消與重試 fail closed。",
+        "獨立安全審查完成；P0 風險全關閉（不得以具名接受替代；GOV-DEC-2026-11-28-02）。"
+      ],
+      "evidence": ["product/SECURITY.md", "Privacy 與 Ai 測試", "外傳計數與封包證據"],
+      "existing_mapping": ["ACC-G0-01", "ACC-G0-02", "ACC-G0-03", "ACC-G0-04", "ACC-G0-05", "ACC-G0-06", "ACC-G0-07", "ACC-G0-08", "ACC-G0-09", "ACC-G0-10", "ACC-G0-11", "ACC-G0-12"],
+      "not_proven_by": ["測試通過", "沒有事故", "程式碼審閱一次"]
+    },
+    {
+      "id": "GATE-09",
+      "name": "介接",
+      "goal": "G08",
+      "layers": ["ENGINEERING"],
+      "pass_when": [
+        "主程式與法律 Skill 的契約、版本與失敗模式有測試。",
+        "只有一個法源載入器與一個資料權威；UI／Storage 不得另建第二套。",
+        "未移植功能 fail closed，不回傳推測結果。",
+        "以虛構資料完成主程式呼叫 Skill 的整合路徑。"
+      ],
+      "evidence": ["judicial3-product/CONTRACTS.md", "Judicial3.Composition 整合測試", "Architecture.Tests"],
+      "existing_mapping": ["ACC-M0-12（端到端的一部分）"],
+      "not_proven_by": ["兩個元件各自測試", "介面存在"]
+    },
+    {
+      "id": "GATE-10",
+      "name": "端到端",
+      "goal": "G12",
+      "layers": ["ENGINEERING", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "乾淨 Windows 環境以虛構案件完成：建案→來源→事實→分析→問句→詢問／回答→追問→證據／程序檢查→草稿→備份／還原。",
+        "每一步的資料、版本與失效狀態一致；未實作環節明確標示，不以按鈕存在代替。",
+        "操作者與環境版本可追溯；重跑結果一致。"
+      ],
+      "evidence": ["product/evidence/ 的 E2E 紀錄", "備份／還原驗證", "操作環境清單"],
+      "existing_mapping": ["ACC-M0-12", "ACC-M0-08"],
+      "not_proven_by": ["分段測試拼接", "UI 截圖", "開發機可跑"]
+    },
+    {
+      "id": "GATE-11",
+      "name": "可移植性",
+      "goal": "G12",
+      "layers": ["ENGINEERING", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "乾淨 Windows 機器可安裝／啟動；除已授權 AI 外，不依賴網路或 Python 執行期。",
+        "資料目錄、WebView2、權限與備份／還原可在目標環境運作。",
+        "版本、相依套件、SBOM／授權與解除安裝／回滾可追溯。",
+        "在指定機關環境重跑成功；其他環境不得外推。"
+      ],
+      "evidence": ["dotnet publish 產物與 hash", "乾淨環境安裝紀錄", "SBOM／授權清單"],
+      "existing_mapping": ["ACC-L0-01", "ACC-L0-02", "ACC-L0-03", "ACC-L0-07"],
+      "not_proven_by": ["開發機可跑", "自包含 publish 成功"]
+    },
+    {
+      "id": "GATE-12",
+      "name": "獨立驗證",
+      "goal": "G12",
+      "layers": ["ENGINEERING", "LEGAL_REVIEW", "OPERATIONAL_APPROVAL"],
+      "pass_when": [
+        "非實作者依證據重跑指定檢查，結果一致。",
+        "所有 P0 缺口關閉；P1/P2 有接受者、理由與期限。",
+        "限制、未驗證項目與剩餘風險完整揭露。",
+        "工程、法律與正式勤務核准分別簽認，不互相替代。"
+      ],
+      "evidence": ["product/ACCEPTANCE.md §10", "reviewer 紀錄", "重跑 log"],
+      "existing_mapping": ["product/ACCEPTANCE.md §10"],
+      "not_proven_by": ["自我宣告", "同一人自審", "測試數"]
+    }
+  ]
+}

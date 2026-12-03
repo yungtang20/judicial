@@ -1,0 +1,20 @@
+桌面程式：D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe
+證據目錄：D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase4-e2e
+AI Key：無（AI 步驟預期 NOT_RUNNABLE）
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=2d678d0e-9ac9-4341-a4c5-83cb7f37c190；名稱=【虛構】1151112P4破獲退出E2E詐欺案（2d678d0e-9ac9-4341-a4c5-83cb7f37c190）
+[PASS] append-source-rev1 — 來源 revision 1 已寫入並顯示
+[FAIL] set-case-fields — 等待逾時：編輯基本資料彈窗出現
+[FAIL] Phase 4 E2E 例外：System.TimeoutException: 等待逾時：編輯基本資料彈窗出現
+   at Judicial3.UiHarness.CdpClient.WaitForAsync(String expression, String description, TimeSpan timeout) in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase3E2E.cs:line 1154
+   at Judicial3.UiHarness.Phase4E2E.OpenEditModalAsync(CdpClient cdp) in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 1294
+   at Judicial3.UiHarness.Phase4E2E.<>c__DisplayClass29_0.<<RunFlowAsync>b__2>d.MoveNext() in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 198
+--- End of stack trace from previous location ---
+   at Judicial3.UiHarness.Phase4E2E.StepAsync(Phase4Evidence ev, String name, Func`1 body, Boolean fatal) in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 1399
+   at Judicial3.UiHarness.Phase4E2E.RunFlowAsync(Phase4Evidence ev, String apiKey, String provider, String model) in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 196
+   at Judicial3.UiHarness.Phase4E2E.Run(String[] args) in D:\工作用\judicial\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 115
+
+=== 結果 ===
+phase4-exit：FAIL — TimeoutException: 等待逾時：編輯基本資料彈窗出現
+RESULT: FAIL
+PHASE4_EXIT=1

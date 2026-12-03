@@ -1,0 +1,25 @@
+✔ blocked preview shows actual prompt and cancellation never sends (5.7059ms)
+✔ explicit confirmation sends once and never resends on another click (1.3626ms)
+✔ case change before preview returns cancels instead of displaying or sending it (2.2273ms)
+✔ connection test shows actual request and sends only after confirmation (1.1929ms)
+✔ egress preview markup contains every element id used by showEgressPreview (2.4947ms)
+✔ candidate support, contrary reasons and uncertainty remain visible as unverified AI draft (3.3891ms)
+✔ missing candidate source is explicitly unavailable (0.8843ms)
+✔ verified and unverified element law binding counts stay separate (1.8856ms)
+✔ element without structured facts says source-only instead of inventing facts (0.9639ms)
+✔ legacy run without a legal source digest is labelled legacy (0.8615ms)
+✔ pending draft is shown as unapproved with withheld legal conclusion (22.3945ms)
+✔ answered draft shows unverified statement and no further answer box (1.3172ms)
+✔ no session and stale runs are labelled without actions (1.7213ms)
+✔ toSorted matches copy-then-sort and does not mutate source (fictitious cases) (0.9996ms)
+✔ Object.groupBy matches manual forEach grouping (fictitious answers) (0.9384ms)
+✔ index.html keeps all tab panels as siblings and balanced div tags (3.076ms)
+✔ every UI call has a WebMessageTrustBoundary contract (1.6606ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3090.218

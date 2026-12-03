@@ -1,0 +1,7 @@
+D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Program.cs(98,60): error CS1503: å¼•æ•¸ 3: ?¡æ?å¾?'Judicial3.Domain.ParticipantId' è½‰æ???'System.DateTimeOffset' [D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Judicial3.RestoreCheck.csproj]
+D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Program.cs(96,74): warning CS8625: ?¡æ?å°?null å¸¸å€¼è??›æ?ä¸å¯??Null ?„å??ƒå??¥ã€?[D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Judicial3.RestoreCheck.csproj]
+D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Program.cs(96,80): warning CS8625: ?¡æ?å°?null å¸¸å€¼è??›æ?ä¸å¯??Null ?„å??ƒå??¥ã€?[D:\å·¥ä??¨\judicial\judicial3-product\tools\Judicial3.RestoreCheck\Judicial3.RestoreCheck.csproj]
+[31;1m[0m
+[31;1må»ºç½®å¤±æ??‚è?ä¿®æ­£å»ºç½®?¯èª¤å¾Œï??åŸ·è¡Œä?æ¬¡ã€?[0m
+FAIL: Judicial3.RestoreCheck ¥Hµ²§ô½X 1 µ²§ô¡C
+RESTORE_EXIT=1

@@ -1,0 +1,15 @@
+  正在判斷要還原的專案...
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Privacy\Judicial3.Privacy.csproj (245 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Ai\Judicial3.Ai.csproj (278 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Legal\Judicial3.Legal.csproj (283 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\tools\Judicial3.UiHarness\Judicial3.UiHarness.csproj (283 毫秒 內)。
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.UiHarness -> C:\Users\yungtang\AppData\Local\Temp\judicial3-loop4-ablation-xA2QLH\tools\Judicial3.UiHarness\bin\Release\net10.0-windows\Judicial3.UiHarness.dll
+
+建置成功。
+    0 個警告
+    0 個錯誤
+
+經過時間 00:00:04.42

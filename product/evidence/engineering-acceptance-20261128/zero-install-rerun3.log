@@ -1,0 +1,33 @@
+µo¦æ self-contained ¸ê®Æ§¨ª©¡GC:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-ff79d5cff9114169896de70056729698
+  æ­£åœ¨åˆ¤æ–·è¦é‚„åŽŸçš„å°ˆæ¡ˆ...
+  æ‰€æœ‰å°ˆæ¡ˆéƒ½åœ¨æœ€æ–°ç‹€æ…‹ï¼Œå¯é€²è¡Œé‚„åŽŸã€‚
+  Judicial3.Privacy -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\win-x64\Judicial3.Privacy.dll
+  Judicial3.Legal -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\win-x64\Judicial3.Legal.dll
+  Judicial3.Domain -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\win-x64\Judicial3.Domain.dll
+  Judicial3.Ai -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\win-x64\Judicial3.Ai.dll
+  Judicial3.Application -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\win-x64\Judicial3.Application.dll
+  Judicial3.Storage -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\win-x64\Judicial3.Storage.dll
+  Judicial3.Composition -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\win-x64\Judicial3.Composition.dll
+  Judicial3.Desktop -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\win-x64\Judicial3.Desktop.dll
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-ff79d5cff9114169896de70056729698\
+PASS ZI-01 µo¦æ¥]¬° self-contained ¸ê®Æ§¨ª©¡]¦Û±a .NET °õ¦æ¶¥¬q¡AµL»Ý¨t²Î¦w¸Ë¡^ ¡X includedFrameworks¡GMicrosoft.NETCore.App 10.0.14¡BMicrosoft.WindowsDesktop.App 10.0.14
+PASS ZI-02 µo¦æ¥] SHA-256 ²M³æ¡]¤£§t .pdb¡^»PÀÉ®×²Î­p ¡X 297 ­ÓÀÉ®×¡B137652630 bytes¡FJudicial3.Desktop.exe SHA-256 41be976b0bec8474¡K
+PASS ZI-03 WebView2 Runtime ¬°¾÷¾¹¬J¦³¤¸¥ó¡]Win11 ¤º«Ø¡F¤£±o­n¨D¦w¸Ë¡^ ¡X WebView2 Runtime ª©¥» 158.0.4370.45¡F¸ê®Æ§¨¦s¦b=True
+PASS ZI-04 ¸ê®Æ§¨ª©¥iª½±µ°õ¦æ¡G¥»¾÷ HTML ¸g WebView2 µêÀÀ¥D¾÷¸ü¤J¨Ã´è¬V ¡X µ{¦¡ 13308 ¥Ñ C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-ff79d5cff9114169896de70056729698 ª½±µ°õ¦æ¡Fµe­±¤¸¯À¡u«Ø¥ß®×¥ó¡v¡B¡u®×¥óºÞ²z¨t²Î¡v
+PASS ZI-05 °õ¦æ´Á¶¡¥Dµ{§ÇµL¤J¯¸ TCP ºÊÅ¥¡]UDP »P¤lµ{§Ç¥t¦C¥¼ÅçÃÒ¡^ ¡X ¥Dµ{§Ç TCP LISTENING 0 ±ø¡Fnetstat ¬Û²Å¦C 0 ±ø¤w¦sÃÒ
+PASS ZI-06 DPAPI CurrentUser ¥»¾÷°ò·Ç©¹ªð¡]PowerShell¡FT8 ¤½¥q¾÷¶µ¥Øªº¥»¾÷¹ï·Ó¡^ ¡X Protect/Unprotect ©¹ªð¤@­P¡]±K¤å 262 bytes¡^
+PASS ZI-07 µo¦æ¥]¤£¦Û°Ê¸ü¤JºÏºÐ¤Wªº DPAPI ±K¤å¡]API Key ºû«ù°O¾ÐÅé¡^ ¡X ºÏºÐ¦s¦b DPAPI ±K¤å¡A¦ýµo¦æ¥]¥¼¦Û°Ê¸ü¤J¡AÅã¥Ü¡u¥Ø«e´£¨ÑªÌ¡GGemini¡U¼Ò«¬¡Ggemini-2.5-flash¡UAPI Key¡G¥¼³]©w¡v
+NOT_VERIFIED ZI-08/ZI-09¡GUIA ±K½XÄæ¦ì­­¨î¡F§ï¥Ñ Phase3 CDP E2E ÅçÃÒ¡C
+FAIL ZI-10 Ãö³¬«áµL´Ý¯dµ{§Ç¡]³æ¤@¹ê¨ÒÂê¤wÄÀ©ñ¡^ ¡X RuntimeException: ®à­±µ{§Ç¥¼¦b®É­­¤ºµ²§ô¡C
+PASS ZI-11 ¸ê®Æ§¨ª©¦bÁ{®É¸ê®Æ§¨¹ê»Ú²£¥X¥i¥Îªº judicial3 ¸ê®Æ®w¡]¹s¦w¸Ë¡B¥¼¨Ï¥Î¨t²Î .NET¡^ ¡X ¸ê®Æ®w 405504 bytes¡BSHA-256 fcb2bda323bb6dd4¡K¡]½Æ¥»¦s©óÃÒ¾Ú¥Ø¿ý¡^
+
+ÀË¬d¶µ¥Ø¡G9 ¶µ¡A³q¹L 8 ¶µ¡A¥¼³q¹L 1 ¶µ¡C
+  FAIL ZI-10 Ãö³¬«áµL´Ý¯dµ{§Ç¡]³æ¤@¹ê¨ÒÂê¤wÄÀ©ñ¡^¡GRuntimeException: ®à­±µ{§Ç¥¼¦b®É­­¤ºµ²§ô¡C
+ÃÒ¾Ú¡GD:\¤u§@¥Î\judicial\product\evidence\engineering-acceptance-20261128\zero-install-rerun3\zero-install-evidence.json
+¥¼²[»\¡]¤£±oµø¬°³q¹L¡^¡G
+ - ZI-08/ZI-09¡GUIA µLªk¥i¾a¼g¤J WebView2 ±K½XÄæ¦ì¡FAPI Key °O¾ÐÅé¼È¦s»P²M°£¥Ñ Phase3 CDP E2E ÅçÃÒ¡A¹s¦w¸Ë¸}¥»¤£­«½Æ§P©w¡C
+ - ¤½¥q¾÷¹ê¾÷¡G¥¼Ã±³¹ EXE ¬Fµ¦¡]AppLocker¡þSmartScreen¡þ¥Õ¦W³æ¡^¡BWord ¶}ÀÉ¡BUSB ©Î¤º³¡¦@¥Î·h¤J¡B¹w©wµ{¦¡¸ê®Æ§¨¥i¼g
+ - ¤lµ{§Ç»P UDP ºÊÅ¥¡B§N±Ò°Ê®É¶¡»P°O¾ÐÅéµ¥¨ä¾l L0 ÀË¬d¶µ
+ - WebView2 ¦bµL Runtime ¾÷¾¹ªº­°¯Å¦æ¬°¡]¥»¾÷¦³ Runtime¡^
+ - WebView2 µêÀÀ¥D¾÷ URL ¥»¨­¤£¸g UIA Åª¨ú¡F¥»ÀË¬d¥H¥»¾÷ HTML ¤¸¯À½T¹ê´è¬V¬°ÃÒ
+ZI_EXIT=1

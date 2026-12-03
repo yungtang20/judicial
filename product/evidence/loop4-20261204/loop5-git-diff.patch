@@ -1,0 +1,2744 @@
+diff --git a/judicial3-product/src/Judicial3.Application/CaseApplication.cs b/judicial3-product/src/Judicial3.Application/CaseApplication.cs
+index f0b7c13..b4483e7 100644
+--- a/judicial3-product/src/Judicial3.Application/CaseApplication.cs
++++ b/judicial3-product/src/Judicial3.Application/CaseApplication.cs
+@@ -1,5 +1,7 @@
+ using System.Globalization;
+ using System.Security.Cryptography;
++using Judicial3.Application.FollowUp;
++using Judicial3.Application.LegalResearch;
+ using Judicial3.Domain;
+ 
+ namespace Judicial3.Application;
+@@ -30,6 +32,10 @@ public interface ICaseStore
+     string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length);
+     Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases);
+     IReadOnlyList<Participant> ListParticipants(CaseId id);
++    RoleAssignmentRecord AddRoleAssignment(CaseId id, Guid participantId, string roleCode, DateTimeOffset effectiveFrom,
++        string basisKind, string basisRef, DateTimeOffset? effectiveTo = null, string? note = null, string? supersedesId = null);
++    IReadOnlyList<RoleAssignmentRecord> ListRoleAssignments(CaseId id, Guid? participantId = null);
++    IReadOnlyList<RoleAssignmentRecord> ListEffectiveRoleAssignments(CaseId id, Guid participantId, DateTimeOffset at);
+     FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources);
+     FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources);
+     IReadOnlyList<FactRecord> ListFacts(CaseId id);
+@@ -69,6 +75,41 @@ public interface ICaseStore
+     QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null);
+     IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id);
+     IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest);
++    void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
++        string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
++        bool elementVerified, DateTimeOffset recordedAt);
++    IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
++        string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId);
++    FollowUpSessionRecord? ReadFollowUpSession(CaseId caseId);
++    IReadOnlyList<FollowUpElementRecord> ReadFollowUpElements(CaseId caseId);
++    IReadOnlyList<FollowUpDraftRecord> ReadFollowUpDrafts(CaseId caseId);
++    IReadOnlyList<FollowUpAnswerRecord> ReadFollowUpAnswers(CaseId caseId);
++    IReadOnlyList<FollowUpEventRecord> ReadFollowUpEvents(CaseId caseId);
++    void CommitFollowUpStart(CaseId caseId, FollowUpSessionRecord session, IReadOnlyList<FollowUpElementRecord> elements,
++        IReadOnlyList<FollowUpDraftRecord> drafts, IReadOnlyList<FollowUpEventWrite> events);
++    void CommitFollowUpDecision(CaseId caseId, FollowUpSessionRecord session, FollowUpAnswerRecord answer,
++        IReadOnlyList<FollowUpDraftRecord> drafts, IReadOnlyList<FollowUpEventWrite> events);
++    void CommitFollowUpReview(CaseId caseId, Guid questionId, string disposition, string text, FollowUpEventWrite reviewEvent);
++    void CommitFollowUpEnd(CaseId caseId, FollowUpSessionRecord session, FollowUpEventWrite endEvent);
++
++    IssueRecord AddIssue(
++        CaseId id, Guid? runId, IssueKind kind, string text, DateTimeOffset createdAt,
++        IReadOnlyList<Guid> elementIds, IReadOnlyList<string> candidateOffenseIds,
++        IReadOnlyList<SourceReference> basisQuotes);
++    void UpdateIssueStatus(
++        CaseId id, IssueId issueId, IssueStatus newStatus,
++        string basis, string recordedBy, DateTimeOffset recordedAt);
++    void ConfirmIssue(
++        CaseId id, IssueId issueId, string confirmedBy, DateTimeOffset confirmedAt,
++        IssueId? supersededBy = null);
++    GapRecord AddGap(
++        CaseId id, Guid? runId, GapCategory category, string text, DateTimeOffset createdAt,
++        IReadOnlyList<IssueId> issueIds, IReadOnlyList<Guid> elementIds);
++    void UpdateGapStatus(
++        CaseId id, GapId gapId, GapStatus newStatus,
++        string basis, string recordedBy, DateTimeOffset recordedAt);
++    IReadOnlyList<IssueRecord> ListIssues(CaseId id);
++    IReadOnlyList<GapRecord> ListGaps(CaseId id);
+ }
+ 
+ public interface ICaseStoreFactory
+@@ -80,6 +121,8 @@ public interface ICaseStoreFactory
+ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory, string databasePath)
+ {
+     private const string DatabaseFileName = "development.sqlite3";
++    private readonly FollowUpApplication followUps = new(store);
++    private readonly OfflineLegalResearchApplication offlineResearch = new(store);
+ 
+     public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory)
+     {
+@@ -161,6 +204,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
+     public string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length) => store.VerifySourceQuote(id, sourceId, revision, start, length);
+     public Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases) => store.AddParticipant(id, name, role, aliases);
+     public IReadOnlyList<Participant> ListParticipants(CaseId id) => store.ListParticipants(id);
++    public RoleAssignmentRecord AddRoleAssignment(CaseId id, Guid participantId, string roleCode, DateTimeOffset effectiveFrom,
++        string basisKind, string basisRef, DateTimeOffset? effectiveTo = null, string? note = null, string? supersedesId = null) =>
++        store.AddRoleAssignment(id, participantId, roleCode, effectiveFrom, basisKind, basisRef, effectiveTo, note, supersedesId);
++    public IReadOnlyList<RoleAssignmentRecord> ListRoleAssignments(CaseId id, Guid? participantId = null) => store.ListRoleAssignments(id, participantId);
++    public IReadOnlyList<RoleAssignmentRecord> ListEffectiveRoleAssignments(CaseId id, Guid participantId, DateTimeOffset at) => store.ListEffectiveRoleAssignments(id, participantId, at);
+     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, sources);
+     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, kind, sources);
+     public IReadOnlyList<FactRecord> ListFacts(CaseId id) => store.ListFacts(id);
+@@ -202,4 +250,59 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
+     public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null) => store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
+     public IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id) => store.ListQuestionTraces(id);
+     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest) => store.AcceptAiQuestionBatch(id, revision, questions, operationId, inputDigest);
++    public void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
++        string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
++        bool elementVerified, DateTimeOffset recordedAt) =>
++        store.SaveQuestionMeta(caseId, questionId, status, round, followUpRound, element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, recordedAt);
++    public IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
++        string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId) =>
++        store.ReadAllQuestionMeta(caseId);
++
++    public OfflineLegalResearchResult RunOfflineResearch(
++        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null) =>
++        offlineResearch.Run(caseId, revision, target, recordedAt, legalSkillRoot);
++
++    public FollowUpSessionView? ReadFollowUp(CaseId caseId) => followUps.Read(caseId);
++
++    public FollowUpSessionView StartFollowUp(CaseId caseId, Guid targetId, Guid runId,
++        int? maxFollowUpRounds, int? maxQuestionsPerRound, DateTimeOffset now) =>
++        followUps.Start(caseId, targetId, runId, maxFollowUpRounds, maxQuestionsPerRound, now);
++
++    public FollowUpDecisionView AnswerFollowUp(CaseId caseId, Guid questionId, string answerText, DateTimeOffset now) =>
++        followUps.Answer(caseId, questionId, answerText, now);
++
++    public FollowUpSessionView ReviewFollowUp(CaseId caseId, Guid questionId, string action, string? newText, string reviewer, DateTimeOffset now) =>
++        followUps.Review(caseId, questionId, action, newText, reviewer, now);
++
++    public FollowUpSessionView EndFollowUp(CaseId caseId, string reviewer, DateTimeOffset now) =>
++        followUps.End(caseId, reviewer, now);
++
++    public IssueRecord AddIssue(
++        CaseId id, Guid? runId, Judicial3.Domain.IssueKind kind, string text, DateTimeOffset createdAt,
++        IReadOnlyList<Guid> elementIds, IReadOnlyList<string> candidateOffenseIds,
++        IReadOnlyList<Judicial3.Domain.SourceReference> basisQuotes) =>
++        store.AddIssue(id, runId, kind, text, createdAt, elementIds, candidateOffenseIds, basisQuotes);
++
++    public void UpdateIssueStatus(
++        CaseId id, Judicial3.Domain.IssueId issueId, Judicial3.Domain.IssueStatus newStatus,
++        string basis, string recordedBy, DateTimeOffset recordedAt) =>
++        store.UpdateIssueStatus(id, issueId, newStatus, basis, recordedBy, recordedAt);
++
++    public void ConfirmIssue(
++        CaseId id, Judicial3.Domain.IssueId issueId, string confirmedBy, DateTimeOffset confirmedAt,
++        Judicial3.Domain.IssueId? supersededBy = null) =>
++        store.ConfirmIssue(id, issueId, confirmedBy, confirmedAt, supersededBy);
++
++    public GapRecord AddGap(
++        CaseId id, Guid? runId, Judicial3.Domain.GapCategory category, string text, DateTimeOffset createdAt,
++        IReadOnlyList<Judicial3.Domain.IssueId> issueIds, IReadOnlyList<Guid> elementIds) =>
++        store.AddGap(id, runId, category, text, createdAt, issueIds, elementIds);
++
++    public void UpdateGapStatus(
++        CaseId id, Judicial3.Domain.GapId gapId, Judicial3.Domain.GapStatus newStatus,
++        string basis, string recordedBy, DateTimeOffset recordedAt) =>
++        store.UpdateGapStatus(id, gapId, newStatus, basis, recordedBy, recordedAt);
++
++    public IReadOnlyList<IssueRecord> ListIssues(CaseId id) => store.ListIssues(id);
++    public IReadOnlyList<GapRecord> ListGaps(CaseId id) => store.ListGaps(id);
+ }
+diff --git a/judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs b/judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs
+index 3563aa6..82ba7c6 100644
+--- a/judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs
++++ b/judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs
+@@ -66,6 +66,7 @@ public static class WebMessageTrustBoundary
+         ["case.scan_files"] = new([.. BaseKeys, "caseId"], []),
+         ["case.open_folder"] = new([.. BaseKeys, "caseId"], []),
+         ["case.rename"] = new([.. BaseKeys, "caseId", "name"], []),
++        ["case.name_history"] = new([.. BaseKeys, "caseId"], []),
+         ["case.archive"] = new([.. BaseKeys, "caseId"], []),
+         ["photo.scan"] = new([.. BaseKeys, "caseId"], []),
+         ["photo.export"] = new([.. BaseKeys, "caseId"], []),
+@@ -84,6 +85,13 @@ public static class WebMessageTrustBoundary
+         ["candidate.list"] = new([.. BaseKeys, "caseId"], []),
+         ["candidate.decide"] = new([.. BaseKeys, "caseId", "candidateId", "decision", "decidedBy", "reason"], []),
+         ["candidate.history"] = new([.. BaseKeys, "caseId"], []),
++        ["issue.list"] = new([.. BaseKeys, "caseId"], []),
++        ["issue.add"] = new([.. BaseKeys, "caseId", "kind", "text", "elementIds", "candidateOffenseIds", "sources"], ["runId"]),
++        ["issue.status"] = new([.. BaseKeys, "caseId", "issueId", "status", "basis", "recordedBy"], []),
++        ["issue.confirm"] = new([.. BaseKeys, "caseId", "issueId", "confirmedBy"], ["supersededBy"]),
++        ["gap.list"] = new([.. BaseKeys, "caseId"], []),
++        ["gap.add"] = new([.. BaseKeys, "caseId", "category", "text", "issueIds", "elementIds"], ["runId"]),
++        ["gap.status"] = new([.. BaseKeys, "caseId", "gapId", "status", "basis", "recordedBy"], []),
+         ["question.list"] = new([.. BaseKeys, "caseId"], []),
+         ["question.add"] = new([.. BaseKeys, "caseId", "targetId", "text", "purpose", "sources"], ["createdById"]),
+         ["question.add_opening"] = new([.. BaseKeys, "caseId", "targetId"], ["text", "purpose", "sources", "createdById"]),
+@@ -91,6 +99,11 @@ public static class WebMessageTrustBoundary
+         ["question.review"] = new([.. BaseKeys, "caseId", "questionId", "approve"], []),
+         ["answer.list"] = new([.. BaseKeys, "caseId"], []),
+         ["answer.add"] = new([.. BaseKeys, "caseId", "questionId", "text", "targetId"], []),
++        ["followup.list"] = new([.. BaseKeys, "caseId"], []),
++        ["followup.start"] = new([.. BaseKeys, "caseId", "targetId", "runId"], ["maxFollowUpRounds", "maxQuestionsPerRound"]),
++        ["followup.answer"] = new([.. BaseKeys, "caseId", "questionId", "text"], []),
++        ["followup.review"] = new([.. BaseKeys, "caseId", "questionId", "action", "reviewer"], ["text"]),
++        ["followup.end"] = new([.. BaseKeys, "caseId", "reviewer"], []),
+         ["settings.get"] = new([.. BaseKeys, "key"], []),
+         ["case.field.get"] = new([.. BaseKeys, "caseId", "field"], []),
+         ["case.field.set"] = new([.. BaseKeys, "caseId", "field", "value"], []),
+@@ -106,7 +119,7 @@ public static class WebMessageTrustBoundary
+         ["backup.restore_from_file"] = new(BaseKeys, []),
+         ["document.register_transfer"] = new([.. BaseKeys, "caseId", "fileName"], []),
+         ["ai.get_settings"] = new(BaseKeys, []),
+-        ["ai.save_settings"] = new([.. BaseKeys, "provider", "model", "apiKey"], []),
++        ["ai.save_settings"] = new([.. BaseKeys, "name", "provider", "model", "baseUrl", "apiKey", "isDefault"], []),
+         ["ai.clear_key"] = new(BaseKeys, []),
+         ["ai.prepare_connection"] = new(BaseKeys, []),
+         ["ai.test_connection"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
+@@ -115,6 +128,10 @@ public static class WebMessageTrustBoundary
+         ["ai.send"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
+         ["ai.cancel"] = new([.. BaseKeys, "caseId", "previewId"], []),
+         ["analysis.runs"] = new([.. BaseKeys, "caseId"], []),
++        ["research.run"] = new([.. BaseKeys, "caseId", "revision", "targetId"], []),
++        // GAP-030：程序檢查／警權篩檢唯讀研究命令；不落庫、不外傳，輸入形狀由引擎在派送後 fail closed 驗證。
++        ["procedure.review"] = new(BaseKeys, ["state"]),
++        ["police-powers.review"] = new([.. BaseKeys], ["checks", "published_version"]),
+     };
+ 
+     private static readonly Dictionary<string, string[]> PathFields = new(StringComparer.Ordinal)
+diff --git a/judicial3-product/src/Judicial3.Desktop/Program.cs b/judicial3-product/src/Judicial3.Desktop/Program.cs
+index 6dbde8f..078c144 100644
+--- a/judicial3-product/src/Judicial3.Desktop/Program.cs
++++ b/judicial3-product/src/Judicial3.Desktop/Program.cs
+@@ -1,12 +1,15 @@
+ using System.Globalization;
+ using System.Text.Json;
++using System.Text.Json.Nodes;
+ using DocumentFormat.OpenXml;
+ using DocumentFormat.OpenXml.Packaging;
+ using DocumentFormat.OpenXml.Wordprocessing;
+ using Judicial3.Ai;
+ using Judicial3.Application;
++using Judicial3.Application.FollowUp;
+ using Judicial3.Composition;
+ using Judicial3.Domain;
++using Judicial3.Legal.Police;
+ using SourceReference = Judicial3.Domain.SourceReference;
+ using Microsoft.Web.WebView2.Core;
+ using Microsoft.Web.WebView2.WinForms;
+@@ -42,7 +45,7 @@ internal sealed class Workbench : Form
+     private static readonly string[] AcceptanceKeywords = ["受理", "遭詐欺", "Acceptance"];
+     private static readonly string[] SolvedKeywords = ["查獲", "破獲", "涉嫌", "Solved"];
+     private static readonly string[] TransferKeywords = ["移送", "Transfer"];
+-    private static readonly string[] SettingKeys = ["unit", "phone", "fax", "address", "officer", "email", "ai_provider", "ai_model"];
++    private static readonly string[] SettingKeys = ["unit", "phone", "fax", "address", "officer_title", "officer_name", "email", "ai_provider", "ai_model"];
+     private static readonly string[] LongSettingKeys = ["brief_tpl_acceptance", "brief_tpl_solved_victim", "brief_tpl_solved_novictim"];
+     private static readonly string[] CaseFieldKeys = ["accept_date", "offense", "handler", "archived", "photos"];
+ 
+@@ -125,6 +128,9 @@ internal sealed class Workbench : Form
+                 "analysis.review" => ReviewAnalysis(root),
+                 "participant.list" => ListParticipants(root),
+                 "participant.add" => AddParticipant(root),
++                "participant.role.assign" => AssignRole(root),
++                "participant.role.list" => ListRoleAssignments(root),
++                "participant.role.effective" => ListEffectiveRoleAssignments(root),
+                 "fact.list" => ListFacts(root),
+                 "fact.add" => AddFact(root),
+                 "reporter.list" => ListReporterClaims(root),
+@@ -132,12 +138,27 @@ internal sealed class Workbench : Form
+                 "candidate.list" => ListCandidateOffenses(root),
+                 "candidate.decide" => DecideCandidateOffense(root),
+                 "candidate.history" => ListCandidateOffenseHistory(root),
++                "issue.list" => ListIssues(root),
++                "issue.add" => AddIssue(root),
++                "issue.status" => UpdateIssueStatus(root),
++                "issue.confirm" => ConfirmIssue(root),
++                "gap.list" => ListGaps(root),
++                "gap.add" => AddGap(root),
++                "gap.status" => UpdateGapStatus(root),
+                 "question.list" => ListQuestions(root),
+                 "question.add" => AddQuestion(root),
+                 // 票 Core 03：開放式第一題（不預設罪名）與「已實際提出」標記；兩者皆為人工命令。
+                 "question.add_opening" => AddOpeningQuestion(root),
+                 "question.mark_asked" => MarkQuestionAsked(root),
+                 "question.review" => ReviewQuestion(root),
++                "question.meta.save" => SaveQuestionMeta(root),
++                "question.meta.list" => ReadAllQuestionMeta(root),
++                // FOLLOWUP-UI-001：動態追問草稿落庫與人工審查（接受／修改／拒絕／結束）。
++                "followup.list" => ListFollowUp(root),
++                "followup.start" => StartFollowUp(root),
++                "followup.answer" => AnswerFollowUp(root),
++                "followup.review" => ReviewFollowUp(root),
++                "followup.end" => EndFollowUp(root),
+                 "answer.list" => ListAnswers(root),
+                 "answer.add" => AddAnswer(root),
+                 "settings.get" => GetSetting(root),
+@@ -157,9 +178,14 @@ internal sealed class Workbench : Form
+                 "ai.get_settings" => GetAiSettings(),
+                 "ai.save_settings" => SaveAiSettings(root),
+                 "ai.clear_key" => ClearAiKey(),
++                "ai.delete_config" => DeleteAiConfig(root),
++                "ai.set_default" => SetDefaultAiConfig(root),
+                 // 以下 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
+                 // WinForms UI SynchronizationContext 造成死結（票 03 實測 300 秒無回應）。
+                 // Task.Run 讓整段在執行緒集區完成，回應再由 PostWebMessageAsJson 送回。
++                "field-mapping.list" => ListFieldMapping(root),
++                "field-mapping.export" => ExportFieldMapping(root),
++                "field-mapping.import" => ImportFieldMapping(root),
+                 "ai.prepare_connection" => PrepareAiConnection(),
+                 "ai.test_connection" => Task.Run(() => TestAiConnectionAsync(root)).GetAwaiter().GetResult(),
+                 // SEC-DEC-20261114-01：AI 出站兩步——預覽（純本機）→ 人工確認 → 送出（一次性票據）。
+@@ -167,22 +193,37 @@ internal sealed class Workbench : Form
+                 "ai.send" => Task.Run(() => SendPreparedEgress(root)).GetAwaiter().GetResult(),
+                 "ai.cancel" => CancelEgress(root),
+                 "analysis.runs" => AnalysisRuns(root),
++                "research.run" => RunOfflineResearch(root),
++                "legal-source.list" => ListLegalSources(root),
++                "legal-source.register" => RegisterLegalSource(root),
++                // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
++                "procedure.review" => RunProcedureReview(root),
++                "police-powers.review" => RunPolicePowersReview(root),
+                 _ => throw new ArgumentException()
+             };
+             Reply(new { requestId, ok = true, result });
+         }
++        catch (FollowUpException ex)
++        {
++            Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
++        }
+         catch (AiException ex)
+         {
+             // AI 失敗必須回報可理解的訊息，不得只回通用錯誤。
+             Reply(new { requestId, ok = false, error = ex.Message });
+         }
++        catch (PoliceContractException ex)
++        {
++            // GAP-030：篩檢引擎 fail closed，輸入形狀不合回可讀訊息，不得以預設值冒充結果。
++            Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
++        }
+         catch (AggregateException)
+         {
+             Reply(new { requestId, ok = false, error = "作業失敗，且操作狀態可能未能更新；請檢查本機資料後再繼續。" });
+         }
+         catch (Exception ex)
+         {
+-            try { File.AppendAllText(Path.Combine(dataDirectory, "desktop-command-errors.log"), $"{DateTimeOffset.Now:O} action={actionForLog} {ex.GetType().Name}\n"); } catch { }
++            try { File.AppendAllText(Path.Combine(dataDirectory, "desktop-command-errors.log"), $"{DateTimeOffset.Now:O} action={actionForLog} {ex.GetType().Name}{(ex is ArgumentException ? ":" + ex.Message : "")}\n"); } catch { }
+             Reply(new { requestId, ok = false, error = "命令無效、資料已變更或作業失敗；請重新載入後確認。" });
+         }
+     }
+@@ -717,9 +758,67 @@ internal sealed class Workbench : Form
+             list.Add(alias);
+         }
+         var participant = cases!.AddParticipant(id, participantName, participantRole, list);
++        // 同步建立預設程序身分指派（Manual），角色與參加者綁定
++        cases!.AddRoleAssignment(id, participant.Id.Value, role.GetString()!, DateTimeOffset.Now,
++            "Manual", participantName);
+         return new { id = participant.Id.Value };
+     }
+ 
++    private object AssignRole(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        var participant = root.GetProperty("participantId");
++        var roleCode = root.GetProperty("roleCode");
++        var basisKind = root.GetProperty("basisKind");
++        var basisRef = root.GetProperty("basisRef");
++        var effectiveFrom = root.GetProperty("effectiveFrom");
++        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
++            throw new ArgumentException();
++        if (roleCode.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        if (basisKind.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        if (basisRef.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        if (effectiveFrom.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(effectiveFrom.GetString(), out var fromAt))
++            throw new ArgumentException();
++        DateTimeOffset? toAt = null;
++        if (root.TryGetProperty("effectiveTo", out var toEl) && toEl.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(toEl.GetString()))
++            toAt = DateTimeOffset.Parse(toEl.GetString()!);
++        string? note = null;
++        if (root.TryGetProperty("note", out var noteEl) && noteEl.ValueKind == JsonValueKind.String) note = noteEl.GetString();
++        var assigned = cases!.AddRoleAssignment(id, participantId, roleCode.GetString()!, fromAt,
++            basisKind.GetString()!, basisRef.GetString()!, toAt, note);
++        return new { assignmentId = assigned.AssignmentId, roleCode = assigned.RoleCode };
++    }
++
++    private object ListRoleAssignments(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        var p = root.GetProperty("participantId");
++        Guid? participantId = null;
++        if (p.ValueKind == JsonValueKind.String && Guid.TryParse(p.GetString(), out var pid) && pid != Guid.Empty)
++            participantId = pid;
++        var rows = cases!.ListRoleAssignments(id, participantId)
++            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
++                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
++                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
++        return rows;
++    }
++
++    private object ListEffectiveRoleAssignments(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        var participant = root.GetProperty("participantId");
++        var at = root.GetProperty("at");
++        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
++            throw new ArgumentException();
++        if (at.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(at.GetString(), out var atTime))
++            throw new ArgumentException();
++        var rows = cases!.ListEffectiveRoleAssignments(id, participantId, atTime)
++            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
++                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
++                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
++        return rows;
++    }
++
+     private object ListFacts(JsonElement root) => cases!.ListFacts(ReadCaseId(root))
+         .Select(f => new
+         {
+@@ -843,25 +942,188 @@ internal sealed class Workbench : Form
+         return new { id = updated.Id, disposition = updated.Disposition.ToString() };
+     }
+ 
+-    private object ListQuestions(JsonElement root) => cases!.ListQuestionTraces(ReadCaseId(root))
+-        .Select(q => new
++    private object ListIssues(JsonElement root) => cases!.ListIssues(ReadCaseId(root))
++        .Select(ProjectIssue).ToArray();
++
++    private object AddIssue(JsonElement root)
++    {
++        CaseId caseId = ReadCaseId(root);
++        Guid? runId = root.TryGetProperty("runId", out _) ? ReadRequiredGuid(root, "runId") : null;
++        IssueKind kind = ReadEnum<IssueKind>(root, "kind");
++        string text = ReadText(root, "text", 2_000);
++        Guid[] elementIds = ReadGuidArray(root, "elementIds");
++        string[] offenseIds = ReadStringArray(root, "candidateOffenseIds", 100);
++        IReadOnlyList<SourceReference> quotes = ReadSourceReferenceArray(root, "sources");
++        return ProjectIssue(cases!.AddIssue(caseId, runId, kind, text, DateTimeOffset.Now,
++            elementIds, offenseIds, quotes));
++    }
++
++    private object UpdateIssueStatus(JsonElement root)
++    {
++        CaseId caseId = ReadCaseId(root);
++        IssueId issueId = new(ReadRequiredGuid(root, "issueId"));
++        IssueStatus status = ReadEnum<IssueStatus>(root, "status");
++        string basis = ReadText(root, "basis", 2_000);
++        string recordedBy = ReadText(root, "recordedBy", 200);
++        cases!.UpdateIssueStatus(caseId, issueId, status, basis, recordedBy, DateTimeOffset.Now);
++        return new { updated = true };
++    }
++
++    private object ConfirmIssue(JsonElement root)
++    {
++        CaseId caseId = ReadCaseId(root);
++        IssueId issueId = new(ReadRequiredGuid(root, "issueId"));
++        string confirmedBy = ReadText(root, "confirmedBy", 200);
++        IssueId? supersededBy = root.TryGetProperty("supersededBy", out _)
++            ? new IssueId(ReadRequiredGuid(root, "supersededBy"))
++            : null;
++        cases!.ConfirmIssue(caseId, issueId, confirmedBy, DateTimeOffset.Now, supersededBy);
++        return new { confirmed = true };
++    }
++
++    private object ListGaps(JsonElement root) => cases!.ListGaps(ReadCaseId(root))
++        .Select(ProjectGap).ToArray();
++
++    private object AddGap(JsonElement root)
++    {
++        CaseId caseId = ReadCaseId(root);
++        Guid? runId = root.TryGetProperty("runId", out _) ? ReadRequiredGuid(root, "runId") : null;
++        GapCategory category = ReadEnum<GapCategory>(root, "category");
++        string text = ReadText(root, "text", 2_000);
++        IssueId[] issueIds = ReadGuidArray(root, "issueIds").Select(id => new IssueId(id)).ToArray();
++        Guid[] elementIds = ReadGuidArray(root, "elementIds");
++        return ProjectGap(cases!.AddGap(caseId, runId, category, text, DateTimeOffset.Now,
++            issueIds, elementIds));
++    }
++
++    private object UpdateGapStatus(JsonElement root)
++    {
++        CaseId caseId = ReadCaseId(root);
++        GapId gapId = new(ReadRequiredGuid(root, "gapId"));
++        GapStatus status = ReadEnum<GapStatus>(root, "status");
++        string basis = ReadText(root, "basis", 2_000);
++        string recordedBy = ReadText(root, "recordedBy", 200);
++        cases!.UpdateGapStatus(caseId, gapId, status, basis, recordedBy, DateTimeOffset.Now);
++        return new { updated = true };
++    }
++
++    private static object ProjectIssue(IssueRecord record) => new
++    {
++        id = record.Id.Value,
++        runId = record.RunId,
++        kind = record.Kind.ToString(),
++        text = record.Text,
++        status = record.Status.ToString(),
++        createdAt = record.CreatedAt,
++        confirmedBy = record.ConfirmedBy,
++        confirmedAt = record.ConfirmedAt,
++        supersededBy = record.SupersededBy?.Value,
++        elementIds = record.ElementIds,
++        candidateOffenseIds = record.CandidateOffenseIds,
++        sources = record.BasisQuotes.Select(q => new
++        {
++            sourceId = q.SourceId.Value,
++            revision = q.Revision,
++            start = q.Start,
++            length = q.Length
++        }).ToArray()
++    };
++
++    private static object ProjectGap(GapRecord record) => new
++    {
++        id = record.Id.Value,
++        runId = record.RunId,
++        category = record.Category.ToString(),
++        text = record.Text,
++        status = record.Status.ToString(),
++        issueIds = record.IssueIds.Select(id => id.Value).ToArray(),
++        elementIds = record.ElementIds
++    };
++
++    private static TEnum ReadEnum<TEnum>(JsonElement root, string name) where TEnum : struct, Enum
++    {
++        string value = ReadText(root, name, 40);
++        if (!Enum.TryParse(value, out TEnum result) || !Enum.IsDefined(result)) throw new ArgumentException();
++        return result;
++    }
++
++    private static Guid[] ReadGuidArray(JsonElement root, string name)
++    {
++        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
++        var result = new List<Guid>();
++        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
++        {
++            if (result.Count >= 100 || item.ValueKind != JsonValueKind.String ||
++                !Guid.TryParse(item.GetString(), out Guid id) || id == Guid.Empty)
++                throw new ArgumentException();
++            result.Add(id);
++        }
++        return result.ToArray();
++    }
++
++    private static string[] ReadStringArray(JsonElement root, string name, int maxLength)
++    {
++        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
++        var result = new List<string>();
++        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
++        {
++            if (result.Count >= 100 || item.ValueKind != JsonValueKind.String ||
++                string.IsNullOrWhiteSpace(item.GetString()) || item.GetString()!.Length > maxLength)
++                throw new ArgumentException();
++            result.Add(item.GetString()!);
++        }
++        return result.ToArray();
++    }
++
++    private static IReadOnlyList<SourceReference> ReadSourceReferenceArray(JsonElement root, string name)
++    {
++        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
++        var result = new List<SourceReference>();
++        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
++        {
++            if (result.Count >= 100 || item.ValueKind != JsonValueKind.Object) throw new ArgumentException();
++            Guid sourceId = ReadRequiredGuid(item, "sourceId");
++            if (!item.GetProperty("revision").TryGetInt64(out long revision) ||
++                !item.GetProperty("start").TryGetInt32(out int start) ||
++                !item.GetProperty("length").TryGetInt32(out int length))
++                throw new ArgumentException();
++            result.Add(new SourceReference(new SourceId(sourceId), revision, start, length));
++        }
++        return result;
++    }
++
++    private object ListQuestions(JsonElement root)
++    {
++        CaseId id = ReadCaseId(root);
++        var metadata = cases!.ReadAllQuestionMeta(id);
++        return cases.ListQuestionTraces(id).Select(q => new
+         {
+             id = q.Id.Value,
+             targetId = q.Target.Value,
+             text = q.Text,
+             purpose = q.Purpose,
+             review = q.Review.ToString(),
+-            // 票 Core 03：建立者、建立時間、實際提出時間與是否為開放式第一題。
+-            // askedState 三態：Unknown（升級前既有問句，未回填）／NotAsked／Asked；askedAt 只在 Asked 時有值。
+             origin = q.Origin.ToString(),
+             isOpening = q.IsOpening,
+-            // openingState 三態：Unknown（升級前既有問句，順序角色未記錄）／Opening／NotOpening。
+             openingState = q.OpeningState.ToString(),
+             createdAt = q.CreatedAt,
+             askedAt = q.AskedAt,
+             askedState = q.AskedState.ToString(),
+-            sources = q.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
++            sources = q.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray(),
++            meta = metadata.TryGetValue(q.Id.Value.ToString("D"), out var item) ? new
++            {
++                status = item.Status,
++                round = item.Round,
++                followUpRound = item.FollowUpRound,
++                element = item.Element,
++                factToAscertain = item.FactToAscertain,
++                legalBasis = item.LegalBasis,
++                articleKey = item.ArticleKey,
++                lawVersionId = item.LawVersionId,
++                elementVerified = item.ElementVerified
++            } : null
+         }).ToArray();
++    }
+ 
+     private object AddQuestion(JsonElement root)
+     {
+@@ -965,6 +1227,182 @@ internal sealed class Workbench : Form
+         return new { reviewed = true };
+     }
+ 
++    private object SaveQuestionMeta(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        var question = root.GetProperty("questionId");
++        if (question.ValueKind != JsonValueKind.String || !Guid.TryParse(question.GetString(), out var questionId) || questionId == Guid.Empty)
++            throw new ArgumentException();
++        var status = root.GetProperty("status");
++        var roundEl = root.GetProperty("round");
++        if (status.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        if (!roundEl.TryGetInt32(out int round) || round < 1) throw new ArgumentException();
++        int? followUpRound = null;
++        if (root.TryGetProperty("followUpRound", out var fu) && fu.ValueKind == JsonValueKind.Number) followUpRound = fu.GetInt32();
++        string? element = ReadOptionalString(root, "element");
++        string? factToAscertain = ReadOptionalString(root, "factToAscertain");
++        string? legalBasis = ReadOptionalString(root, "legalBasis");
++        string? articleKey = ReadOptionalString(root, "articleKey");
++        string? lawVersionId = ReadOptionalString(root, "lawVersionId");
++        bool elementVerified = false;
++        if (root.TryGetProperty("elementVerified", out var ev) && ev.ValueKind == JsonValueKind.True) elementVerified = true;
++        cases!.SaveQuestionMeta(id, questionId, status.GetString()!, round, followUpRound,
++            element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, DateTimeOffset.Now);
++        return new { saved = true };
++    }
++
++    private object ReadAllQuestionMeta(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        var dict = cases!.ReadAllQuestionMeta(id);
++        return dict.Select(kv => new
++        {
++            questionId = kv.Key,
++            status = kv.Value.Status,
++            round = kv.Value.Round,
++            followUpRound = kv.Value.FollowUpRound,
++            element = kv.Value.Element,
++            factToAscertain = kv.Value.FactToAscertain,
++            legalBasis = kv.Value.LegalBasis,
++            articleKey = kv.Value.ArticleKey,
++            lawVersionId = kv.Value.LawVersionId,
++            elementVerified = kv.Value.ElementVerified
++        }).ToArray();
++    }
++
++    private object ListFollowUp(JsonElement root)
++    {
++        FollowUpSessionView? view = cases!.ReadFollowUp(ReadCaseId(root));
++        return view is null ? new { exists = false } : ProjectFollowUp(view);
++    }
++
++    private object StartFollowUp(JsonElement root)
++    {
++        var caseId = ReadCaseId(root);
++        var targetId = ReadRequiredGuid(root, "targetId");
++        var runId = ReadRequiredGuid(root, "runId");
++        int? maxRounds = ReadOptionalInt(root, "maxFollowUpRounds");
++        int? maxQuestions = ReadOptionalInt(root, "maxQuestionsPerRound");
++        return ProjectFollowUp(cases!.StartFollowUp(caseId, targetId, runId, maxRounds, maxQuestions, DateTimeOffset.Now));
++    }
++
++    private object AnswerFollowUp(JsonElement root)
++    {
++        var caseId = ReadCaseId(root);
++        var questionId = ReadRequiredGuid(root, "questionId");
++        string text = ReadLooseText(root, "text");
++        FollowUpDecisionView decision = cases!.AnswerFollowUp(caseId, questionId, text, DateTimeOffset.Now);
++        return new
++        {
++            action = decision.Action,
++            stopReason = decision.StopReason,
++            reason = decision.Reason,
++            answerClass = decision.AnswerClass,
++            answerStatus = decision.AnswerStatus,
++            nextFollowUpRound = decision.NextFollowUpRound,
++            drafts = decision.Drafts.Select(ProjectFollowUpDraft).ToArray()
++        };
++    }
++
++    private object ReviewFollowUp(JsonElement root)
++    {
++        var caseId = ReadCaseId(root);
++        var questionId = ReadRequiredGuid(root, "questionId");
++        string action = ReadText(root, "action", 20);
++        string? newText = ReadOptionalQuestionText(root, "text");
++        string reviewer = ReadText(root, "reviewer", 200);
++        return ProjectFollowUp(cases!.ReviewFollowUp(caseId, questionId, action, newText, reviewer, DateTimeOffset.Now));
++    }
++
++    private object EndFollowUp(JsonElement root)
++    {
++        var caseId = ReadCaseId(root);
++        string reviewer = ReadText(root, "reviewer", 200);
++        return ProjectFollowUp(cases!.EndFollowUp(caseId, reviewer, DateTimeOffset.Now));
++    }
++
++    private static Guid ReadRequiredGuid(JsonElement root, string name)
++    {
++        var element = root.GetProperty(name);
++        if (element.ValueKind != JsonValueKind.String || !Guid.TryParse(element.GetString(), out var value) || value == Guid.Empty)
++            throw new ArgumentException();
++        return value;
++    }
++
++    private static int? ReadOptionalInt(JsonElement root, string name)
++    {
++        if (!root.TryGetProperty(name, out var element) || element.ValueKind == JsonValueKind.Null) return null;
++        if (element.ValueKind != JsonValueKind.Number || !element.TryGetInt32(out int value)) throw new ArgumentException();
++        return value;
++    }
++
++    private static string ReadLooseText(JsonElement root, string name)
++    {
++        var element = root.GetProperty(name);
++        if (element.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        string? value = element.GetString();
++        if (value is null || value.Length > 50_000) throw new ArgumentException();
++        return value;
++    }
++
++    private static object ProjectFollowUp(FollowUpSessionView view) => new
++    {
++        exists = true,
++        caseId = view.CaseId,
++        targetId = view.TargetId,
++        followUpRound = view.FollowUpRound,
++        rightsExercised = view.RightsExercised,
++        humanEnded = view.HumanEnded,
++        maxFollowUpRounds = view.MaxFollowUpRounds,
++        maxQuestionsPerRound = view.MaxQuestionsPerRound,
++        updatedAt = view.UpdatedAt,
++        elements = view.Elements.Select(e => new
++        {
++            elementKey = e.ElementKey,
++            elementName = e.ElementName,
++            legalBasis = e.LegalBasis,
++            evidenceGap = e.EvidenceGap,
++            status = e.Status,
++            priority = e.Priority
++        }).ToArray(),
++        drafts = view.Drafts.Select(ProjectFollowUpDraft).ToArray(),
++        answers = view.Answers.Select(a => new { questionId = a.QuestionId, answerClass = a.AnswerClass, text = a.Text, recordedAt = a.RecordedAt }).ToArray(),
++        events = view.Events.Select(e => new { kind = e.Kind, followUpRound = e.FollowUpRound, questionId = e.QuestionId, detail = e.Detail, recordedAt = e.RecordedAt }).ToArray()
++    };
++
++    private static object ProjectFollowUpDraft(FollowUpDraftView draft) => new
++    {
++        questionId = draft.QuestionId,
++        targetId = draft.TargetId,
++        followUpRound = draft.FollowUpRound,
++        elementKey = draft.ElementKey,
++        elementName = draft.ElementName,
++        legalBasis = draft.LegalBasis,
++        basisStatus = draft.BasisStatus,
++        evidenceGap = draft.EvidenceGap,
++        purpose = draft.Purpose,
++        text = draft.Text,
++        reason = draft.Reason,
++        intent = draft.Intent,
++        triggerAnswerClass = draft.TriggerAnswerClass,
++        sourceQuestionId = draft.SourceQuestionId,
++        disposition = draft.Disposition,
++        requiresHumanReview = draft.RequiresHumanReview,
++        fieldUsePermitted = draft.FieldUsePermitted,
++        legalConclusion = draft.LegalConclusion,
++        status = draft.Status
++    };
++
++    private static string? ReadOptionalString(JsonElement root, string name)
++    {
++        if (root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.String)
++        {
++            var v = el.GetString();
++            return string.IsNullOrWhiteSpace(v) ? null : v;
++        }
++        return null;
++    }
++
+     private object ListAnswers(JsonElement root) => cases!.ListAnswers(ReadCaseId(root))
+         .Select(a => new { id = a.Id.Value, questionId = a.QuestionId.Value, text = a.Text, recordedAt = a.RecordedAt }).ToArray();
+ 
+@@ -1151,6 +1589,8 @@ internal sealed class Workbench : Form
+         return new { documentId = version.Id.Value, versionNumber = version.VersionNumber, fileName, sha256, bytes = info.Length };
+     }
+ 
++    // 單一使用中的 API Key 名稱；與 CaseHost.BuildAiGateway 的 keySupplier 一致。
++    private const string AiKeyName = "ai-api-key";
+     private readonly IAiKeyProvider aiKeys = new InMemoryAiKeyProvider();
+     private IAiKeyProvider AiKeys => aiKeys;
+     private string AiProvider
+@@ -1160,7 +1600,7 @@ internal sealed class Workbench : Form
+             SystemSetting? s;
+             try { s = cases!.GetSystemSetting("ai_provider"); }
+             catch (KeyNotFoundException) { return "Gemini"; } // 尚未設定（06-02：缺失鍵不得遮蔽為通用錯誤）
+-            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA") ? v : "Gemini";
++            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA" || v == "LightVela") ? v : "Gemini";
+         }
+     }
+     private string AiModel
+@@ -1174,41 +1614,180 @@ internal sealed class Workbench : Form
+         }
+     }
+ 
++    // --- AI 多組設定（各組含名稱／提供者／BaseURL／Model／InvokeUrl／是否預設） ---
++    // API Key 不存於 SQLite（明文風險），僅透過 IAiKeyProvider（DPAPI）以設定名稱作 key 儲存。
++
+     private object GetAiSettings() => new
+     {
+-        provider = AiProvider,
+-        model = AiModel,
+-        hasKey = AiKeys.Load("ai-api-key") is not null
++        configs = ListAiConfigs(),
++        activeProvider = AiProvider,
++        activeModel = AiModel,
++        activeKeyName = GetActiveAiKeyName(),
++        hasKey = AiKeys.Load(AiKeyName) is not null
+     };
+ 
++    private string GetActiveAiKeyName()
++    {
++        try
++        {
++            var s = cases!.GetSystemSetting("ai_active_config");
++            return string.IsNullOrWhiteSpace(s.Value) ? "default" : s.Value.Trim();
++        }
++        catch { return "default"; }
++    }
++
++    private List<object> ListAiConfigs()
++    {
++        var result = new List<object>();
++        try
++        {
++            foreach (var s in cases!.ListSystemSettings().Where(x => x.Key.StartsWith("ai:config:", StringComparison.Ordinal)))
++            {
++                var parts = s.Key.Split(':');
++                if (parts.Length < 3) continue;
++                var name = string.Join(":", parts.Skip(2));
++                try
++                {
++                    using var doc = System.Text.Json.JsonDocument.Parse(s.Value);
++                    var r = doc.RootElement;
++                    result.Add(new
++                    {
++                        name,
++                        provider = r.TryGetProperty("provider", out var p) ? p.GetString() : "Gemini",
++                        baseUrl = r.TryGetProperty("baseUrl", out var b) ? b.GetString() : "",
++                        model = r.TryGetProperty("model", out var m) ? m.GetString() : "",
++                        invokeUrl = r.TryGetProperty("invokeUrl", out var i) ? i.GetString() : null,
++                        isDefault = r.TryGetProperty("isDefault", out var d) && d.GetBoolean(),
++                        updatedAt = s.UpdatedAt,
++                        hasKey = AiKeys.Load(AiKeyName) is not null
++                    });
++                }
++                catch { result.Add(new { name, error = "設定無法解析" }); }
++            }
++        }
++        catch { /* 儲存空則回傳空清單 */ }
++        if (result.Count == 0)
++        {
++            result.Add(new { name = "default", provider = "Gemini", baseUrl = "", model = "gemini-2.5-flash", invokeUrl = (string?)null, isDefault = true, updatedAt = (string?)null, hasKey = false });
++        }
++        return result;
++    }
++
+     private object SaveAiSettings(JsonElement root)
+     {
++        var nameElement = root.GetProperty("name");
+         var providerElement = root.GetProperty("provider");
+         var modelElement = root.GetProperty("model");
++        var baseUrlElement = root.GetProperty("baseUrl");
+         var keyElement = root.GetProperty("apiKey");
+-        if (providerElement.ValueKind != JsonValueKind.String || modelElement.ValueKind != JsonValueKind.String || keyElement.ValueKind != JsonValueKind.String)
++        var isDefaultElement = root.GetProperty("isDefault");
++        if (nameElement.ValueKind != JsonValueKind.String || providerElement.ValueKind != JsonValueKind.String ||
++            modelElement.ValueKind != JsonValueKind.String || baseUrlElement.ValueKind != JsonValueKind.String ||
++            keyElement.ValueKind != JsonValueKind.String || isDefaultElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+             throw new ArgumentException();
++        string? name = nameElement.GetString();
+         string? provider = providerElement.GetString();
+         string? model = modelElement.GetString();
++        string? baseUrl = baseUrlElement.GetString();
+         string? apiKey = keyElement.GetString();
+-        if (provider is not ("Gemini" or "NVIDIA")) throw new ArgumentException("provider must be Gemini or NVIDIA.");
++        bool isDefault = isDefaultElement.GetBoolean();
++        if (string.IsNullOrWhiteSpace(name) || name.Length > 100) throw new ArgumentException("Config name required.");
++        if (provider is not ("Gemini" or "NVIDIA" or "LightVela")) throw new ArgumentException("provider must be Gemini, NVIDIA or LightVela.");
+         if (string.IsNullOrWhiteSpace(model) || model.Length > 200) throw new ArgumentException();
+-        cases!.SetSystemSetting("ai_provider", provider);
+-        cases!.SetSystemSetting("ai_model", model.Trim());
++        if (!string.IsNullOrWhiteSpace(baseUrl) && baseUrl.Length > 500) throw new ArgumentException();
++        string configJson = System.Text.Json.JsonSerializer.Serialize(new
++        {
++            provider, model, baseUrl,
++            invokeUrl = root.TryGetProperty("invokeUrl", out var iu) && iu.ValueKind == JsonValueKind.String ? iu.GetString() : null,
++            isDefault
++        });
++        cases!.SetSystemSetting($"ai:config:{name}", configJson);
++        if (isDefault)
++        {
++            cases!.SetSystemSetting("ai_active_config", name);
++            cases!.SetSystemSetting("ai_provider", provider);
++            cases!.SetSystemSetting("ai_model", model.Trim());
++        }
+         bool keySaved = false;
+         if (!string.IsNullOrWhiteSpace(apiKey))
+         {
+             if (apiKey.Length > 500) throw new ArgumentException();
+-            AiKeys.Save("ai-api-key", apiKey.Trim());
++            AiKeys.Save(AiKeyName, apiKey.Trim());
+             keySaved = true;
+         }
+-        return new { provider, model = model.Trim(), keySaved, hasKey = AiKeys.Load("ai-api-key") is not null };
++        return new { name, provider, model = model.Trim(), keySaved, hasKey = AiKeys.Load(AiKeyName) is not null, isDefault };
++    }
++
++    private object DeleteAiConfig(JsonElement root)
++    {
++        var nameElement = root.GetProperty("name");
++        if (nameElement.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        string? name = nameElement.GetString();
++        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException();
++        var active = GetActiveAiKeyName();
++        if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
++            throw new InvalidOperationException("不可刪除目前啟用中的 AI 設定；請先切換至其他設定。");
++        cases!.SetSystemSetting($"ai:config:{name}", string.Empty);
++        AiKeys.Clear(name);
++        if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
++            cases!.SetSystemSetting("ai_active_config", "default");
++        return new { name, deleted = true };
++    }
++
++    private object SetDefaultAiConfig(JsonElement root)
++    {
++        var nameElement = root.GetProperty("name");
++        if (nameElement.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        string? name = nameElement.GetString();
++        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException();
++        var cfg = cases!.GetSystemSetting($"ai:config:{name}");
++        if (string.IsNullOrWhiteSpace(cfg.Value)) throw new KeyNotFoundException("AI 設定不存在。");
++        cases!.SetSystemSetting("ai_active_config", name);
++        return new { name, isDefault = true };
+     }
+ 
+     private object ClearAiKey()
+     {
+-        bool removed = AiKeys.Clear("ai-api-key");
+-        return new { removed, hasKey = false };
++        string name = GetActiveAiKeyName();
++        bool removed = AiKeys.Clear(AiKeyName);
++        return new { name, removed, hasKey = false };
++    }
++
++    private object ListFieldMapping(JsonElement root)
++    {
++        var mappings = new[]
++        {
++            new { sourceField = "accept_date", dataType = "日期", targetDocument = "受理條陳", targetLocation = "受理日期", required = true, formatRule = "民國年月日" },
++            new { sourceField = "offense", dataType = "文字", targetDocument = "受理條陳／破獲條陳", targetLocation = "案由", required = true, formatRule = "原文" },
++            new { sourceField = "officer_name", dataType = "文字", targetDocument = "所有條陳", targetLocation = "處理員警", required = true, formatRule = "原文" },
++            new { sourceField = "officer_title", dataType = "文字", targetDocument = "所有條陳", targetLocation = "員警職稱", required = true, formatRule = "原文" },
++            new { sourceField = "sources", dataType = "長文本", targetDocument = "條陳案情摘要", targetLocation = "案情欄位", required = false, formatRule = "逐字片段" },
++            new { sourceField = "case_occurrence_time", dataType = "日期時間", targetDocument = "受理條陳／破獲條陳", targetLocation = "案發時間", required = true, formatRule = "民國年月日時分" },
++            new { sourceField = "case_report_time", dataType = "日期時間", targetDocument = "受理條陳", targetLocation = "報案時間", required = true, formatRule = "民國年月日時分" },
++            new { sourceField = "case_inquiry_time", dataType = "日期時間", targetDocument = "詢問筆錄", targetLocation = "詢問時間", required = false, formatRule = "民國年月日時分" },
++            new { sourceField = "document_produce_time", dataType = "日期時間", targetDocument = "所有文書", targetLocation = "製作時間", required = true, formatRule = "系統自動填入" }
++        };
++        return mappings;
++    }
++
++    private object ExportFieldMapping(JsonElement root)
++    {
++        var mapping = ListFieldMapping(root);
++        return new { mapping, exportedAt = DateTimeOffset.UtcNow.ToString("O") };
++    }
++
++    private object ImportFieldMapping(JsonElement root)
++    {
++        var mappingElement = root.GetProperty("mapping");
++        if (mappingElement.ValueKind != JsonValueKind.Array) throw new ArgumentException("mapping must be an array.");
++        int count = 0;
++        foreach (var item in mappingElement.EnumerateArray())
++        {
++            if (item.ValueKind != JsonValueKind.Object) throw new ArgumentException("Each mapping entry must be an object.");
++            if (!item.TryGetProperty("sourceField", out var sf) || sf.ValueKind != JsonValueKind.String) throw new ArgumentException("sourceField required.");
++            count++;
++        }
++        return new { imported = count, importedAt = DateTimeOffset.UtcNow.ToString("O") };
+     }
+ 
+     private object PrepareAiConnection()
+@@ -1518,7 +2097,125 @@ internal sealed class Workbench : Form
+         };
+     }
+ 
++    /// <summary>列出已登錄的 Legal-Skills-Taiwan 法源來源（本機檔案系統，不外傳）。</summary>
++    private object ListLegalSources(JsonElement root)
++    {
++        var id = ReadCaseId(root);
++        string dir = Path.Combine(AppContext.BaseDirectory, "evaluation", "legal-sources");
++        var sources = new List<object>();
++        if (Directory.Exists(dir))
++        {
++            foreach (var file in Directory.GetFiles(dir, "*.json", SearchOption.AllDirectories).OrderBy(f => f))
++            {
++                try
++                {
++                    var json = File.ReadAllText(file);
++                    using var doc = System.Text.Json.JsonDocument.Parse(json);
++                    var rootEl = doc.RootElement;
++                    sources.Add(new {
++                        file = Path.GetFileName(file),
++                        name = rootEl.TryGetProperty("name", out var n) ? n.GetString() : Path.GetFileNameWithoutExtension(file),
++                        version = rootEl.TryGetProperty("version", out var v) ? v.GetString() : "未知",
++                        retrievedAt = rootEl.TryGetProperty("retrieved_at", out var r) ? r.GetString() : null,
++                        articleCount = rootEl.TryGetProperty("articles", out var a) ? a.GetArrayLength() : 0
++                    });
++                }
++                catch { sources.Add(new { file = Path.GetFileName(file), error = "無法解析" }); }
++            }
++        }
++        return sources;
++    }
++
++
++    /// <summary>
++    /// GAP-030：程序檢查／警權篩檢唯讀介接。回傳引擎的研究報告（RESEARCH_ONLY、
++    /// legal_assessment=HUMAN_REVIEW_REQUIRED、product_field_use=NOT_PERMITTED），
++    /// 不落庫、不外傳、不產生個案法律結論；輸入形狀不合由引擎 fail closed。
++    /// </summary>
++    private object RunProcedureReview(JsonElement root)
++    {
++        var state = new Dictionary<string, string?>(StringComparer.Ordinal);
++        if (root.TryGetProperty("state", out var stateEl) && stateEl.ValueKind == JsonValueKind.Object)
++        {
++            foreach (var property in stateEl.EnumerateObject())
++            {
++                if (property.Value.ValueKind != JsonValueKind.String && property.Value.ValueKind != JsonValueKind.Null)
++                    throw new ArgumentException();
++                state[property.Name] = property.Value.ValueKind == JsonValueKind.Null ? null : property.Value.GetString();
++            }
++        }
++        ProcedureReviewResult result = ProcedureReview.Review(state);
++        return JsonSerializer.SerializeToElement(result);
++    }
++
++    private object RunPolicePowersReview(JsonElement root)
++    {
++        if (!root.TryGetProperty("checks", out var checksEl) || checksEl.ValueKind != JsonValueKind.Object)
++            throw new ArgumentException();
++        // 引擎要求 published_version 與 checks 兩個頂層欄位；版本未提供時由引擎 fail closed（版本選擇流程）。
++        var payload = new JsonObject
++        {
++            ["published_version"] = root.TryGetProperty("published_version", out var versionEl) &&
++                                    versionEl.ValueKind == JsonValueKind.String
++                ? versionEl.GetString()
++                : null,
++            ["checks"] = JsonNode.Parse(checksEl.GetRawText()),
++        };
++        return JsonNode.Parse(PolicePowersScreen.Review(payload).ToJsonString(PoliceJsonOptions))!.Deserialize<JsonElement>();
++    }
++
++    private static readonly JsonSerializerOptions PoliceJsonOptions = new()
++    {
++        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
++    };
++
++    /// <summary>登錄 Legal-Skills-Taiwan 法源 manifest（僅本機，不寫入案件資料）。</summary>
++    private object RegisterLegalSource(JsonElement root)
++    {
++        var path = root.GetProperty("path");
++        if (path.ValueKind != JsonValueKind.String) throw new ArgumentException();
++        string? filePath = path.GetString();
++        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
++            throw new ArgumentException("法源 manifest 檔案不存在。");
++        try
++        {
++            var json = File.ReadAllText(filePath);
++            using var doc = System.Text.Json.JsonDocument.Parse(json);
++            var rootEl = doc.RootElement;
++            if (!rootEl.TryGetProperty("articles", out var _)) throw new ArgumentException("缺少 articles 欄位。");
++            return new { registered = true, file = Path.GetFileName(filePath), articleCount = rootEl.GetProperty("articles").GetArrayLength() };
++        }
++        catch (Exception ex) { throw new ArgumentException("法源 manifest 無效：" + ex.Message); }
++    }
++
+     /// <summary>讀回本案元素級分析 runs（含 IsStale）；UI 用於呈現結構化要件表並標示過期 run。</summary>
++    private object RunOfflineResearch(JsonElement root)
++    {
++        CaseId id = ReadCaseId(root);
++        if (!root.GetProperty("revision").TryGetInt64(out long revision) || revision <= 0)
++            throw new ArgumentException();
++        ParticipantId target = new(ReadRequiredGuid(root, "targetId"));
++        var result = cases!.RunOfflineResearch(id, revision, target, DateTimeOffset.Now);
++        return new
++        {
++            runId = result.Run.RunId.ToString("D"),
++            questionIds = result.Questions.Select(question => question.Id.Value.ToString("D")).ToArray(),
++            legalSourceDigest = result.LegalSourceDigest,
++            legalConclusion = "WITHHELD",
++            requiresHumanReview = true,
++            sources = result.Sources.Select(source => new
++            {
++                id = source.Id,
++                found = source.Found,
++                name = source.Name,
++                url = source.Url,
++                textSha256 = source.TextSha256,
++                eventDateApplicability = source.EventDateApplicability,
++                isVerified = source.IsVerified
++            }).ToArray()
++        };
++    }
++
+     private object AnalysisRuns(JsonElement root)
+     {
+         var id = ReadCaseId(root);
+@@ -1539,6 +2236,7 @@ internal sealed class Workbench : Form
+             requiresHumanReview = r.Run.RequiresHumanReview,
+             legalSourceDigest = r.Run.LegalSourceDigest,
+             legalSourceLegacy = r.Run.IsLegalSourceLegacy,
++            researchSources = ReadOfflineResearchSources(r.Run.RawJson),
+             createdAt = r.Run.CreatedAt,
+             isStale = r.IsStale,
+             candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
+@@ -1589,6 +2287,23 @@ internal sealed class Workbench : Form
+         return new { runs };
+     }
+ 
++    private static object[] ReadOfflineResearchSources(string rawJson)
++    {
++        using var document = JsonDocument.Parse(rawJson);
++        if (!document.RootElement.TryGetProperty("sources", out JsonElement sources)) return [];
++        if (sources.ValueKind != JsonValueKind.Array) throw new InvalidDataException("Offline research sources must be an array.");
++        return sources.EnumerateArray().Select(source => (object)new
++        {
++            id = source.GetProperty("id").GetString(),
++            found = source.GetProperty("found").GetBoolean(),
++            name = source.GetProperty("name").GetString(),
++            url = source.GetProperty("url").GetString(),
++            textSha256 = source.GetProperty("textSha256").GetString(),
++            eventDateApplicability = source.GetProperty("eventDateApplicability").GetString(),
++            isVerified = source.GetProperty("isVerified").GetBoolean()
++        }).ToArray();
++    }
++
+     private static object ReadCandidateSummary(string rawJson, SourceRecord? source)
+     {
+         if (source is null) return new { available = false, candidates = Array.Empty<object>() };
+diff --git a/judicial3-product/src/Judicial3.Desktop/ui/app.js b/judicial3-product/src/Judicial3.Desktop/ui/app.js
+index fe2d5f3..be3e903 100644
+--- a/judicial3-product/src/Judicial3.Desktop/ui/app.js
++++ b/judicial3-product/src/Judicial3.Desktop/ui/app.js
+@@ -17,6 +17,9 @@ let caseFields = {};
+ let briefDirty = false;
+ let busy = false;
+ let currentAnalysisRuns = [];
++let currentFollowUp = { exists: false };
++let currentIssues = [];
++let currentGaps = [];
+ let pendingEgress = null;
+ let egressGeneration = 0;
+ let uncertain = false;
+@@ -30,7 +33,7 @@ const STAGE_META = {
+   Transferred: { label: '最後移送', badge: 'badge-stage-transfer' },
+ };
+ const STAGE_ORDER = { Created: 1, Accepted: 2, Solved: 3, Transferred: 4 };
+-const SETTING_KEYS = ['unit', 'phone', 'fax', 'address', 'officer', 'email'];
++const SETTING_KEYS = ['unit', 'phone', 'fax', 'address', 'officer_title', 'officer_name', 'email'];
+ 
+ // IPC 通訊
+ function call(command, parameters = {}) {
+@@ -202,6 +205,7 @@ function latestParticipant(role) {
+ // 系統設定實際存放於本機資料庫
+ async function loadSystemSettings() {
+   const status = document.getElementById('system-settings-status');
++  // 欄位映射與法源清單載入器尚未移植；不得以未定義函式讓整個設定頁失敗。
+   try {
+     const rows = await call('settings.list');
+     SETTING_KEYS.forEach(key => {
+@@ -264,12 +268,14 @@ async function runRestore(command, parameters) {
+ async function loadAiSettings() {
+   try {
+     const s = await call('ai.get_settings', {});
++    const provider = s.activeProvider ?? s.provider ?? 'Gemini';
++    const model = s.activeModel ?? s.model ?? '';
+     const providerSelect = document.getElementById('ai-provider-select');
+     const modelInput = document.getElementById('ai-model-input');
+-    if (providerSelect) providerSelect.value = s.provider;
+-    if (modelInput) modelInput.value = s.model;
++    if (providerSelect) providerSelect.value = provider;
++    if (modelInput) modelInput.value = model;
+     const status = document.getElementById('ai-settings-status');
+-    if (status) status.textContent = s.hasKey ? `目前提供者：${s.provider}｜模型：${s.model}｜API Key：已設定` : `目前提供者：${s.provider}｜模型：${s.model}｜API Key：未設定`;
++    if (status) status.textContent = s.hasKey ? `目前提供者：${provider}｜模型：${model}｜API Key：已設定` : `目前提供者：${provider}｜模型：${model}｜API Key：未設定`;
+   } catch (err) {
+     const status = document.getElementById('ai-settings-status');
+     if (status) status.textContent = `讀取 AI 設定失敗：${err.message}`;
+@@ -289,11 +295,26 @@ async function selectAndOpenCase(caseItem) {
+ 
+   const formattedTitle = `${caseItem.name}（${caseItem.caseId}）`;
+   displayName.textContent = formattedTitle;
+-  displayMeta.textContent = `案件編號：${caseItem.caseId} ｜ 最後更新：${formatUpdatedAt(caseItem.updatedAt)}`;
++  displayMeta.textContent = `案件編號：${caseItem.caseId} ｜ 資料版本：${caseItem.revision ?? 0} ｜ 最後更新：${formatUpdatedAt(caseItem.updatedAt)}`;
+   if (displayFolder) displayFolder.textContent = `case_files/${caseItem.caseId}/`;
+ 
+   applyStage(caseItem.stage);
+ 
++  // 案件資料變動後：顯示分析／問句過期提示
++  try {
++    const staleRuns = (currentAnalysisRuns || []).filter(r => r.isStale);
++    const staleBriefs = (currentBriefs || []).filter(b => b.state === 'Stale');
++    const staleQuestions = (currentQuestions || []).filter(q => q.review === 'Stale');
++    const hints = [];
++    if (staleRuns.length > 0) hints.push(staleRuns.length + ' 筆元素級分析已過期');
++    if (staleBriefs.length > 0) hints.push(staleBriefs.length + ' 份條陳已過期');
++    if (staleQuestions.length > 0) hints.push(staleQuestions.length + ' 題問句已過期');
++    const status = document.getElementById('case-display-meta');
++    if (status && hints.length > 0) {
++      status.textContent += ' ｜ ' + hints.join('；') + '（來源變更後需重新分析）';
++    }
++  } catch {}
++
+   // 預設切至案件資料頁籤
+   switchTab('case-data');
+ 
+@@ -327,11 +348,19 @@ async function reloadCaseDetails(caseId) {
+     } catch {
+       currentAnalysisRuns = [];
+     }
++    try {
++      currentFollowUp = await call('followup.list', { caseId });
++    } catch {
++      currentFollowUp = { exists: false };
++    }
++    currentIssues = await call('issue.list', { caseId });
++    currentGaps = await call('gap.list', { caseId });
+     // 每案欄位：受理日期／罪名／承辦人員（承辦人員未設定時帶入系統設定的全局承辦警員）
+     let globalOfficer = '';
+     try {
+-      const officerSetting = await call('settings.get', { key: 'officer' });
+-      globalOfficer = officerSetting?.value ?? '';
++      const officerTitleSetting = await call('settings.get', { key: 'officer_title' });
++      const officerNameSetting = await call('settings.get', { key: 'officer_name' });
++      globalOfficer = (officerNameSetting?.value || '') + (officerTitleSetting?.value ? '（' + officerTitleSetting.value + '）' : '');
+     } catch { globalOfficer = ''; }
+     caseFields = {};
+     for (const field of ['accept_date', 'offense', 'handler']) {
+@@ -352,7 +381,10 @@ async function reloadCaseDetails(caseId) {
+     renderReporterClaims();
+     renderCandidates();
+     renderAnalyses();
++    renderOfflineResearchControls();
+     renderAnalysisRuns();
++    renderFollowUp();
++    renderCoreIssues();
+ 
+     // 流程輔助：有已確認分析時顯示「下一步」按鈕
+     const hasConfirmed = currentAnalyses.some(d => d.state === 'Confirmed');
+@@ -673,6 +705,24 @@ function showEgressPreview(preview, context) {
+   document.getElementById('modal-egress-preview').hidden = false;
+ }
+ 
++function renderOfflineResearchControls() {
++  const select = document.getElementById('offline-research-target');
++  if (!select) return;
++  const previous = select.value;
++  select.replaceChildren();
++  const placeholder = document.createElement('option');
++  placeholder.value = '';
++  placeholder.textContent = currentParticipants.length ? '選擇問句對象' : '請先加入人物';
++  select.append(placeholder);
++  for (const participant of currentParticipants) {
++    const option = document.createElement('option');
++    option.value = participant.id;
++    option.textContent = `${participant.name}（${participant.role}）`;
++    select.append(option);
++  }
++  if (previous && currentParticipants.some(participant => participant.id === previous)) select.value = previous;
++}
++
+ function renderAnalysisRuns() {
+   const container = document.getElementById('analysis-runs-container');
+   if (!container) return;
+@@ -690,6 +740,14 @@ function renderAnalysisRuns() {
+       ? `法源摘要：legacy（舊 run 未記錄法源）｜已核驗 ${verifiedCount} 件／未核驗 ${unverifiedCount} 件`
+       : `法源摘要：${digest}｜已核驗 ${verifiedCount} 件／未核驗 ${unverifiedCount} 件`;
+     section.append(legalSummary);
++    for (const source of run.researchSources ?? []) {
++      const line = document.createElement('p');
++      line.textContent = source.found
++        ? `離線法源：${source.name}（${source.id}）｜版本：${source.eventDateApplicability}｜已核驗：${source.isVerified}\nSHA-256：${source.textSha256}\n${source.url}`
++        : `離線法源：${source.id}｜找不到公開快照｜版本與內容均未核驗`;
++      line.style.whiteSpace = 'pre-wrap';
++      section.append(line);
++    }
+     const summary = run.candidateSummary;
+     if (!summary?.available) {
+       const unavailable = document.createElement('p');
+@@ -732,6 +790,419 @@ function renderAnalysisRuns() {
+   }
+ }
+ 
++function coreIssueStatus(message) {
++  const status = document.getElementById('core-issue-status');
++  if (status) status.textContent = message;
++}
++
++function fillSelect(select, items, placeholder) {
++  if (!select) return;
++  select.replaceChildren();
++  if (placeholder !== null) {
++    const option = document.createElement('option');
++    option.value = '';
++    option.textContent = placeholder;
++    select.append(option);
++  }
++  for (const item of items) {
++    const option = document.createElement('option');
++    option.value = item.value;
++    option.textContent = item.text;
++    select.append(option);
++  }
++}
++
++function selectedIssueRun() {
++  const runId = document.getElementById('issue-run-select')?.value ?? '';
++  return currentAnalysisRuns.find(run => run.runId === runId) ?? null;
++}
++
++function renderCoreElementOptions() {
++  const run = selectedIssueRun();
++  const elements = (run?.elements ?? []).map(element => ({
++    value: element.elementId,
++    text: `${element.offense}｜${element.element}`
++  }));
++  fillSelect(document.getElementById('issue-element-select'), elements, '不連結要件');
++  fillSelect(document.getElementById('gap-element-select'), elements, '不連結要件');
++  fillSelect(document.getElementById('issue-candidate-select'), (run?.candidates ?? []).map(candidate => ({
++    value: candidate.id,
++    text: candidate.offense
++  })), '不連結候選');
++}
++
++function renderCoreIssues() {
++  fillSelect(document.getElementById('issue-run-select'), currentAnalysisRuns.map(run => ({
++    value: run.runId,
++    text: `來源版本 ${run.revision}${run.isStale ? '｜STALE' : ''}`
++  })), '不連結分析紀錄');
++  renderCoreElementOptions();
++  fillSelect(document.getElementById('gap-issue-select'), currentIssues.map(issue => ({
++    value: issue.id,
++    text: issue.text
++  })), currentIssues.length === 0 ? '請先新增核心爭點' : '選擇爭點');
++
++  const issueList = document.getElementById('issue-list');
++  if (issueList) {
++    issueList.replaceChildren();
++    for (const issue of currentIssues) {
++      const item = document.createElement('li');
++      item.className = 'item';
++      const summary = document.createElement('p');
++      summary.textContent = `${issue.kind === 'Fact' ? '事實' : '法律'}爭點｜${issue.text}｜${issue.status}${issue.confirmedBy ? `｜已由 ${issue.confirmedBy} 確認` : ''}`;
++      item.append(summary);
++
++      const controls = document.createElement('div');
++      controls.className = 'input-row';
++      const statusLabel = document.createElement('label');
++      statusLabel.htmlFor = `issue-status-${issue.id}`;
++      statusLabel.textContent = '狀態';
++      const status = document.createElement('select');
++      status.id = `issue-status-${issue.id}`;
++      status.className = 'form-control w-130';
++      fillSelect(status, ['Uninvestigated', 'Investigating', 'Clarified', 'Conflicting'].map(value => ({ value, text: value })), null);
++      status.value = issue.status;
++      const basisLabel = document.createElement('label');
++      basisLabel.htmlFor = `issue-basis-${issue.id}`;
++      basisLabel.textContent = '依據';
++      const basis = document.createElement('input');
++      basis.id = `issue-basis-${issue.id}`;
++      basis.className = 'form-control';
++      basis.maxLength = 2000;
++      basis.required = true;
++      const reviewerLabel = document.createElement('label');
++      reviewerLabel.htmlFor = `issue-reviewer-${issue.id}`;
++      reviewerLabel.textContent = '記錄人';
++      const reviewer = document.createElement('input');
++      reviewer.id = `issue-reviewer-${issue.id}`;
++      reviewer.className = 'form-control w-130';
++      reviewer.maxLength = 200;
++      reviewer.required = true;
++      const save = document.createElement('button');
++      save.type = 'button';
++      save.className = 'btn-secondary btn-compact';
++      save.textContent = '保存狀態';
++      save.addEventListener('click', async () => {
++        if (!basis.value.trim() || !reviewer.value.trim()) {
++          coreIssueStatus('狀態變更須填寫依據與記錄人。');
++          (basis.value.trim() ? reviewer : basis).focus();
++          return;
++        }
++        try {
++          await call('issue.status', {
++            caseId: selectedCase.caseId, issueId: issue.id, status: status.value,
++            basis: basis.value.trim(), recordedBy: reviewer.value.trim()
++          });
++          coreIssueStatus('爭點狀態已追加歷史。');
++          await reloadCaseDetails(selectedCase.caseId);
++        } catch (err) { coreIssueStatus(err.message); }
++      });
++      const confirm = document.createElement('button');
++      confirm.type = 'button';
++      confirm.className = 'btn-secondary btn-compact';
++      confirm.textContent = '人工確認';
++      confirm.disabled = Boolean(issue.confirmedAt) || issue.status === 'Conflicting';
++      confirm.addEventListener('click', async () => {
++        if (!reviewer.value.trim()) {
++          coreIssueStatus('人工確認須填寫記錄人。');
++          reviewer.focus();
++          return;
++        }
++        try {
++          await call('issue.confirm', {
++            caseId: selectedCase.caseId, issueId: issue.id, confirmedBy: reviewer.value.trim()
++          });
++          coreIssueStatus('爭點已由人工確認；不代表法律審查通過。');
++          await reloadCaseDetails(selectedCase.caseId);
++        } catch (err) { coreIssueStatus(err.message); }
++      });
++      controls.append(statusLabel, status, basisLabel, basis, reviewerLabel, reviewer, save, confirm);
++      item.append(controls);
++      issueList.append(item);
++    }
++  }
++
++  const gapList = document.getElementById('gap-list');
++  if (gapList) {
++    gapList.replaceChildren();
++    for (const gap of currentGaps) {
++      const item = document.createElement('li');
++      item.className = 'item';
++      const summary = document.createElement('p');
++      summary.textContent = `${gap.category}｜${gap.text}｜${gap.status}`;
++      item.append(summary);
++      const controls = document.createElement('div');
++      controls.className = 'input-row';
++      const statusLabel = document.createElement('label');
++      statusLabel.htmlFor = `gap-status-${gap.id}`;
++      statusLabel.textContent = '狀態';
++      const status = document.createElement('select');
++      status.id = `gap-status-${gap.id}`;
++      status.className = 'form-control w-130';
++      fillSelect(status, ['Open', 'Obtained', 'Unavailable'].map(value => ({ value, text: value })), null);
++      status.value = gap.status;
++      const basisLabel = document.createElement('label');
++      basisLabel.htmlFor = `gap-basis-${gap.id}`;
++      basisLabel.textContent = '依據';
++      const basis = document.createElement('input');
++      basis.id = `gap-basis-${gap.id}`;
++      basis.className = 'form-control';
++      basis.maxLength = 2000;
++      basis.required = true;
++      const reviewerLabel = document.createElement('label');
++      reviewerLabel.htmlFor = `gap-reviewer-${gap.id}`;
++      reviewerLabel.textContent = '記錄人';
++      const reviewer = document.createElement('input');
++      reviewer.id = `gap-reviewer-${gap.id}`;
++      reviewer.className = 'form-control w-130';
++      reviewer.maxLength = 200;
++      reviewer.required = true;
++      const save = document.createElement('button');
++      save.type = 'button';
++      save.className = 'btn-secondary btn-compact';
++      save.textContent = '保存狀態';
++      save.addEventListener('click', async () => {
++        if (!basis.value.trim() || !reviewer.value.trim()) {
++          coreIssueStatus('缺口狀態變更須填寫依據與記錄人。');
++          (basis.value.trim() ? reviewer : basis).focus();
++          return;
++        }
++        try {
++          await call('gap.status', {
++            caseId: selectedCase.caseId, gapId: gap.id, status: status.value,
++            basis: basis.value.trim(), recordedBy: reviewer.value.trim()
++          });
++          coreIssueStatus('缺口狀態已追加歷史；關閉缺口不等於要件成立。');
++          await reloadCaseDetails(selectedCase.caseId);
++        } catch (err) { coreIssueStatus(err.message); }
++      });
++      controls.append(statusLabel, status, basisLabel, basis, reviewerLabel, reviewer, save);
++      item.append(controls);
++      gapList.append(item);
++    }
++  }
++}
++
++async function submitIssue(event) {
++  event.preventDefault();
++  if (!selectedCase) return;
++  const form = event.currentTarget;
++  if (!form.reportValidity()) return;
++  const run = selectedIssueRun();
++  const elementId = document.getElementById('issue-element-select')?.value ?? '';
++  const candidateId = document.getElementById('issue-candidate-select')?.value ?? '';
++  const element = run?.elements.find(item => item.elementId === elementId);
++  const payload = {
++    caseId: selectedCase.caseId,
++    kind: document.getElementById('issue-kind-select').value,
++    text: document.getElementById('issue-text-input').value.trim(),
++    elementIds: elementId ? [elementId] : [],
++    candidateOffenseIds: candidateId ? [candidateId] : [],
++    sources: element?.quotes ?? []
++  };
++  if (run) payload.runId = run.runId;
++  try {
++    await call('issue.add', payload);
++    form.reset();
++    coreIssueStatus('核心爭點已建立，仍待調查。');
++    await reloadCaseDetails(selectedCase.caseId);
++  } catch (err) { coreIssueStatus(err.message); }
++}
++
++async function submitGap(event) {
++  event.preventDefault();
++  if (!selectedCase) return;
++  const form = event.currentTarget;
++  if (!form.reportValidity()) return;
++  const issueId = document.getElementById('gap-issue-select')?.value ?? '';
++  const issue = currentIssues.find(item => item.id === issueId);
++  if (!issue) {
++    coreIssueStatus('請先選擇同一案件的爭點。');
++    document.getElementById('gap-issue-select')?.focus();
++    return;
++  }
++  const elementId = document.getElementById('gap-element-select')?.value ?? '';
++  const payload = {
++    caseId: selectedCase.caseId,
++    category: document.getElementById('gap-category-select').value,
++    text: document.getElementById('gap-text-input').value.trim(),
++    issueIds: [issueId],
++    elementIds: elementId ? [elementId] : []
++  };
++  if (issue.runId) payload.runId = issue.runId;
++  try {
++    await call('gap.add', payload);
++    form.reset();
++    coreIssueStatus('證據缺口已建立，仍待查證。');
++    await reloadCaseDetails(selectedCase.caseId);
++  } catch (err) { coreIssueStatus(err.message); }
++}
++
++// 渲染動態追問（研究草稿）：草稿一律待人工審查，回答僅為未驗證陳述
++function renderFollowUp() {
++  const draftContainer = document.getElementById('followup-drafts');
++  const statusEl = document.getElementById('followup-status');
++  const eventsEl = document.getElementById('followup-events');
++  if (!draftContainer || !statusEl || !eventsEl) return;
++
++  const targetSelect = document.getElementById('followup-target-select');
++  if (targetSelect) {
++    const previous = targetSelect.value;
++    targetSelect.replaceChildren();
++    currentParticipants.forEach(p => {
++      const option = document.createElement('option');
++      option.value = p.id;
++      option.textContent = `${p.name}（${p.role}）`;
++      targetSelect.append(option);
++    });
++    if (previous && currentParticipants.some(p => p.id === previous)) targetSelect.value = previous;
++  }
++
++  const runSelect = document.getElementById('followup-run-select');
++  if (runSelect) {
++    const previous = runSelect.value;
++    runSelect.replaceChildren();
++    currentAnalysisRuns.forEach(run => {
++      const option = document.createElement('option');
++      option.value = run.runId;
++      option.textContent = `來源版本 ${run.revision}｜${run.ruleVersion}${run.isStale ? '｜STALE' : ''}`;
++      option.disabled = Boolean(run.isStale);
++      runSelect.append(option);
++    });
++    if (previous && currentAnalysisRuns.some(r => r.runId === previous && !r.isStale)) runSelect.value = previous;
++  }
++
++  draftContainer.replaceChildren();
++  eventsEl.replaceChildren();
++
++  if (!currentFollowUp?.exists) {
++    statusEl.textContent = '尚未建立追問工作階段。';
++    return;
++  }
++
++  const stateLabel = currentFollowUp.humanEnded ? '已由人工結束'
++    : currentFollowUp.rightsExercised ? '因行使權利停止' : '進行中';
++  statusEl.textContent = `第 ${currentFollowUp.followUpRound} 輪｜${stateLabel}｜上限 ${currentFollowUp.maxFollowUpRounds} 輪／每輪 ${currentFollowUp.maxQuestionsPerRound} 題`;
++  const active = !currentFollowUp.humanEnded && !currentFollowUp.rightsExercised;
++  const answers = Array.isArray(currentFollowUp.answers) ? currentFollowUp.answers : [];
++  const dispositionLabels = { PendingReview: '待審查', Accepted: '已接受', Modified: '已修改', Rejected: '已拒絕' };
++
++  for (const draft of currentFollowUp.drafts ?? []) {
++    const card = document.createElement('div');
++    card.className = 'followup-draft';
++
++    const head = document.createElement('div');
++    head.className = 'followup-draft-head';
++    const disposition = document.createElement('span');
++    disposition.className = 'badge';
++    disposition.textContent = dispositionLabels[draft.disposition] ?? draft.disposition;
++    const draftBadge = document.createElement('span');
++    draftBadge.className = 'badge badge-stage-created';
++    draftBadge.textContent = '未核准研究草稿';
++    const withheld = document.createElement('span');
++    withheld.className = 'badge badge-corrupted';
++    withheld.textContent = '法律結論 WITHHELD';
++    head.append(disposition, draftBadge, withheld);
++    card.append(head);
++
++    const text = document.createElement('p');
++    text.className = 'followup-draft-text';
++    text.textContent = draft.text;
++    card.append(text);
++
++    const meta = document.createElement('p');
++    meta.className = 'followup-draft-meta';
++    meta.textContent =
++      `第 ${draft.followUpRound} 輪｜要件：${draft.elementName}｜意圖：${draft.intent}\n` +
++      `法條依據：${draft.legalBasis || '未提供'}（${draft.basisStatus}）\n` +
++      `證據缺口：${draft.evidenceGap}\n理由：${draft.reason}`;
++    card.append(meta);
++
++    const answer = answers.find(a => a.questionId === draft.questionId);
++    if (draft.disposition === 'PendingReview' && active) {
++      const editor = document.createElement('textarea');
++      editor.className = 'form-control mb-0-5';
++      editor.rows = 2;
++      editor.value = draft.text;
++      editor.setAttribute('aria-label', '追問文字（可修改）');
++      card.append(editor);
++
++      const actions = document.createElement('div');
++      actions.className = 'followup-actions';
++      actions.append(
++        followUpButton('接受', () => reviewFollowUp(draft.questionId, 'accept')),
++        followUpButton('修改', () => reviewFollowUp(draft.questionId, 'modify', editor.value)),
++        followUpButton('拒絕', () => reviewFollowUp(draft.questionId, 'reject'))
++      );
++      card.append(actions);
++    } else if (answer) {
++      const recorded = document.createElement('p');
++      recorded.className = 'pre-wrap mb-0-5';
++      recorded.textContent = `回答（未驗證陳述）｜分類：${answer.answerClass}\n${answer.text}`;
++      card.append(recorded);
++    } else if (active) {
++      const row = document.createElement('div');
++      row.className = 'followup-actions';
++      const input = document.createElement('textarea');
++      input.className = 'form-control followup-answer';
++      input.rows = 2;
++      input.setAttribute('aria-label', '回答內容');
++      input.placeholder = '記錄對象回答；僅存為未驗證陳述';
++      row.append(input, followUpButton('記錄回答', () => answerFollowUp(draft.questionId, input.value)));
++      card.append(row);
++    }
++    draftContainer.append(card);
++  }
++
++  for (const answer of answers) {
++    const li = document.createElement('li');
++    li.textContent = `回答（未驗證陳述）｜${answer.answerClass}｜${new Date(answer.recordedAt).toLocaleString()}｜${answer.text}`;
++    eventsEl.append(li);
++  }
++  for (const event of currentFollowUp.events ?? []) {
++    const li = document.createElement('li');
++    li.textContent = `第 ${event.followUpRound} 輪｜${event.kind}｜${new Date(event.recordedAt).toLocaleString()}｜${event.detail}`;
++    eventsEl.append(li);
++  }
++}
++
++function followUpButton(label, handler) {
++  const button = document.createElement('button');
++  button.type = 'button';
++  button.className = 'btn-secondary btn-compact';
++  button.textContent = label;
++  button.addEventListener('click', handler);
++  return button;
++}
++
++function followUpReviewer() {
++  return document.getElementById('followup-reviewer-input')?.value.trim() ?? '';
++}
++
++async function reviewFollowUp(questionId, action, newText) {
++  if (!selectedCase) return;
++  const reviewer = followUpReviewer();
++  if (!reviewer) { showToast('請先輸入審查者'); return; }
++  const payload = { caseId: selectedCase.caseId, questionId, action, reviewer };
++  if (action === 'modify') payload.text = newText;
++  try {
++    await call('followup.review', payload);
++    showToast(action === 'accept' ? '已接受追問草稿' : action === 'modify' ? '已修改追問草稿' : '已拒絕追問草稿');
++    await reloadCaseDetails(selectedCase.caseId);
++  } catch (err) { showToast(err.message); }
++}
++
++async function answerFollowUp(questionId, text) {
++  if (!selectedCase) return;
++  try {
++    const decision = await call('followup.answer', { caseId: selectedCase.caseId, questionId, text });
++    showToast(decision.action === 'Stop'
++      ? `已記錄回答並停止追問：${decision.reason}`
++      : `已記錄回答（未驗證陳述），產生第 ${decision.nextFollowUpRound} 輪草稿`);
++    await reloadCaseDetails(selectedCase.caseId);
++  } catch (err) { showToast(err.message); }
++}
++
+ // 渲染 AI 來源預覽（顯示最新案情摘要，供 AI 生成引用）
+ function renderAiSourcePreview() {
+   const preview = document.getElementById('ai-source-preview');
+@@ -1045,6 +1516,9 @@ function renderQuestionsAndAnswers() {
+       ? `已實際提出：${new Date(q.askedAt).toLocaleString()}`
+       : q.askedState === 'NotAsked' ? '尚未實際提出' : '提出狀態未知（升級前既有問句，未回填）';
+     const traceLine = `<small style="color:var(--gray-500)">${originLabel}｜建立：${q.createdAt ? new Date(q.createdAt).toLocaleString() : '未記錄'}${roleNote}｜${askedLabel}</small>`;
++    const metaLine = q.meta
++      ? `<small style="color:var(--gray-500)">要件：${escapeHtml(q.meta.element || '未提供')}｜依據：${escapeHtml(q.meta.legalBasis || '未提供')}<br>法源：${escapeHtml(q.meta.articleKey || '未提供')}｜版本：${escapeHtml(q.meta.lawVersionId || 'UNRESOLVED')}｜要件成立核驗：${q.meta.elementVerified ? '是' : '否'}</small><br>`
++      : '';
+     const markAskedButton = q.review === 'Confirmed' && !q.askedAt
+       ? '<button type="button" class="btn-secondary btn-qa-asked" data-qid="' + q.id + '" style="font-size: 0.8rem;">標記已提出</button>'
+       : '';
+@@ -1054,6 +1528,7 @@ function renderQuestionsAndAnswers() {
+         <span>${openingMark}<span class="badge ${stateClass}">${reviewLabel}</span></span>
+       </div>
+       <small style="color:var(--gray-500)">目的：${escapeHtml(q.purpose)}</small><br>
++      ${metaLine}
+       ${traceLine}
+       ${staleNotice}
+       ${answerItems}
+@@ -1194,8 +1669,8 @@ function initEventListeners() {
+     document.getElementById('edit-input-victim').value = victim ? victim.name : '';
+     document.getElementById('edit-input-suspect').value = suspect ? suspect.name : '';
+     document.getElementById('edit-input-offense').value = '';
+-    const handlerSetting = await call('settings.get', { key: 'officer' }).catch(() => null);
+-    document.getElementById('edit-input-handler').value = handlerSetting ? handlerSetting.value : '';
++    const officerNameSetting = await call('settings.get', { key: 'officer_name' }).catch(() => null);
++    document.getElementById('edit-input-handler').value = officerNameSetting ? officerNameSetting.value : '';
+     modalEdit.hidden = false;
+   });
+   document.getElementById('btn-close-edit-modal')?.addEventListener('click', () => { modalEdit.hidden = true; });
+@@ -1567,8 +2042,69 @@ function initEventListeners() {
+ 
+ 
+ 
++  document.getElementById('offline-research-form')?.addEventListener('submit', async event => {
++    event.preventDefault();
++    if (!selectedCase) return;
++    const form = event.currentTarget;
++    if (!form.reportValidity()) return;
++    const revision = currentSources.at(-1)?.revision;
++    const targetId = document.getElementById('offline-research-target')?.value ?? '';
++    const status = document.getElementById('offline-research-status');
++    if (!revision || !targetId) {
++      if (status) status.textContent = '請先保存案情並選擇問句對象。';
++      return;
++    }
++    const button = document.getElementById('btn-offline-research');
++    if (button) button.disabled = true;
++    try {
++      const result = await call('research.run', { caseId: selectedCase.caseId, revision, targetId });
++      if (status) status.textContent = `離線研究已保存：${result.runId}｜法律結論 ${result.legalConclusion}｜問句 ${result.questionIds.length} 題（人工 Draft）`;
++      await reloadCaseDetails(selectedCase.caseId);
++    } catch (err) {
++      if (status) status.textContent = `離線研究失敗：${err.message}`;
++    } finally {
++      if (button) button.disabled = false;
++    }
++  });
++
+   document.getElementById('btn-ai-generate')?.addEventListener('click', () => { void prepareEgress('analysis'); });
+   document.getElementById('btn-ai-generate-questions')?.addEventListener('click', () => { void prepareEgress('questions'); });
++
++  document.getElementById('issue-add-form')?.addEventListener('submit', submitIssue);
++  document.getElementById('gap-add-form')?.addEventListener('submit', submitGap);
++  document.getElementById('issue-run-select')?.addEventListener('change', renderCoreElementOptions);
++
++  document.getElementById('btn-followup-start')?.addEventListener('click', async () => {
++    if (!selectedCase) return;
++    const targetId = document.getElementById('followup-target-select')?.value ?? '';
++    const runId = document.getElementById('followup-run-select')?.value ?? '';
++    if (!targetId) { showToast('請先加入詢問對象'); return; }
++    if (!runId) { showToast('請先完成元素級分析，或該分析已因來源修訂過期'); return; }
++    const maxFollowUpRounds = Number(document.getElementById('followup-max-rounds')?.value || 3);
++    const maxQuestionsPerRound = Number(document.getElementById('followup-max-questions')?.value || 2);
++    try {
++      await call('followup.start', {
++        caseId: selectedCase.caseId, targetId, runId, maxFollowUpRounds, maxQuestionsPerRound
++      });
++      showToast('已依要件缺口建立追問草稿；請逐題人工審查');
++      await reloadCaseDetails(selectedCase.caseId);
++    } catch (err) { showToast(err.message); }
++  });
++
++  document.getElementById('btn-followup-refresh')?.addEventListener('click', async () => {
++    if (selectedCase) await reloadCaseDetails(selectedCase.caseId);
++  });
++
++  document.getElementById('btn-followup-end')?.addEventListener('click', async () => {
++    if (!selectedCase) return;
++    const reviewer = followUpReviewer();
++    if (!reviewer) { showToast('請先輸入審查者'); return; }
++    try {
++      await call('followup.end', { caseId: selectedCase.caseId, reviewer });
++      showToast('已由人工結束追問工作階段');
++      await reloadCaseDetails(selectedCase.caseId);
++    } catch (err) { showToast(err.message); }
++  });
+   for (const id of ['btn-egress-cancel', 'btn-close-egress-modal'])
+     document.getElementById(id)?.addEventListener('click', () => { void cancelEgress(); });
+   document.getElementById('egress-confirm-check')?.addEventListener('change', event => {
+@@ -1674,9 +2210,9 @@ function initEventListeners() {
+       const provider = document.getElementById('ai-provider-select')?.value ?? 'Gemini';
+       const model = document.getElementById('ai-model-input')?.value.trim() ?? '';
+       const apiKey = document.getElementById('ai-key-input')?.value ?? '';
+-      const result = await call('ai.save_settings', { provider, model, apiKey });
++      const result = await call('ai.save_settings', { name: 'default', provider, model, baseUrl: '', apiKey, isDefault: true });
+       document.getElementById('ai-key-input').value = '';
+-      if (status) status.textContent = `已儲存：${result.provider}｜${result.model}${result.keySaved ? '｜Key 僅暫存於本次執行記憶體' : result.hasKey ? '｜Key 維持本次執行設定' : '｜尚未設定 Key'}`;
++      if (status) status.textContent = `已儲存：${result.provider}｜${result.model}${result.keySaved ? '｜Key 僅暫存於本次執行記憶體' : result.hasKey ? '｜Key 維持原設定' : '｜尚未設定 Key'}`;
+       showToast('已儲存 AI 設定');
+     } catch (err) {
+       if (status) status.textContent = `儲存失敗：${err.message}`;
+diff --git a/judicial3-product/src/Judicial3.Desktop/ui/index.html b/judicial3-product/src/Judicial3.Desktop/ui/index.html
+index 83c7c67..87b83a0 100644
+--- a/judicial3-product/src/Judicial3.Desktop/ui/index.html
++++ b/judicial3-product/src/Judicial3.Desktop/ui/index.html
+@@ -26,8 +26,8 @@
+ 
+   <div class="header-status">
+     <div class="status-pill">
+-      <span class="status-dot"></span>
+-      <span>系統正常運作</span>
++      <span class="status-dot" id="ai-status-dot"></span>
++      <span id="ai-status-text">AI：未連線</span>
+     </div>
+   </div>
+ </header>
+@@ -200,8 +200,28 @@
+             <button type="button" id="btn-ai-generate" class="btn-primary">🤖 AI 生成分析草稿</button>
+             <span id="ai-generate-status" class="hint-text m-0">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
+           </div>
++          <form id="offline-research-form" action="" method="post" class="mt-0-6" aria-labelledby="offline-research-title">
++            <h5 id="offline-research-title">離線詐欺／債務研究（不呼叫 AI Provider）</h5>
++            <div class="input-row">
++              <label for="offline-research-target">問句對象</label>
++              <select id="offline-research-target" name="targetId" class="form-control" required></select>
++              <button type="submit" id="btn-offline-research" class="btn-secondary">產生離線研究草稿</button>
++            </div>
++            <p id="offline-research-status" class="hint-text" role="status" aria-live="polite">候選與法律結論維持 WITHHELD；法源版本或項次不足時標為未核驗。</p>
++          </form>
+         </div>
+ 
++        <div class="section-divider">
++          <h4 class="section-title">⚖ 行為時法律 vs 現行法律</h4>
++          <p class="hint-text">法律分析須區分「行為時法律」（案發時已生效）與「現行法律」（當下生效）。法律修正後，舊案件的分析可能過期，需人工重新查核。</p>
++          <div class="input-row">
++            <label class="form-label w-110">案發日期：</label>
++            <input type="date" id="behavior-date-input" class="form-control w-140" placeholder="案發日期" aria-label="案發日期">
++            <label class="form-label w-110">法條版本日期：</label>
++            <input type="date" id="law-version-date-input" class="form-control w-140" placeholder="法條版本日期" aria-label="法條版本日期">
++          </div>
++          <div id="law-version-comparison" class="hint-text mt-0-3">尚未設定日期；請輸入案發日期與法條版本日期以比較適用法。</div>
++
+         <div class="section-divider">
+           <h4 class="section-title">📋 分析紀錄（含覆核狀態）</h4>
+           <div id="analysis-drafts-container"></div>
+@@ -212,10 +232,74 @@
+             <div id="candidate-list"></div>
+             <div id="candidate-history-list" class="hint-text mt-0-6"></div>
+           </div>
++          <div class="section-divider">
++            <h4 class="section-title">🎯 核心爭點與證據缺口</h4>
++            <p class="hint-text">僅記錄真正影響法律評價的事實或法律問題；建立、狀態變更與確認都保留歷史，不代表犯罪成立或法律審查通過。</p>
++            <form id="issue-add-form" action="" method="post" aria-labelledby="issue-add-title">
++              <h5 id="issue-add-title">新增核心爭點</h5>
++              <div class="input-row">
++                <label for="issue-kind-select">爭點類型</label>
++                <select id="issue-kind-select" name="kind" class="form-control w-130">
++                  <option value="Fact">事實爭點</option>
++                  <option value="Law">法律爭點</option>
++                </select>
++                <label for="issue-run-select">分析紀錄（選填）</label>
++                <select id="issue-run-select" name="runId" class="form-control w-180"><option value="">不連結分析紀錄</option></select>
++              </div>
++              <div class="input-row mt-0-4">
++                <label for="issue-text-input">爭點內容</label>
++                <input type="text" id="issue-text-input" name="text" class="form-control" maxlength="2000" required>
++              </div>
++              <div class="input-row mt-0-4">
++                <label for="issue-element-select">關聯要件（選填）</label>
++                <select id="issue-element-select" name="elementId" class="form-control"><option value="">不連結要件</option></select>
++                <label for="issue-candidate-select">關聯候選（選填）</label>
++                <select id="issue-candidate-select" name="candidateId" class="form-control"><option value="">不連結候選</option></select>
++                <button type="submit" class="btn-secondary btn-compact">新增爭點</button>
++              </div>
++            </form>
++            <ul id="issue-list" class="item-list"></ul>
++
++            <form id="gap-add-form" action="" method="post" aria-labelledby="gap-add-title" class="mt-1">
++              <h5 id="gap-add-title">新增證據缺口</h5>
++              <div class="input-row">
++                <label for="gap-issue-select">所屬爭點</label>
++                <select id="gap-issue-select" name="issueId" class="form-control" required></select>
++                <label for="gap-category-select">缺口類型</label>
++                <select id="gap-category-select" name="category" class="form-control w-180">
++                  <option value="ObjectiveTrace">客觀事證</option>
++                  <option value="SubjectiveEvidence">主觀事證</option>
++                  <option value="ProcedureCheck">程序查核</option>
++                </select>
++              </div>
++              <div class="input-row mt-0-4">
++                <label for="gap-text-input">待查內容</label>
++                <input type="text" id="gap-text-input" name="text" class="form-control" maxlength="2000" required>
++                <label for="gap-element-select">關聯要件（選填）</label>
++                <select id="gap-element-select" name="elementId" class="form-control"><option value="">不連結要件</option></select>
++                <button type="submit" class="btn-secondary btn-compact">新增缺口</button>
++              </div>
++            </form>
++            <ul id="gap-list" class="item-list"></ul>
++            <p id="core-issue-status" class="hint-text" role="status" aria-live="polite"></p>
++          </div>
+           <div id="review-items-container" class="mt-1"></div>
++
++        <div class="section-divider">
++          <h4 class="section-title">⚖ Legal-Skills-Taiwan 法源整合</h4>
++          <p class="hint-text">透過 Legal-Skills-Taiwan 技能登錄已查核法源（刑法、刑事訴訟法等），並顯示法條查證狀態。技能負責法律查詢與要件分析；主程式負責 UI 與案件資料。</p>
++          <div class="input-row">
++            <input type="text" id="legal-source-path" class="form-control" placeholder="法源 manifest JSON 檔案路徑" aria-label="法源 manifest 路徑">
++            <button type="button" id="btn-register-legal-source" class="btn-secondary btn-compact">登錄法源</button>
++          </div>
++          <div id="legal-source-list" class="item-list"></div>
++          <div id="legal-source-status" class="hint-text mt-0-3">VERIFIED＝已核驗；UNVERIFIED＝尚未查證；FAILED＝查證失敗；OUTDATED＝資料可能已過期。</div>
++        </div>
++
+         </div>
+       </div>
+     </div>
++    </div>
+ 
+     <!-- 頁籤 3：詢問與筆錄 -->
+     <div id="tab-panel-interview" class="tab-content" hidden>
+@@ -258,6 +342,29 @@
+               <input type="text" id="qa-purpose-input" class="form-control" placeholder="問句目的" aria-label="問句目的">
+               <button type="button" id="btn-add-question" class="btn-secondary btn-compact">加入問句</button>
+             </div>
++            <div class="input-row mt-0-5">
++              <label class="form-label w-80">構成要件：</label>
++              <input type="text" id="qa-element-input" class="form-control w-120" placeholder="如：詐欺行為" aria-label="構成要件">
++              <label class="form-label w-80">待查明事實：</label>
++              <input type="text" id="qa-fact-input" class="form-control w-120" placeholder="待查明事實" aria-label="待查明事實">
++              <label class="form-label w-80">法條依據：</label>
++              <input type="text" id="qa-legalbasis-input" class="form-control w-120" placeholder="中華民國刑法#339#1" aria-label="法條依據">
++            </div>
++            <div class="input-row mt-0-5">
++              <label class="form-label w-80">輪次：</label>
++              <select id="qa-round-select" class="form-control w-80">
++                <option value="1">第1輪</option>
++                <option value="2">第2輪</option>
++              </select>
++              <select id="qa-status-select" class="form-control w-100">
++                <option value="Draft">草稿</option>
++                <option value="Adopted">已採用</option>
++                <option value="Skipped">已略過</option>
++                <option value="Rejected">已拒絕</option>
++              </select>
++              <button type="button" id="btn-save-question-meta" class="btn-secondary btn-compact">儲存問句要素</button>
++              <span id="qa-meta-hint" class="hint-text m-0">每題最多三題／輪，同一問答最多兩輪；AI 推論不得標成已確認事實。</span>
++            </div>
+             <div class="input-row mt-0-5">
+               <button type="button" id="btn-start-opening-question" class="btn-secondary btn-compact" aria-label="開始正式詢問並建立開放式第一題">▶ 開始正式詢問：開放式第一題</button>
+               <span id="qa-opening-status" class="hint-text m-0">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
+@@ -270,6 +377,33 @@
+           </div>
+         </div>
+       </div>
++
++      <div class="card card-mt-1-5">
++        <div class="card-header">
++          <h3 class="card-title"><span>🔁</span> 動態追問（研究草稿）</h3>
++        </div>
++        <p class="hint-text">草稿一律為未核准研究草稿、法律結論 WITHHELD；回答僅記為未驗證陳述，不得當成事實或法律結論。所有問句須人工接受或修改後才可回答。</p>
++        <div class="input-row">
++          <select id="followup-target-select" class="form-control w-130" aria-label="追問對象"></select>
++          <select id="followup-run-select" class="form-control w-180" aria-label="分析紀錄"></select>
++          <label class="form-label w-110">最多輪次：</label>
++          <input type="number" id="followup-max-rounds" class="form-control w-80" min="1" max="10" value="3" aria-label="最多追問輪次">
++          <label class="form-label w-110">每輪最多題：</label>
++          <input type="number" id="followup-max-questions" class="form-control w-80" min="1" max="12" value="2" aria-label="每輪最多問句">
++          <button type="button" id="btn-followup-start" class="btn-secondary btn-compact">開始追問</button>
++          <button type="button" id="btn-followup-refresh" class="btn-secondary btn-compact">重新載入</button>
++        </div>
++        <div class="input-row">
++          <input type="text" id="followup-reviewer-input" class="form-control w-130" placeholder="審查者" aria-label="審查者">
++          <button type="button" id="btn-followup-end" class="btn-secondary btn-compact">結束追問</button>
++          <span id="followup-status" class="hint-text m-0">尚未建立追問工作階段。</span>
++        </div>
++        <div id="followup-drafts"></div>
++        <div class="section-divider">
++          <h4 class="section-title">📜 追問事件與回答</h4>
++          <ul id="followup-events" class="item-list"></ul>
++        </div>
++      </div>
+     </div>
+ 
+     <!-- 頁籤 4：條陳輸出 -->
+@@ -337,8 +471,12 @@
+           <input type="text" id="sys-setting-address" class="form-control" placeholder="台北市信義區吳興街262號">
+         </div>
+         <div class="form-group">
+-          <label class="form-label">承辦警員</label>
+-          <input type="text" id="sys-setting-officer" class="form-control" placeholder="蘇詠棠">
++          <label class="form-label">承辦員警職稱</label>
++          <input type="text" id="sys-setting-officer-title" class="form-control" placeholder="巡官">
++        </div>
++        <div class="form-group">
++          <label class="form-label">承辦員警姓名</label>
++          <input type="text" id="sys-setting-officer-name" class="form-control" placeholder="蘇詠棠">
+         </div>
+         <div class="form-group">
+           <label class="form-label">電子郵件</label>
+@@ -395,6 +533,105 @@
+         <div id="ai-settings-status" class="mt-0-5 fs-0-85 text-gray-500">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；連線測試亦須逐次預覽確認，真實案件須在核准範圍內才允許出站。</div>
+       </div>
+ 
++      <!-- Word/Excel 欄位映射套表設定卡片 -->
++      <div class="card card-mt-1-5">
++        <div class="card-header">
++          <h3 class="card-title"><span>📋</span> Word／Excel 套表欄位映射</h3>
++        </div>
++        <p class="hint-text mb-0-75">定義案件欄位到目標文件位置的映射表。映射以欄位名稱為鍵，指定目標位置、格式與是否必填；產出文件時由程式依此表填寫，不由 AI 自行判斷位置。</p>
++        <table class="form-control" style="width:100%; border-collapse: collapse; margin-top: 0.5rem;">
++          <thead>
++            <tr>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">來源欄位</th>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">資料型別</th>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">目標文件</th>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">目標位置</th>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">必填</th>
++              <th style="text-align:left; border:1px solid #ddd; padding:4px;">格式轉換</th>
++            </tr>
++          </thead>
++          <tbody id="field-mapping-table-body">
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">accept_date</td>
++              <td style="border:1px solid #ddd; padding:4px;">日期</td>
++              <td style="border:1px solid #ddd; padding:4px;">受理條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">受理日期</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">民國年月日</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">offense</td>
++              <td style="border:1px solid #ddd; padding:4px;">文字</td>
++              <td style="border:1px solid #ddd; padding:4px;">受理條陳／破獲條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">案由</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">原文</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">officer_name</td>
++              <td style="border:1px solid #ddd; padding:4px;">文字</td>
++              <td style="border:1px solid #ddd; padding:4px;">所有條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">處理員警</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">原文</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">officer_title</td>
++              <td style="border:1px solid #ddd; padding:4px;">文字</td>
++              <td style="border:1px solid #ddd; padding:4px;">所有條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">員警職稱</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">原文</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">sources</td>
++              <td style="border:1px solid #ddd; padding:4px;">長文本</td>
++              <td style="border:1px solid #ddd; padding:4px;">條陳案情摘要</td>
++              <td style="border:1px solid #ddd; padding:4px;">案情欄位</td>
++              <td style="border:1px solid #ddd; padding:4px;">否</td>
++              <td style="border:1px solid #ddd; padding:4px;">逐字片段</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">case_occurrence_time</td>
++              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">受理條陳／破獲條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">案發時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">case_report_time</td>
++              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">受理條陳</td>
++              <td style="border:1px solid #ddd; padding:4px;">報案時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">case_inquiry_time</td>
++              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">詢問筆錄</td>
++              <td style="border:1px solid #ddd; padding:4px;">詢問時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">否</td>
++              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
++            </tr>
++            <tr>
++              <td style="border:1px solid #ddd; padding:4px;">document_produce_time</td>
++              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">所有文書</td>
++              <td style="border:1px solid #ddd; padding:4px;">製作時間</td>
++              <td style="border:1px solid #ddd; padding:4px;">是</td>
++              <td style="border:1px solid #ddd; padding:4px;">系統自動填入</td>
++            </tr>
++          </tbody>
++        </table>
++        <div class="mt-0-5">
++          <button type="button" id="btn-export-mapping" class="btn-secondary btn-compact">匯出映射表 JSON</button>
++          <button type="button" id="btn-import-mapping" class="btn-secondary btn-compact">匯入映射表 JSON</button>
++        </div>
++        <div id="field-mapping-status" class="mt-0-3 fs-0-85 text-gray-500"></div>
++      </div>
++
+       <!-- 條陳格式設定卡片 -->
+       <div class="card card-mt-1-5">
+         <div class="card-header">
+@@ -504,6 +741,8 @@
+       <p class="hint-text m-0">以下內容將送交 AI 服務。請逐段核對；確認前不會有任何資料外傳。</p>
+       <p id="egress-context" class="hint-text"></p>
+       <p id="egress-limitations" class="hint-text"></p>
++      <p id="egress-revision" class="hint-text"></p>
++      <p id="egress-sha" class="hint-text"></p>
+       <div class="section-divider">
+         <h4 class="section-title">本次外傳 system prompt</h4>
+         <pre id="egress-system-prompt" class="pre-wrap-break-200"></pre>
+@@ -536,6 +775,7 @@
+     </div>
+   </div>
+ </div>
++</div>
+ 
+ <!-- 全域狀態提示 -->
+ <div id="toast-status" class="status-bar-toast" hidden>
+diff --git a/judicial3-product/tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj b/judicial3-product/tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj
+index b6d842d..08183db 100644
+--- a/judicial3-product/tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj
++++ b/judicial3-product/tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj
+@@ -7,6 +7,10 @@
+     <Nullable>enable</Nullable>
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
++  <ItemGroup>
++    <ProjectReference Include="../../src/Judicial3.Ai/Judicial3.Ai.csproj" />
++    <ProjectReference Include="../../src/Judicial3.Legal/Judicial3.Legal.csproj" />
++  </ItemGroup>
+   <ItemGroup>
+     <!-- 票 06：Phase 3 E2E 以唯讀 SQLite 連線佐證資料鏈 -->
+     <PackageReference Include="Microsoft.Data.Sqlite" />
+diff --git a/judicial3-product/tools/Judicial3.UiHarness/Program.cs b/judicial3-product/tools/Judicial3.UiHarness/Program.cs
+index 6a549e0..ed3c7e6 100644
+--- a/judicial3-product/tools/Judicial3.UiHarness/Program.cs
++++ b/judicial3-product/tools/Judicial3.UiHarness/Program.cs
+@@ -38,6 +38,8 @@ public static class Program
+         {
+             // 票 06：Phase 3 退出條件 E2E（--phase3-e2e）；票 07：Phase 4 退出條件 E2E（--phase4-e2e）；
+             // 預設仍為既有的 UI 持久化 harness。
++            if (Array.IndexOf(args, "--offline-research-e2e") >= 0) return OfflineResearchE2E.Run(args);
++            if (Array.IndexOf(args, "--loop4-eval") >= 0) return Loop4Evaluation.Run(args);
+             if (Array.IndexOf(args, "--phase3-e2e") >= 0) return Phase3E2E.Run(args);
+             if (Array.IndexOf(args, "--phase4-e2e") >= 0) return Phase4E2E.Run(args);
+             return Run(args);
+diff --git a/judicial3-product/src/Judicial3.Application/LegalResearch/OfflineLegalResearchApplication.cs b/judicial3-product/src/Judicial3.Application/LegalResearch/OfflineLegalResearchApplication.cs
+new file mode 100644
+index 0000000..f175ca2
+--- /dev/null
++++ b/judicial3-product/src/Judicial3.Application/LegalResearch/OfflineLegalResearchApplication.cs
+@@ -0,0 +1,195 @@
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using System.Text.RegularExpressions;
++using Judicial3.Domain;
++using Judicial3.Legal;
++using Judicial3.Legal.Analysis;
++using Judicial3.Legal.Catalog;
++using Judicial3.Legal.Questions;
++
++namespace Judicial3.Application.LegalResearch;
++
++public sealed record OfflineLegalResearchSource(
++    string Id,
++    bool Found,
++    string? Name,
++    string? Url,
++    string? TextSha256,
++    string EventDateApplicability,
++    bool IsVerified);
++
++public sealed record OfflineLegalResearchResult(
++    AnalysisRunRecord Run,
++    IReadOnlyList<QuestionRecord> Questions,
++    IReadOnlyList<OfflineLegalResearchSource> Sources,
++    string LegalSourceDigest);
++
++/// <summary>正式產品的離線詐欺／債務研究用例；不接觸 AI Provider 或網路。</summary>
++public sealed class OfflineLegalResearchApplication(ICaseStore store)
++{
++    public const string RuleVersion = "offline-legal-research-v1";
++    public const string ModelVersion = "none-deterministic";
++
++    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
++    private static readonly string[] CandidateIds = ["FRAUD_TAKING", "FRAUD_BENEFIT", "CIVIL_DELAY"];
++    private static readonly string[] InputElementIds =
++        ["FRAUD_DECEPTION", "FRAUD_DISPOSITION", "CIVIL_OBLIGATION", "CIVIL_NON_PERFORMANCE"];
++
++    public OfflineLegalResearchResult Run(
++        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null)
++    {
++        SourceRecord source = store.ReadSources(caseId).SingleOrDefault(item => item.Revision == revision)
++            ?? throw new InvalidOperationException("RESEARCH_SOURCE_NOT_FOUND");
++        Participant participant = store.ListParticipants(caseId).SingleOrDefault(item => item.Id == target)
++            ?? throw new InvalidOperationException("RESEARCH_TARGET_NOT_FOUND");
++        string role = participant.Role switch
++        {
++            ParticipantRole.Victim or ParticipantRole.Complainant => QuestionPlanner.Victim,
++            ParticipantRole.Suspect => QuestionPlanner.Suspect,
++            ParticipantRole.Witness => QuestionPlanner.Witness,
++            _ => QuestionPlanner.Other
++        };
++        string caseKey = "TEST-" + caseId.Value.ToString("N");
++        string personKey = participant.Id.Value.ToString("D");
++        var fact = new SyntheticFact("F1", personKey, source.Text, InputElementIds);
++        var evidence = new SyntheticEvidence("E1", "案件來源（呼叫端未驗證主張）", ["F1"],
++            InputElementIds.ToDictionary(id => id, _ => FraudDebtAnalyzer.Uncertain, StringComparer.Ordinal));
++
++        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(
++            new SyntheticFraudDebtCase(caseKey, [fact], [evidence]));
++        FraudDebtDraft draft = Narrow(analysis.Draft);
++        QuestionPlan fullPlan = QuestionPlanner.Plan(analysis.Draft, [new QuestionTarget(personKey, role)]);
++        var allowedElementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
++        PlannedQuestion[] selected = fullPlan.Questions
++            .Where(question => allowedElementIds.Contains(question.ElementId)).Take(12).ToArray();
++        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(
++            LegalSkillLayout.Resolve(legalSkillRoot).PublicKnowledgeRoot);
++        var quote = new SourceReference(source.Id, revision, 0, source.Text.Length);
++        var elements = draft.Elements.Select(element => ToStorageElement(element, draft, quote, catalog)).ToArray();
++        var gaps = draft.Gaps.Select(gap => new AnalysisGapInput(Enum.Parse<GapCategory>(gap.Category), gap.Text)).ToArray();
++        var candidates = draft.CandidateOffenses.Select(candidate => new CandidateOffenseInput(
++            candidate.Offense,
++            "unknown",
++            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Supported),
++            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Opposed),
++            draft.Elements.Where(element => candidate.ElementIds.Contains(element.ElementId) && element.RelatedFactIds.Count > 0)
++                .Select(_ => quote).Distinct().ToArray())).ToArray();
++
++        var sources = ResolveSources(draft, catalog);
++        string inputDigest = Digest(source.Text);
++        string legalSourceDigest = ComputeSourceDigest(sources);
++        string rawJson = JsonSerializer.Serialize(new { draft, sources }, JsonOptions);
++        AnalysisRunRecord run = store.AddAnalysisRun(caseId, revision, RuleVersion, ModelVersion,
++            inputDigest, legalSourceDigest, operationId: null, requiresHumanReview: true, rawJson,
++            elements, gaps, candidates, recordedAt);
++
++        (string operationId, string operationDigest) = store.BeginAiOperation(caseId, revision,
++            "QuestionsGenerate", source.Text, answerStateDigest: null, evidenceDigest: null,
++            legalSourceDigest, RuleVersion, ModelVersion, recordedAt);
++        var batch = selected.Select(question => new QuestionRecord(
++            QuestionId.New(), caseId, target, null, question.Text,
++            question.Purpose + "；依據：" + question.Basis, [quote], DraftState.Draft)).ToArray();
++        IReadOnlyList<QuestionRecord> saved;
++        try
++        {
++            saved = store.AcceptAiQuestionBatch(caseId, revision, batch, operationId, operationDigest);
++        }
++        catch (Exception error)
++        {
++            try { store.TryDiscardPendingAiOperation(operationId, "OFFLINE_RESEARCH_QUESTIONS_FAILED"); }
++            catch (Exception discardError)
++            {
++                throw new AggregateException("離線問句保存失敗，且操作狀態無法確認。", error, discardError);
++            }
++            throw;
++        }
++        for (int index = 0; index < saved.Count; index++)
++        {
++            PlannedQuestion question = selected[index];
++            store.SaveQuestionMeta(caseId, saved[index].Id.Value, DraftState.Draft.ToString(), 1, null,
++                question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
++                ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
++                AnalysisElementInput.UnresolvedLawVersionId, elementVerified: false, recordedAt);
++        }
++
++        return new OfflineLegalResearchResult(run, saved, sources, legalSourceDigest);
++    }
++
++    private static FraudDebtDraft Narrow(FraudDebtDraft draft)
++    {
++        var elementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
++        return draft with
++        {
++            Elements = draft.Elements.Where(element => elementIds.Contains(element.ElementId)).ToArray(),
++            EvidenceRelations = draft.EvidenceRelations.Where(relation => elementIds.Contains(relation.ElementId)).ToArray(),
++            Gaps = draft.Gaps.Where(gap => gap.ElementIds.Any(elementIds.Contains)).ToArray(),
++            CandidateOffenses = draft.CandidateOffenses.Where(candidate => CandidateIds.Contains(candidate.CandidateId)).ToArray()
++        };
++    }
++
++    private static AnalysisElementInput ToStorageElement(
++        ElementFinding element, FraudDebtDraft draft, SourceReference quote, PublicSourceCatalog catalog)
++    {
++        string offenses = string.Join("／", draft.CandidateOffenses
++            .Where(candidate => candidate.ElementIds.Contains(element.ElementId))
++            .Select(candidate => candidate.Offense));
++        return new AnalysisElementInput(
++            offenses.Length == 0 ? "詐欺／債務研究" : offenses,
++            element.Name,
++            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Supported, includeUncertain: true),
++            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Opposed),
++            ElementStatus.Unknown,
++            ElementInference.SourceMissing,
++            element.RelatedFactIds.Count > 0 ? [quote] : [],
++            FactIds: [],
++            ArticleKey: ArticleKeyForSource(element.SourceIds.FirstOrDefault(), catalog),
++            LawVersionId: AnalysisElementInput.UnresolvedLawVersionId,
++            VerificationStatus: LegalVerificationStatus.LegalSourceUnverified);
++    }
++
++    private static string EvidenceText(
++        IEnumerable<string> elementIds, FraudDebtDraft draft, string direction, bool includeUncertain = false)
++    {
++        var ids = elementIds.ToHashSet(StringComparer.Ordinal);
++        var relations = draft.EvidenceRelations.Where(relation => ids.Contains(relation.ElementId) &&
++            (relation.Direction == direction || (includeUncertain && relation.Direction == FraudDebtAnalyzer.Uncertain)));
++        return string.Join("；", relations.Select(relation =>
++            $"未驗證 {relation.Direction} {relation.EvidenceId}"));
++    }
++
++    private static IReadOnlyList<OfflineLegalResearchSource> ResolveSources(
++        FraudDebtDraft draft, PublicSourceCatalog catalog)
++    {
++        return draft.Elements.SelectMany(element => element.SourceIds).Distinct(StringComparer.Ordinal)
++            .Order(StringComparer.Ordinal).Select(id =>
++            {
++                if (catalog.TryGet(id, out PublicSource source))
++                    return new OfflineLegalResearchSource(id, true, source.Name, source.Url,
++                        source.TextSha256, source.EventDateApplicability, IsVerified: false);
++                return new OfflineLegalResearchSource(id, false, null, null, null, "NOT_VERIFIED", false);
++            }).ToArray();
++    }
++
++    private static string ArticleKeyForSource(string? sourceId, PublicSourceCatalog catalog)
++    {
++        if (sourceId is null || !catalog.TryGet(sourceId, out PublicSource source))
++            return AnalysisElementInput.UnspecifiedArticleKey;
++        Match match = Regex.Match(source.Name,
++            @"^(?<law>.+?)第(?<article>[0-9]+(?:-[0-9]+)?)條(?:第(?<paragraph>[0-9]+)項)?$",
++            RegexOptions.CultureInvariant);
++        if (!match.Success) return AnalysisElementInput.UnspecifiedArticleKey;
++        string key = $"{match.Groups["law"].Value}#{match.Groups["article"].Value}";
++        return match.Groups["paragraph"].Success ? $"{key}#{match.Groups["paragraph"].Value}" : key;
++    }
++
++    private static string ComputeSourceDigest(IEnumerable<OfflineLegalResearchSource> sources)
++    {
++        string canonical = string.Join("\n", sources.Select(source =>
++            $"{source.Id}|{source.TextSha256 ?? "MISSING"}|{source.EventDateApplicability}|{source.IsVerified}"));
++        return Digest(canonical);
++    }
++
++    private static string Digest(string text) =>
++        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
++}
+diff --git a/judicial3-product/tests/Judicial3.Architecture.Tests/OfflineLegalResearchFlowTests.cs b/judicial3-product/tests/Judicial3.Architecture.Tests/OfflineLegalResearchFlowTests.cs
+new file mode 100644
+index 0000000..e33844d
+--- /dev/null
++++ b/judicial3-product/tests/Judicial3.Architecture.Tests/OfflineLegalResearchFlowTests.cs
+@@ -0,0 +1,147 @@
++using System.Text.Json;
++using Judicial3.Application;
++using Judicial3.Application.LegalResearch;
++using Judicial3.Composition;
++using Judicial3.Domain;
++using Judicial3.Legal.Catalog;
++using Microsoft.Data.Sqlite;
++using Xunit;
++
++namespace Judicial3.Architecture.Tests;
++
++public sealed class OfflineLegalResearchFlowTests
++{
++    private static readonly DateTimeOffset At = new(2026, 12, 4, 9, 0, 0, TimeSpan.FromHours(8));
++
++    [Fact]
++    public void ProductEntryPersistsOfflineAnalysisQuestionsAndMarksThemStale()
++    {
++        string directory = NewDirectory("normal");
++        var application = CaseHost.OpenOrCreate(directory);
++        CaseSummary summary = application.CreateCase(At, "虛構詐欺債務離線研究");
++        SourceRecord source = application.AppendSource(summary.Id, 0,
++            "虛構：甲向乙借款並約定還款；乙主張甲自始詐欺，雙方對借款當時意圖有爭議。", At);
++        Participant participant = application.AddParticipant(summary.Id, "虛構乙", ParticipantRole.Victim, []);
++
++        OfflineLegalResearchResult result = application.RunOfflineResearch(
++            summary.Id, source.Revision, participant.Id, At);
++
++        Assert.Equal("WITHHELD", ReadLegalConclusion(result.Run.RawJson));
++        Assert.InRange(result.Questions.Count, 1, 12);
++        Assert.Contains(result.Sources, source => source.Found);
++        Assert.All(result.Sources, source => Assert.False(source.IsVerified));
++        Assert.NotEmpty(result.LegalSourceDigest);
++
++        AnalysisRunView storedRun = Assert.Single(application.ListAnalysisRuns(summary.Id));
++        Assert.Equal(result.Run.RunId, storedRun.Run.RunId);
++        Assert.False(storedRun.IsStale);
++        Assert.All(storedRun.Elements, element =>
++        {
++            Assert.Equal(ElementStatus.Unknown, element.Status);
++            Assert.NotEqual(LegalVerificationStatus.Verified, element.VerificationStatus);
++            Assert.Equal(AnalysisElementInput.UnresolvedLawVersionId, element.LawVersionId);
++        });
++        Assert.Contains(storedRun.Elements, element => element.Support.Contains("未驗證", StringComparison.Ordinal));
++        Assert.NotEmpty(storedRun.Gaps);
++
++        QuestionTraceRecord[] questions = application.ListQuestionTraces(summary.Id).ToArray();
++        Assert.Equal(result.Questions.Select(q => q.Id.Value).OrderBy(id => id), questions.Select(q => q.Id.Value).OrderBy(id => id));
++        Assert.All(questions, question => Assert.Equal(DraftState.Draft, question.Review));
++        var metadata = application.ReadAllQuestionMeta(summary.Id);
++        Assert.Equal(questions.Length, metadata.Count);
++        Assert.All(metadata.Values, meta => Assert.False(meta.ElementVerified));
++
++        var reopened = CaseHost.OpenOrCreate(directory);
++        Assert.Equal(result.Run.RawJson, Assert.Single(reopened.ListAnalysisRuns(summary.Id)).Run.RawJson);
++        Assert.Equal(questions.Select(q => q.Id), reopened.ListQuestionTraces(summary.Id).Select(q => q.Id));
++
++        reopened.AppendSource(summary.Id, source.Revision, "虛構補充：另提出借據與催款紀錄。", At.AddMinutes(1));
++        Assert.True(Assert.Single(reopened.ListAnalysisRuns(summary.Id)).IsStale);
++        Assert.All(reopened.ListQuestionTraces(summary.Id), question => Assert.Equal(DraftState.Stale, question.Review));
++    }
++
++    [Fact]
++    public void MissingPublicSourceAndVersionNeverBecomeVerified()
++    {
++        string directory = NewDirectory("missing-source");
++        string skillRoot = NewDirectory("skill-root");
++        string publicDirectory = Path.Combine(skillRoot, "knowledge", "public");
++        Directory.CreateDirectory(publicDirectory);
++        const string text = "行為人對於構成犯罪之事實，明知並有意使其發生者，為故意。";
++        File.WriteAllText(Path.Combine(publicDirectory, "minimal_public_sources.json"), $$"""
++            {"schema":"lst-public-research-sources/v1","scope":"RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
++            "observed_at_local_date":"2026-12-04","catalog_updated_on":"2026-12-04",
++            "history_and_effective_dates":"NOT_VERIFIED","sources":[{
++              "id":"C0000001:13","kind":"STATUTE","name":"中華民國刑法第13條",
++              "url":"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=13",
++              "text":"{{text}}","provenance":"SYNTHETIC_TEST",
++              "text_sha256":"{{PublicSourceCatalog.ComputeTextSha256(text)}}",
++              "event_date_applicability":"NOT_VERIFIED"
++            }]}
++            """);
++
++        var application = CaseHost.OpenOrCreate(directory);
++        CaseSummary summary = application.CreateCase(At, "虛構缺法源研究");
++        SourceRecord source = application.AppendSource(summary.Id, 0, "虛構：主張詐欺但法源快照不完整。", At);
++        Participant participant = application.AddParticipant(summary.Id, "虛構甲", ParticipantRole.Suspect, []);
++
++        OfflineLegalResearchResult result = application.RunOfflineResearch(
++            summary.Id, source.Revision, participant.Id, At, skillRoot);
++
++        Assert.Contains(result.Sources, source => !source.Found);
++        Assert.All(result.Sources, source => Assert.False(source.IsVerified));
++        Assert.All(application.ListAnalysisRuns(summary.Id).Single().Elements, element =>
++        {
++            Assert.NotEqual(LegalVerificationStatus.Verified, element.VerificationStatus);
++            Assert.Equal(AnalysisElementInput.UnresolvedLawVersionId, element.LawVersionId);
++        });
++        Assert.All(application.ReadAllQuestionMeta(summary.Id).Values,
++            meta => Assert.Equal(AnalysisElementInput.UnresolvedLawVersionId, meta.LawVersionId));
++        Assert.Equal("WITHHELD", ReadLegalConclusion(result.Run.RawJson));
++    }
++
++    [Fact]
++    public void QuestionBatchFailureDiscardsPendingOperationWithoutHidingTheRun()
++    {
++        string directory = NewDirectory("question-failure");
++        var application = CaseHost.OpenOrCreate(directory);
++        CaseSummary summary = application.CreateCase(At, "虛構問句失敗研究");
++        SourceRecord source = application.AppendSource(summary.Id, 0, "虛構：用於注入問句批次失敗。", At);
++        Participant participant = application.AddParticipant(summary.Id, "虛構甲", ParticipantRole.Suspect, []);
++        string database = Path.Combine(directory, "development.sqlite3");
++        using (var connection = new SqliteConnection($"Data Source={database}"))
++        {
++            connection.Open();
++            using var trigger = connection.CreateCommand();
++            trigger.CommandText = "CREATE TRIGGER fail_offline_question BEFORE INSERT ON question BEGIN SELECT RAISE(ABORT, 'injected offline question failure'); END;";
++            trigger.ExecuteNonQuery();
++        }
++
++        Assert.Throws<SqliteException>(() => application.RunOfflineResearch(
++            summary.Id, source.Revision, participant.Id, At));
++
++        using var verify = new SqliteConnection($"Data Source={database};Mode=ReadOnly;Pooling=False");
++        verify.Open();
++        using var operation = verify.CreateCommand();
++        operation.CommandText = "SELECT status, discarded_reason FROM ai_operation";
++        using var reader = operation.ExecuteReader();
++        Assert.True(reader.Read());
++        Assert.Equal("Discarded", reader.GetString(0));
++        Assert.Equal("OFFLINE_RESEARCH_QUESTIONS_FAILED", reader.GetString(1));
++        using var run = verify.CreateCommand();
++        run.CommandText = "SELECT COUNT(*) FROM analysis_run";
++        Assert.Equal(1L, run.ExecuteScalar());
++        using var questions = verify.CreateCommand();
++        questions.CommandText = "SELECT COUNT(*) FROM question";
++        Assert.Equal(0L, questions.ExecuteScalar());
++    }
++
++    private static string ReadLegalConclusion(string rawJson)
++    {
++        using var document = JsonDocument.Parse(rawJson);
++        return document.RootElement.GetProperty("draft").GetProperty("legalConclusion").GetString()!;
++    }
++
++    private static string NewDirectory(string name) =>
++        Path.Combine(Path.GetTempPath(), $"judicial3-loop5-{name}-" + Guid.NewGuid().ToString("N"));
++}
+diff --git a/judicial3-product/tools/Judicial3.UiHarness/OfflineResearchE2E.cs b/judicial3-product/tools/Judicial3.UiHarness/OfflineResearchE2E.cs
+new file mode 100644
+index 0000000..eadf009
+--- /dev/null
++++ b/judicial3-product/tools/Judicial3.UiHarness/OfflineResearchE2E.cs
+@@ -0,0 +1,215 @@
++using System.Diagnostics;
++using System.IO;
++using System.Text.Json;
++using System.Text.RegularExpressions;
++using Microsoft.Data.Sqlite;
++
++namespace Judicial3.UiHarness;
++
++internal static class OfflineResearchE2E
++{
++    private const string CaseName = "虛構離線詐欺債務研究";
++    private const string Source1 = "虛構：甲向乙借款並約定還款；乙主張甲自始詐欺，雙方對借款當時意圖有爭議。";
++    private const string Source2 = "虛構補充：另提出借據與催款紀錄，借款當時意圖仍待查。";
++
++    public static int Run(string[] args)
++    {
++        string desktopExe = Phase3E2E.ResolveDesktopExe(args);
++        string evidencePath = Phase3E2E.Option(args, "--evidence")
++            ?? Path.Combine(Path.GetTempPath(), "judicial3-offline-research-e2e.json");
++        string dataDirectory = Path.Combine(Path.GetTempPath(), "judicial3-offline-research-" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(dataDirectory);
++        var evidence = new Dictionary<string, object?>
++        {
++            ["schema"] = "judicial3-offline-research-e2e/v1",
++            ["status"] = "FAIL",
++            ["startedAtUtc"] = DateTimeOffset.UtcNow.ToString("O"),
++            ["desktopExe"] = desktopExe,
++            ["dataDirectory"] = dataDirectory,
++            ["externalAiProviderUsed"] = false,
++            ["checks"] = new List<object>()
++        };
++        var checks = (List<object>)evidence["checks"]!;
++        string? caseId = null;
++        string? runId = null;
++        int port = Phase3E2E.FreePort();
++
++        try
++        {
++            Program.EnsureNoDesktopProcess();
++            var proc = Phase3E2E.StartDesktop(desktopExe, dataDirectory, port);
++            try
++            {
++                using var cdp = CdpClient.AttachAsync(port, TimeSpan.FromSeconds(120)).GetAwaiter().GetResult();
++                Phase3E2E.WaitForAppReadyAsync(cdp).GetAwaiter().GetResult();
++                cdp.ClickAsync("#btn-workspace-create").GetAwaiter().GetResult();
++                cdp.WaitForAsync("!document.getElementById('modal-create-case').hidden", "建立案件彈窗", TimeSpan.FromSeconds(20)).GetAwaiter().GetResult();
++                cdp.ReplaceTextAsync("#modal-input-case-name", CaseName).GetAwaiter().GetResult();
++                cdp.ClickAsync("#btn-submit-create-case").GetAwaiter().GetResult();
++                caseId = cdp.WaitCaseIdAsync(TimeSpan.FromSeconds(60)).GetAwaiter().GetResult();
++                evidence["caseId"] = caseId;
++                checks.Add(Check("建案", caseId));
++
++                cdp.ClickTabAsync("case-data").GetAwaiter().GetResult();
++                cdp.ReplaceTextAsync("#source-text", Source1).GetAwaiter().GetResult();
++                evidence["sourceInputBeforeAppend"] = cdp.TextAsync("#source-text").GetAwaiter().GetResult();
++                cdp.ClickAsync("#btn-append-source").GetAwaiter().GetResult();
++                evidence["sourceListAfterAppend"] = cdp.TextAsync("#sources-list").GetAwaiter().GetResult();
++                evidence["toastAfterAppend"] = cdp.TextAsync("#toast-message").GetAwaiter().GetResult();
++                cdp.WaitForAsync("document.getElementById('sources-list').textContent.includes('借款當時意圖有爭議')",
++                    "保存案情來源", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
++                checks.Add(Check("保存案情來源", "revision 1"));
++
++                cdp.ClickTabAsync("interview").GetAwaiter().GetResult();
++                cdp.ReplaceTextAsync("#participant-name-input", "虛構乙").GetAwaiter().GetResult();
++                cdp.SelectAsync("#participant-role-select", "Victim").GetAwaiter().GetResult();
++                cdp.ClickAsync("#btn-add-participant").GetAwaiter().GetResult();
++                cdp.WaitForAsync("document.getElementById('participant-list').textContent.includes('虛構乙')",
++                    "加入被害人", TimeSpan.FromSeconds(30)).GetAwaiter().GetResult();
++                checks.Add(Check("加入問句對象", "虛構乙／Victim"));
++
++                cdp.ClickTabAsync("legal-analysis").GetAwaiter().GetResult();
++                string targetId = cdp.EvalTextAsync(
++                    "(() => { const s=document.getElementById('offline-research-target'); const o=[...s.options].find(o=>o.textContent.includes('虛構乙')); return o ? o.value : ''; })()")
++                    .GetAwaiter().GetResult();
++                if (targetId.Length == 0) throw new InvalidOperationException("離線研究對象選單沒有虛構乙。");
++                cdp.SelectAsync("#offline-research-target", targetId).GetAwaiter().GetResult();
++                cdp.ClickAsync("#btn-offline-research").GetAwaiter().GetResult();
++                cdp.WaitForAsync("document.getElementById('offline-research-status').textContent.includes('離線研究已保存')",
++                    "正式桌面命令產生離線研究", TimeSpan.FromSeconds(60)).GetAwaiter().GetResult();
++                string status = cdp.TextAsync("#offline-research-status").GetAwaiter().GetResult();
++                runId = Regex.Match(status, "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}").Value;
++                if (runId.Length == 0) throw new InvalidOperationException($"無法從狀態讀取 runId：{status}");
++                evidence["runId"] = runId;
++                evidence["runStatusText"] = status;
++                checks.Add(Check("正式入口產生研究", status));
++
++                cdp.WaitForAsync("document.getElementById('analysis-runs-container').textContent.includes('離線法源：')",
++                    "顯示保存法源", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
++                string analysisText = cdp.TextAsync("#analysis-runs-container").GetAwaiter().GetResult();
++                Require(analysisText.Contains("支持：", StringComparison.Ordinal) &&
++                        analysisText.Contains("反對：", StringComparison.Ordinal) &&
++                        analysisText.Contains("待查證", StringComparison.Ordinal),
++                    "分析未顯示支持、反對與待查缺口");
++                checks.Add(Check("顯示候選要件正反事證缺口與法源", analysisText));
++
++                cdp.ClickTabAsync("interview").GetAwaiter().GetResult();
++                string questionText = cdp.TextAsync("#qa-container").GetAwaiter().GetResult();
++                Require(questionText.Contains("要件：", StringComparison.Ordinal) &&
++                        questionText.Contains("法源：", StringComparison.Ordinal) &&
++                        questionText.Contains("草稿", StringComparison.Ordinal),
++                    "問句未顯示要件、法源與人工 Draft");
++                evidence["questionTextBeforeReopen"] = questionText;
++                checks.Add(Check("問句草稿與依據", questionText));
++            }
++            finally
++            {
++                Program.CloseCleanly(proc);
++            }
++
++            int reopenPort = Phase3E2E.FreePort();
++            var proc2 = Phase3E2E.StartDesktop(desktopExe, dataDirectory, reopenPort);
++            try
++            {
++                using var cdp2 = CdpClient.AttachAsync(reopenPort, TimeSpan.FromSeconds(120)).GetAwaiter().GetResult();
++                Phase3E2E.WaitForAppReadyAsync(cdp2).GetAwaiter().GetResult();
++                cdp2.ClickTabAsync("legal-analysis").GetAwaiter().GetResult();
++                cdp2.WaitForAsync("document.getElementById('analysis-runs-container').textContent.includes('離線法源：')",
++                    "重開讀回離線法源", TimeSpan.FromSeconds(60)).GetAwaiter().GetResult();
++                string reopenedAnalysis = cdp2.TextAsync("#analysis-runs-container").GetAwaiter().GetResult();
++                evidence["analysisTextAfterReopen"] = reopenedAnalysis;
++                checks.Add(Check("重開讀回分析與法源", reopenedAnalysis));
++
++                var stored = ReadStoredEvidence(dataDirectory, runId!);
++                evidence["sqlite"] = stored;
++                Require(stored.LegalConclusion == "WITHHELD" && stored.QuestionCount > 0 && stored.MetaCount == stored.QuestionCount,
++                    "SQLite 的分析、法律結論或問句 metadata 不符");
++                checks.Add(Check("SQLite 分析問句與 metadata", stored));
++
++                cdp2.ClickTabAsync("case-data").GetAwaiter().GetResult();
++                cdp2.ReplaceTextAsync("#source-text", Source2).GetAwaiter().GetResult();
++                cdp2.ClickAsync("#btn-append-source").GetAwaiter().GetResult();
++                cdp2.WaitForAsync("document.getElementById('sources-list').textContent.includes('借據與催款紀錄')",
++                    "追加第二個來源", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
++                cdp2.ClickTabAsync("legal-analysis").GetAwaiter().GetResult();
++                cdp2.WaitForAsync("document.getElementById('analysis-runs-container').textContent.includes('STALE')",
++                    "原分析標為 STALE", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
++                checks.Add(Check("原分析 STALE", cdp2.TextAsync("#analysis-runs-container").GetAwaiter().GetResult()));
++
++                cdp2.ClickTabAsync("interview").GetAwaiter().GetResult();
++                cdp2.WaitForAsync("document.getElementById('qa-container').textContent.includes('已過期')",
++                    "關聯問句標為已過期", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
++                checks.Add(Check("關聯問句 STALE", cdp2.TextAsync("#qa-container").GetAwaiter().GetResult()));
++            }
++            finally
++            {
++                Program.CloseCleanly(proc2);
++            }
++
++            evidence["status"] = "PASS";
++        }
++        catch (Exception ex)
++        {
++            evidence["error"] = ex.ToString();
++        }
++
++        evidence["finishedAtUtc"] = DateTimeOffset.UtcNow.ToString("O");
++        string? directory = Path.GetDirectoryName(evidencePath);
++        if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
++        File.WriteAllText(evidencePath, JsonSerializer.Serialize(evidence, new JsonSerializerOptions { WriteIndented = true }));
++        Console.WriteLine($"RESULT: {evidence["status"]}");
++        Console.WriteLine($"EVIDENCE: {evidencePath}");
++        return evidence["status"] is "PASS" ? 0 : 1;
++    }
++
++    private static Dictionary<string, object?> Check(string name, object? detail) =>
++        new() { ["name"] = name, ["status"] = "PASS", ["detail"] = detail };
++
++    private static void Require(bool condition, string message)
++    {
++        if (!condition) throw new InvalidOperationException(message);
++    }
++
++    private static StoredEvidence ReadStoredEvidence(string dataDirectory, string runId)
++    {
++        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
++        {
++            DataSource = Path.Combine(dataDirectory, "development.sqlite3"),
++            Mode = SqliteOpenMode.ReadOnly,
++            Pooling = false
++        }.ToString());
++        connection.Open();
++        using var run = connection.CreateCommand();
++        run.CommandText = "SELECT raw_json, source_revision FROM analysis_run WHERE run_id = $id";
++        run.Parameters.AddWithValue("$id", runId);
++        using var reader = run.ExecuteReader();
++        if (!reader.Read()) throw new InvalidOperationException("SQLite 找不到桌面產生的 runId。");
++        string raw = reader.GetString(0);
++        long revision = reader.GetInt64(1);
++        reader.Close();
++        using var document = JsonDocument.Parse(raw);
++        string conclusion = document.RootElement.GetProperty("draft").GetProperty("legalConclusion").GetString()!;
++        if (!document.RootElement.TryGetProperty("sources", out var sources) || sources.GetArrayLength() == 0)
++            throw new InvalidOperationException("保存 run 缺少法源解析。");
++        return new StoredEvidence(
++            conclusion,
++            revision,
++            sources.GetArrayLength(),
++            Scalar(connection, "SELECT COUNT(*) FROM question"),
++            Scalar(connection, "SELECT COUNT(*) FROM question_meta"));
++    }
++
++    private static int Scalar(SqliteConnection connection, string sql)
++    {
++        using var command = connection.CreateCommand();
++        command.CommandText = sql;
++        return Convert.ToInt32(command.ExecuteScalar());
++    }
++}
++
++internal sealed record StoredEvidence(
++    string LegalConclusion,
++    long SourceRevision,
++    int SourceCount,
++    int QuestionCount,
++    int MetaCount);

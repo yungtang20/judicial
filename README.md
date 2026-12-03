@@ -61,6 +61,8 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 | 路徑 | 內容 |
 | --- | --- |
+| [`GOAL.md`](GOAL.md) | 整體自主目標、G01–G12、GATE-01–12 與三層驗收 |
+| [`PROGRESS.json`](PROGRESS.json) | 目標層目前狀態、下一單元與阻擋 |
 | [`judicial3-product/src/`](judicial3-product/src/) | 桌面介面、應用層、領域模型、SQLite、AI 與隱私處理 |
 | [`judicial3-product/tests/`](judicial3-product/tests/) | 產品自動化測試 |
 | [`judicial3-product/tools/`](judicial3-product/tools/) | 建置、來源、備份還原及桌面驗證工具 |

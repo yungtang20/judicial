@@ -1,0 +1,16 @@
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+D:\工作用\judicial\judicial3-product\src\Judicial3.Domain\CaseContent.cs(67,47): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [D:\工作用\judicial\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj]
+  Judicial3.Domain -> D:\工作用\judicial\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\win-x64\Judicial3.Domain.dll
+  Judicial3.Privacy -> D:\工作用\judicial\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\win-x64\Judicial3.Privacy.dll
+  Judicial3.Legal -> D:\工作用\judicial\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\win-x64\Judicial3.Legal.dll
+  Judicial3.Ai -> D:\工作用\judicial\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\win-x64\Judicial3.Ai.dll
+  Judicial3.Application -> D:\工作用\judicial\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\win-x64\Judicial3.Application.dll
+  Judicial3.Storage -> D:\工作用\judicial\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\win-x64\Judicial3.Storage.dll
+  Judicial3.Composition -> D:\工作用\judicial\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\win-x64\Judicial3.Composition.dll
+D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(648,30): warning CS8600: 正在將 Null 常值或可能的 Null 值轉換為不可為 Null 的型別。 [D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,97): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'text' 可能有 Null 參考引數。 [D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,106): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'purpose' 可能有 Null 參考引數。 [D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+  Judicial3.Desktop -> D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\win-x64\Judicial3.Desktop.dll
+  Judicial3.Desktop -> D:\工作用\judicial\judicial3-product\artifacts\desktop-acceptance\
+PUBLISH_EXIT=0

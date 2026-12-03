@@ -1,0 +1,20 @@
+✔ blocked preview shows actual prompt and cancellation never sends (8.8132ms)
+✔ explicit confirmation sends once and never resends on another click (1.6592ms)
+✔ case change before preview returns cancels instead of displaying or sending it (2.9685ms)
+✔ connection test shows actual request and sends only after confirmation (1.572ms)
+✔ egress preview markup contains every element id used by showEgressPreview (1.2094ms)
+✔ pending draft is shown as unapproved with withheld legal conclusion (74.9038ms)
+✔ answered draft shows unverified statement and no further answer box (1.3011ms)
+✔ no session and stale runs are labelled without actions (1.6152ms)
+✔ toSorted matches copy-then-sort and does not mutate source (fictitious cases) (1.7552ms)
+✔ Object.groupBy matches manual forEach grouping (fictitious answers) (1.0659ms)
+✔ index.html keeps all tab panels as siblings and balanced div tags (3.7603ms)
+✔ every UI call has a WebMessageTrustBoundary contract (2.5233ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3149.7936

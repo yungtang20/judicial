@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "P0-RECONCILE-20261128",
+  "runId": "MIGRATION-P0-RECONCILE-001",
+  "recordedAtUtc": "2026-11-27T19:33:17Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0"
+  },
+  "scope": "MIGRATION-P0-RECONCILE-001: P0 C# parity reconciliation for public catalogs, coverage map and provenance.",
+  "expected": "CatalogIntegrity mirrors the Python catalog contract; PoliceCoverageMap loads and validates additional_areas; PROVENANCE hashes and counts are checked by C#; full solution tests pass.",
+  "observed": "5 catalogs, 66 source rows, 62 unique ids, 1 additional area; coverage 12 items + 1 area (11 PROVIDED, 2 PENDING); provenance consistent; 7 test projects, 406 tests, 0 failed.",
+  "commands": [
+    {
+      "command": "dotnet build Judicial3.sln -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "warnings": 1,
+      "errors": 0,
+      "note": "Existing WindowsBase MSB3277 warning in Judicial3.Architecture.Tests; no new warnings."
+    },
+    {
+      "command": "dotnet test Judicial3.sln -c Release --no-build --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "projects": {
+        "Judicial3.Legal.Tests": 30,
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Ai.Tests": 130,
+        "Judicial3.Architecture.Tests": 13,
+        "Judicial3.Storage.Tests": 200
+      },
+      "total": 406,
+      "failed": 0
+    },
+    {
+      "command": "ProvenanceIntegrity.Verify(D:/工作用/judicial/legal-skill) via temporary console host",
+      "workingDirectory": "system temp (outside repository)",
+      "exitCode": 0,
+      "result": "PASS",
+      "catalogs": 5,
+      "sourceRows": 66,
+      "uniqueSourceIds": 62,
+      "consistent": true,
+      "note": "C# port of LEGAL_AGENT_PLAN §9.1; law content files were not modified."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/20261128-p0-reconcile.build.log",
+      "sha256": "8c8904944ff21af4bb7ce1b9731c33e580fc18bcfa0a481978c29e526351bf4e",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-p0-reconcile.dotnet-test.log",
+      "sha256": "eeebe736d8a84fd8303f052652ec4f393de0862e68c3620f2f6d142e0bc51233",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-p0-reconcile.provenance.log",
+      "sha256": "1612a9b0179dcb5063de6cec1da73ac566f4c2de7926d06f54bbf0170fbd23a3",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "testResult": "PASS",
+  "acceptanceState": "NOT_ACCEPTED",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "limitations": [
+    "Worktree is dirty; this is not a clean-checkout baseline.",
+    "Engineering tests do not prove legal correctness, operational approval or GATE-09 completion.",
+    "PoliceCoverage expected item ids and checkpoint rendering remain with Police.Review (P1/P2); only the map loader is reconciled.",
+    "Legal content changed concurrently by LEGAL_SKILL_AGENT; this run validates the observed snapshot only.",
+    "All legal conclusions remain WITHHELD; event_date_applicability remains NOT_VERIFIED."
+  ],
+  "blockers": []
+}

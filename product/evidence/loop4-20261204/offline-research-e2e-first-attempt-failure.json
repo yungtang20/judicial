@@ -1,0 +1,23 @@
+{
+  "schema": "judicial3-offline-research-e2e/v1",
+  "status": "FAIL",
+  "startedAtUtc": "2026-12-03T19:42:56.1537529+00:00",
+  "finishedAtUtc": "2026-12-03T19:43:42.9509986+00:00",
+  "externalAiProviderUsed": false,
+  "caseId": "e6c58fc1-2aa6-44e3-9780-2b42b0798997",
+  "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-offline-research-506a8befc842413fab8dc4d407226c68",
+  "checks": [
+    {
+      "name": "建案",
+      "status": "PASS",
+      "detail": "e6c58fc1-2aa6-44e3-9780-2b42b0798997"
+    },
+    {
+      "name": "保存案情來源",
+      "status": "FAIL",
+      "detail": "System.TimeoutException: 等待逾時：保存案情來源"
+    }
+  ],
+  "diagnosis": "隔離 development.sqlite3 的 case_record 存在且 revision=0，source_record 無資料；未發現 desktop-command-errors.log。第二次重跑保存 sourceInputBeforeAppend、sourceListAfterAppend 與 toastAfterAppend 診斷後完整流程通過，未修改產品來掩蓋第一次失敗。",
+  "supersededBy": "offline-research-e2e.json"
+}

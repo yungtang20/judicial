@@ -1,0 +1,54 @@
+[
+  {
+    "scenario": "phase4-exit",
+    "status": "FAIL",
+    "detail": "TimeoutException: 等待逾時：編輯基本資料彈窗出現",
+    "startedAtUtc": "2026-11-28T13:48:08.1134781+00:00",
+    "finishedAtUtc": "2026-11-28T13:48:42.0345390+00:00",
+    "desktopExe": "D:\\工作用\\judicial\\judicial3-product\\src\\Judicial3.Desktop\\bin\\Release\\net10.0-windows\\Judicial3.Desktop.exe",
+    "evidenceDirectory": "D:\\工作用\\judicial\\product\\evidence\\engineering-acceptance-20261128\\phase4-e2e",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-4f715f893ae343d29d4f4eb4a8df62b3",
+    "databasePath": "",
+    "caseId": "2d678d0e-9ac9-4341-a4c5-83cb7f37c190",
+    "initialName": "【虛構】1151112P4破獲退出E2E詐欺案（2d678d0e-9ac9-4341-a4c5-83cb7f37c190）",
+    "sourceOrigin": "內建虛構案情（票 07 自建，全程虛構）",
+    "aiState": "no-key",
+    "questionGenerateUiEntry": false,
+    "suspectPromptClauses": [],
+    "slotsFirstRun": {},
+    "slotsSecondRun": {},
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2703
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=2d678d0e-9ac9-4341-a4c5-83cb7f37c190；名稱=【虛構】1151112P4破獲退出E2E詐欺案（2d678d0e-9ac9-4341-a4c5-83cb7f37c190）",
+        "ms": 316
+      },
+      {
+        "step": "append-source-rev1",
+        "status": "PASS",
+        "detail": "來源 revision 1 已寫入並顯示",
+        "ms": 343
+      },
+      {
+        "step": "set-case-fields",
+        "status": "FAIL",
+        "detail": "TimeoutException: 等待逾時：編輯基本資料彈窗出現",
+        "ms": 30162
+      }
+    ],
+    "findings": [],
+    "acceptance": [],
+    "sqlChain": [],
+    "documents": [],
+    "caseFolderListing": []
+  }
+]

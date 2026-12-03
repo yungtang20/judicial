@@ -1,0 +1,3220 @@
+{
+  "error": null,
+  "draft": {
+    "CaseId": "TEST-EVAL-FRAUD",
+    "Status": "ANALYSIS_NOT_LEGALLY_REVIEWED",
+    "LegalConclusion": "WITHHELD",
+    "FieldUsePermitted": false,
+    "FormalApproved": false,
+    "ModelAvailable": false,
+    "RequiresHumanReview": true,
+    "EventDateApplicability": "NOT_VERIFIED",
+    "Elements": [
+      {
+        "ElementId": "FRAUD_KNOWLEDGE",
+        "Name": "\u8A50\u6B3A\u6545\u610F",
+        "Statute": "C0000001:13",
+        "SourceIds": [
+          "C0000001:13"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u7576\u6642\u7684\u8A8D\u8B58\u8207\u610F\u601D\u3001\u4E8B\u5F8C\u8B8A\u6545\uFF1B\u4E0D\u5F97\u7528\u5F8C\u4F86\u672A\u4ED8\u6B3E\u53CD\u63A8\u7576\u6642\u6545\u610F\u3002"
+      },
+      {
+        "ElementId": "FRAUD_INTENT",
+        "Name": "\u4E0D\u6CD5\u6240\u6709\u610F\u5716",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [
+          "E2"
+        ],
+        "RelatedFactIds": [
+          "F2"
+        ],
+        "Requirement": "\u662F\u5426\u610F\u5716\u70BA\u81EA\u5DF1\u6216\u7B2C\u4E09\u4EBA\u4E0D\u6CD5\u6240\u6709\u8A72\u7269\uFF0C\u9808\u4F9D\u884C\u70BA\u6642\u4E8B\u8B49\u5BE9\u67E5\u3002"
+      },
+      {
+        "ElementId": "FRAUD_DECEPTION",
+        "Name": "\u8A50\u8853\u884C\u70BA",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [
+          "E1"
+        ],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [
+          "F1"
+        ],
+        "Requirement": "\u78BA\u8A8D\u884C\u70BA\u4EBA\u8AAA\u4E86\u4EC0\u9EBC\u6216\u505A\u4E86\u4EC0\u9EBC\u3001\u4F55\u8655\u4E0D\u5BE6\uFF1B\u5982\u4E3B\u5F35\u4E0D\u4F5C\u70BA\uFF0C\u53E6\u67E5\u544A\u77E5\u7FA9\u52D9\u53CA\u5176\u4F9D\u64DA\u3002"
+      },
+      {
+        "ElementId": "FRAUD_ERROR",
+        "Name": "\u88AB\u5BB3\u4EBA\u932F\u8AA4",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339",
+          "TPSM,115,\u53F0\u4E0A,3231,20260924,1"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [
+          "E1"
+        ],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [
+          "F1"
+        ],
+        "Requirement": "\u8FA8\u660E\u76F8\u5C0D\u4EBA\u7576\u6642\u7684\u8A8D\u77E5\uFF1B\u660E\u77E5\u771F\u76F8\u800C\u540C\u610F\u8655\u5206\uFF0C\u4E0D\u56E0\u672A\u7372\u4ED8\u6B3E\u5C31\u7B49\u65BC\u9677\u65BC\u932F\u8AA4\u3002"
+      },
+      {
+        "ElementId": "FRAUD_DISPOSITION",
+        "Name": "\u8655\u5206\u8CA1\u7522",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [
+          "E1"
+        ],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [
+          "F1"
+        ],
+        "Requirement": "\u78BA\u8A8D\u5BE6\u969B\u4EA4\u4ED8\u7684\u7269\u3001\u4EA4\u4ED8\u4EBA\u53CA\u53D7\u9818\u4EBA\uFF1B\u50C5\u4F5C\u627F\u8AFE\u6216\u63D0\u4F9B\u52DE\u52D9\u4E0D\u662F\u7269\u4E4B\u4EA4\u4ED8\u3002"
+      },
+      {
+        "ElementId": "FRAUD_DAMAGE",
+        "Name": "\u8CA1\u7522\u640D\u5BB3",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339",
+          "TPSM,115,\u53F0\u4E0A,3231,20260924,1"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [
+          "E1"
+        ],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [
+          "F1"
+        ],
+        "Requirement": "\u78BA\u8A8D\u53D7\u640D\u4E3B\u9AD4\u3001\u5177\u9AD4\u8CA1\u7522\u640D\u5BB3\u8207\u4F9D\u64DA\uFF0C\u4E0D\u4EE5\u5951\u7D04\u672A\u5C65\u884C\u76F4\u63A5\u66FF\u4EE3\u3002"
+      },
+      {
+        "ElementId": "FRAUD_BENEFIT_INTENT",
+        "Name": "\u53D6\u5F97\u4E0D\u6CD5\u5229\u76CA\u4E4B\u610F\u5716",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u8FA8\u660E\u884C\u70BA\u6642\u9810\u671F\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u53D7\u76CA\u8005\u8207\u4E0D\u6CD5\u6027\u7684\u6B63\u53CD\u4E8B\u8B49\u3002"
+      },
+      {
+        "ElementId": "FRAUD_BENEFIT_DISPOSITION",
+        "Name": "\u8CA1\u7522\u4E0A\u5229\u76CA\u7684\u8655\u5206",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u63D0\u4F9B\u52DE\u52D9\u3001\u514D\u9664\u7D66\u4ED8\u7B49\u5229\u76CA\u8207\u7269\u4E4B\u4EA4\u4ED8\uFF0C\u5177\u9AD4\u8AAA\u660E\u8655\u5206\u8207\u7D50\u679C\u3002"
+      },
+      {
+        "ElementId": "FRAUD_CAUSATION",
+        "Name": "\u8A50\u8853\u81F3\u8CA1\u7522\u7D50\u679C\u7684\u56E0\u679C\u93C8",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339",
+          "TPSM,115,\u53F0\u4E0A,3231,20260924,1"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [
+          "E1"
+        ],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [
+          "F1"
+        ],
+        "Requirement": "\u9010\u6BB5\u91D0\u6E05\u56E0\u679C\uFF0C\u5305\u62EC\u6C92\u6709\u8A72\u8AAA\u6CD5\u6642\u662F\u5426\u4ECD\u6703\u4F5C\u540C\u4E00\u8655\u5206\u3002"
+      },
+      {
+        "ElementId": "FRAUD_BENEFIT_GAIN",
+        "Name": "\u8CA1\u7522\u4E0A\u4E0D\u6CD5\u5229\u76CA",
+        "Statute": "C0000001:339",
+        "SourceIds": [
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u662F\u5426\u53D6\u5F97\u53EF\u8FA8\u8B58\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u5176\u4E0D\u6CD5\u6027\u8207\u8A50\u8853\u4E4B\u9593\u95DC\u4FC2\uFF0C\u5747\u5F85\u67E5\u8B49\u3002"
+      },
+      {
+        "ElementId": "FRAUD_ATTEMPT",
+        "Name": "\u5DF2\u8457\u624B\u800C\u672A\u9042",
+        "Statute": "C0000001:25",
+        "SourceIds": [
+          "C0000001:25",
+          "C0000001:339"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u672A\u8457\u624B\u8207\u8457\u624B\u5F8C\u672A\u53D6\u5F97\u7D50\u679C\uFF1B\u4E0D\u5F97\u5C07\u672A\u4EA4\u6613\u6216\u672A\u4ED8\u6B3E\u76F4\u63A5\u7B49\u540C\u8A50\u6B3A\u672A\u9042\u3002"
+      },
+      {
+        "ElementId": "CIVIL_OBLIGATION",
+        "Name": "\u50B5\u52D9\u5B58\u5728",
+        "Statute": "B0000001:229",
+        "SourceIds": [
+          "B0000001:229"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u96D9\u65B9\u9593\u6709\u6210\u7ACB\u6709\u6548\u4E4B\u5951\u7D04\u6216\u6CD5\u5F8B\u95DC\u4FC2\uFF0C\u7522\u751F\u7D66\u4ED8\u7FA9\u52D9\u3002"
+      },
+      {
+        "ElementId": "CIVIL_DUE_DATE",
+        "Name": "\u7D66\u4ED8\u671F\u9650\u5C46\u6EFF",
+        "Statute": "B0000001:229",
+        "SourceIds": [
+          "B0000001:229"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u78BA\u5B9A\u671F\u9650\u5C46\u6EFF\uFF1B\u672A\u5B9A\u671F\u9650\u5247\u67E5\u53EF\u8ACB\u6C42\u6642\u9EDE\u3001\u50AC\u544A\u5230\u9054\u3001\u6240\u5B9A\u671F\u9650\u5C46\u6EFF\u6216\u6CD5\u5F8B\u898F\u5B9A\u7684\u540C\u6548\u4E8B\u7531\u3002"
+      },
+      {
+        "ElementId": "CIVIL_NON_PERFORMANCE",
+        "Name": "\u672A\u5C65\u884C\u7D66\u4ED8",
+        "Statute": "B0000001:229",
+        "SourceIds": [
+          "B0000001:229"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4F9D\u9069\u7528\u7684\u671F\u9650\u6216\u50AC\u544A\u8DEF\u5F91\u78BA\u8A8D\u9072\u5EF6\u8D77\u9EDE\uFF0C\u67E5\u8A72\u6642\u9EDE\u662F\u5426\u4ECD\u672A\u70BA\u7D66\u4ED8\u3002"
+      },
+      {
+        "ElementId": "CIVIL_NO_ATTRIUTABLE_CAUSE",
+        "Name": "\u4E0D\u53EF\u6B78\u8CAC\u4E8B\u7531",
+        "Statute": "B0000001:230",
+        "SourceIds": [
+          "B0000001:230"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u82E5\u56E0\u4E0D\u53EF\u6B78\u8CAC\u65BC\u50B5\u52D9\u4EBA\u4E4B\u4E8B\u7531\u81F4\u672A\u70BA\u7D66\u4ED8\uFF0C\u4E0D\u8CA0\u9072\u5EF6\u8CAC\u4EFB\u3002"
+      },
+      {
+        "ElementId": "CIVIL_DELAY_DAMAGE",
+        "Name": "\u56E0\u9072\u5EF6\u800C\u751F\u4E4B\u640D\u5BB3",
+        "Statute": "B0000001:231",
+        "SourceIds": [
+          "B0000001:231"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5982\u4E3B\u5F35\u640D\u5BB3\u8CE0\u511F\uFF0C\u78BA\u8A8D\u640D\u5BB3\u53CA\u56E0\u679C\uFF1B\u9072\u5EF6\u4E2D\u7684\u4E0D\u53EF\u6297\u529B\u53E6\u67E5\u7B2C231\u689D\u7B2C2\u9805\u4F46\u66F8\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_INTENT",
+        "Name": "\u6027\u9A37\u64FE\u610F\u5716",
+        "Statute": "D0050074:25",
+        "SourceIds": [
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u63A5\u89F8\u524D\u7684\u76EE\u7684\u3001\u5C0D\u8A71\u8207\u884C\u70BA\u5B89\u6392\uFF0C\u4E0D\u80FD\u53EA\u7528\u63A5\u89F8\u7D50\u679C\u53CD\u63A8\u610F\u5716\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_CONTACT_COMPLETED",
+        "Name": "\u5BE6\u969B\u63A5\u89F8\u5DF2\u5B8C\u6210",
+        "Statute": "D0050074:25",
+        "SourceIds": [
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u5BE6\u969B\u63A5\u89F8\u8207\u672A\u5F97\u901E\u8209\u52D5\uFF1B\u672A\u89F8\u53CA\u4E0D\u5F97\u88DC\u63A8\u5B8C\u6210\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_PRIVATE_PART",
+        "Name": "\u6CD5\u5B9A\u96B1\u79C1\u90E8\u4F4D\u63A5\u89F8",
+        "Statute": "D0050074:25",
+        "SourceIds": [
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5177\u9AD4\u78BA\u8A8D\u63A5\u89F8\u90E8\u4F4D\u8207\u65B9\u5F0F\uFF0C\u4E0D\u7528\u62BD\u8C61\u975E\u79AE\u6216\u9A37\u64FE\u53D6\u4EE3\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_RESISTANCE",
+        "Name": "\u4E58\u4EBA\u4E0D\u53CA\u6297\u62D2",
+        "Statute": "D0050074:25",
+        "SourceIds": [
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u63A5\u89F8\u7576\u4E0B\u60C5\u5883\u3001\u662F\u5426\u51FA\u5176\u4E0D\u610F\u53CA\u80FD\u5426\u6297\u62D2\uFF0C\u4E0D\u8207\u6301\u7E8C\u58D3\u5236\u6DF7\u540C\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_AUTHORITY",
+        "Name": "\u6B0A\u52E2\u6216\u6A5F\u6703",
+        "Statute": "D0050074:2",
+        "SourceIds": [
+          "D0050074:2",
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u78BA\u8A8D\u96D9\u65B9\u6B0A\u52E2\u95DC\u4FC2\u53CA\u5229\u7528\u65B9\u5F0F\uFF0C\u4E0D\u80FD\u53EA\u56E0\u8A8D\u8B58\u6216\u540C\u4E8B\u95DC\u4FC2\u52A0\u91CD\u3002"
+      },
+      {
+        "ElementId": "SEXUAL_COMPLAINT",
+        "Name": "\u7B2C25\u689D\u544A\u8A34\u7A0B\u5E8F",
+        "Statute": "D0050074:25",
+        "SourceIds": [
+          "D0050074:25"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u544A\u8A34\u4EBA\u3001\u544A\u8A34\u5167\u5BB9\u3001\u77E5\u6089\u8207\u544A\u8A34\u65E5\u671F\u53CA\u64A4\u56DE\u72C0\u614B\u3002"
+      },
+      {
+        "ElementId": "FORCED_METHOD",
+        "Name": "\u9055\u53CD\u610F\u9858\u7684\u5F37\u5236\u65B9\u6CD5",
+        "Statute": "C0000001:224",
+        "SourceIds": [
+          "C0000001:224"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u63A7\u5236\u3001\u62C9\u626F\u3001\u963B\u64CB\u8207\u5176\u4ED6\u58D3\u5236\u65B9\u6CD5\uFF0C\u4E0D\u628A\u77ED\u66AB\u63A5\u89F8\u4E00\u5F8B\u7576\u5F37\u5236\u3002"
+      },
+      {
+        "ElementId": "FORCED_AUTONOMY",
+        "Name": "\u58D3\u6291\u6027\u81EA\u4E3B",
+        "Statute": "C0000001:224",
+        "SourceIds": [
+          "C0000001:224"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u7D9C\u5408\u9023\u7E8C\u52D5\u4F5C\u3001\u529B\u91CF\u8207\u96E2\u958B\u53EF\u80FD\u6027\uFF0C\u4E0D\u80FD\u53EA\u4EE5\u63A5\u89F8\u79D2\u6578\u8A8D\u5B9A\u3002"
+      },
+      {
+        "ElementId": "STALK_TARGET",
+        "Name": "\u7279\u5B9A\u5C0D\u8C61",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u78BA\u8A8D\u5C0D\u8C61\u53CA\u5167\u5BB9\u53EF\u9023\u7D50\u7279\u5B9A\u4EBA\uFF1B\u7B2C2\u9805\u53E6\u67E5\u6CD5\u5B9A\u6216\u5BC6\u5207\u95DC\u4FC2\u3002"
+      },
+      {
+        "ElementId": "STALK_METHOD",
+        "Name": "\u8DDF\u8E64\u9A37\u64FE\u65B9\u6CD5",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u9010\u6B21\u4FDD\u5B58\u806F\u7D61\u3001\u63A5\u8FD1\u3001\u5BC4\u9001\u3001\u5B9A\u4F4D\u6216\u5176\u4ED6\u884C\u70BA\uFF0C\u4E0D\u80FD\u53EA\u7528\u6982\u62EC\u7A31\u9A37\u64FE\u3002"
+      },
+      {
+        "ElementId": "STALK_REPETITION",
+        "Name": "\u53CD\u8986\u6216\u6301\u7E8C",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u65E5\u671F\u3001\u6B21\u6578\u3001\u983B\u7387\u8207\u9023\u7E8C\u6027\uFF0C\u55AE\u6B21\u884C\u70BA\u4E0D\u5F97\u81EA\u52D5\u88DC\u6210\u53CD\u8986\u3002"
+      },
+      {
+        "ElementId": "STALK_REFUSAL",
+        "Name": "\u9055\u53CD\u88AB\u5BB3\u4EBA\u610F\u9858",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u62D2\u7D55\u3001\u5C01\u9396\u3001\u8981\u6C42\u505C\u6B62\u53CA\u884C\u70BA\u4EBA\u77E5\u6089\u6642\u9EDE\uFF1B\u904E\u53BB\u4E92\u52D5\u4E0D\u662F\u6C38\u4E45\u540C\u610F\u3002"
+      },
+      {
+        "ElementId": "STALK_GENDER_LINK",
+        "Name": "\u6027\u6216\u6027\u5225\u95DC\u806F",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u55AE\u7D14\u8CA1\u7522\u6216\u5DE5\u4F5C\u7CFE\u7D1B\u4E0D\u81EA\u52D5\u6210\u7ACB\uFF1B\u9700\u6709\u5177\u9AD4\u6027\u6216\u6027\u5225\u95DC\u806F\u5167\u5BB9\u3002"
+      },
+      {
+        "ElementId": "STALK_RELATION",
+        "Name": "\u7B2C3\u689D\u7B2C2\u9805\u7279\u5B9A\u95DC\u4FC2",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u914D\u5076\u3001\u76F4\u7CFB\u8840\u89AA\u3001\u540C\u5C45\u89AA\u5C6C\u6216\u5BC6\u5207\u95DC\u4FC2\u53CA\u8FFD\u6C42\u7279\u5B9A\u4EBA\u7684\u76EE\u7684\uFF0C\u4E0D\u80FD\u53EA\u7A31\u53CB\u4EBA\u3002"
+      },
+      {
+        "ElementId": "STALK_FEAR",
+        "Name": "\u754F\u6016\u8207\u751F\u6D3B\u5F71\u97FF",
+        "Statute": "D0080211:3",
+        "SourceIds": [
+          "D0080211:3"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4E26\u5B58\u88AB\u5BB3\u4EBA\u4E3B\u89C0\u611F\u53D7\u8207\u5408\u7406\u88AB\u5BB3\u4EBA\u8CC7\u6599\uFF0C\u4FDD\u7559\u80FD\u81EA\u7531\u6297\u8861\u6216\u7121\u754F\u6016\u7684\u53CD\u8B49\u3002"
+      },
+      {
+        "ElementId": "STALK_POLICE_PROCEDURE",
+        "Name": "\u8B66\u5BDF\u53D7\u7406\u8207\u66F8\u9762\u544A\u8AA1\u7A0B\u5E8F",
+        "Statute": "D0080211:4",
+        "SourceIds": [
+          "D0080211:4"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u53D7\u7406\u3001\u8ABF\u67E5\u3001\u66F8\u9762\u544A\u8AA1\u3001\u9001\u9054\u8207\u7570\u8B70\u6587\u4EF6\uFF0C\u4E0D\u88DC\u63A8\u7A0B\u5E8F\u5DF2\u5B8C\u6210\u3002"
+      },
+      {
+        "ElementId": "STALK_ORDER_ISSUED",
+        "Name": "\u4FDD\u8B77\u4EE4\u6838\u767C\u8207\u5167\u5BB9",
+        "Statute": "D0080211:12",
+        "SourceIds": [
+          "D0080211:12",
+          "D0080211:13"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u6838\u767C\u3001\u5167\u5BB9\u3001\u6709\u6548\u671F\u3001\u7BA1\u8F44\u53CA\u9001\u9054\uFF0C\u4E0D\u80FD\u53EA\u6191\u7533\u8ACB\u66F8\u3002"
+      },
+      {
+        "ElementId": "STALK_ORDER_KNOWN",
+        "Name": "\u6536\u53D7\u6216\u77E5\u6089\u4FDD\u8B77\u4EE4",
+        "Statute": "D0080211:19",
+        "SourceIds": [
+          "D0080211:19"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u9001\u9054\u8207\u77E5\u6089\u6642\u9EDE\uFF0C\u672A\u8B49\u660E\u4E0D\u5F97\u88DC\u63A8\u9055\u53CD\u4FDD\u8B77\u4EE4\u6545\u610F\u3002"
+      },
+      {
+        "ElementId": "STALK_ORDER_VIOLATION",
+        "Name": "\u4FDD\u8B77\u4EE4\u751F\u6548\u5F8C\u7684\u7981\u6B62\u884C\u70BA",
+        "Statute": "D0080211:19",
+        "SourceIds": [
+          "D0080211:19"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u9010\u6B21\u6BD4\u5C0D\u4FDD\u8B77\u4EE4\u5167\u5BB9\u8207\u5F8C\u7E8C\u884C\u70BA\uFF0C\u4E0D\u4EE5\u5148\u524D\u8DDF\u9A37\u4E8B\u5BE6\u53D6\u4EE3\u9055\u53CD\u8B49\u64DA\u3002"
+      },
+      {
+        "ElementId": "STALK_COMPLAINT",
+        "Name": "\u7B2C18\u689D\u544A\u8A34\u7A0B\u5E8F",
+        "Statute": "D0080211:18",
+        "SourceIds": [
+          "D0080211:18"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u544A\u8A34\u4EBA\u3001\u544A\u8A34\u5167\u5BB9\u3001\u65E5\u671F\u8207\u64A4\u56DE\u72C0\u614B\uFF0C\u4E0D\u8207\u7B2C19\u689D\u6DF7\u7528\u3002"
+      },
+      {
+        "ElementId": "THREAT_CONTENT",
+        "Name": "\u6050\u5687\u5167\u5BB9",
+        "Statute": "C0000001:305",
+        "SourceIds": [
+          "C0000001:305"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u7559\u5B8C\u6574\u8A00\u8A5E\u3001\u5C0D\u8C61\u8207\u4E0A\u4E0B\u6587\uFF0C\u4E0D\u4EE5\u55AE\u53E5\u6216\u8CA0\u9762\u8A55\u50F9\u4EE3\u66FF\u6050\u5687\u5206\u6790\u3002"
+      },
+      {
+        "ElementId": "THREAT_FEAR",
+        "Name": "\u5371\u5BB3\u5B89\u5168\u7D50\u679C",
+        "Statute": "C0000001:305",
+        "SourceIds": [
+          "C0000001:305"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u5C0D\u65B9\u5B89\u5168\u611F\u53D7\u8207\u5BE6\u969B\u53CD\u61C9\uFF0C\u4E26\u4FDD\u7559\u60C5\u5883\u8207\u53CD\u8B49\u3002"
+      },
+      {
+        "ElementId": "HARM_ACT",
+        "Name": "\u50B7\u5BB3\u884C\u70BA",
+        "Statute": "C0000001:277",
+        "SourceIds": [
+          "C0000001:277"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u78BA\u8A8D\u5177\u9AD4\u52D5\u4F5C\u3001\u5C0D\u8C61\u8207\u8B49\u64DA\uFF0C\u4E0D\u4EE5\u50B7\u52E2\u53CD\u63A8\u884C\u70BA\u4EBA\u3002"
+      },
+      {
+        "ElementId": "HARM_INJURY",
+        "Name": "\u8EAB\u9AD4\u6216\u5065\u5EB7\u50B7\u5BB3\u7D50\u679C",
+        "Statute": "C0000001:277",
+        "SourceIds": [
+          "C0000001:277"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u50B7\u52E2\u3001\u8A3A\u65B7\u8207\u56E0\u679C\u8CC7\u6599\uFF0C\u5340\u5206\u65E2\u6709\u75BE\u75C5\u6216\u5176\u4ED6\u539F\u56E0\u3002"
+      },
+      {
+        "ElementId": "THEFT_OBJECT",
+        "Name": "\u4ED6\u4EBA\u52D5\u7522",
+        "Statute": "C0000001:320",
+        "SourceIds": [
+          "C0000001:320"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u78BA\u8A8D\u7269\u54C1\u3001\u6240\u6709\u4EBA\u6216\u6301\u6709\u4EBA\u53CA\u6027\u8CEA\uFF0C\u4E0D\u8207\u7121\u4E3B\u7269\u6216\u672C\u4EBA\u4E4B\u7269\u6DF7\u540C\u3002"
+      },
+      {
+        "ElementId": "THEFT_TAKING",
+        "Name": "\u7ACA\u53D6\u884C\u70BA",
+        "Statute": "C0000001:320",
+        "SourceIds": [
+          "C0000001:320"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u7269\u54C1\u5982\u4F55\u88AB\u53D6\u8D70\u3001\u63A7\u5236\u5982\u4F55\u79FB\u8F49\u53CA\u7576\u6642\u662F\u5426\u4ECD\u6709\u5360\u6709\u3002"
+      },
+      {
+        "ElementId": "THEFT_INTENT",
+        "Name": "\u4E0D\u6CD5\u6240\u6709\u610F\u5716",
+        "Statute": "C0000001:320",
+        "SourceIds": [
+          "C0000001:320"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u53D6\u7269\u6642\u610F\u5716\u3001\u7D04\u5B9A\u53CA\u5F8C\u7E8C\u8655\u7F6E\uFF1B\u4E0D\u56E0\u4E8B\u5F8C\u8FD4\u9084\u6216\u672A\u8FD4\u9084\u76F4\u63A5\u63A8\u5B9A\u610F\u5716\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_ADMISSIBILITY",
+        "Name": "\u8B49\u64DA\u80FD\u529B",
+        "Statute": "C0010001:154",
+        "SourceIds": [
+          "C0010001:154",
+          "C0010001:155",
+          "C0010001:159"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u8B49\u64DA\u80FD\u529B\u8207\u8B49\u660E\u529B\u5206\u958B\uFF0C\u672A\u5408\u6CD5\u8ABF\u67E5\u4E0D\u5F97\u4F5C\u70BA\u5224\u65B7\u4F9D\u64DA\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_PROBATIVE_VALUE",
+        "Name": "\u8B49\u660E\u529B",
+        "Statute": "C0010001:155",
+        "SourceIds": [
+          "C0010001:155"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u7531\u6CD5\u9662\u672C\u65BC\u78BA\u4FE1\u81EA\u7531\u5224\u65B7\uFF0C\u4F46\u4E0D\u5F97\u9055\u80CC\u7D93\u9A57\u8207\u8AD6\u7406\u6CD5\u5247\uFF1B\u4E0D\u5F97\u628A\u8B49\u64DA\u80FD\u529B\u7B49\u540C\u8B49\u660E\u529B\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_CONFESSION",
+        "Name": "\u81EA\u767D\u4EFB\u610F\u6027\u8207\u771F\u5BE6\u6027",
+        "Statute": "C0010001:156",
+        "SourceIds": [
+          "C0010001:156"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u5F37\u66B4\u3001\u8105\u8FEB\u3001\u5229\u8A98\u3001\u8A50\u6B3A\u3001\u75B2\u52DE\u8A0A\u554F\u3001\u9055\u6CD5\u7F88\u62BC\u6216\u5176\u4ED6\u4E0D\u6B63\u65B9\u6CD5\u53CA\u5167\u5BB9\u771F\u5BE6\u6027\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_CORROBORATION",
+        "Name": "\u81EA\u767D\u88DC\u5F37\u8B49\u64DA",
+        "Statute": "C0010001:156",
+        "SourceIds": [
+          "C0010001:156"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4ECD\u61C9\u8ABF\u67E5\u5176\u4ED6\u5FC5\u8981\u8B49\u64DA\u4EE5\u5BDF\u5176\u8207\u4E8B\u5BE6\u662F\u5426\u76F8\u7B26\uFF1B\u4E0D\u80FD\u53EA\u6709\u81EA\u767D\u5373\u7D50\u6848\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_HEARSAY",
+        "Name": "\u50B3\u805E\u8B49\u64DA\u8207\u4F8B\u5916",
+        "Statute": "C0010001:159",
+        "SourceIds": [
+          "C0010001:159"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u539F\u5247\u4E0D\u5F97\u4F5C\u70BA\u8B49\u64DA\uFF0C\u9700\u53E6\u67E5\u6CD5\u5B9A\u4F8B\u5916\u3001\u7C21\u5F0F\u6216\u7C21\u6613\u7A0B\u5E8F\u9069\u7528\u53CA\u5404\u65B9\u610F\u898B\uFF0C\u4E0D\u628A\u807D\u805E\u7576\u89AA\u6B77\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_DEFENDANT_METHOD",
+        "Name": "\u88AB\u544A\u6709\u5229\u8B49\u660E\u65B9\u6CD5",
+        "Statute": "C0010001:161-1",
+        "SourceIds": [
+          "C0010001:161-1"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u88AB\u544A\u6307\u51FA\u6709\u5229\u8B49\u660E\u65B9\u6CD5\u61C9\u7368\u7ACB\u4FDD\u5B58\uFF0C\u4E0D\u80FD\u53EA\u8A18\u4E0D\u5229\u8B49\u64DA\u3002"
+      },
+      {
+        "ElementId": "EVIDENCE_PARTY_SCOPE",
+        "Name": "\u7576\u4E8B\u4EBA\u8ABF\u67E5\u7BC4\u570D\u8207\u6B21\u5E8F",
+        "Statute": "C0010001:161-2",
+        "SourceIds": [
+          "C0010001:161-2"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u5404\u65B9\u63D0\u51FA\u7684\u8ABF\u67E5\u7BC4\u570D\u8207\u65B9\u6CD5\uFF0C\u907F\u514D\u53EA\u63A1\u55AE\u65B9\u9762\u8CC7\u6599\u3002"
+      },
+      {
+        "ElementId": "TORT_ACT",
+        "Name": "\u4FB5\u6B0A\u884C\u70BA",
+        "Statute": "B0000001:184",
+        "SourceIds": [
+          "B0000001:184"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u5177\u9AD4\u884C\u70BA\u3001\u5C0D\u8C61\u8207\u6B0A\u5229\u5167\u5BB9\uFF0C\u4E0D\u4EE5\u7D50\u679C\u8CA0\u9762\u5373\u63A8\u5B9A\u4FB5\u6B0A\u3002"
+      },
+      {
+        "ElementId": "TORT_UNLAWFUL",
+        "Name": "\u884C\u70BA\u4E0D\u6CD5\u6027",
+        "Statute": "B0000001:184",
+        "SourceIds": [
+          "B0000001:184"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u6545\u610F\u80CC\u65BC\u5584\u826F\u98A8\u4FD7\u8207\u4E00\u822C\u904E\u5931\uFF0C\u67E5\u6709\u7121\u963B\u537B\u9055\u6CD5\u4E8B\u7531\u3002"
+      },
+      {
+        "ElementId": "TORT_FAULT",
+        "Name": "\u6545\u610F\u6216\u904E\u5931",
+        "Statute": "B0000001:184",
+        "SourceIds": [
+          "B0000001:184"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u8A8D\u8B58\u3001\u6CE8\u610F\u7FA9\u52D9\u8207\u53EF\u9810\u898B\u6027\uFF0C\u4E0D\u7528\u7D50\u679C\u56B4\u91CD\u53CD\u63A8\u6545\u610F\u3002"
+      },
+      {
+        "ElementId": "TORT_CAUSATION",
+        "Name": "\u884C\u70BA\u8207\u640D\u5BB3\u7684\u76F8\u7576\u56E0\u679C",
+        "Statute": "B0000001:184",
+        "SourceIds": [
+          "B0000001:184"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u9010\u6BB5\u6AA2\u67E5\u884C\u70BA\u5982\u4F55\u4FC3\u6210\u640D\u5BB3\uFF0C\u4E0D\u80FD\u53EA\u6191\u5211\u4E8B\u6709\u7F6A\u6216\u96C6\u5718\u8EAB\u5206\u63A8\u5B9A\u5171\u540C\u539F\u56E0\u3002"
+      },
+      {
+        "ElementId": "TORT_DAMAGE",
+        "Name": "\u5BE6\u969B\u640D\u5BB3",
+        "Statute": "B0000001:216",
+        "SourceIds": [
+          "B0000001:216",
+          "B0000001:195"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u640D\u5BB3\u9805\u76EE\u3001\u91D1\u984D\u3001\u8A08\u7B97\u8207\u8B49\u660E\uFF0C\u975E\u8CA1\u7522\u640D\u5BB3\u53E6\u67E5\u60C5\u7BC0\u91CD\u5927\u3002"
+      },
+      {
+        "ElementId": "TORT_CONTRIBUTORY",
+        "Name": "\u88AB\u5BB3\u4EBA\u8207\u6709\u904E\u5931",
+        "Statute": "B0000001:217",
+        "SourceIds": [
+          "B0000001:217"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u8207\u6709\u904E\u5931\u9700\u8981\u5171\u540C\u539F\u56E0\u8207\u76F8\u7576\u56E0\u679C\uFF0C\u4E0D\u80FD\u53EA\u6191\u88AB\u5BB3\u4EBA\u672A\u9632\u7BC4\u5373\u6263\u6E1B\u6BD4\u4F8B\u3002"
+      },
+      {
+        "ElementId": "TORT_JOINT",
+        "Name": "\u5171\u540C\u4FB5\u6B0A\u8207\u9023\u5E36\u8CAC\u4EFB",
+        "Statute": "B0000001:185",
+        "SourceIds": [
+          "B0000001:185"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u6C11\u4E8B\u5171\u540C\u4FB5\u6B0A\u8207\u5211\u4E8B\u5171\u540C\u6B63\u72AF\u4E0D\u5B8C\u5168\u76F8\u540C\uFF1B\u67E5\u5BA2\u89C0\u5206\u5DE5\u8207\u5171\u540C\u539F\u56E0\u3002"
+      },
+      {
+        "ElementId": "PERSONALITY_INJURY",
+        "Name": "\u4EBA\u683C\u6CD5\u76CA\u4FB5\u5BB3",
+        "Statute": "B0000001:195",
+        "SourceIds": [
+          "B0000001:195"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5177\u9AD4\u8FA8\u8B58\u4EBA\u683C\u6CD5\u76CA\u8207\u4FB5\u5BB3\u65B9\u5F0F\uFF0C\u540D\u8B7D\u4EE5\u793E\u6703\u8A55\u50F9\u662F\u5426\u8CB6\u640D\u5224\u65B7\uFF0C\u4E0D\u53EA\u4EE5\u5211\u7F6A\u5F62\u5F0F\u5224\u65B7\u3002"
+      },
+      {
+        "ElementId": "PERSONALITY_SERIOUS",
+        "Name": "\u4EBA\u683C\u4FB5\u5BB3\u60C5\u7BC0\u91CD\u5927",
+        "Statute": "B0000001:195",
+        "SourceIds": [
+          "B0000001:195"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u884C\u70BA\u5F37\u5EA6\u3001\u6301\u7E8C\u3001\u5F71\u97FF\u8207\u8EAB\u5206\u80CC\u666F\uFF0C\u4E0D\u4EE5\u8CA0\u9762\u8A55\u50F9\u4E00\u5F8B\u8A8D\u5B9A\u60C5\u7BC0\u91CD\u5927\u3002"
+      },
+      {
+        "ElementId": "PERSONALITY_NONPECUNIARY",
+        "Name": "\u975E\u8CA1\u7522\u4E0A\u640D\u5BB3",
+        "Statute": "B0000001:195",
+        "SourceIds": [
+          "B0000001:195"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u7CBE\u795E\u75DB\u82E6\u3001\u751F\u6D3B\u5F71\u97FF\u3001\u8EAB\u5206\u8CC7\u529B\u8207\u52A0\u5BB3\u7A0B\u5EA6\uFF0C\u91D1\u984D\u4E0D\u5957\u7528\u56FA\u5B9A\u516C\u5F0F\u3002"
+      },
+      {
+        "ElementId": "PERSONALITY_REPUTATION",
+        "Name": "\u540D\u8B7D\u56DE\u5FA9",
+        "Statute": "B0000001:195",
+        "SourceIds": [
+          "B0000001:195"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u4FDD\u5B58\u539F\u4FB5\u5BB3\u5167\u5BB9\u3001\u50B3\u64AD\u7BC4\u570D\u8207\u76EE\u524D\u72C0\u614B\uFF0C\u56DE\u5FA9\u65B9\u5F0F\u9808\u53E6\u884C\u5BE9\u67E5\u3002"
+      },
+      {
+        "ElementId": "CIVIL_DELAY_NO_FAULT",
+        "Name": "\u4E0D\u53EF\u6B78\u8CAC\u7684\u7D66\u4ED8\u4E0D\u80FD",
+        "Statute": "B0000001:225",
+        "SourceIds": [
+          "B0000001:225"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5340\u5206\u7D66\u4ED8\u4E0D\u80FD\u8207\u7D66\u4ED8\u9072\u5EF6\uFF1B\u7D66\u4ED8\u4E0D\u80FD\u7684\u539F\u56E0\u53CA\u5C0D\u7B2C\u4E09\u4EBA\u8ACB\u6C42\u6B0A\u5747\u5F85\u67E5\u8B49\u3002"
+      },
+      {
+        "ElementId": "CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+        "Name": "\u53EF\u6B78\u8CAC\u7684\u7D66\u4ED8\u4E0D\u80FD",
+        "Statute": "B0000001:226",
+        "SourceIds": [
+          "B0000001:226"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5206\u5225\u67E5\u660E\u7D66\u4ED8\u4E0D\u80FD\u3001\u53EF\u6B78\u8CAC\u4E8B\u7531\u53CA\u640D\u5BB3\uFF1B\u4E00\u90E8\u4E0D\u80FD\u6642\u53E6\u67E5\u5269\u9918\u5C65\u884C\u7684\u5229\u76CA\u3002"
+      },
+      {
+        "ElementId": "CIVIL_DEFECTIVE_PERFORMANCE",
+        "Name": "\u4E0D\u5B8C\u5168\u7D66\u4ED8",
+        "Statute": "B0000001:227",
+        "SourceIds": [
+          "B0000001:227"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5C0D\u7167\u61C9\u7D66\u4ED8\u5167\u5BB9\u8207\u5BE6\u969B\u5C65\u884C\u60C5\u5F62\uFF0C\u53E6\u67E5\u539F\u56E0\u53CA\u5176\u4ED6\u640D\u5BB3\uFF0C\u4E0D\u56E0\u722D\u8B70\u5373\u8A8D\u5B9A\u53EF\u6B78\u8CAC\u3002"
+      },
+      {
+        "ElementId": "CIVIL_BREACH_PERSONALITY",
+        "Name": "\u50B5\u52D9\u4E0D\u5C65\u884C\u4FB5\u5BB3\u4EBA\u683C\u6B0A",
+        "Statute": "B0000001:227-1",
+        "SourceIds": [
+          "B0000001:227-1"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u5206\u5225\u67E5\u660E\u50B5\u52D9\u5167\u5BB9\u3001\u4E0D\u5C65\u884C\u8207\u4EBA\u683C\u6B0A\u4FB5\u5BB3\u9593\u7684\u95DC\u806F\uFF1B\u6E96\u7528\u7BC4\u570D\u53CA\u9069\u7528\u689D\u4EF6\u5F85\u6CD5\u5F8B\u5BE9\u67E5\u3002"
+      },
+      {
+        "ElementId": "CIVIL_PENALTY",
+        "Name": "\u9055\u7D04\u91D1\u914C\u6E1B",
+        "Statute": "B0000001:252",
+        "SourceIds": [
+          "B0000001:252"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u5951\u7D04\u3001\u9055\u7D04\u4E8B\u5BE6\u3001\u5BE6\u969B\u640D\u5BB3\u8207\u904E\u9AD8\u60C5\u5F62\uFF0C\u4E0D\u81EA\u52D5\u5168\u984D\u7167\u4ED8\u6216\u5168\u514D\u3002"
+      },
+      {
+        "ElementId": "CIVIL_UNJUST_ENRICHMENT",
+        "Name": "\u4E0D\u7576\u5F97\u5229",
+        "Statute": "B0000001:179",
+        "SourceIds": [
+          "B0000001:179"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u53D7\u76CA\u3001\u53D7\u640D\u53CA\u5169\u8005\u95DC\u806F\uFF0C\u4E26\u67E5\u7D66\u4ED8\u76EE\u7684\u3001\u539F\u6709\u539F\u56E0\u662F\u5426\u6D88\u5931\u53CA\u96D9\u65B9\u53CD\u8B49\u3002"
+      },
+      {
+        "ElementId": "CIVIL_AGENCY",
+        "Name": "\u4EE3\u7406\u6B0A\u8207\u627F\u8A8D\u64A4\u56DE",
+        "Statute": "B0000001:170",
+        "SourceIds": [
+          "B0000001:169",
+          "B0000001:170",
+          "B0000001:171"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u672C\u4EBA\u627F\u8A8D\u3001\u50AC\u544A\u671F\u9650\u3001\u76F8\u5C0D\u4EBA\u662F\u5426\u660E\u77E5\u7121\u4EE3\u7406\u6B0A\u53CA\u64A4\u56DE\u6642\u9EDE\uFF1B\u4EA4\u4ED8\u5370\u9451\u7684\u76EE\u7684\u53CA\u5C0D\u5916\u8868\u793A\u61C9\u53E6\u67E5\u3002"
+      },
+      {
+        "ElementId": "CIVIL_JOINT_OBLIGATION",
+        "Name": "\u9023\u5E36\u50B5\u52D9",
+        "Statute": "B0000001:272",
+        "SourceIds": [
+          "B0000001:272",
+          "B0000001:273",
+          "B0000001:274"
+        ],
+        "ElementStatus": "NOT_DETERMINED",
+        "EvidenceSupportIds": [],
+        "EvidenceOpposeIds": [],
+        "RelatedFactIds": [],
+        "Requirement": "\u67E5\u540C\u4E00\u50B5\u52D9\u3001\u660E\u793A\u6216\u6CD5\u5B9A\u9023\u5E36\u53CA\u6E05\u511F\u7B49\u6D88\u6EC5\u4E8B\u7531\uFF0C\u4E0D\u628A\u5171\u540C\u88AB\u544A\u7576\u7136\u9023\u5E36\u3002"
+      }
+    ],
+    "EvidenceRelations": [
+      {
+        "EvidenceId": "E1",
+        "ElementId": "FRAUD_DECEPTION",
+        "Direction": "SUPPORTED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "EvidenceId": "E1",
+        "ElementId": "FRAUD_ERROR",
+        "Direction": "SUPPORTED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "EvidenceId": "E1",
+        "ElementId": "FRAUD_DISPOSITION",
+        "Direction": "SUPPORTED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "EvidenceId": "E1",
+        "ElementId": "FRAUD_DAMAGE",
+        "Direction": "SUPPORTED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "EvidenceId": "E1",
+        "ElementId": "FRAUD_CAUSATION",
+        "Direction": "SUPPORTED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "EvidenceId": "E2",
+        "ElementId": "FRAUD_INTENT",
+        "Direction": "OPPOSED",
+        "DirectionStatus": "CALLER_ASSERTED_UNVERIFIED"
+      }
+    ],
+    "Gaps": [
+      {
+        "GapId": "GAP-FRAUD_KNOWLEDGE",
+        "Category": "SubjectiveEvidence",
+        "Text": "\u5340\u5206\u7576\u6642\u7684\u8A8D\u8B58\u8207\u610F\u601D\u3001\u4E8B\u5F8C\u8B8A\u6545\uFF1B\u4E0D\u5F97\u7528\u5F8C\u4F86\u672A\u4ED8\u6B3E\u53CD\u63A8\u7576\u6642\u6545\u610F\u3002",
+        "ElementIds": [
+          "FRAUD_KNOWLEDGE"
+        ]
+      },
+      {
+        "GapId": "GAP-FRAUD_INTENT",
+        "Category": "SubjectiveEvidence",
+        "Text": "\u662F\u5426\u610F\u5716\u70BA\u81EA\u5DF1\u6216\u7B2C\u4E09\u4EBA\u4E0D\u6CD5\u6240\u6709\u8A72\u7269\uFF0C\u9808\u4F9D\u884C\u70BA\u6642\u4E8B\u8B49\u5BE9\u67E5\u3002",
+        "ElementIds": [
+          "FRAUD_INTENT"
+        ]
+      },
+      {
+        "GapId": "GAP-FRAUD_BENEFIT_INTENT",
+        "Category": "SubjectiveEvidence",
+        "Text": "\u8FA8\u660E\u884C\u70BA\u6642\u9810\u671F\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u53D7\u76CA\u8005\u8207\u4E0D\u6CD5\u6027\u7684\u6B63\u53CD\u4E8B\u8B49\u3002",
+        "ElementIds": [
+          "FRAUD_BENEFIT_INTENT"
+        ]
+      },
+      {
+        "GapId": "GAP-FRAUD_BENEFIT_DISPOSITION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5340\u5206\u63D0\u4F9B\u52DE\u52D9\u3001\u514D\u9664\u7D66\u4ED8\u7B49\u5229\u76CA\u8207\u7269\u4E4B\u4EA4\u4ED8\uFF0C\u5177\u9AD4\u8AAA\u660E\u8655\u5206\u8207\u7D50\u679C\u3002",
+        "ElementIds": [
+          "FRAUD_BENEFIT_DISPOSITION"
+        ]
+      },
+      {
+        "GapId": "GAP-FRAUD_BENEFIT_GAIN",
+        "Category": "ObjectiveTrace",
+        "Text": "\u662F\u5426\u53D6\u5F97\u53EF\u8FA8\u8B58\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u5176\u4E0D\u6CD5\u6027\u8207\u8A50\u8853\u4E4B\u9593\u95DC\u4FC2\uFF0C\u5747\u5F85\u67E5\u8B49\u3002",
+        "ElementIds": [
+          "FRAUD_BENEFIT_GAIN"
+        ]
+      },
+      {
+        "GapId": "GAP-FRAUD_ATTEMPT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5340\u5206\u672A\u8457\u624B\u8207\u8457\u624B\u5F8C\u672A\u53D6\u5F97\u7D50\u679C\uFF1B\u4E0D\u5F97\u5C07\u672A\u4EA4\u6613\u6216\u672A\u4ED8\u6B3E\u76F4\u63A5\u7B49\u540C\u8A50\u6B3A\u672A\u9042\u3002",
+        "ElementIds": [
+          "FRAUD_ATTEMPT"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_OBLIGATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u96D9\u65B9\u9593\u6709\u6210\u7ACB\u6709\u6548\u4E4B\u5951\u7D04\u6216\u6CD5\u5F8B\u95DC\u4FC2\uFF0C\u7522\u751F\u7D66\u4ED8\u7FA9\u52D9\u3002",
+        "ElementIds": [
+          "CIVIL_OBLIGATION"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_DUE_DATE",
+        "Category": "ProcedureCheck",
+        "Text": "\u78BA\u5B9A\u671F\u9650\u5C46\u6EFF\uFF1B\u672A\u5B9A\u671F\u9650\u5247\u67E5\u53EF\u8ACB\u6C42\u6642\u9EDE\u3001\u50AC\u544A\u5230\u9054\u3001\u6240\u5B9A\u671F\u9650\u5C46\u6EFF\u6216\u6CD5\u5F8B\u898F\u5B9A\u7684\u540C\u6548\u4E8B\u7531\u3002",
+        "ElementIds": [
+          "CIVIL_DUE_DATE"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_NON_PERFORMANCE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4F9D\u9069\u7528\u7684\u671F\u9650\u6216\u50AC\u544A\u8DEF\u5F91\u78BA\u8A8D\u9072\u5EF6\u8D77\u9EDE\uFF0C\u67E5\u8A72\u6642\u9EDE\u662F\u5426\u4ECD\u672A\u70BA\u7D66\u4ED8\u3002",
+        "ElementIds": [
+          "CIVIL_NON_PERFORMANCE"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_NO_ATTRIUTABLE_CAUSE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u82E5\u56E0\u4E0D\u53EF\u6B78\u8CAC\u65BC\u50B5\u52D9\u4EBA\u4E4B\u4E8B\u7531\u81F4\u672A\u70BA\u7D66\u4ED8\uFF0C\u4E0D\u8CA0\u9072\u5EF6\u8CAC\u4EFB\u3002",
+        "ElementIds": [
+          "CIVIL_NO_ATTRIUTABLE_CAUSE"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_DELAY_DAMAGE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5982\u4E3B\u5F35\u640D\u5BB3\u8CE0\u511F\uFF0C\u78BA\u8A8D\u640D\u5BB3\u53CA\u56E0\u679C\uFF1B\u9072\u5EF6\u4E2D\u7684\u4E0D\u53EF\u6297\u529B\u53E6\u67E5\u7B2C231\u689D\u7B2C2\u9805\u4F46\u66F8\u3002",
+        "ElementIds": [
+          "CIVIL_DELAY_DAMAGE"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_INTENT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u63A5\u89F8\u524D\u7684\u76EE\u7684\u3001\u5C0D\u8A71\u8207\u884C\u70BA\u5B89\u6392\uFF0C\u4E0D\u80FD\u53EA\u7528\u63A5\u89F8\u7D50\u679C\u53CD\u63A8\u610F\u5716\u3002",
+        "ElementIds": [
+          "SEXUAL_INTENT"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_CONTACT_COMPLETED",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5340\u5206\u5BE6\u969B\u63A5\u89F8\u8207\u672A\u5F97\u901E\u8209\u52D5\uFF1B\u672A\u89F8\u53CA\u4E0D\u5F97\u88DC\u63A8\u5B8C\u6210\u3002",
+        "ElementIds": [
+          "SEXUAL_CONTACT_COMPLETED"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_PRIVATE_PART",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5177\u9AD4\u78BA\u8A8D\u63A5\u89F8\u90E8\u4F4D\u8207\u65B9\u5F0F\uFF0C\u4E0D\u7528\u62BD\u8C61\u975E\u79AE\u6216\u9A37\u64FE\u53D6\u4EE3\u3002",
+        "ElementIds": [
+          "SEXUAL_PRIVATE_PART"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_RESISTANCE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u63A5\u89F8\u7576\u4E0B\u60C5\u5883\u3001\u662F\u5426\u51FA\u5176\u4E0D\u610F\u53CA\u80FD\u5426\u6297\u62D2\uFF0C\u4E0D\u8207\u6301\u7E8C\u58D3\u5236\u6DF7\u540C\u3002",
+        "ElementIds": [
+          "SEXUAL_RESISTANCE"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_AUTHORITY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u78BA\u8A8D\u96D9\u65B9\u6B0A\u52E2\u95DC\u4FC2\u53CA\u5229\u7528\u65B9\u5F0F\uFF0C\u4E0D\u80FD\u53EA\u56E0\u8A8D\u8B58\u6216\u540C\u4E8B\u95DC\u4FC2\u52A0\u91CD\u3002",
+        "ElementIds": [
+          "SEXUAL_AUTHORITY"
+        ]
+      },
+      {
+        "GapId": "GAP-SEXUAL_COMPLAINT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u544A\u8A34\u4EBA\u3001\u544A\u8A34\u5167\u5BB9\u3001\u77E5\u6089\u8207\u544A\u8A34\u65E5\u671F\u53CA\u64A4\u56DE\u72C0\u614B\u3002",
+        "ElementIds": [
+          "SEXUAL_COMPLAINT"
+        ]
+      },
+      {
+        "GapId": "GAP-FORCED_METHOD",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u63A7\u5236\u3001\u62C9\u626F\u3001\u963B\u64CB\u8207\u5176\u4ED6\u58D3\u5236\u65B9\u6CD5\uFF0C\u4E0D\u628A\u77ED\u66AB\u63A5\u89F8\u4E00\u5F8B\u7576\u5F37\u5236\u3002",
+        "ElementIds": [
+          "FORCED_METHOD"
+        ]
+      },
+      {
+        "GapId": "GAP-FORCED_AUTONOMY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u7D9C\u5408\u9023\u7E8C\u52D5\u4F5C\u3001\u529B\u91CF\u8207\u96E2\u958B\u53EF\u80FD\u6027\uFF0C\u4E0D\u80FD\u53EA\u4EE5\u63A5\u89F8\u79D2\u6578\u8A8D\u5B9A\u3002",
+        "ElementIds": [
+          "FORCED_AUTONOMY"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_TARGET",
+        "Category": "ObjectiveTrace",
+        "Text": "\u78BA\u8A8D\u5C0D\u8C61\u53CA\u5167\u5BB9\u53EF\u9023\u7D50\u7279\u5B9A\u4EBA\uFF1B\u7B2C2\u9805\u53E6\u67E5\u6CD5\u5B9A\u6216\u5BC6\u5207\u95DC\u4FC2\u3002",
+        "ElementIds": [
+          "STALK_TARGET"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_METHOD",
+        "Category": "ObjectiveTrace",
+        "Text": "\u9010\u6B21\u4FDD\u5B58\u806F\u7D61\u3001\u63A5\u8FD1\u3001\u5BC4\u9001\u3001\u5B9A\u4F4D\u6216\u5176\u4ED6\u884C\u70BA\uFF0C\u4E0D\u80FD\u53EA\u7528\u6982\u62EC\u7A31\u9A37\u64FE\u3002",
+        "ElementIds": [
+          "STALK_METHOD"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_REPETITION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u65E5\u671F\u3001\u6B21\u6578\u3001\u983B\u7387\u8207\u9023\u7E8C\u6027\uFF0C\u55AE\u6B21\u884C\u70BA\u4E0D\u5F97\u81EA\u52D5\u88DC\u6210\u53CD\u8986\u3002",
+        "ElementIds": [
+          "STALK_REPETITION"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_REFUSAL",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u62D2\u7D55\u3001\u5C01\u9396\u3001\u8981\u6C42\u505C\u6B62\u53CA\u884C\u70BA\u4EBA\u77E5\u6089\u6642\u9EDE\uFF1B\u904E\u53BB\u4E92\u52D5\u4E0D\u662F\u6C38\u4E45\u540C\u610F\u3002",
+        "ElementIds": [
+          "STALK_REFUSAL"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_GENDER_LINK",
+        "Category": "ObjectiveTrace",
+        "Text": "\u55AE\u7D14\u8CA1\u7522\u6216\u5DE5\u4F5C\u7CFE\u7D1B\u4E0D\u81EA\u52D5\u6210\u7ACB\uFF1B\u9700\u6709\u5177\u9AD4\u6027\u6216\u6027\u5225\u95DC\u806F\u5167\u5BB9\u3002",
+        "ElementIds": [
+          "STALK_GENDER_LINK"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_RELATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u914D\u5076\u3001\u76F4\u7CFB\u8840\u89AA\u3001\u540C\u5C45\u89AA\u5C6C\u6216\u5BC6\u5207\u95DC\u4FC2\u53CA\u8FFD\u6C42\u7279\u5B9A\u4EBA\u7684\u76EE\u7684\uFF0C\u4E0D\u80FD\u53EA\u7A31\u53CB\u4EBA\u3002",
+        "ElementIds": [
+          "STALK_RELATION"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_FEAR",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4E26\u5B58\u88AB\u5BB3\u4EBA\u4E3B\u89C0\u611F\u53D7\u8207\u5408\u7406\u88AB\u5BB3\u4EBA\u8CC7\u6599\uFF0C\u4FDD\u7559\u80FD\u81EA\u7531\u6297\u8861\u6216\u7121\u754F\u6016\u7684\u53CD\u8B49\u3002",
+        "ElementIds": [
+          "STALK_FEAR"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_POLICE_PROCEDURE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u53D7\u7406\u3001\u8ABF\u67E5\u3001\u66F8\u9762\u544A\u8AA1\u3001\u9001\u9054\u8207\u7570\u8B70\u6587\u4EF6\uFF0C\u4E0D\u88DC\u63A8\u7A0B\u5E8F\u5DF2\u5B8C\u6210\u3002",
+        "ElementIds": [
+          "STALK_POLICE_PROCEDURE"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_ORDER_ISSUED",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u6838\u767C\u3001\u5167\u5BB9\u3001\u6709\u6548\u671F\u3001\u7BA1\u8F44\u53CA\u9001\u9054\uFF0C\u4E0D\u80FD\u53EA\u6191\u7533\u8ACB\u66F8\u3002",
+        "ElementIds": [
+          "STALK_ORDER_ISSUED"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_ORDER_KNOWN",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u9001\u9054\u8207\u77E5\u6089\u6642\u9EDE\uFF0C\u672A\u8B49\u660E\u4E0D\u5F97\u88DC\u63A8\u9055\u53CD\u4FDD\u8B77\u4EE4\u6545\u610F\u3002",
+        "ElementIds": [
+          "STALK_ORDER_KNOWN"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_ORDER_VIOLATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u9010\u6B21\u6BD4\u5C0D\u4FDD\u8B77\u4EE4\u5167\u5BB9\u8207\u5F8C\u7E8C\u884C\u70BA\uFF0C\u4E0D\u4EE5\u5148\u524D\u8DDF\u9A37\u4E8B\u5BE6\u53D6\u4EE3\u9055\u53CD\u8B49\u64DA\u3002",
+        "ElementIds": [
+          "STALK_ORDER_VIOLATION"
+        ]
+      },
+      {
+        "GapId": "GAP-STALK_COMPLAINT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u544A\u8A34\u4EBA\u3001\u544A\u8A34\u5167\u5BB9\u3001\u65E5\u671F\u8207\u64A4\u56DE\u72C0\u614B\uFF0C\u4E0D\u8207\u7B2C19\u689D\u6DF7\u7528\u3002",
+        "ElementIds": [
+          "STALK_COMPLAINT"
+        ]
+      },
+      {
+        "GapId": "GAP-THREAT_CONTENT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u7559\u5B8C\u6574\u8A00\u8A5E\u3001\u5C0D\u8C61\u8207\u4E0A\u4E0B\u6587\uFF0C\u4E0D\u4EE5\u55AE\u53E5\u6216\u8CA0\u9762\u8A55\u50F9\u4EE3\u66FF\u6050\u5687\u5206\u6790\u3002",
+        "ElementIds": [
+          "THREAT_CONTENT"
+        ]
+      },
+      {
+        "GapId": "GAP-THREAT_FEAR",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u5C0D\u65B9\u5B89\u5168\u611F\u53D7\u8207\u5BE6\u969B\u53CD\u61C9\uFF0C\u4E26\u4FDD\u7559\u60C5\u5883\u8207\u53CD\u8B49\u3002",
+        "ElementIds": [
+          "THREAT_FEAR"
+        ]
+      },
+      {
+        "GapId": "GAP-HARM_ACT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u78BA\u8A8D\u5177\u9AD4\u52D5\u4F5C\u3001\u5C0D\u8C61\u8207\u8B49\u64DA\uFF0C\u4E0D\u4EE5\u50B7\u52E2\u53CD\u63A8\u884C\u70BA\u4EBA\u3002",
+        "ElementIds": [
+          "HARM_ACT"
+        ]
+      },
+      {
+        "GapId": "GAP-HARM_INJURY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u50B7\u52E2\u3001\u8A3A\u65B7\u8207\u56E0\u679C\u8CC7\u6599\uFF0C\u5340\u5206\u65E2\u6709\u75BE\u75C5\u6216\u5176\u4ED6\u539F\u56E0\u3002",
+        "ElementIds": [
+          "HARM_INJURY"
+        ]
+      },
+      {
+        "GapId": "GAP-THEFT_OBJECT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u78BA\u8A8D\u7269\u54C1\u3001\u6240\u6709\u4EBA\u6216\u6301\u6709\u4EBA\u53CA\u6027\u8CEA\uFF0C\u4E0D\u8207\u7121\u4E3B\u7269\u6216\u672C\u4EBA\u4E4B\u7269\u6DF7\u540C\u3002",
+        "ElementIds": [
+          "THEFT_OBJECT"
+        ]
+      },
+      {
+        "GapId": "GAP-THEFT_TAKING",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u7269\u54C1\u5982\u4F55\u88AB\u53D6\u8D70\u3001\u63A7\u5236\u5982\u4F55\u79FB\u8F49\u53CA\u7576\u6642\u662F\u5426\u4ECD\u6709\u5360\u6709\u3002",
+        "ElementIds": [
+          "THEFT_TAKING"
+        ]
+      },
+      {
+        "GapId": "GAP-THEFT_INTENT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u53D6\u7269\u6642\u610F\u5716\u3001\u7D04\u5B9A\u53CA\u5F8C\u7E8C\u8655\u7F6E\uFF1B\u4E0D\u56E0\u4E8B\u5F8C\u8FD4\u9084\u6216\u672A\u8FD4\u9084\u76F4\u63A5\u63A8\u5B9A\u610F\u5716\u3002",
+        "ElementIds": [
+          "THEFT_INTENT"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_ADMISSIBILITY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u8B49\u64DA\u80FD\u529B\u8207\u8B49\u660E\u529B\u5206\u958B\uFF0C\u672A\u5408\u6CD5\u8ABF\u67E5\u4E0D\u5F97\u4F5C\u70BA\u5224\u65B7\u4F9D\u64DA\u3002",
+        "ElementIds": [
+          "EVIDENCE_ADMISSIBILITY"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_PROBATIVE_VALUE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u7531\u6CD5\u9662\u672C\u65BC\u78BA\u4FE1\u81EA\u7531\u5224\u65B7\uFF0C\u4F46\u4E0D\u5F97\u9055\u80CC\u7D93\u9A57\u8207\u8AD6\u7406\u6CD5\u5247\uFF1B\u4E0D\u5F97\u628A\u8B49\u64DA\u80FD\u529B\u7B49\u540C\u8B49\u660E\u529B\u3002",
+        "ElementIds": [
+          "EVIDENCE_PROBATIVE_VALUE"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_CONFESSION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u5F37\u66B4\u3001\u8105\u8FEB\u3001\u5229\u8A98\u3001\u8A50\u6B3A\u3001\u75B2\u52DE\u8A0A\u554F\u3001\u9055\u6CD5\u7F88\u62BC\u6216\u5176\u4ED6\u4E0D\u6B63\u65B9\u6CD5\u53CA\u5167\u5BB9\u771F\u5BE6\u6027\u3002",
+        "ElementIds": [
+          "EVIDENCE_CONFESSION"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_CORROBORATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4ECD\u61C9\u8ABF\u67E5\u5176\u4ED6\u5FC5\u8981\u8B49\u64DA\u4EE5\u5BDF\u5176\u8207\u4E8B\u5BE6\u662F\u5426\u76F8\u7B26\uFF1B\u4E0D\u80FD\u53EA\u6709\u81EA\u767D\u5373\u7D50\u6848\u3002",
+        "ElementIds": [
+          "EVIDENCE_CORROBORATION"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_HEARSAY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u539F\u5247\u4E0D\u5F97\u4F5C\u70BA\u8B49\u64DA\uFF0C\u9700\u53E6\u67E5\u6CD5\u5B9A\u4F8B\u5916\u3001\u7C21\u5F0F\u6216\u7C21\u6613\u7A0B\u5E8F\u9069\u7528\u53CA\u5404\u65B9\u610F\u898B\uFF0C\u4E0D\u628A\u807D\u805E\u7576\u89AA\u6B77\u3002",
+        "ElementIds": [
+          "EVIDENCE_HEARSAY"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_DEFENDANT_METHOD",
+        "Category": "ObjectiveTrace",
+        "Text": "\u88AB\u544A\u6307\u51FA\u6709\u5229\u8B49\u660E\u65B9\u6CD5\u61C9\u7368\u7ACB\u4FDD\u5B58\uFF0C\u4E0D\u80FD\u53EA\u8A18\u4E0D\u5229\u8B49\u64DA\u3002",
+        "ElementIds": [
+          "EVIDENCE_DEFENDANT_METHOD"
+        ]
+      },
+      {
+        "GapId": "GAP-EVIDENCE_PARTY_SCOPE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u5404\u65B9\u63D0\u51FA\u7684\u8ABF\u67E5\u7BC4\u570D\u8207\u65B9\u6CD5\uFF0C\u907F\u514D\u53EA\u63A1\u55AE\u65B9\u9762\u8CC7\u6599\u3002",
+        "ElementIds": [
+          "EVIDENCE_PARTY_SCOPE"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_ACT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u5177\u9AD4\u884C\u70BA\u3001\u5C0D\u8C61\u8207\u6B0A\u5229\u5167\u5BB9\uFF0C\u4E0D\u4EE5\u7D50\u679C\u8CA0\u9762\u5373\u63A8\u5B9A\u4FB5\u6B0A\u3002",
+        "ElementIds": [
+          "TORT_ACT"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_UNLAWFUL",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5340\u5206\u6545\u610F\u80CC\u65BC\u5584\u826F\u98A8\u4FD7\u8207\u4E00\u822C\u904E\u5931\uFF0C\u67E5\u6709\u7121\u963B\u537B\u9055\u6CD5\u4E8B\u7531\u3002",
+        "ElementIds": [
+          "TORT_UNLAWFUL"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_FAULT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u8A8D\u8B58\u3001\u6CE8\u610F\u7FA9\u52D9\u8207\u53EF\u9810\u898B\u6027\uFF0C\u4E0D\u7528\u7D50\u679C\u56B4\u91CD\u53CD\u63A8\u6545\u610F\u3002",
+        "ElementIds": [
+          "TORT_FAULT"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_CAUSATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u9010\u6BB5\u6AA2\u67E5\u884C\u70BA\u5982\u4F55\u4FC3\u6210\u640D\u5BB3\uFF0C\u4E0D\u80FD\u53EA\u6191\u5211\u4E8B\u6709\u7F6A\u6216\u96C6\u5718\u8EAB\u5206\u63A8\u5B9A\u5171\u540C\u539F\u56E0\u3002",
+        "ElementIds": [
+          "TORT_CAUSATION"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_DAMAGE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u640D\u5BB3\u9805\u76EE\u3001\u91D1\u984D\u3001\u8A08\u7B97\u8207\u8B49\u660E\uFF0C\u975E\u8CA1\u7522\u640D\u5BB3\u53E6\u67E5\u60C5\u7BC0\u91CD\u5927\u3002",
+        "ElementIds": [
+          "TORT_DAMAGE"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_CONTRIBUTORY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u8207\u6709\u904E\u5931\u9700\u8981\u5171\u540C\u539F\u56E0\u8207\u76F8\u7576\u56E0\u679C\uFF0C\u4E0D\u80FD\u53EA\u6191\u88AB\u5BB3\u4EBA\u672A\u9632\u7BC4\u5373\u6263\u6E1B\u6BD4\u4F8B\u3002",
+        "ElementIds": [
+          "TORT_CONTRIBUTORY"
+        ]
+      },
+      {
+        "GapId": "GAP-TORT_JOINT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u6C11\u4E8B\u5171\u540C\u4FB5\u6B0A\u8207\u5211\u4E8B\u5171\u540C\u6B63\u72AF\u4E0D\u5B8C\u5168\u76F8\u540C\uFF1B\u67E5\u5BA2\u89C0\u5206\u5DE5\u8207\u5171\u540C\u539F\u56E0\u3002",
+        "ElementIds": [
+          "TORT_JOINT"
+        ]
+      },
+      {
+        "GapId": "GAP-PERSONALITY_INJURY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5177\u9AD4\u8FA8\u8B58\u4EBA\u683C\u6CD5\u76CA\u8207\u4FB5\u5BB3\u65B9\u5F0F\uFF0C\u540D\u8B7D\u4EE5\u793E\u6703\u8A55\u50F9\u662F\u5426\u8CB6\u640D\u5224\u65B7\uFF0C\u4E0D\u53EA\u4EE5\u5211\u7F6A\u5F62\u5F0F\u5224\u65B7\u3002",
+        "ElementIds": [
+          "PERSONALITY_INJURY"
+        ]
+      },
+      {
+        "GapId": "GAP-PERSONALITY_SERIOUS",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u884C\u70BA\u5F37\u5EA6\u3001\u6301\u7E8C\u3001\u5F71\u97FF\u8207\u8EAB\u5206\u80CC\u666F\uFF0C\u4E0D\u4EE5\u8CA0\u9762\u8A55\u50F9\u4E00\u5F8B\u8A8D\u5B9A\u60C5\u7BC0\u91CD\u5927\u3002",
+        "ElementIds": [
+          "PERSONALITY_SERIOUS"
+        ]
+      },
+      {
+        "GapId": "GAP-PERSONALITY_NONPECUNIARY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u7CBE\u795E\u75DB\u82E6\u3001\u751F\u6D3B\u5F71\u97FF\u3001\u8EAB\u5206\u8CC7\u529B\u8207\u52A0\u5BB3\u7A0B\u5EA6\uFF0C\u91D1\u984D\u4E0D\u5957\u7528\u56FA\u5B9A\u516C\u5F0F\u3002",
+        "ElementIds": [
+          "PERSONALITY_NONPECUNIARY"
+        ]
+      },
+      {
+        "GapId": "GAP-PERSONALITY_REPUTATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u4FDD\u5B58\u539F\u4FB5\u5BB3\u5167\u5BB9\u3001\u50B3\u64AD\u7BC4\u570D\u8207\u76EE\u524D\u72C0\u614B\uFF0C\u56DE\u5FA9\u65B9\u5F0F\u9808\u53E6\u884C\u5BE9\u67E5\u3002",
+        "ElementIds": [
+          "PERSONALITY_REPUTATION"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_DELAY_NO_FAULT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5340\u5206\u7D66\u4ED8\u4E0D\u80FD\u8207\u7D66\u4ED8\u9072\u5EF6\uFF1B\u7D66\u4ED8\u4E0D\u80FD\u7684\u539F\u56E0\u53CA\u5C0D\u7B2C\u4E09\u4EBA\u8ACB\u6C42\u6B0A\u5747\u5F85\u67E5\u8B49\u3002",
+        "ElementIds": [
+          "CIVIL_DELAY_NO_FAULT"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5206\u5225\u67E5\u660E\u7D66\u4ED8\u4E0D\u80FD\u3001\u53EF\u6B78\u8CAC\u4E8B\u7531\u53CA\u640D\u5BB3\uFF1B\u4E00\u90E8\u4E0D\u80FD\u6642\u53E6\u67E5\u5269\u9918\u5C65\u884C\u7684\u5229\u76CA\u3002",
+        "ElementIds": [
+          "CIVIL_IMPOSSIBILITY_ATTRIBUTABLE"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_DEFECTIVE_PERFORMANCE",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5C0D\u7167\u61C9\u7D66\u4ED8\u5167\u5BB9\u8207\u5BE6\u969B\u5C65\u884C\u60C5\u5F62\uFF0C\u53E6\u67E5\u539F\u56E0\u53CA\u5176\u4ED6\u640D\u5BB3\uFF0C\u4E0D\u56E0\u722D\u8B70\u5373\u8A8D\u5B9A\u53EF\u6B78\u8CAC\u3002",
+        "ElementIds": [
+          "CIVIL_DEFECTIVE_PERFORMANCE"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_BREACH_PERSONALITY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u5206\u5225\u67E5\u660E\u50B5\u52D9\u5167\u5BB9\u3001\u4E0D\u5C65\u884C\u8207\u4EBA\u683C\u6B0A\u4FB5\u5BB3\u9593\u7684\u95DC\u806F\uFF1B\u6E96\u7528\u7BC4\u570D\u53CA\u9069\u7528\u689D\u4EF6\u5F85\u6CD5\u5F8B\u5BE9\u67E5\u3002",
+        "ElementIds": [
+          "CIVIL_BREACH_PERSONALITY"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_PENALTY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u5951\u7D04\u3001\u9055\u7D04\u4E8B\u5BE6\u3001\u5BE6\u969B\u640D\u5BB3\u8207\u904E\u9AD8\u60C5\u5F62\uFF0C\u4E0D\u81EA\u52D5\u5168\u984D\u7167\u4ED8\u6216\u5168\u514D\u3002",
+        "ElementIds": [
+          "CIVIL_PENALTY"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_UNJUST_ENRICHMENT",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u53D7\u76CA\u3001\u53D7\u640D\u53CA\u5169\u8005\u95DC\u806F\uFF0C\u4E26\u67E5\u7D66\u4ED8\u76EE\u7684\u3001\u539F\u6709\u539F\u56E0\u662F\u5426\u6D88\u5931\u53CA\u96D9\u65B9\u53CD\u8B49\u3002",
+        "ElementIds": [
+          "CIVIL_UNJUST_ENRICHMENT"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_AGENCY",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u672C\u4EBA\u627F\u8A8D\u3001\u50AC\u544A\u671F\u9650\u3001\u76F8\u5C0D\u4EBA\u662F\u5426\u660E\u77E5\u7121\u4EE3\u7406\u6B0A\u53CA\u64A4\u56DE\u6642\u9EDE\uFF1B\u4EA4\u4ED8\u5370\u9451\u7684\u76EE\u7684\u53CA\u5C0D\u5916\u8868\u793A\u61C9\u53E6\u67E5\u3002",
+        "ElementIds": [
+          "CIVIL_AGENCY"
+        ]
+      },
+      {
+        "GapId": "GAP-CIVIL_JOINT_OBLIGATION",
+        "Category": "ObjectiveTrace",
+        "Text": "\u67E5\u540C\u4E00\u50B5\u52D9\u3001\u660E\u793A\u6216\u6CD5\u5B9A\u9023\u5E36\u53CA\u6E05\u511F\u7B49\u6D88\u6EC5\u4E8B\u7531\uFF0C\u4E0D\u628A\u5171\u540C\u88AB\u544A\u7576\u7136\u9023\u5E36\u3002",
+        "ElementIds": [
+          "CIVIL_JOINT_OBLIGATION"
+        ]
+      }
+    ],
+    "CandidateOffenses": [
+      {
+        "CandidateId": "FRAUD_TAKING",
+        "Offense": "\u8A50\u6B3A\u53D6\u8CA1\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "FRAUD_INTENT",
+          "FRAUD_DECEPTION",
+          "FRAUD_ERROR",
+          "FRAUD_DISPOSITION",
+          "FRAUD_DAMAGE",
+          "FRAUD_CAUSATION"
+        ],
+        "SourceIds": [
+          "C0000001:339",
+          "TPSM,115,\u53F0\u4E0A,3231,20260924,1"
+        ]
+      },
+      {
+        "CandidateId": "FRAUD_BENEFIT",
+        "Offense": "\u8A50\u6B3A\u5F97\u5229\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "FRAUD_INTENT",
+          "FRAUD_BENEFIT_INTENT",
+          "FRAUD_BENEFIT_DISPOSITION",
+          "FRAUD_BENEFIT_GAIN",
+          "FRAUD_CAUSATION"
+        ],
+        "SourceIds": [
+          "C0000001:339",
+          "TPSM,115,\u53F0\u4E0A,3231,20260924,1"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_DELAY",
+        "Offense": "\u6C11\u4E8B\u7D66\u4ED8\u9072\u5EF6\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_DUE_DATE",
+          "CIVIL_NON_PERFORMANCE",
+          "CIVIL_NO_ATTRIUTABLE_CAUSE",
+          "CIVIL_DELAY_DAMAGE"
+        ],
+        "SourceIds": [
+          "B0000001:229",
+          "B0000001:230",
+          "B0000001:231"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_TORT",
+        "Offense": "\u4FB5\u6B0A\u884C\u70BA\u640D\u5BB3\u8CE0\u511F\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "TORT_ACT",
+          "TORT_UNLAWFUL",
+          "TORT_FAULT",
+          "TORT_CAUSATION",
+          "TORT_DAMAGE"
+        ],
+        "SourceIds": [
+          "B0000001:184",
+          "B0000001:195",
+          "B0000001:216"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_JOINT_TORT",
+        "Offense": "\u5171\u540C\u4FB5\u6B0A\u9023\u5E36\u8CE0\u511F\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "TORT_ACT",
+          "TORT_UNLAWFUL",
+          "TORT_FAULT",
+          "TORT_CAUSATION",
+          "TORT_DAMAGE",
+          "TORT_JOINT"
+        ],
+        "SourceIds": [
+          "B0000001:184",
+          "B0000001:185",
+          "B0000001:195",
+          "B0000001:216"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_PERSONALITY",
+        "Offense": "\u4EBA\u683C\u6CD5\u76CA\u640D\u5BB3\u8CE0\u511F\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "PERSONALITY_INJURY",
+          "PERSONALITY_SERIOUS",
+          "PERSONALITY_NONPECUNIARY",
+          "TORT_CAUSATION"
+        ],
+        "SourceIds": [
+          "B0000001:184",
+          "B0000001:195"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_DELAY_NO_FAULT",
+        "Offense": "\u4E0D\u53EF\u6B78\u8CAC\u4E4B\u7D66\u4ED8\u4E0D\u80FD\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_DELAY_NO_FAULT"
+        ],
+        "SourceIds": [
+          "B0000001:225",
+          "B0000001:229"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+        "Offense": "\u53EF\u6B78\u8CAC\u7D66\u4ED8\u4E0D\u80FD\u640D\u5BB3\u8CE0\u511F\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_IMPOSSIBILITY_ATTRIBUTABLE"
+        ],
+        "SourceIds": [
+          "B0000001:226",
+          "B0000001:229"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_DEFECTIVE_PERFORMANCE",
+        "Offense": "\u4E0D\u5B8C\u5168\u7D66\u4ED8\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_DEFECTIVE_PERFORMANCE"
+        ],
+        "SourceIds": [
+          "B0000001:227",
+          "B0000001:229"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_BREACH_PERSONALITY",
+        "Offense": "\u50B5\u52D9\u4E0D\u5C65\u884C\u4FB5\u5BB3\u4EBA\u683C\u6B0A\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_BREACH_PERSONALITY",
+          "PERSONALITY_INJURY"
+        ],
+        "SourceIds": [
+          "B0000001:195",
+          "B0000001:227-1",
+          "B0000001:229"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_PENALTY",
+        "Offense": "\u9055\u7D04\u91D1\u914C\u6E1B\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_NON_PERFORMANCE",
+          "CIVIL_PENALTY"
+        ],
+        "SourceIds": [
+          "B0000001:229",
+          "B0000001:252"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_UNJUST_ENRICHMENT",
+        "Offense": "\u4E0D\u7576\u5F97\u5229\u8FD4\u9084\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_UNJUST_ENRICHMENT"
+        ],
+        "SourceIds": [
+          "B0000001:179"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_AGENCY",
+        "Offense": "\u7121\u6B0A\u4EE3\u7406\u6548\u529B\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_AGENCY"
+        ],
+        "SourceIds": [
+          "B0000001:169",
+          "B0000001:170",
+          "B0000001:171"
+        ]
+      },
+      {
+        "CandidateId": "CIVIL_JOINT_OBLIGATION",
+        "Offense": "\u9023\u5E36\u50B5\u52D9\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "CIVIL_JOINT_OBLIGATION"
+        ],
+        "SourceIds": [
+          "B0000001:272",
+          "B0000001:273",
+          "B0000001:274"
+        ]
+      },
+      {
+        "CandidateId": "SEXUAL_HARASSMENT",
+        "Offense": "\u4E58\u6A5F\u6027\u9A37\u64FE\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "SEXUAL_INTENT",
+          "SEXUAL_CONTACT_COMPLETED",
+          "SEXUAL_PRIVATE_PART",
+          "SEXUAL_RESISTANCE",
+          "SEXUAL_COMPLAINT"
+        ],
+        "SourceIds": [
+          "D0050074:25"
+        ]
+      },
+      {
+        "CandidateId": "SEXUAL_HARASSMENT_AUTHORITY",
+        "Offense": "\u6B0A\u52E2\u6027\u9A37\u64FE\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "SEXUAL_INTENT",
+          "SEXUAL_CONTACT_COMPLETED",
+          "SEXUAL_PRIVATE_PART",
+          "SEXUAL_RESISTANCE",
+          "SEXUAL_AUTHORITY",
+          "SEXUAL_COMPLAINT"
+        ],
+        "SourceIds": [
+          "D0050074:2",
+          "D0050074:25"
+        ]
+      },
+      {
+        "CandidateId": "FORCED_INDECENCY",
+        "Offense": "\u5F37\u5236\u7325\u893B\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "FORCED_METHOD",
+          "FORCED_AUTONOMY",
+          "SEXUAL_CONTACT_COMPLETED",
+          "SEXUAL_PRIVATE_PART"
+        ],
+        "SourceIds": [
+          "C0000001:224",
+          "D0050074:25"
+        ]
+      },
+      {
+        "CandidateId": "STALKING",
+        "Offense": "\u8DDF\u8E64\u9A37\u64FE\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "STALK_TARGET",
+          "STALK_METHOD",
+          "STALK_REPETITION",
+          "STALK_REFUSAL",
+          "STALK_GENDER_LINK",
+          "STALK_FEAR",
+          "STALK_COMPLAINT"
+        ],
+        "SourceIds": [
+          "D0080211:18",
+          "D0080211:3"
+        ]
+      },
+      {
+        "CandidateId": "STALKING_RELATED_PERSON",
+        "Offense": "\u5C0D\u7279\u5B9A\u95DC\u4FC2\u4EBA\u8DDF\u8E64\u9A37\u64FE\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "STALK_TARGET",
+          "STALK_METHOD",
+          "STALK_REPETITION",
+          "STALK_REFUSAL",
+          "STALK_RELATION",
+          "STALK_FEAR",
+          "STALK_COMPLAINT"
+        ],
+        "SourceIds": [
+          "D0080211:18",
+          "D0080211:3"
+        ]
+      },
+      {
+        "CandidateId": "STALKING_ORDER_VIOLATION",
+        "Offense": "\u9055\u53CD\u4FDD\u8B77\u4EE4\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "STALK_ORDER_ISSUED",
+          "STALK_ORDER_KNOWN",
+          "STALK_ORDER_VIOLATION"
+        ],
+        "SourceIds": [
+          "D0080211:12",
+          "D0080211:13",
+          "D0080211:19"
+        ]
+      },
+      {
+        "CandidateId": "BODILY_HARM",
+        "Offense": "\u50B7\u5BB3\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "HARM_ACT",
+          "HARM_INJURY"
+        ],
+        "SourceIds": [
+          "C0000001:277"
+        ]
+      },
+      {
+        "CandidateId": "THREATEN_SAFETY",
+        "Offense": "\u6050\u5687\u5371\u5BB3\u5B89\u5168\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "THREAT_CONTENT",
+          "THREAT_FEAR"
+        ],
+        "SourceIds": [
+          "C0000001:305"
+        ]
+      },
+      {
+        "CandidateId": "THEFT",
+        "Offense": "\u7ACA\u76DC\uFF08\u7814\u7A76\u5019\u9078\uFF09",
+        "Status": "WITHHELD",
+        "ElementIds": [
+          "THEFT_OBJECT",
+          "THEFT_TAKING",
+          "THEFT_INTENT"
+        ],
+        "SourceIds": [
+          "C0000001:320"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "QuestionId": "Q-P-A-FRAUD_INTENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FRAUD_INTENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u7576\u6642\u5C0D\u8CA1\u7269\u6B78\u5C6C\u53CA\u8FD4\u9084\u5B89\u6392\u7684\u7406\u89E3\u8207\u7D04\u5B9A\u5167\u5BB9\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:339\uFF1B\u662F\u5426\u610F\u5716\u70BA\u81EA\u5DF1\u6216\u7B2C\u4E09\u4EBA\u4E0D\u6CD5\u6240\u6709\u8A72\u7269\uFF0C\u9808\u4F9D\u884C\u70BA\u6642\u4E8B\u8B49\u5BE9\u67E5\u3002",
+      "SourceIds": [
+        "C0000001:339"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-FRAUD_DECEPTION",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FRAUD_DECEPTION",
+      "Purpose": "\u53CD\u8B49",
+      "Text": "\u8ACB\u8AAA\u660E\u5C0D\u65B9\u7576\u6642\u5177\u9AD4\u8AAA\u4E86\u6216\u505A\u4E86\u4EC0\u9EBC\uFF0C\u4EE5\u53CA\u54EA\u4E9B\u5167\u5BB9\u8207\u5F8C\u4F86\u67E5\u77E5\u7684\u4E8B\u5BE6\u4E0D\u4E00\u81F4\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:339\uFF1B\u78BA\u8A8D\u884C\u70BA\u4EBA\u8AAA\u4E86\u4EC0\u9EBC\u6216\u505A\u4E86\u4EC0\u9EBC\u3001\u4F55\u8655\u4E0D\u5BE6\uFF1B\u5982\u4E3B\u5F35\u4E0D\u4F5C\u70BA\uFF0C\u53E6\u67E5\u544A\u77E5\u7FA9\u52D9\u53CA\u5176\u4F9D\u64DA\u3002",
+      "SourceIds": [
+        "C0000001:339"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-FRAUD_KNOWLEDGE",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FRAUD_KNOWLEDGE",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u884C\u70BA\u7576\u6642\u5C0D\u76F8\u95DC\u4E8B\u5BE6\u7684\u8A8D\u8B58\uFF0C\u4EE5\u53CA\u4F5C\u6210\u6C7A\u5B9A\u7684\u7D93\u904E\uFF1B\u4E8B\u5F8C\u767C\u751F\u7684\u8B8A\u5316\u8ACB\u5206\u958B\u9673\u8FF0\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:13\uFF1B\u5340\u5206\u7576\u6642\u7684\u8A8D\u8B58\u8207\u610F\u601D\u3001\u4E8B\u5F8C\u8B8A\u6545\uFF1B\u4E0D\u5F97\u7528\u5F8C\u4F86\u672A\u4ED8\u6B3E\u53CD\u63A8\u7576\u6642\u6545\u610F\u3002",
+      "SourceIds": [
+        "C0000001:13"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-FRAUD_BENEFIT_INTENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FRAUD_BENEFIT_INTENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u7576\u6642\u9810\u671F\u7531\u4F55\u4EBA\u53D6\u5F97\u4F55\u7A2E\u8CA1\u7522\u4E0A\u5229\u76CA\uFF0C\u4EE5\u53CA\u76F8\u95DC\u7D04\u5B9A\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:339\uFF1B\u8FA8\u660E\u884C\u70BA\u6642\u9810\u671F\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u53D7\u76CA\u8005\u8207\u4E0D\u6CD5\u6027\u7684\u6B63\u53CD\u4E8B\u8B49\u3002",
+      "SourceIds": [
+        "C0000001:339"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-FRAUD_BENEFIT_GAIN",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FRAUD_BENEFIT_GAIN",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u5BE6\u969B\u53D6\u5F97\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u5167\u5BB9\u3001\u53D6\u5F97\u4EBA\u53CA\u76EE\u524D\u72C0\u614B\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:339\uFF1B\u662F\u5426\u53D6\u5F97\u53EF\u8FA8\u8B58\u7684\u8CA1\u7522\u4E0A\u5229\u76CA\u3001\u5176\u4E0D\u6CD5\u6027\u8207\u8A50\u8853\u4E4B\u9593\u95DC\u4FC2\uFF0C\u5747\u5F85\u67E5\u8B49\u3002",
+      "SourceIds": [
+        "C0000001:339"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_NON_PERFORMANCE",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_NON_PERFORMANCE",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u7D04\u5B9A\u6216\u50AC\u544A\u6240\u5B9A\u671F\u9650\u5C46\u6EFF\u6642\uFF0C\u7D66\u4ED8\u662F\u5426\u5DF2\u5B8C\u6210\uFF1B\u82E5\u5DF2\u90E8\u5206\u7D66\u4ED8\uFF0C\u8ACB\u8AAA\u660E\u7BC4\u570D\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:229\uFF1B\u4F9D\u9069\u7528\u7684\u671F\u9650\u6216\u50AC\u544A\u8DEF\u5F91\u78BA\u8A8D\u9072\u5EF6\u8D77\u9EDE\uFF0C\u67E5\u8A72\u6642\u9EDE\u662F\u5426\u4ECD\u672A\u70BA\u7D66\u4ED8\u3002",
+      "SourceIds": [
+        "B0000001:229"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_NO_ATTRIUTABLE_CAUSE",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_NO_ATTRIUTABLE_CAUSE",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u672A\u80FD\u7D66\u4ED8\u7684\u539F\u56E0\u3001\u767C\u751F\u6642\u9593\uFF0C\u4EE5\u53CA\u7576\u6642\u6709\u7121\u53EF\u9810\u898B\u6216\u53EF\u907F\u514D\u7684\u60C5\u5F62\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:230\uFF1B\u82E5\u56E0\u4E0D\u53EF\u6B78\u8CAC\u65BC\u50B5\u52D9\u4EBA\u4E4B\u4E8B\u7531\u81F4\u672A\u70BA\u7D66\u4ED8\uFF0C\u4E0D\u8CA0\u9072\u5EF6\u8CAC\u4EFB\u3002",
+      "SourceIds": [
+        "B0000001:230"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-SEXUAL_INTENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "SEXUAL_INTENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u63A5\u89F8\u524D\u7684\u76EE\u7684\u3001\u5C0D\u8A71\u8207\u884C\u70BA\u5B89\u6392\uFF0C\u662F\u5426\u6709\u8207\u6027\u6216\u6027\u5225\u6709\u95DC\u7684\u610F\u5716\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AD0050074:25\uFF1B\u67E5\u63A5\u89F8\u524D\u7684\u76EE\u7684\u3001\u5C0D\u8A71\u8207\u884C\u70BA\u5B89\u6392\uFF0C\u4E0D\u80FD\u53EA\u7528\u63A5\u89F8\u7D50\u679C\u53CD\u63A8\u610F\u5716\u3002",
+      "SourceIds": [
+        "D0050074:25"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-SEXUAL_AUTHORITY",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "SEXUAL_AUTHORITY",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u96D9\u65B9\u662F\u5426\u6709\u76E3\u7763\u3001\u7167\u8B77\u3001\u6307\u5C0E\u6216\u5176\u4ED6\u6B0A\u52E2\u95DC\u4FC2\uFF0C\u4EE5\u53CA\u8A72\u95DC\u4FC2\u5982\u4F55\u5F71\u97FF\u4E92\u52D5\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AD0050074:2\uFF1B\u78BA\u8A8D\u96D9\u65B9\u6B0A\u52E2\u95DC\u4FC2\u53CA\u5229\u7528\u65B9\u5F0F\uFF0C\u4E0D\u80FD\u53EA\u56E0\u8A8D\u8B58\u6216\u540C\u4E8B\u95DC\u4FC2\u52A0\u91CD\u3002",
+      "SourceIds": [
+        "D0050074:2",
+        "D0050074:25"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-FORCED_METHOD",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "FORCED_METHOD",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u662F\u5426\u6709\u5F37\u66B4\u3001\u8105\u8FEB\u3001\u6050\u5687\u3001\u63A7\u5236\u6216\u5176\u4ED6\u9055\u53CD\u610F\u9858\u7684\u65B9\u6CD5\uFF0C\u4EE5\u53CA\u5177\u9AD4\u52D5\u4F5C\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:224\uFF1B\u67E5\u63A7\u5236\u3001\u62C9\u626F\u3001\u963B\u64CB\u8207\u5176\u4ED6\u58D3\u5236\u65B9\u6CD5\uFF0C\u4E0D\u628A\u77ED\u66AB\u63A5\u89F8\u4E00\u5F8B\u7576\u5F37\u5236\u3002",
+      "SourceIds": [
+        "C0000001:224"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-STALK_GENDER_LINK",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "STALK_GENDER_LINK",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u884C\u70BA\u662F\u5426\u6D89\u53CA\u8FFD\u6C42\u3001\u5360\u6709\u3001\u6027\u5225\u6B67\u8996\u3001\u6027\u5831\u5FA9\u6216\u6027\u52D2\u7D22\uFF1B\u82E5\u53EA\u662F\u8CA1\u7522\u6216\u5DE5\u4F5C\u7CFE\u7D1B\uFF0C\u8ACB\u5177\u9AD4\u8AAA\u660E\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AD0080211:3\uFF1B\u55AE\u7D14\u8CA1\u7522\u6216\u5DE5\u4F5C\u7CFE\u7D1B\u4E0D\u81EA\u52D5\u6210\u7ACB\uFF1B\u9700\u6709\u5177\u9AD4\u6027\u6216\u6027\u5225\u95DC\u806F\u5167\u5BB9\u3002",
+      "SourceIds": [
+        "D0080211:3"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-STALK_METHOD",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "STALK_METHOD",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u4F9D\u6642\u9593\u8AAA\u660E\u6BCF\u6B21\u8DDF\u8E64\u3001\u806F\u7D61\u3001\u63A5\u8FD1\u3001\u5BC4\u9001\u6216\u4F7F\u7528\u8A2D\u5099\u7684\u65B9\u5F0F\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AD0080211:3\uFF1B\u9010\u6B21\u4FDD\u5B58\u806F\u7D61\u3001\u63A5\u8FD1\u3001\u5BC4\u9001\u3001\u5B9A\u4F4D\u6216\u5176\u4ED6\u884C\u70BA\uFF0C\u4E0D\u80FD\u53EA\u7528\u6982\u62EC\u7A31\u9A37\u64FE\u3002",
+      "SourceIds": [
+        "D0080211:3"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-THREAT_CONTENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "THREAT_CONTENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u5B8C\u6574\u8AAA\u660E\u6050\u5687\u5167\u5BB9\u3001\u5C0D\u8C61\u8207\u4E0A\u4E0B\u6587\uFF0C\u5305\u62EC\u6D89\u53CA\u751F\u547D\u3001\u8EAB\u9AD4\u3001\u81EA\u7531\u3001\u540D\u8B7D\u6216\u8CA1\u7522\u7684\u90E8\u5206\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:305\uFF1B\u4FDD\u7559\u5B8C\u6574\u8A00\u8A5E\u3001\u5C0D\u8C61\u8207\u4E0A\u4E0B\u6587\uFF0C\u4E0D\u4EE5\u55AE\u53E5\u6216\u8CA0\u9762\u8A55\u50F9\u4EE3\u66FF\u6050\u5687\u5206\u6790\u3002",
+      "SourceIds": [
+        "C0000001:305"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-THEFT_INTENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "THEFT_INTENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u7576\u6642\u79FB\u52D5\u6216\u6301\u6709\u7269\u54C1\u7684\u76EE\u7684\u3001\u4E8B\u524D\u7D04\u5B9A\uFF0C\u4EE5\u53CA\u4E8B\u5F8C\u8655\u7F6E\u6216\u8FD4\u9084\u7D93\u904E\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:320\uFF1B\u67E5\u53D6\u7269\u6642\u610F\u5716\u3001\u7D04\u5B9A\u53CA\u5F8C\u7E8C\u8655\u7F6E\uFF1B\u4E0D\u56E0\u4E8B\u5F8C\u8FD4\u9084\u6216\u672A\u8FD4\u9084\u76F4\u63A5\u63A8\u5B9A\u610F\u5716\u3002",
+      "SourceIds": [
+        "C0000001:320"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-THEFT_TAKING",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "THEFT_TAKING",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u6D89\u53CA\u7684\u7269\u54C1\u3001\u5982\u4F55\u79FB\u52D5\u3001\u6642\u9593\u5730\u9EDE\u8207\u7576\u6642\u63A7\u5236\u72C0\u614B\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0000001:320\uFF1B\u67E5\u7269\u54C1\u5982\u4F55\u88AB\u53D6\u8D70\u3001\u63A7\u5236\u5982\u4F55\u79FB\u8F49\u53CA\u7576\u6642\u662F\u5426\u4ECD\u6709\u5360\u6709\u3002",
+      "SourceIds": [
+        "C0000001:320"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-EVIDENCE_CONFESSION",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "EVIDENCE_CONFESSION",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u9673\u8FF0\u6642\u7684\u74B0\u5883\u3001\u65B9\u6CD5\u8207\u5167\u5BB9\uFF0C\u4EE5\u53CA\u662F\u5426\u5B58\u5728\u5F71\u97FF\u81EA\u7531\u9673\u8FF0\u7684\u56E0\u7D20\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0010001:156\uFF1B\u67E5\u5F37\u66B4\u3001\u8105\u8FEB\u3001\u5229\u8A98\u3001\u8A50\u6B3A\u3001\u75B2\u52DE\u8A0A\u554F\u3001\u9055\u6CD5\u7F88\u62BC\u6216\u5176\u4ED6\u4E0D\u6B63\u65B9\u6CD5\u53CA\u5167\u5BB9\u771F\u5BE6\u6027\u3002",
+      "SourceIds": [
+        "C0010001:156"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-EVIDENCE_DEFENDANT_METHOD",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "EVIDENCE_DEFENDANT_METHOD",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u5C0D\u88AB\u8A34\u4E8B\u5BE6\u53EF\u63D0\u51FA\u54EA\u4E9B\u6709\u5229\u6587\u4EF6\u3001\u7D00\u9304\u3001\u8B49\u4EBA\u6216\u5176\u4ED6\u8B49\u660E\u65B9\u6CD5\uFF1F",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AC0010001:161-1\uFF1B\u88AB\u544A\u6307\u51FA\u6709\u5229\u8B49\u660E\u65B9\u6CD5\u61C9\u7368\u7ACB\u4FDD\u5B58\uFF0C\u4E0D\u80FD\u53EA\u8A18\u4E0D\u5229\u8B49\u64DA\u3002",
+      "SourceIds": [
+        "C0010001:161-1"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-TORT_UNLAWFUL",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "TORT_UNLAWFUL",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u8A72\u884C\u70BA\u70BA\u4F55\u4E0D\u6CD5\uFF0C\u4EE5\u53CA\u662F\u5426\u6709\u6B63\u7576\u7406\u7531\u3001\u540C\u610F\u6216\u5176\u4ED6\u963B\u537B\u4E8B\u7531\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:184\uFF1B\u5340\u5206\u6545\u610F\u80CC\u65BC\u5584\u826F\u98A8\u4FD7\u8207\u4E00\u822C\u904E\u5931\uFF0C\u67E5\u6709\u7121\u963B\u537B\u9055\u6CD5\u4E8B\u7531\u3002",
+      "SourceIds": [
+        "B0000001:184"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-TORT_FAULT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "TORT_FAULT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u5C0D\u65B9\u7576\u6642\u77E5\u9053\u4EC0\u9EBC\u3001\u61C9\u6CE8\u610F\u4EC0\u9EBC\uFF0C\u4EE5\u53CA\u70BA\u4F55\u6709\u6545\u610F\u6216\u904E\u5931\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:184\uFF1B\u67E5\u8A8D\u8B58\u3001\u6CE8\u610F\u7FA9\u52D9\u8207\u53EF\u9810\u898B\u6027\uFF0C\u4E0D\u7528\u7D50\u679C\u56B4\u91CD\u53CD\u63A8\u6545\u610F\u3002",
+      "SourceIds": [
+        "B0000001:184"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-TORT_JOINT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "TORT_JOINT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u5404\u4EBA\u5982\u4F55\u5206\u5DE5\u3001\u4E92\u76F8\u5229\u7528\u6216\u88DC\u5145\uFF0C\u4EE5\u53CA\u5404\u884C\u70BA\u5982\u4F55\u5171\u540C\u9020\u6210\u640D\u5BB3\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:185\uFF1B\u6C11\u4E8B\u5171\u540C\u4FB5\u6B0A\u8207\u5211\u4E8B\u5171\u540C\u6B63\u72AF\u4E0D\u5B8C\u5168\u76F8\u540C\uFF1B\u67E5\u5BA2\u89C0\u5206\u5DE5\u8207\u5171\u540C\u539F\u56E0\u3002",
+      "SourceIds": [
+        "B0000001:185"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_DELAY_NO_FAULT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_DELAY_NO_FAULT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u7D66\u4ED8\u662F\u5426\u5DF2\u4E0D\u53EF\u80FD\u3001\u539F\u56E0\u4F55\u6642\u767C\u751F\uFF0C\u4EE5\u53CA\u662F\u5426\u6709\u53EF\u6B78\u8CAC\u65BC\u50B5\u52D9\u4EBA\u7684\u4E8B\u7531\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:225\uFF1B\u5340\u5206\u7D66\u4ED8\u4E0D\u80FD\u8207\u7D66\u4ED8\u9072\u5EF6\uFF1B\u7D66\u4ED8\u4E0D\u80FD\u7684\u539F\u56E0\u53CA\u5C0D\u7B2C\u4E09\u4EBA\u8ACB\u6C42\u6B0A\u5747\u5F85\u67E5\u8B49\u3002",
+      "SourceIds": [
+        "B0000001:225"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_PENALTY",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_PENALTY",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u63D0\u4F9B\u9055\u7D04\u91D1\u7D04\u5B9A\u3001\u9055\u7D04\u60C5\u5F62\u3001\u5BE6\u969B\u640D\u5BB3\u8207\u8A8D\u70BA\u904E\u9AD8\u6216\u5408\u7406\u7684\u7406\u7531\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:252\uFF1B\u67E5\u5951\u7D04\u3001\u9055\u7D04\u4E8B\u5BE6\u3001\u5BE6\u969B\u640D\u5BB3\u8207\u904E\u9AD8\u60C5\u5F62\uFF0C\u4E0D\u81EA\u52D5\u5168\u984D\u7167\u4ED8\u6216\u5168\u514D\u3002",
+      "SourceIds": [
+        "B0000001:252"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_AGENCY",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_AGENCY",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u6388\u6B0A\u7BC4\u570D\u3001\u672C\u4EBA\u662F\u5426\u627F\u8A8D\u3001\u50AC\u544A\u6216\u64A4\u56DE\u7D93\u904E\uFF1B\u5982\u6709\u4EA4\u4ED8\u5370\u9451\uFF0C\u76EE\u7684\u53CA\u5C0D\u5916\u8868\u793A\u70BA\u4F55\uFF1B\u7B2C\u4E09\u4EBA\u7576\u6642\u77E5\u9053\u4EC0\u9EBC\uFF0C\u6709\u54EA\u4E9B\u53EF\u4F9B\u67E5\u8B49\u7684\u8CC7\u6599\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:170\uFF1B\u67E5\u672C\u4EBA\u627F\u8A8D\u3001\u50AC\u544A\u671F\u9650\u3001\u76F8\u5C0D\u4EBA\u662F\u5426\u660E\u77E5\u7121\u4EE3\u7406\u6B0A\u53CA\u64A4\u56DE\u6642\u9EDE\uFF1B\u4EA4\u4ED8\u5370\u9451\u7684\u76EE\u7684\u53CA\u5C0D\u5916\u8868\u793A\u61C9\u53E6\u67E5\u3002",
+      "SourceIds": [
+        "B0000001:169",
+        "B0000001:170",
+        "B0000001:171"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_JOINT_OBLIGATION",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_JOINT_OBLIGATION",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u5171\u540C\u50B5\u52D9\u5167\u5BB9\u3001\u9023\u5E36\u4F9D\u64DA\uFF0C\u4EE5\u53CA\u6E05\u511F\u3001\u4EE3\u7269\u6E05\u511F\u3001\u63D0\u5B58\u3001\u62B5\u92B7\u6216\u6DF7\u540C\u60C5\u5F62\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:272\uFF1B\u67E5\u540C\u4E00\u50B5\u52D9\u3001\u660E\u793A\u6216\u6CD5\u5B9A\u9023\u5E36\u53CA\u6E05\u511F\u7B49\u6D88\u6EC5\u4E8B\u7531\uFF0C\u4E0D\u628A\u5171\u540C\u88AB\u544A\u7576\u7136\u9023\u5E36\u3002",
+      "SourceIds": [
+        "B0000001:272",
+        "B0000001:273",
+        "B0000001:274"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_UNJUST_ENRICHMENT",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_UNJUST_ENRICHMENT",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u53D6\u5F97\u7684\u5229\u76CA\u3001\u4ED6\u4EBA\u640D\u5931\u53CA\u5169\u8005\u95DC\u806F\uFF1B\u7D66\u4ED8\u76EE\u7684\u6216\u5176\u4ED6\u539F\u56E0\u70BA\u4F55\uFF0C\u6709\u54EA\u4E9B\u7D00\u9304\u6216\u4E0D\u540C\u8AAA\u6CD5\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:179\uFF1B\u67E5\u53D7\u76CA\u3001\u53D7\u640D\u53CA\u5169\u8005\u95DC\u806F\uFF0C\u4E26\u67E5\u7D66\u4ED8\u76EE\u7684\u3001\u539F\u6709\u539F\u56E0\u662F\u5426\u6D88\u5931\u53CA\u96D9\u65B9\u53CD\u8B49\u3002",
+      "SourceIds": [
+        "B0000001:179"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u54EA\u4E9B\u7D66\u4ED8\u5DF2\u4E0D\u80FD\u3001\u767C\u751F\u539F\u56E0\u8207\u640D\u5BB3\uFF1B\u5982\u50C5\u90E8\u5206\u4E0D\u80FD\uFF0C\u5269\u9918\u5C65\u884C\u6709\u4F55\u5229\u76CA\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:226\uFF1B\u5206\u5225\u67E5\u660E\u7D66\u4ED8\u4E0D\u80FD\u3001\u53EF\u6B78\u8CAC\u4E8B\u7531\u53CA\u640D\u5BB3\uFF1B\u4E00\u90E8\u4E0D\u80FD\u6642\u53E6\u67E5\u5269\u9918\u5C65\u884C\u7684\u5229\u76CA\u3002",
+      "SourceIds": [
+        "B0000001:226"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_DEFECTIVE_PERFORMANCE",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_DEFECTIVE_PERFORMANCE",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u539F\u7D04\u5B9A\u8207\u5BE6\u969B\u7D66\u4ED8\u6709\u4F55\u5DEE\u7570\u3001\u5DEE\u7570\u539F\u56E0\u53CA\u6709\u7121\u5176\u4ED6\u640D\u5BB3\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:227\uFF1B\u5C0D\u7167\u61C9\u7D66\u4ED8\u5167\u5BB9\u8207\u5BE6\u969B\u5C65\u884C\u60C5\u5F62\uFF0C\u53E6\u67E5\u539F\u56E0\u53CA\u5176\u4ED6\u640D\u5BB3\uFF0C\u4E0D\u56E0\u722D\u8B70\u5373\u8A8D\u5B9A\u53EF\u6B78\u8CAC\u3002",
+      "SourceIds": [
+        "B0000001:227"
+      ],
+      "BasisIsVerbatim": false
+    },
+    {
+      "QuestionId": "Q-P-A-CIVIL_BREACH_PERSONALITY",
+      "ParticipantId": "P-A",
+      "Role": "Suspect",
+      "ElementId": "CIVIL_BREACH_PERSONALITY",
+      "Purpose": "\u91D0\u6E05\u4E8B\u5BE6",
+      "Text": "\u8ACB\u8AAA\u660E\u50B5\u52D9\u4E0D\u5C65\u884C\u7684\u7D93\u904E\u3001\u53D7\u5F71\u97FF\u7684\u4EBA\u683C\u6B0A\u53CA\u5169\u8005\u9593\u7684\u95DC\u806F\u3002",
+      "Basis": "\u7814\u7A76\u4F9D\u64DA\uFF1AB0000001:227-1\uFF1B\u5206\u5225\u67E5\u660E\u50B5\u52D9\u5167\u5BB9\u3001\u4E0D\u5C65\u884C\u8207\u4EBA\u683C\u6B0A\u4FB5\u5BB3\u9593\u7684\u95DC\u806F\uFF1B\u6E96\u7528\u7BC4\u570D\u53CA\u9069\u7528\u689D\u4EF6\u5F85\u6CD5\u5F8B\u5BE9\u67E5\u3002",
+      "SourceIds": [
+        "B0000001:227-1"
+      ],
+      "BasisIsVerbatim": false
+    }
+  ],
+  "trace": {
+    "CaseId": "TEST-EVAL-FRAUD",
+    "Edges": [
+      {
+        "From": "evidence:E1",
+        "To": "fact:F1",
+        "Relation": "REFERENCES_STATEMENT",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E2",
+        "To": "fact:F2",
+        "Relation": "REFERENCES_STATEMENT",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_KNOWLEDGE",
+        "To": "source:C0000001:13",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_INTENT",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_DECEPTION",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_ERROR",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_ERROR",
+        "To": "source:TPSM,115,\u53F0\u4E0A,3231,20260924,1",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_DISPOSITION",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_DAMAGE",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_DAMAGE",
+        "To": "source:TPSM,115,\u53F0\u4E0A,3231,20260924,1",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_BENEFIT_INTENT",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_BENEFIT_DISPOSITION",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_CAUSATION",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_CAUSATION",
+        "To": "source:TPSM,115,\u53F0\u4E0A,3231,20260924,1",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_BENEFIT_GAIN",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_ATTEMPT",
+        "To": "source:C0000001:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FRAUD_ATTEMPT",
+        "To": "source:C0000001:339",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_OBLIGATION",
+        "To": "source:B0000001:229",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_DUE_DATE",
+        "To": "source:B0000001:229",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_NON_PERFORMANCE",
+        "To": "source:B0000001:229",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_NO_ATTRIUTABLE_CAUSE",
+        "To": "source:B0000001:230",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_DELAY_DAMAGE",
+        "To": "source:B0000001:231",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_INTENT",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_CONTACT_COMPLETED",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_PRIVATE_PART",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_RESISTANCE",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_AUTHORITY",
+        "To": "source:D0050074:2",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_AUTHORITY",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:SEXUAL_COMPLAINT",
+        "To": "source:D0050074:25",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FORCED_METHOD",
+        "To": "source:C0000001:224",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:FORCED_AUTONOMY",
+        "To": "source:C0000001:224",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_TARGET",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_METHOD",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_REPETITION",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_REFUSAL",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_GENDER_LINK",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_RELATION",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_FEAR",
+        "To": "source:D0080211:3",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_POLICE_PROCEDURE",
+        "To": "source:D0080211:4",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_ORDER_ISSUED",
+        "To": "source:D0080211:12",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_ORDER_ISSUED",
+        "To": "source:D0080211:13",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_ORDER_KNOWN",
+        "To": "source:D0080211:19",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_ORDER_VIOLATION",
+        "To": "source:D0080211:19",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:STALK_COMPLAINT",
+        "To": "source:D0080211:18",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:THREAT_CONTENT",
+        "To": "source:C0000001:305",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:THREAT_FEAR",
+        "To": "source:C0000001:305",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:HARM_ACT",
+        "To": "source:C0000001:277",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:HARM_INJURY",
+        "To": "source:C0000001:277",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:THEFT_OBJECT",
+        "To": "source:C0000001:320",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:THEFT_TAKING",
+        "To": "source:C0000001:320",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:THEFT_INTENT",
+        "To": "source:C0000001:320",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_ADMISSIBILITY",
+        "To": "source:C0010001:154",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_ADMISSIBILITY",
+        "To": "source:C0010001:155",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_ADMISSIBILITY",
+        "To": "source:C0010001:159",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_PROBATIVE_VALUE",
+        "To": "source:C0010001:155",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_CONFESSION",
+        "To": "source:C0010001:156",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_CORROBORATION",
+        "To": "source:C0010001:156",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_HEARSAY",
+        "To": "source:C0010001:159",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_DEFENDANT_METHOD",
+        "To": "source:C0010001:161-1",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:EVIDENCE_PARTY_SCOPE",
+        "To": "source:C0010001:161-2",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_ACT",
+        "To": "source:B0000001:184",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_UNLAWFUL",
+        "To": "source:B0000001:184",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_FAULT",
+        "To": "source:B0000001:184",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_CAUSATION",
+        "To": "source:B0000001:184",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_DAMAGE",
+        "To": "source:B0000001:216",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_DAMAGE",
+        "To": "source:B0000001:195",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_CONTRIBUTORY",
+        "To": "source:B0000001:217",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:TORT_JOINT",
+        "To": "source:B0000001:185",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:PERSONALITY_INJURY",
+        "To": "source:B0000001:195",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:PERSONALITY_SERIOUS",
+        "To": "source:B0000001:195",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:PERSONALITY_NONPECUNIARY",
+        "To": "source:B0000001:195",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:PERSONALITY_REPUTATION",
+        "To": "source:B0000001:195",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_DELAY_NO_FAULT",
+        "To": "source:B0000001:225",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_IMPOSSIBILITY_ATTRIBUTABLE",
+        "To": "source:B0000001:226",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_DEFECTIVE_PERFORMANCE",
+        "To": "source:B0000001:227",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_BREACH_PERSONALITY",
+        "To": "source:B0000001:227-1",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_PENALTY",
+        "To": "source:B0000001:252",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_UNJUST_ENRICHMENT",
+        "To": "source:B0000001:179",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_AGENCY",
+        "To": "source:B0000001:169",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_AGENCY",
+        "To": "source:B0000001:170",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_AGENCY",
+        "To": "source:B0000001:171",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_JOINT_OBLIGATION",
+        "To": "source:B0000001:272",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_JOINT_OBLIGATION",
+        "To": "source:B0000001:273",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "element:CIVIL_JOINT_OBLIGATION",
+        "To": "source:B0000001:274",
+        "Relation": "LEGAL_BASIS",
+        "Status": "EVENT_DATE_APPLICABILITY_UNVERIFIED"
+      },
+      {
+        "From": "fact:F1",
+        "To": "element:FRAUD_DECEPTION",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "fact:F1",
+        "To": "element:FRAUD_ERROR",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "fact:F1",
+        "To": "element:FRAUD_DISPOSITION",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "fact:F1",
+        "To": "element:FRAUD_DAMAGE",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "fact:F1",
+        "To": "element:FRAUD_CAUSATION",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "fact:F2",
+        "To": "element:FRAUD_INTENT",
+        "Relation": "RELATES_TO_ELEMENT",
+        "Status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E1",
+        "To": "element:FRAUD_DECEPTION",
+        "Relation": "SUPPORTED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E1",
+        "To": "element:FRAUD_ERROR",
+        "Relation": "SUPPORTED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E1",
+        "To": "element:FRAUD_DISPOSITION",
+        "Relation": "SUPPORTED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E1",
+        "To": "element:FRAUD_DAMAGE",
+        "Relation": "SUPPORTED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E1",
+        "To": "element:FRAUD_CAUSATION",
+        "Relation": "SUPPORTED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      },
+      {
+        "From": "evidence:E2",
+        "To": "element:FRAUD_INTENT",
+        "Relation": "OPPOSED",
+        "Status": "CALLER_ASSERTED_UNVERIFIED"
+      }
+    ],
+    "Neighbors": {
+      "fact:F1": [
+        0,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "fact:F2": [
+        1,
+        89
+      ],
+      "evidence:E1": [
+        0,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "evidence:E2": [
+        1,
+        95
+      ],
+      "element:FRAUD_KNOWLEDGE": [
+        2
+      ],
+      "source:C0000001:13": [
+        2
+      ],
+      "element:FRAUD_INTENT": [
+        3,
+        89,
+        95
+      ],
+      "source:C0000001:339": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        16
+      ],
+      "element:FRAUD_DECEPTION": [
+        4,
+        84,
+        90
+      ],
+      "element:FRAUD_ERROR": [
+        5,
+        6,
+        85,
+        91
+      ],
+      "source:TPSM,115,\u53F0\u4E0A,3231,20260924,1": [
+        6,
+        9,
+        13
+      ],
+      "element:FRAUD_DISPOSITION": [
+        7,
+        86,
+        92
+      ],
+      "element:FRAUD_DAMAGE": [
+        8,
+        9,
+        87,
+        93
+      ],
+      "element:FRAUD_BENEFIT_INTENT": [
+        10
+      ],
+      "element:FRAUD_BENEFIT_DISPOSITION": [
+        11
+      ],
+      "element:FRAUD_CAUSATION": [
+        12,
+        13,
+        88,
+        94
+      ],
+      "element:FRAUD_BENEFIT_GAIN": [
+        14
+      ],
+      "element:FRAUD_ATTEMPT": [
+        15,
+        16
+      ],
+      "source:C0000001:25": [
+        15
+      ],
+      "element:CIVIL_OBLIGATION": [
+        17
+      ],
+      "source:B0000001:229": [
+        17,
+        18,
+        19
+      ],
+      "element:CIVIL_DUE_DATE": [
+        18
+      ],
+      "element:CIVIL_NON_PERFORMANCE": [
+        19
+      ],
+      "element:CIVIL_NO_ATTRIUTABLE_CAUSE": [
+        20
+      ],
+      "source:B0000001:230": [
+        20
+      ],
+      "element:CIVIL_DELAY_DAMAGE": [
+        21
+      ],
+      "source:B0000001:231": [
+        21
+      ],
+      "element:SEXUAL_INTENT": [
+        22
+      ],
+      "source:D0050074:25": [
+        22,
+        23,
+        24,
+        25,
+        27,
+        28
+      ],
+      "element:SEXUAL_CONTACT_COMPLETED": [
+        23
+      ],
+      "element:SEXUAL_PRIVATE_PART": [
+        24
+      ],
+      "element:SEXUAL_RESISTANCE": [
+        25
+      ],
+      "element:SEXUAL_AUTHORITY": [
+        26,
+        27
+      ],
+      "source:D0050074:2": [
+        26
+      ],
+      "element:SEXUAL_COMPLAINT": [
+        28
+      ],
+      "element:FORCED_METHOD": [
+        29
+      ],
+      "source:C0000001:224": [
+        29,
+        30
+      ],
+      "element:FORCED_AUTONOMY": [
+        30
+      ],
+      "element:STALK_TARGET": [
+        31
+      ],
+      "source:D0080211:3": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "element:STALK_METHOD": [
+        32
+      ],
+      "element:STALK_REPETITION": [
+        33
+      ],
+      "element:STALK_REFUSAL": [
+        34
+      ],
+      "element:STALK_GENDER_LINK": [
+        35
+      ],
+      "element:STALK_RELATION": [
+        36
+      ],
+      "element:STALK_FEAR": [
+        37
+      ],
+      "element:STALK_POLICE_PROCEDURE": [
+        38
+      ],
+      "source:D0080211:4": [
+        38
+      ],
+      "element:STALK_ORDER_ISSUED": [
+        39,
+        40
+      ],
+      "source:D0080211:12": [
+        39
+      ],
+      "source:D0080211:13": [
+        40
+      ],
+      "element:STALK_ORDER_KNOWN": [
+        41
+      ],
+      "source:D0080211:19": [
+        41,
+        42
+      ],
+      "element:STALK_ORDER_VIOLATION": [
+        42
+      ],
+      "element:STALK_COMPLAINT": [
+        43
+      ],
+      "source:D0080211:18": [
+        43
+      ],
+      "element:THREAT_CONTENT": [
+        44
+      ],
+      "source:C0000001:305": [
+        44,
+        45
+      ],
+      "element:THREAT_FEAR": [
+        45
+      ],
+      "element:HARM_ACT": [
+        46
+      ],
+      "source:C0000001:277": [
+        46,
+        47
+      ],
+      "element:HARM_INJURY": [
+        47
+      ],
+      "element:THEFT_OBJECT": [
+        48
+      ],
+      "source:C0000001:320": [
+        48,
+        49,
+        50
+      ],
+      "element:THEFT_TAKING": [
+        49
+      ],
+      "element:THEFT_INTENT": [
+        50
+      ],
+      "element:EVIDENCE_ADMISSIBILITY": [
+        51,
+        52,
+        53
+      ],
+      "source:C0010001:154": [
+        51
+      ],
+      "source:C0010001:155": [
+        52,
+        54
+      ],
+      "source:C0010001:159": [
+        53,
+        57
+      ],
+      "element:EVIDENCE_PROBATIVE_VALUE": [
+        54
+      ],
+      "element:EVIDENCE_CONFESSION": [
+        55
+      ],
+      "source:C0010001:156": [
+        55,
+        56
+      ],
+      "element:EVIDENCE_CORROBORATION": [
+        56
+      ],
+      "element:EVIDENCE_HEARSAY": [
+        57
+      ],
+      "element:EVIDENCE_DEFENDANT_METHOD": [
+        58
+      ],
+      "source:C0010001:161-1": [
+        58
+      ],
+      "element:EVIDENCE_PARTY_SCOPE": [
+        59
+      ],
+      "source:C0010001:161-2": [
+        59
+      ],
+      "element:TORT_ACT": [
+        60
+      ],
+      "source:B0000001:184": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "element:TORT_UNLAWFUL": [
+        61
+      ],
+      "element:TORT_FAULT": [
+        62
+      ],
+      "element:TORT_CAUSATION": [
+        63
+      ],
+      "element:TORT_DAMAGE": [
+        64,
+        65
+      ],
+      "source:B0000001:216": [
+        64
+      ],
+      "source:B0000001:195": [
+        65,
+        68,
+        69,
+        70,
+        71
+      ],
+      "element:TORT_CONTRIBUTORY": [
+        66
+      ],
+      "source:B0000001:217": [
+        66
+      ],
+      "element:TORT_JOINT": [
+        67
+      ],
+      "source:B0000001:185": [
+        67
+      ],
+      "element:PERSONALITY_INJURY": [
+        68
+      ],
+      "element:PERSONALITY_SERIOUS": [
+        69
+      ],
+      "element:PERSONALITY_NONPECUNIARY": [
+        70
+      ],
+      "element:PERSONALITY_REPUTATION": [
+        71
+      ],
+      "element:CIVIL_DELAY_NO_FAULT": [
+        72
+      ],
+      "source:B0000001:225": [
+        72
+      ],
+      "element:CIVIL_IMPOSSIBILITY_ATTRIBUTABLE": [
+        73
+      ],
+      "source:B0000001:226": [
+        73
+      ],
+      "element:CIVIL_DEFECTIVE_PERFORMANCE": [
+        74
+      ],
+      "source:B0000001:227": [
+        74
+      ],
+      "element:CIVIL_BREACH_PERSONALITY": [
+        75
+      ],
+      "source:B0000001:227-1": [
+        75
+      ],
+      "element:CIVIL_PENALTY": [
+        76
+      ],
+      "source:B0000001:252": [
+        76
+      ],
+      "element:CIVIL_UNJUST_ENRICHMENT": [
+        77
+      ],
+      "source:B0000001:179": [
+        77
+      ],
+      "element:CIVIL_AGENCY": [
+        78,
+        79,
+        80
+      ],
+      "source:B0000001:169": [
+        78
+      ],
+      "source:B0000001:170": [
+        79
+      ],
+      "source:B0000001:171": [
+        80
+      ],
+      "element:CIVIL_JOINT_OBLIGATION": [
+        81,
+        82,
+        83
+      ],
+      "source:B0000001:272": [
+        81
+      ],
+      "source:B0000001:273": [
+        82
+      ],
+      "source:B0000001:274": [
+        83
+      ]
+    }
+  }
+}

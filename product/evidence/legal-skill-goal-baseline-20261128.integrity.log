@@ -1,0 +1,9 @@
+follow_harassment_public_sources.json 2 TEXT_OK PROVENANCE_OK
+fraud_debt_public_sources.json 35 TEXT_OK PROVENANCE_OK
+money_laundering_public_sources.json 6 TEXT_OK PROVENANCE_OK
+police_powers_public_sources.json 3 TEXT_OK PROVENANCE_OK
+police_procedure_public_sources.json 14 TEXT_OK PROVENANCE_OK
+coverage_hash OK
+items 12 provided 10 pending 2 additional 1
+missing_basis []
+RESULT PASS

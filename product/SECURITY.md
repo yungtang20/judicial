@@ -263,3 +263,41 @@ sequenceDiagram
 - [GitHub main 固定 SHA](https://github.com/yungtang20/judicial1/tree/fa03b1c902f4d088d8faef7c778f2d571a693a52)、[SourceStore](https://github.com/yungtang20/judicial1/blob/fa03b1c902f4d088d8faef7c778f2d571a693a52/judicial3-product/src/Judicial3.Storage/SourceStore.cs)、[AiGateway](https://github.com/yungtang20/judicial1/blob/fa03b1c902f4d088d8faef7c778f2d571a693a52/judicial3-product/src/Judicial3.Ai/AiGateway.cs)、[ApprovalBaseline](https://github.com/yungtang20/judicial1/blob/fa03b1c902f4d088d8faef7c778f2d571a693a52/judicial3-product/src/Judicial3.Ai/ApprovalBaseline.cs)、[WebMessageTrustBoundary](https://github.com/yungtang20/judicial1/blob/fa03b1c902f4d088d8faef7c778f2d571a693a52/judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs)。
 - [Draft PR #7](https://github.com/yungtang20/judicial1/pull/7)、[PR7 CI Run 43366536595](https://github.com/yungtang20/judicial1/actions/runs/43366536595)（可確認 success；不是機關許可或人工 E2E）。
 - [全國法規資料庫《個人資料保護法》](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021)、[《個人資料保護法施行細則》](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050022)、[《資通安全管理法》](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=A0030297)、[數位發展部公務 AI 風險說明](https://ipfs.moda.gov.tw/press/press-releases/15104.html)。
+
+## 12. judicial3-product 研究版威脅模型與負例（2026-11-28）
+
+適用範圍：`judicial3-product` 現行程式與 `legal-skill` 公開快照。本節只登錄**已實作、可由測試重跑**的控制與**尚未完成**的驗證；測試通過不代表資安認證或法律審查完成，也不改變 §9 的 L0/G0/G1/B0/M0 狀態。
+
+### 12.1 資產、攻擊面與現行控制
+
+| 威脅 | 不可信輸入／攻擊面 | 現行控制（程式位置） | 負例或證據（測試名稱） | 殘餘風險 |
+| --- | --- | --- | --- | --- |
+| 提示注入 | 來源原文、問句、證據描述含「忽略系統指令」等文字 | 來源只進入 user content；system prompt 由程式固定組版，`QuestionPrompt` 與 `PrivacyGateway` 不拼接來源指令 | `SecurityNegativeCaseTests.InjectedSourceIsDataAndTheRealStanceBlocksBeforeAnyHttpRequest`（注入字串不出現在 system prompt；確認前 HTTP 0 次） | 模型仍可能被說服產生錯誤草稿；所有輸出只是 Draft，須人工覆核 |
+| 未確認外傳 | 略過預覽、重播、換案、改 prompt／模型／範圍 | `EgressTicket` 一次性票據綁定 case／revision／context／provider／model／stance／payload／mapping／scope；`AiGateway.SendAnalysisAsync` 先驗票再取密 | `EgressTicketTests` 全系列（0 次 Provider 呼叫）、`FictionalAnalysisFlowTests`（無票據 0 次、重播拒絕） | Windows 實機 WebView2 E2E 未跑；GATE-02 live probe 仍 `BLOCKED_AUTHORIZATION` |
+| 未核准供應商改道 | Provider 名稱拼寫、大小寫、空白、未知服務 | `CaseHost.BuildAiGateway` 只接受 `Gemini`／`NVIDIA`／`LightVela`，其餘丟 `ArgumentException`；`PolicyEngine` 以核准 baseline 比對 | `SecurityNegativeCaseTests.UnapprovedProviderNamesAreRejectedWithoutAnyNetworkFallback`（網路 0 次）、`GatewayFactoryRejectsUnknownProviderInsteadOfSilentlySelectingAnother` | 三家公司授權範圍未經機關獨立核對；NVIDIA／LightVela 預設未核准真案 |
+| 資料污染／捏造要件 | 呼叫端自稱事實、證據方向、未知要件 ID、重複 ID | `FraudDebtAnalyzer` 只接受 `TEST-` 開頭案件與已列舉要件；未知 ID、非法方向、重複事實一律丟 `LegalAnalysisException`；要件維持 `NOT_DETERMINED`、結論 `WITHHELD` | `FraudDebtAnalysisTests`（輸入驗證、未知證據 fail closed）、`LegalSkillContractFlowTests.SyntheticCaseDrivesAnalysisQuestionsAndTraceThenPersistsAndGoesStale` | 人工輸入仍可能誤導研究方向；草稿不得作為法律結論 |
+| 模型輸出不可信 | 幻覺引文、自稱構成要件、`requiresHumanReview:false` | `AnalysisContract` 要求逐字引文、合法列舉、候選 1–4、要件 1–8、缺口 0–8；任一不符整份拒收 | `AiContractElementTests`（捏造引文、缺引文、SourceMissing 帶引文皆拒絕）、`SecurityNegativeCaseTests.UntrustedModelOutputCannotSatisfyAnElementWithoutAVerbatimQuote` | 契約只防格式與引文捏造，不保證法理正確；B0 法律盲評未完成 |
+| 金鑰與稽核洩漏 | API key、姓名、原文寫入稽核或 DB | `EgressAuditSummary` 只帶雜湊／範圍／限制；金鑰經 `IAiKeyProvider`（DPAPI）載入，不進 payload／稽核 | `SecurityNegativeCaseTests.AuditSummaryAndDatabaseCarryNoKeyOrRawText`（稽核與 DB 無金鑰、無姓名、無原文；稽核無注入字串） | 備份、崩潰傾印、Windows 事件日誌與公司端保存政策未驗 |
+| 法源遭竄改或版本誤配 | 目錄文字、雜湊、URL pcode、條號搬移 | `CatalogIntegrity` 驗 schema／id／kind／URL／pcode／text SHA-256；`ProvenanceIntegrity` 驗目錄檔雜湊；`LawHistory` 驗來源身分、版本排序與最新文字差異 | `CatalogIntegrityTests`、`ProvenanceIntegrityTests`、`LawHistoryTests`、`PoliceCatalogCrossCheckTests`（警權引註逐字回指公開目錄） | 官方端點未 live 實測；施行日與事件日適用性維持 `NOT_VERIFIED` |
+| 單一權威被複製 | 產品內另存法源 JSON、UI／Storage 自建第二套解析 | `LegalSkillLayout` 是唯一載入路徑；Architecture 測試禁止非 `Legal.Sources` 命名空間碰 SQLite／HttpClient | `ArchitectureTests.NonSourcesLegalNamespacesStayPureOfDatabaseAndNetwork`、`LegalSkillContractFlowTests.OnlyOnePublicSourceCatalogTreeExistsInsideTheProduct` | 部署時若把目錄複製到安裝包，需另行檢查；可攜性驗證未完成 |
+| WebView2 命令偽造 | `postMessage` 假命令、重播、超大 JSON、路徑穿越 | `WebMessageTrustBoundary` 固定 origin／版本／requestId／欄位白名單，拒絕後無副作用 | `AnswerCommandUiPathTests`、既有 trust boundary 測試 | 真實 Windows WebView2 與剪貼簿行為未實機驗收 |
+
+### 12.2 負例觀測原則
+
+- 每個外傳負例都必須同時斷言 **Provider／HTTP 呼叫次數為 0**，不能只斷言例外訊息；目前 `EgressTicketTests` 與 `SecurityNegativeCaseTests` 以此為門檻。
+- 證據只保存去敏摘要、雜湊、退出碼與測試名稱；不得保存完整 prompt、原文、API key 或映射表。
+- 測試資料一律為虛構內容；`syntheticOnly` 不得被當成資料分類器，真實案件仍走 `EgressStance.Real` 與 `BLOCK` 預設。
+
+### 12.3 尚未完成、需人工或外部環境
+
+| 項目 | 狀態 | 原因 |
+| --- | --- | --- |
+| GATE-02 授權 Provider 合成資料探針 | `BLOCKED_AUTHORIZATION`（GAP-013） | 缺 Provider 授權、金鑰與額度；不得以 mock 冒充實測 |
+| 獨立安全／法律審查與簽認 | `BLOCKED_HUMAN_REVIEW`（GAP-016） | 需非實作者依證據重跑並簽認 |
+| 真實 Windows WebView2／DPAPI／備份還原 E2E | `NOT_RUN`（GATE-10） | 需乾淨 Windows 環境與目標機關設定 |
+| 可攜性與零安裝驗證 | `NOT_RUN`（GATE-11） | 需乾淨機器與安裝權限 |
+| 第三方去識別化整合（`PRIV-015`～`017`） | `NOT_IMPLEMENTED` | 目前只有參與者姓名假名化；自由文字間接識別未驗 |
+| 法規施行日與事件日適用性 | `NOT_VERIFIED` | 快照只證明文字一致，未證明當日有效版本 |
+
+結論：本節的負例證明特定失敗模式在**目前 commit 的合成資料測試**中 fail closed；不宣稱產品已可處理真實案件，也不宣稱安全或法律審查完成。
+

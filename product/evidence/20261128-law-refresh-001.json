@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "acceptanceId": "LAW-REFRESH-001-20261128",
+  "runId": "LAW-REFRESH-001-20261128",
+  "recordedAtUtc": "2026-11-27T20:43:10Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "local:D:/工作用/judicial",
+  "branch": "main",
+  "commitSha": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirtyWorktree": true,
+  "environment": {
+    "os": "Windows",
+    "dotnetSdk": "10.0.403",
+    "targetFramework": "net10.0"
+  },
+  "scope": "G10 LAW-REFRESH-001 official law/order snapshot import, lookup, diff, candidate refresh and impact screening; engineering evidence only",
+  "expected": "Synthetic official law/order ZIPs import into an immutable snapshot with Python-identical metadata hashes; lookup and diff reproduce Python results; a changed article/law metadata routes only to human review targets; refresh refuses to overwrite the baseline or an existing candidate, rejects redirects, empty downloads and publication mismatches, and reports UNCHANGED_SOURCE_BYTES for identical ZIP bytes.",
+  "observed": "Added Judicial3.Legal.Sources (LawSnapshot, LawRefresh, LawImpact, ImpactTargetRegistry, contract/datasets). 69 Legal tests pass including 6 new tests plus a Python parity fixture whose laws/articles hashes equal diff_snapshots output. A new architecture test confines SQLite and HttpClient to the Judicial3.Legal.Sources namespace. Full solution: 7 projects, 452 tests, 0 failed (Legal 69, Storage 206, Ai 130, Privacy 15, Architecture 14, Domain 12, TemplateCheck 6). No official endpoint was contacted; refresh tests use an injected fake HttpMessageHandler.",
+  "commands": [
+    {
+      "command": "dotnet build src/Judicial3.Legal/Judicial3.Legal.csproj -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "dotnet test Judicial3.sln -c Release --nologo",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 452,
+      "failed": 0,
+      "projects": {
+        "Judicial3.Domain.Tests": 12,
+        "Judicial3.Legal.Tests": 69,
+        "Judicial3.TemplateCheck.Tests": 6,
+        "Judicial3.Privacy.Tests": 15,
+        "Judicial3.Ai.Tests": 130,
+        "Judicial3.Architecture.Tests": 14,
+        "Judicial3.Storage.Tests": 206
+      }
+    },
+    {
+      "command": "dotnet test tests/Judicial3.Legal.Tests/Judicial3.Legal.Tests.csproj -c Release --nologo --no-build",
+      "workingDirectory": "D:/工作用/judicial/judicial3-product",
+      "exitCode": 0,
+      "result": "PASS",
+      "total": 69,
+      "failed": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "product/evidence/20261128-law-refresh-001.build.log",
+      "sha256": "e18d9e6015a406709b729aa2252a150248828df35ae67e4bea22a5035b090a72",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-law-refresh-001.build.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-law-refresh-001.dotnet-test.log",
+      "sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-law-refresh-001.dotnet-test.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-law-refresh-001.legal-tests.log",
+      "sha256": "25a16e6538474aab44f0764d9e595f5e8b2674dd0e4915992144f96a1e93e0d7",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    },
+    {
+      "path": "product/evidence/20261128-law-refresh-001.legal-tests.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "classification": "SYNTHETIC_OR_REDACTED"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/law_snapshot/diff_expected.json",
+      "classification": "SYNTHETIC_OR_REDACTED",
+      "source": "Python 3.14.6 dev-venv import_snapshot + diff_snapshots on synthetic feeds",
+      "provenance": "judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/law_snapshot/PROVENANCE.json"
+    }
+  ],
+  "limitations": [
+    "No official endpoint was called; refresh is verified only against an injected fake HTTP handler.",
+    "test_law_snapshot.py also covers law-history (source_check.verify_law_history), which is not ported by this unit.",
+    "ImpactTargetRegistry mirrors Python source lists and must be reconciled as each analysis/police module is ported.",
+    "Effect status and event-date applicability remain NOT_VERIFIED; impact output never changes legal rules.",
+    "Not integrated into Desktop or Application; no user-facing refresh screen.",
+    "Worktree is dirty; this is not a clean-checkout acceptance run."
+  ],
+  "constraints": {
+    "realCaseDataUsed": false,
+    "privateCacheUsed": false,
+    "providerCalled": false,
+    "legalConclusions": "WITHHELD",
+    "commitsCreated": false
+  }
+}

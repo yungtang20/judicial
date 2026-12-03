@@ -1,0 +1,9 @@
+桌面程式：D:\工作用\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe
+證據目錄：D:\工作用\judicial\product\evidence\engineering-acceptance-20261128\phase3-e2e
+AI Key：有（NVIDIA／z-ai/glm-5.3-flash）
+案情來源：GOLD_CASES_v1.0.json:GC-01（核定虛構案例）
+
+===== 情境：ai-unavailable =====
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=3ac0712d-01d3-4ee6-8cbd-8d64c4049697；名稱=【虛構】1151111E2E詐欺測試案（3ac0712d-01d3-4ee6-8cbd-8d64c4049697）
+[PASS] append-source — 來源 1｜敘事｜2026-11-28T21:37:33.6330813+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。

@@ -1,0 +1,21 @@
+µo¦æ self-contained ¸ê®Æ§¨ª©¡GC:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-dc17c6b7ae4144099038c8587d75b570
+  æ­£åœ¨åˆ¤æ–·è¦é‚„åŸçš„å°ˆæ¡ˆ...
+  æ‰€æœ‰å°ˆæ¡ˆéƒ½åœ¨æœ€æ–°ç‹€æ…‹ï¼Œå¯é€²è¡Œé‚„åŸã€‚
+  Judicial3.Domain -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\win-x64\Judicial3.Domain.dll
+  Judicial3.Privacy -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\win-x64\Judicial3.Privacy.dll
+  Judicial3.Legal -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\win-x64\Judicial3.Legal.dll
+  Judicial3.Ai -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\win-x64\Judicial3.Ai.dll
+  Judicial3.Application -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\win-x64\Judicial3.Application.dll
+  Judicial3.Storage -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\win-x64\Judicial3.Storage.dll
+  Judicial3.Composition -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\win-x64\Judicial3.Composition.dll
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(648,30): warning CS8600: æ­£åœ¨å°‡ Null å¸¸å€¼æˆ–å¯èƒ½çš„ Null å€¼è½‰æ›ç‚ºä¸å¯ç‚º Null çš„å‹åˆ¥ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,97): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' ä¸­çš„åƒæ•¸ 'text' å¯èƒ½æœ‰ Null åƒè€ƒå¼•æ•¸ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Program.cs(1004,106): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' ä¸­çš„åƒæ•¸ 'purpose' å¯èƒ½æœ‰ Null åƒè€ƒå¼•æ•¸ã€‚ [D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+  Judicial3.Desktop -> D:\å·¥ä½œç”¨\judicial\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\win-x64\Judicial3.Desktop.dll
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-dc17c6b7ae4144099038c8587d75b570\
+PASS ZI-01 µo¦æ¥]¬° self-contained ¸ê®Æ§¨ª©¡]¦Û±a .NET °õ¦æ¶¥¬q¡AµL»İ¨t²Î¦w¸Ë¡^ ¡X includedFrameworks¡GMicrosoft.NETCore.App 10.0.14¡BMicrosoft.WindowsDesktop.App 10.0.14
+PASS ZI-02 µo¦æ¥] SHA-256 ²M³æ¡]¤£§t .pdb¡^»PÀÉ®×²Î­p ¡X 297 ­ÓÀÉ®×¡B137652637 bytes¡FJudicial3.Desktop.exe SHA-256 41be976b0bec8474¡K
+PASS ZI-03 WebView2 Runtime ¬°¾÷¾¹¬J¦³¤¸¥ó¡]Win11 ¤º«Ø¡F¤£±o­n¨D¦w¸Ë¡^ ¡X WebView2 Runtime ª©¥» 158.0.4370.45¡F¸ê®Æ§¨¦s¦b=True
+PASS ZI-04 ¸ê®Æ§¨ª©¥iª½±µ°õ¦æ¡G¥»¾÷ HTML ¸g WebView2 µêÀÀ¥D¾÷¸ü¤J¨Ã´è¬V ¡X µ{¦¡ 22596 ¥Ñ C:\Users\yungtang\AppData\Local\Temp\judicial3-zero-install-publish-dc17c6b7ae4144099038c8587d75b570 ª½±µ°õ¦æ¡Fµe­±¤¸¯À¡u«Ø¥ß®×¥ó¡v¡B¡u®×¥óºŞ²z¨t²Î¡v
+PASS ZI-05 °õ¦æ´Á¶¡¥Dµ{§ÇµL¤J¯¸ TCP ºÊÅ¥¡]UDP »P¤lµ{§Ç¥t¦C¥¼ÅçÃÒ¡^ ¡X ¥Dµ{§Ç TCP LISTENING 0 ±ø¡Fnetstat ¬Û²Å¦C 0 ±ø¤w¦sÃÒ
+PASS ZI-06 DPAPI CurrentUser ¥»¾÷°ò·Ç©¹ªğ¡]PowerShell¡FT8 ¤½¥q¾÷¶µ¥Øªº¥»¾÷¹ï·Ó¡^ ¡X Protect/Unprotect ©¹ªğ¤@­P¡]±K¤å 262 bytes¡^
