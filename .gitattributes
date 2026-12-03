@@ -1,2 +1,2 @@
-# Public source hashes are defined over LF-normalized bytes.
-legal-skill/knowledge/public/*.json text eol=lf
+# Public source hashes require the exact checked-in bytes; do not normalize line endings.
+legal-skill/knowledge/public/*.json -text
