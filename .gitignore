@@ -2,35 +2,74 @@
 **/bin/
 **/obj/
 **/artifacts/
-# L0 runtime cache (single build key file; kept locally, not tracked)
-L0/l0-*.json
-
 **/publish/
 **/TestResults/
+build/
+dist/
+coverage/
+test-results/
+playwright-report/
 .vs/
 *.user
 *.suo
+*.trx
 
-# Local scratch and verification evidence
+# Node and Python
+**/node_modules/
+node_modules/
+**/.venv/
+__pycache__/
+
+# Local databases and generated web output
+.cache/
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite-journal
+data/official-templates/output/
+data/official-templates/files/*/
+
+# Local scratch, logs, and verification evidence
 **/.scratch/
 **/.audit/
 /.audit/
+*.log
+temp/
+tmp/
 /)
 /--nologo
 /Program.cs
 /616835c8-2485-4ad2-a149-b19d333f10c6.png
-*.trx
 
-# Node
-**/node_modules/
-**/.venv/
-__pycache__/
+# Secrets and machine-local configuration
+.env*
+!.env.example
+opencode.json
+opencode.json.backup.*
+.opencode/
+
+# Generated hooks and temporary patch scripts
+.husky/_/
+fix_*.py
+fix_*.cjs
+fix_*.sh
+patch_*.py
+patch_*.cjs
+patch_*.sh
+odt-probe.ts
+update_*.py
+update_*.cjs
+test_*.cjs
+!scripts/maintenance/*
+
+# L0 runtime cache
+L0/l0-*.json
 
 # OS
 Thumbs.db
 .DS_Store
 
-# Reverse-engineering work dirs removed from git history (Chrome profile carried live cookies/passwords)
+# Reverse-engineering work dirs and browser profiles
 M0_check/
 M1_diagnostics/
 M2_research/
@@ -38,7 +77,7 @@ M3_observations/
 product/rea/
 **/chrome-profile/
 
-# Legal skill private research cache: descriptor only, never data
+# Legal skill private research cache: descriptors only, never data
 /legal-skill/knowledge/private/*
 !/legal-skill/knowledge/private/.gitignore
 !/legal-skill/knowledge/private/PRIVATE_SOURCE.json
