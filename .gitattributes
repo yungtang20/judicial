@@ -1,0 +1,2 @@
+# Public source hashes are defined over LF-normalized bytes.
+legal-skill/knowledge/public/*.json text eol=lf
