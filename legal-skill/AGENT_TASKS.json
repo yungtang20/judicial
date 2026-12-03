@@ -1,0 +1,169 @@
+{
+  "schema": "lsk-legal-agent-tasks/v1",
+  "role": "LEGAL_SKILL_AGENT",
+  "updated_on": "2026-11-29",
+  "boundaries": {
+    "may_modify": [
+      "legal-skill/knowledge/public/*.json",
+      "legal-skill/references/*.md",
+      "legal-skill/SKILL.md 的法律內容段落"
+    ],
+    "must_not_modify": [
+      "judicial3-product/src/**",
+      "judicial3-product/tests/**",
+      "legal-skill/AGENT_TASKS.json",
+      "legal-skill/MIGRATION.json",
+      "legal-skill/knowledge/private/** 的資料內容",
+      "現實案件、正式筆錄、未公開材料"
+    ],
+    "must_not": [
+      "git commit",
+      "git push",
+      "建立 Tag",
+      "刪除既有檔案",
+      "寫入私有快取內容到 repo",
+      "產出有罪結論、刑度或個案適用"
+    ],
+    "conclusion_status": "WITHHELD",
+    "event_date_applicability": "NOT_VERIFIED"
+  },
+  "source_of_truth": {
+    "public": "legal-skill/knowledge/public",
+    "private": "外部 LST_PRIVATE_KNOWLEDGE 路徑，只讀",
+    "upstream_reference": "D:/工作用/_refs/datasys/legal-skills-taiwan/knowledge",
+    "rule": "自 2026-11-28 起，legal-skill/knowledge/public 為唯一工作權威；datasys 快照凍結為唯讀對照，不得同步回寫"
+  },
+  "tasks": [
+    {
+      "id": "LEGAL-000",
+      "priority": 0,
+      "status": "DONE",
+      "title": "以 additive 欄位補齊公開法源紀錄",
+      "items": [
+        "source_type",
+        "authority_level",
+        "issuing_authority",
+        "published_date",
+        "effective_date",
+        "valid_until",
+        "retrieved_at",
+        "verification_status",
+        "related_workflows",
+        "related_legal_elements",
+        "supersedes"
+      ],
+      "files": [
+        "legal-skill/knowledge/public/fraud_debt_public_sources.json",
+        "legal-skill/knowledge/public/money_laundering_public_sources.json",
+        "legal-skill/knowledge/public/follow_harassment_public_sources.json",
+        "legal-skill/knowledge/public/police_procedure_public_sources.json",
+        "legal-skill/knowledge/public/police_powers_public_sources.json",
+        "legal-skill/knowledge/public/PROVENANCE.json"
+      ],
+      "steps": [
+        "保持 schema 字串 lst-public-research-sources/v1 與既有欄位不變；新增欄位採 additive，C# 載入器可忽略未知欄位",
+        "逐筆補 source_type、authority_level、issuing_authority、published_date、effective_date、valid_until、retrieved_at、verification_status、related_workflows、related_legal_elements、supersedes",
+        "未知值一律填 NOT_VERIFIED 或空陣列；不得用推測、模型記憶或二手整理補值",
+        "不得修改 text、url、id、kind、name、provenance、text_sha256 或 event_date_applicability 的既有值",
+        "更新 PROVENANCE.json 的檔案雜湊與計數；執行兩輪官方比對與完整性腳本"
+      ],
+      "acceptance": [
+        "每筆來源具備上述欄位；未知值明確標 NOT_VERIFIED 或空陣列",
+        "text 與 text_sha256 未變，完整性腳本 RESULT PASS",
+        "dotnet test tests/Judicial3.Legal.Tests 通過",
+        "未把 PENDING 改成 PROVIDED 來繞過檢查"
+      ]
+    },
+    {
+      "id": "LEGAL-001",
+      "priority": 1,
+      "status": "DONE",
+      "title": "補齊警察流程涵蓋圖 2 個 PENDING 項目的公開法源",
+      "items": ["CASE_DIVERSION", "SPECIAL_CASE_PROCEDURES"],
+      "files": [
+        "legal-skill/knowledge/public/police_coverage_map.json",
+        "legal-skill/knowledge/public/police_procedure_public_sources.json",
+        "legal-skill/knowledge/public/PROVENANCE.json"
+      ],
+      "steps": [
+        "從官方來源找直接規範該流程的條文，取得全文與官方 URL",
+        "以 pcode:條號 寫入 police_procedure_public_sources.json，計算 text_sha256",
+        "每條新來源以官方單條頁完成兩輪 TEXT_MATCH 比對",
+        "有直接且充分的法源才標為 PROVIDED，填 legal_basis、basis_note、open_questions；否則維持 PENDING，候選條文只寫入 open_questions",
+        "更新 knowledge/public/PROVENANCE.json 的雜湊與計數"
+      ],
+      "acceptance": [
+        "每一 PROVIDED 項的 legal_basis 均存在於公開來源目錄",
+        "所有 text_sha256 與 text 相符",
+        "每條新增或重查來源有兩輪官方比對紀錄，problems 為空",
+        "PENDING 項的 legal_basis 為空，open_questions 寫明已查範圍、缺口與下一步",
+        "dotnet test tests/Judicial3.Legal.Tests 通過"
+      ]
+    },
+    {
+      "id": "LEGAL-002",
+      "priority": 2,
+      "status": "DONE",
+      "title": "獨立重查既有 11 個 PROVIDED 項目（10 個 items + POLICE_POWERS）",
+      "items": [
+        "CASE_INTAKE",
+        "LEGAL_CHARACTERIZATION",
+        "RIGHTS_NOTICE",
+        "INTERVIEW_INTERROGATION",
+        "EVIDENCE_COLLECTION_PRESERVATION",
+        "EVIDENCE_INVENTORY",
+        "SEARCH_SEIZURE_ARREST_CONDITIONS",
+        "SPECIAL_IDENTITY_WEAK_PARTY_PROTECTION",
+        "TRANSFER_AND_DOCUMENT_CHECK",
+        "DOCUMENT_AND_FORM_INTEGRATION",
+        "POLICE_POWERS"
+      ],
+      "files": [
+        "legal-skill/knowledge/public/police_coverage_map.json",
+        "legal-skill/knowledge/public/police_procedure_public_sources.json",
+        "legal-skill/knowledge/public/police_powers_public_sources.json",
+        "legal-skill/knowledge/public/PROVENANCE.json"
+      ],
+      "steps": [
+        "逐項以官方單條頁重新取得條文",
+        "比對 URL、條號、項款與 text_sha256",
+        "不一致時降回 PENDING 並記錄缺口原因"
+      ],
+      "acceptance": [
+        "每項有兩輪官方來源比對紀錄",
+        "決策與理由寫入 open_questions 或 basis_note",
+        "dotnet test tests/Judicial3.Legal.Tests 通過"
+      ]
+    },
+    {
+      "id": "LEGAL-003",
+      "priority": 3,
+      "status": "DONE",
+      "title": "標記內部規範與制式文件缺口",
+      "files": ["legal-skill/knowledge/public/police_coverage_map.json"],
+      "steps": [
+        "對無公開法源支撐的內部作業、表單與流程固定標 UNKNOWN",
+        "在 open_questions 寫明待具資格人員確認的事項"
+      ],
+      "acceptance": ["不得以推測或二手整理補足", "不得改變 WITHHELD 狀態"]
+    },
+    {
+      "id": "LEGAL-004",
+      "priority": 4,
+      "status": "PENDING",
+      "title": "私有快取使用紀錄與撤下重查",
+      "files": ["legal-skill/knowledge/private/PRIVATE_SOURCE.json"],
+      "steps": [
+        "使用前確認 LST_PRIVATE_KNOWLEDGE 指向授權本機路徑",
+        "重查司法院是否撤下相關裁判",
+        "只記錄使用日期與檢查結果，不把資料複製進 repo"
+      ],
+      "acceptance": ["private 目錄仍只有 .gitignore 與 PRIVATE_SOURCE.json", "無外送紀錄"]
+    }
+  ],
+  "verification": {
+    "build": "dotnet build judicial3-product/tests/Judicial3.Legal.Tests/Judicial3.Legal.Tests.csproj",
+    "test": "dotnet test judicial3-product/tests/Judicial3.Legal.Tests/Judicial3.Legal.Tests.csproj",
+    "private_guard": "dotnet test --filter Private_knowledge_folder_contains_no_data_files"
+  }
+}

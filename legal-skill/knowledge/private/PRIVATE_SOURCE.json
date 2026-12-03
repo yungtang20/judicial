@@ -1,0 +1,25 @@
+{
+  "schema": "lsk-private-knowledge-source/v1",
+  "mode": "EXTERNAL_LOCAL_ONLY",
+  "environment_variable": "LST_PRIVATE_KNOWLEDGE",
+  "default_path": "D:/工作用/_refs/Legal-Skills-Taiwan-Private/private_knowledge",
+  "contents_in_repo": false,
+  "prohibited": [
+    "commit",
+    "push",
+    "publication",
+    "egress",
+    "real_case_use",
+    "formal_interview_record"
+  ],
+  "required_checks": [
+    "authorized_personnel_only",
+    "judicial_takedown_recheck_before_use",
+    "independent_source_recheck"
+  ],
+  "notes": [
+    "This folder must contain only this descriptor and its .gitignore.",
+    "Private databases, court texts and MCP caches stay at the external path.",
+    "2026-11-28 workspace consolidation: the external path moved under D:/工作用/_refs/; set LST_PRIVATE_KNOWLEDGE explicitly if the default no longer matches."
+  ]
+}

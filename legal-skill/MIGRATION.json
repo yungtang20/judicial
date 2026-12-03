@@ -1,0 +1,410 @@
+{
+ "schema": "lsk-csharp-migration/v1",
+ "updated_on": "2026-11-30",
+ "target_solution": "judicial3-product/Judicial3.sln",
+ "target_project": "judicial3-product/src/Judicial3.Legal/Judicial3.Legal.csproj",
+ "principle": "契約先行、fail closed、以 Python 測試輸出作為對照 fixture；未移植功能不得回傳推測結果。",
+ "phases": {
+  "P0": {
+   "status": "IN_PROGRESS",
+   "title": "公開法源目錄與警察流程涵蓋圖",
+   "delivered": [
+    "PublicSourceCatalog",
+    "CatalogIntegrity",
+    "ProvenanceIntegrity",
+    "PoliceCoverageMap",
+    "LegalSkillLayout"
+   ],
+   "remaining": [
+    "PoliceCoverage 的固定項目集合與 checkpoint 呈現屬 Police.Review（P1/P2）",
+    "PROVENANCE 由法律 agent 維護；C# 僅驗證"
+   ]
+  },
+  "P1": {
+   "status": "IN_PROGRESS",
+   "title": "詐欺／債務主切片與事證追溯",
+   "depends_on": [
+    "P0"
+   ],
+   "delivered": [
+    "Interview.FollowUpEngine",
+    "Interview.RightsGuard",
+    "Application.FollowUp.FollowUpApplication（schema v18）",
+    "Analysis.OffenseCatalog／HarassmentCatalog（性騷擾、跟騷與相關罪名）",
+    "Analysis.EvidenceCatalog（證據能力、證明力、自白、補強與傳聞）",
+    "Analysis.CivilRemedyCatalog（民事請求權研究候選及問句；法律審查待完成）"
+   ],
+   "remaining": [
+    "fraud_debt_analysis 與其餘 P1 模組",
+    "AI 初始問句",
+    "追問適切性法律審查"
+   ]
+  },
+  "P2": {
+   "status": "IN_PROGRESS",
+   "title": "警察程序、法源快照與來源比對",
+   "depends_on": [
+    "P1"
+   ],
+   "delivered": [
+    "Sources.LawSnapshot",
+    "Sources.LawRefresh",
+    "Sources.LawImpact"
+   ],
+   "remaining": [
+    "law-history（source_check.verify_law_history）",
+    "其他 P2 模組",
+    "官方端點實測（未授權）"
+   ]
+  },
+  "P3": {
+   "status": "PENDING",
+   "title": "其他案類、DOCX 研究草稿與互動重播",
+   "depends_on": [
+    "P2"
+   ]
+  },
+  "P4": {
+   "status": "PENDING",
+   "title": "CLI 對照、即時探針與正式替換",
+   "depends_on": [
+    "P3"
+   ]
+  }
+ },
+ "modules": [
+  {
+   "python": "knowledge/catalog_integrity.py",
+   "csharp": "Judicial3.Legal.Catalog.CatalogIntegrity",
+   "phase": "P0",
+   "status": "DONE",
+   "parity_tests": [
+    "test_catalog_integrity.py",
+    "CatalogIntegrityTests"
+   ]
+  },
+  {
+   "python": "integration/police_coverage.py",
+   "csharp": "Judicial3.Legal.Coverage.PoliceCoverageMap",
+   "phase": "P0",
+   "status": "PARTIAL",
+   "notes": "items 與 additional_areas 的載入、統計與 basis 驗證已對齊；固定項目集合與 checkpoint 呈現保留給 Police.Review（P1/P2）。",
+   "parity_tests": [
+    "test_police_coverage.py",
+    "CatalogSkeletonTests"
+   ]
+  },
+  {
+   "python": "LEGAL_AGENT_PLAN.md §9.1 (integrity script)",
+   "csharp": "Judicial3.Legal.Catalog.ProvenanceIntegrity",
+   "phase": "P0",
+   "status": "DONE",
+   "parity_tests": [
+    "ProvenanceIntegrityTests"
+   ]
+  },
+  {
+   "python": "knowledge/source_check.py",
+   "csharp": "Judicial3.Legal.Sources.SourceCheck",
+   "phase": "P1",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_antiexamples_1_to_5.py"
+   ]
+  },
+  {
+   "python": "integration/provider_gateway.py",
+   "csharp": "Judicial3.Legal.Providers.Gateway",
+   "phase": "P1",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_provider_gateway_security.py",
+    "test_provider_structured_output.py"
+   ]
+  },
+  {
+   "python": "integration/model_interface.py",
+   "csharp": "Judicial3.Legal.Providers.ModelInterface",
+   "phase": "P1",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_provider_structured_output.py"
+   ]
+  },
+  {
+   "python": "integration/fraud_debt_analysis.py",
+   "csharp": "Judicial3.Legal.Analysis.FraudDebtAnalyzer",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "parity_tests": [
+    "test_portable_contract.py",
+    "test_product_slice_fraud_debt_12_items.py",
+    "FraudDebtAnalysisTests"
+   ],
+   "notes": "16 個詐欺／民事要件目錄、決定性分析、證據關係、缺口分類與 WITHHELD 候選已移植；行為測試完成，Python golden fixture 尚未建立，法律審查未完成。"
+  },
+  {
+   "python": "integration/fraud_debt_questions.py",
+   "csharp": "Judicial3.Legal.Questions.QuestionPlanner",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "notes": "依角色與要件優先序的初始問句規劃已移植（未覆蓋要件列缺口、草稿 UNAPPROVED_RESEARCH_DRAFT）；AI 初始問句與 Python golden fixture 未完成。",
+   "parity_tests": [
+    "test_portable_contract.py",
+    "FraudDebtAnalysisTests"
+   ]
+  },
+  {
+   "python": "integration/fraud_debt_questions.py::process_answer_and_followup",
+   "csharp": "Judicial3.Legal.Interview.FollowUpEngine",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "notes": "回答分類、停止條件、輪次上限、重複偵測、完整歷史與人工接受／修改／拒絕／結束已移植；Application／Desktop 介接與 schema v18 落庫已完成，未接 AI 初始問句。",
+   "parity_tests": [
+    "FollowUpEngineTests",
+    "FollowUpPersistenceTests"
+   ]
+  },
+  {
+   "python": "integration/traceability.py",
+   "csharp": "Judicial3.Legal.Trace.TraceGraph",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "parity_tests": [
+    "test_portable_contract.py",
+    "FraudDebtAnalysisTests"
+   ],
+   "notes": "事實／證據／要件／問句／法源邊與未核驗狀態已移植；Desktop 呈現與 Python golden fixture 未完成。"
+  },
+  {
+   "python": "knowledge/rights_guard.py",
+   "csharp": "Judicial3.Legal.Interview.RightsGuard",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "notes": "NFKC 正規化與語彙層 possible_rights_exercise 已移植；完整權利邊界流程仍待整合。",
+   "parity_tests": [
+    "FollowUpEngineTests"
+   ]
+  },
+  {
+   "python": "integration/police_review.py",
+   "csharp": "Judicial3.Legal.Police.ProcedureReview",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "parity_tests": [
+    "test_police_review.py",
+    "PoliceReviewTests",
+    "PoliceCatalogCrossCheckTests"
+   ],
+   "notes": "程序檢查點與狀態用語已移植並以行為測試覆蓋；刑訴 232–242 已於 2026-11-29 收錄公開目錄，交叉測試不再保留未目錄化例外（GAP-019 已關閉）；Python golden fixture 未建立。"
+  },
+  {
+   "python": "integration/police_powers_screen.py",
+   "csharp": "Judicial3.Legal.Police.PolicePowersScreen",
+   "phase": "P2",
+   "status": "PARTIAL",
+   "parity_tests": [
+    "test_police_powers_screen.py",
+    "PoliceReviewTests",
+    "PoliceCatalogCrossCheckTests"
+   ],
+   "notes": "13 項檢查、條文引註 SHA256、嚴格版本選擇與 fail-closed 契約已移植；引註逐字回指公開目錄；Python golden fixture 未建立。"
+  },
+  {
+   "python": "knowledge/law_snapshot.py",
+   "csharp": "Judicial3.Legal.Sources.LawSnapshot",
+   "phase": "P2",
+   "status": "PARTIAL",
+   "notes": "匯入／lookup／diff／feed digest 已移植，metadata 正規化與 Python SHA256 對照；law-history 不在本模組範圍，effect 與事件日仍 NOT_VERIFIED。",
+   "parity_tests": [
+    "test_law_snapshot.py",
+    "LawSnapshotTests"
+   ]
+  },
+  {
+   "python": "integration/law_refresh.py",
+   "csharp": "Judicial3.Legal.Sources.LawRefresh",
+   "phase": "P2",
+   "status": "PARTIAL",
+   "notes": "注入 HttpClient；候選已存在即拒絕、baseline 不覆寫、非 200／重導向與預算超限 fail closed；僅離線測試，未對官方端點實測。",
+   "parity_tests": [
+    "test_law_snapshot.py",
+    "LawRefreshTests"
+   ]
+  },
+  {
+   "python": "integration/law_impact.py",
+   "csharp": "Judicial3.Legal.Sources.LawImpact",
+   "phase": "P2",
+   "status": "PARTIAL",
+   "notes": "以 ImpactTargetRegistry 對照 43 個研究目標；映射是 Python 常數快照，須隨各模組移植逐項核對，僅作人工分流。",
+   "parity_tests": [
+    "test_law_snapshot.py",
+    "LawSnapshotTests",
+    "LawRefreshTests"
+   ]
+  },
+  {
+   "python": "integration/fraud_confession.py",
+   "csharp": "Judicial3.Legal.Analysis.FraudConfession",
+   "phase": "P2",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_fraud_confession.py"
+   ]
+  },
+  {
+   "python": "integration/money_laundering_review.py",
+   "csharp": "Judicial3.Legal.Analysis.MoneyLaundering",
+   "phase": "P2",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_money_laundering_review.py"
+   ]
+  },
+  {
+   "python": "integration/special_fraud_amount.py",
+   "csharp": "Judicial3.Legal.Analysis.SpecialFraudAmount",
+   "phase": "P2",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_special_fraud_amount.py"
+   ]
+  },
+  {
+   "python": "integration/interview_replay.py",
+   "csharp": "Judicial3.Legal.Interview.Replay",
+   "phase": "P2",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_interview_replay.py",
+    "test_answer_withdrawal.py",
+    "test_disclosed_evidence_review.py"
+   ]
+  },
+  {
+   "python": "integration/account_provision_review.py",
+   "csharp": "Judicial3.Legal.Analysis.AccountProvision",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_account_provision_review.py"
+   ]
+  },
+  {
+   "python": "integration/follow_harassment_review.py",
+   "csharp": "Judicial3.Legal.Analysis.FollowHarassment",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_follow_harassment_review.py"
+   ]
+  },
+  {
+   "python": "integration/aggravated_fraud.py",
+   "csharp": "Judicial3.Legal.Analysis.AggravatedFraud",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_antiexamples_1_to_5.py"
+   ]
+  },
+  {
+   "python": "integration/fraud_debt_documents.py",
+   "csharp": "Judicial3.Legal.Documents.FraudDebt",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_portable_contract.py"
+   ]
+  },
+  {
+   "python": "integration/contract_validation.py",
+   "csharp": "Judicial3.Legal.Contracts.Validator",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_provider_structured_output.py"
+   ]
+  },
+  {
+   "python": "integration/judgment_verification.py",
+   "csharp": "Judicial3.Legal.Sources.JudgmentVerification",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_judgment_verification.py"
+   ]
+  },
+  {
+   "python": "tools/catalog_crosscheck.py",
+   "csharp": "Judicial3.Legal.Tools.CatalogCrosscheck",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_catalog_crosscheck.py"
+   ]
+  },
+  {
+   "python": "provider_cli.py",
+   "csharp": "Judicial3.Legal.Cli.Provider",
+   "phase": "P3",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_provider_cli_interaction.py",
+    "test_provider_cli_selection.py"
+   ]
+  },
+  {
+   "python": "cli.py",
+   "csharp": "Judicial3.Legal.Cli.Entry",
+   "phase": "P4",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_portable_contract.py",
+    "test_consolidation_acceptance.py"
+   ]
+  },
+  {
+   "python": "tools/provider_live_synthetic_probe.py",
+   "csharp": "Judicial3.Legal.Tools.LiveProbe",
+   "phase": "P4",
+   "status": "PENDING",
+   "parity_tests": [
+    "test_provider_live_synthetic_probe.py"
+   ]
+  },
+  {
+   "python": "knowledge/source_check.py::verify_law_history",
+   "csharp": "Judicial3.Legal.Sources.LawHistory",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "notes": "來源身分、版本排序、最新文字差異、擷取失敗與完整性未知狀態已移植；只處理呼叫端提供的官方回應，未連外；完整 source_check 尚未移植。",
+   "parity_tests": [
+    "test_law_snapshot.py",
+    "LawHistoryTests"
+   ]
+  },
+  {
+   "python": "integration/harassment_offense_catalog",
+   "csharp": "Judicial3.Legal.Analysis.OffenseCatalog／HarassmentCatalog",
+   "phase": "P1",
+   "status": "PARTIAL",
+   "notes": "性騷擾、跟蹤騷擾、強制猥褻、傷害、恐嚇與竊盜候選要件已接入分析、追溯、證據失效與問句；警察職權行使法不納入本次更新或問句。法律審查、完整案類擴充與評分案例尚未完成。",
+   "parity_tests": [
+    "HarassmentAnalysisTests"
+   ]
+  }
+ ],
+ "fixture_policy": {
+  "generator": "datasys/.local/dev-venv/Scripts/python.exe",
+  "format": "JSON golden files under tests/Judicial3.Legal.Tests/Fixtures/<module>/",
+  "rule": "Python 只用於產生離線 fixture，不得成為正式執行期依賴"
+ },
+ "blocking_gates": [
+  "所有法律結論維持 WITHHELD",
+  "未移植模組 fail closed",
+  "private 快取不得進 repo",
+  "C# 對照測試通過前不移除 Python 實作"
+ ]
+}
