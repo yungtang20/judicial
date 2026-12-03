@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- publish 使用 win-x64；宣告 RID 讓 restore 產生/保留對應的 packages.lock.json 區段 -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Remove="$(NuGetPackageRoot)microsoft.web.webview2\1.0.4314.35\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <ProjectReference Include="../Judicial3.Application/Judicial3.Application.csproj" />
+    <ProjectReference Include="../Judicial3.Ai/Judicial3.Ai.csproj" />
+    <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
+    <ProjectReference Include="../Judicial3.Composition/Judicial3.Composition.csproj" />
+    <Content Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- T02：凍結法源 manifest 隨程式部署；解析器只讀 articles[]，不連網、不代填條文。 -->
+    <Content Include="..\..\evaluation\legal-sources\manifest.json" Link="evaluation\legal-sources\manifest.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

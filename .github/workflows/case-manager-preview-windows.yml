@@ -1,0 +1,42 @@
+name: case-manager-preview-windows
+
+on:
+  push:
+    branches:
+      - main
+      - feature/case-manager-preview-20261117
+    paths:
+      - 'case-manager-preview/**'
+      - '.github/workflows/case-manager-preview-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-and-package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Privacy regression checks
+        run: dotnet run --project case-manager-preview/tests/PrivacyChecks.csproj -c Release
+      - name: Publish self-contained Windows app
+        run: dotnet publish case-manager-preview/CaseManagerPreview.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=true -o dist
+      - name: Generate SHA-256 manifest
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } |
+            Sort-Object Name | ForEach-Object {
+              $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+              "$hash  $($_.Name)"
+            } | Set-Content -Path dist/SHA256SUMS.txt -Encoding utf8
+          Copy-Item case-manager-preview/README.md dist/README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CaseManagerPreview-win-x64
+          path: dist/**
+          if-no-files-found: error
+          retention-days: 30

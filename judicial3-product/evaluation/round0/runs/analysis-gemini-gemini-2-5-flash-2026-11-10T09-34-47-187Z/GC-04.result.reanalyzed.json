@@ -1,0 +1,135 @@
+{
+ "caseId": "GC-04",
+ "title": "匿名檢舉辦公室財物短少（犯罪嫌疑不明：無具體涉嫌人）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "竊盜罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 3,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第335條第1項侵占（物之持有者若將之入己）",
+    "goldNonCriminal": false,
+    "goldArticle": "335",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   },
+   {
+    "gold": "刑法第320條第1項竊盜（若有人竊取）",
+    "goldNonCriminal": false,
+    "goldArticle": "320",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 1,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   },
+   {
+    "gold": "行政疏失（不排除非刑事結論）",
+    "goldNonCriminal": false,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/3",
+  "majorityHitName": "0/3",
+  "majorityHit": "0/3",
+  "loose2DiagnosticOnly": [
+   "刑法第320條第1項竊盜（若有人竊取）"
+  ],
+  "modalStrictHit": "0/3",
+  "majorityCandidateSet": [
+   {
+    "offense": "竊盜罪",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "竊盜罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "竊盜罪"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "deliverableAggregate": null,
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "881863dd76c46c04da79726d11d61cb167eceef29b717fbb3b936b92fa2f4abd",
+   "rawFile": "GC-04-r0.raw.json",
+   "offenseKeys": [
+    "name:竊盜"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

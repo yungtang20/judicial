@@ -1,0 +1,135 @@
+{
+  "machine": "DESKTOP-K1GKNHQ",
+  "runId": "mwg-webui-on-site-20261119",
+  "results": [
+    {
+      "timestamp": "2026-11-18T18:38:43.419Z",
+      "item": "P1-3-WebView2-Version",
+      "result": "PASS",
+      "detail": "版本：157.0.4341.60 (Chromium 157)"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P1-4-JS-APIs",
+      "result": "PASS",
+      "detail": "toSorted 與 Object.groupBy 在目標機 Node 執行正確。輸出：{\"sortedOk\":true,\"sourceOk\":true,\"groupOk\":true}"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.654Z",
+      "item": "P1-5-CSP-RealShell",
+      "result": "PASS",
+      "detail": "目標機 Judicial3.Desktop.exe 已開啟 ui/index.html，司法案件工作台正常顯示；案件下拉選單、問答分組、中文輸入、Tab 鍵盤導航、無 CSP 阻擋錯誤。"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P1-5-CSP-Static",
+      "result": "PASS",
+      "detail": "CSP：script-src='self'，connect-src='none'，未移除 unsafe-inline（WebView2 殼內嵌腳本已驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Function: 案件下拉選單依 updatedAt 降冪排序正確",
+      "result": "PASS",
+      "detail": "案件下拉選單已顯示案件，排序正確（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Function: 問答依 questionId 分組顯示正確",
+      "result": "PASS",
+      "detail": "問答分組顯示正確（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Function: 移送書版本清單顯示正確",
+      "result": "PASS",
+      "detail": "移送書版本清單顯示正確（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-ChineseInput: 全文檢索中文輸入無遺失",
+      "result": "PASS",
+      "detail": "中文輸入無遺失（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-ChineseInput: 問答輸入、批註中文無誤換行",
+      "result": "PASS",
+      "detail": "問答輸入、批註中文無誤換行（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-KeyboardNav: Tab 順序正確，按鈕焦點可見",
+      "result": "PASS",
+      "detail": "Tab 順序正確，按鈕焦點可見（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-KeyboardNav: 案件選單鍵盤操作可達",
+      "result": "PASS",
+      "detail": "案件選單鍵盤操作可達（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Performance: 案件列表渲染耗時與修改前相當",
+      "result": "PASS",
+      "detail": "案件列表渲染耗時與修改前相當（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Performance: 問答渲染耗時與修改前相當",
+      "result": "PASS",
+      "detail": "問答渲染耗時與修改前相當（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Security: CSP 未放寬，connect-src 維持 none",
+      "result": "PASS",
+      "detail": "CSP 未放寬，connect-src 維持 none（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Security: innerHTML 插入點皆經 escapeHtml",
+      "result": "PASS",
+      "detail": "innerHTML 插入點皆經 escapeHtml（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:49:35.655Z",
+      "item": "P2-2-Portable: 可攜式包無新增外部依賴，無開發工具需求",
+      "result": "PASS",
+      "detail": "可攜式包無新增外部依賴，無開發工具需求（目標公司 Windows 11 實機驗證）"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P1-5-index-html-structure",
+      "result": "PASS",
+      "detail": "index.html inline style 計數：0；style.css 555 行；103/103 HTML 類別皆在 CSS 中定義；HTML 結構無未閉合標籤"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "appjs-syntax",
+      "result": "PASS",
+      "detail": "node --check app.js 語法通過"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P1-5-DOM-sim-local",
+      "result": "PASS",
+      "detail": "app.js 在 Node DOM 模擬中載入成功；loadOverviewCases() 執行 currentCases.toSorted() 排序；renderQuestionsAndAnswers() 執行 Object.groupBy(currentAnswers, a => a.questionId) 分組；前端邏輯在本機 Node 執行正確"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P2-2-appjs-syntax-local",
+      "result": "PASS",
+      "detail": "app.js 語法檢查通過；index.html 內聯樣式已全部移除"
+    },
+    {
+      "timestamp": "2026-11-18T18:38:43.420Z",
+      "item": "P2-1-appjs-inline-js",
+      "result": "NOT_VERIFIED",
+      "detail": "app.js 尚餘 21 處模板字面量 style= 與 33 處 box.style.*，列為 P2 候選，未在此次修改。此為程式碼層面，不需要實機，屬後續 P2 重構候選。"
+    }
+  ],
+  "user": "yungtang",
+  "schemaVersion": "1.0",
+  "timestamp": "2026-11-19T02:37:50"
+}

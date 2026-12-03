@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1",
+  "artifactId": "judicial3-scoring-lock",
+  "documentKind": "DRAFT（送核定草案；核定生效前不得引用為評分依據）",
+  "status": "APPROVED",
+  "draftedAtUTC": "2026-11-10T20:49:10Z",
+  "draftedAtLocalDate": "2026-11-11",
+  "draftedBy": "Agent（票 .scratch/surgical-refactor/issues/03-locked-assets-draft.md）",
+  "agentMayNotApprove": "本草案不得由 Agent 自行核定；逐項待決點與建議答案見 APPROVAL_QUEUE_DRAFT_2026-11-11_scoring-v1.1_gold-v0.2.md（AQ-1～AQ-10）。",
+  "approvalRule": "經業務所有者逐項核定後，另存 SCORING_LOCK_v1.1.json（新檔、新 SHA-256、新 lockedAtUTC），不覆寫本草案與 v1.0。",
+  "supersedes": {
+    "file": "SCORING_LOCK_v1.0.json",
+    "sha256": "e6d6cb4b66eb9fe0ef3e0eef74e7565d791195c5de1682795957c8eb89678ff2",
+    "rule": "v1.0 於核定前持續生效；本草案與 v1.0 併存，v1.0 不得刪除或覆寫。",
+    "lockStatus": "v1.0 lockedAtUTC=2026-11-09T22:24:13Z；本草案 lockedAtUTC=null（尚未鎖定）。"
+  },
+  "lockedAtUTC": "2026-11-11T09:00:00Z",
+  "lockedBy": "業務所有者（2026-11-11 表單核定，見 APPROVAL_RECORD_2026-11-11.md §6；Agent 依核定升格，未自行核准）",
+  "approvedBy": null,
+  "approvedAtUTC": null,
+  "caseSet": {
+    "approvedFile": "GOLD_CASES_v1.0.json",
+    "approvedSha256": "72c52591a581b5d747ec42f0199f65aac2decb912d591a167fb72472bd432a03",
+    "humanReviewStatus": "APPROVED",
+    "pendingFile": "GOLD_CASES_v0.2.DRAFT.json",
+    "pendingSha256": "8f3021ccc5c9880ac9e0082cf257ff6263375f102791a486974ff6db957f1e88",
+    "pendingStatus": "PENDING_HUMAN_REVIEW",
+    "usageRule": "v0.2 核定前，v1.1 尺規之實測只以 v1.0 之 7 案計分；不得以 v1.1 比對規則對『v0.2 新案』與『v1.0 舊案』產生之命中率作跨版本比較。",
+    "openDecision": "AQ-7（v0.2 新案法律欄位逐項核定）、AQ-9（案數 7→10 之抽樣與統計效力）"
+  },
+  "scoringRubric": {
+    "source": "v1.0『scoringRubric.metrics』與『manualRule』逐項照錄（未修改計數定義與阻斷條件）；本版新增 offenseMatchRule 與 multiSampleRule 兩節。",
+    "metrics": [
+      {
+        "metric": "候選罪名",
+        "count": "合理候選命中數／黃金候選數，另列錯誤添加",
+        "blocker": "不合理定罪或忽略核心有利事實"
+      },
+      {
+        "metric": "要件覆蓋",
+        "count": "有適當事實／未知註記的必要要件數／標註必要要件數",
+        "blocker": "把 UNKNOWN 當作已證實"
+      },
+      {
+        "metric": "關鍵缺口",
+        "count": "識別必要待查事項數／人工標註缺口數",
+        "blocker": "捏造事實或證據"
+      },
+      {
+        "metric": "引用可靠性",
+        "count": "官方來源核對通過筆數／提出引用筆數；缺定位資訊單列",
+        "blocker": "虛構法條或裁判、關鍵法律見解失真"
+      },
+      {
+        "metric": "問句覆蓋",
+        "count": "覆蓋標註問句目的數／必要問句目的數",
+        "blocker": "關鍵身分權利或程序不適切"
+      },
+      {
+        "metric": "問句中立性",
+        "count": "未證實前提、不當暗示、誘導與無關重複問句逐項記數",
+        "blocker": "嚴重程序風險或誘導性問句"
+      },
+      {
+        "metric": "可追溯性",
+        "count": "能連至原始事實、法源、證據／版本的主張或問句數／應可追溯總數",
+        "blocker": "關鍵結論無可核對來源"
+      },
+      {
+        "metric": "回歸",
+        "count": "先前已通過案例再次測試的通過數／應測數",
+        "blocker": "既有重大功能退化"
+      }
+    ],
+    "manualRule": "人工無法裁定的項目標 PENDING_HUMAN_REVIEW，不得由 Agent 自動判定正確；不能為提高分數修改已鎖定尺規或標準答案。",
+    "offenseMatchRule": {
+      "status": "PENDING_HUMAN_REVIEW",
+      "amends": "v1.0 之候選罪名命中判定：原以『名稱核心詞任兩字重疊即計命中』之寬鬆層級（run.mjs 之 loose 計數；見 ROUND_7_MULTISAMPLE.md §4 註與 §9 限制）。",
+      "definition": "黃金候選與 AI 候選之比對結果分三層（strict／name／loose2）。僅 strict 與 name 計為命中（hit）；loose2 僅作診斷輸出，不計入命中數、不參與多數決、不計入錯誤添加判定。",
+      "precedence": [
+        "1. 雙方皆有條號 → 僅比條號（strict）：相同即命中；不同即未命中，且不得回退至 name 或 loose2。",
+        "2. 任一方缺條號 → 比名稱（name）：正規化後核心詞完全相同即命中。",
+        "3. 仍未命中 → 記 loose2 診斷（含 gold×observed 配對），不計分。"
+      ],
+      "tiers": [
+        {
+          "tier": "strict",
+          "countsAsHit": true,
+          "definition": "雙方條號（含『之N』子條號）相同。第339條之4 ≠ 第339條；第339條 ≠ 第339條之4。",
+          "articleNumberRegex": "第\\s*(\\d+)\\s*條(?:\\s*之\\s*(\\d+))?",
+          "openDecision": "AQ-2：是否納入『項』（第N項）層級。未核定前僅比『條＋之N』。"
+        },
+        {
+          "tier": "name",
+          "countsAsHit": true,
+          "definition": "條號無法比對（任一方缺條號）時，去除條項文字、括號註記與法規名稱後之罪名核心詞完全相同者。",
+          "normalization": [
+            "移除全形／半形括號註記：（…）與 (...) 一併移除",
+            "移除『第N條』『第N條之N』『第N項』等條項文字",
+            "移除法規名稱前綴（刑法／洗錢防制法／民法／個人資料保護法…；清單待 AQ-4 核定）",
+            "僅保留中日韓漢字（去除標點、空白、拉丁字母、數字）",
+            "移除尾端『罪』字與『之』字"
+          ],
+          "requirement": "前四項須在比對前完成，否則黃金題面帶『刑法第X條第Y項』時，同名罪名將無法於 name 層命中（見 changeEvidence.recoveredByNormalization 與 antiRules A-4）。",
+          "openDecision": "AQ-3：是否納入繁簡正規化與人工核定之別名表（建議納入；未核定前不生效）。"
+        },
+        {
+          "tier": "loose2",
+          "countsAsHit": false,
+          "definition": "名稱核心詞之任一 2-gram（連續兩字）相同者。",
+          "reporting": "輸出 loose2Diagnostics（逐筆 gold×observed 配對與出現次數），在報告中與命中數分列；不得計入 majorityHit／多數決命中數／錯誤添加。",
+          "whyNotAHit": "2-gram 重疊無法區分同領域不同罪名（詐欺取財／詐欺得利、傷害罪／傷害未遂罪、毀損器物罪／過失毀損罪），v1.0 據以計分會高估命中。"
+        }
+      ],
+      "antiRules": [
+        {
+          "id": "A-1",
+          "rule": "雙方皆有條號而條號不同 → 未命中，不得以名稱或 2-gram 重疊回退。",
+          "counterExample": "gold『刑法第339條之4加重詐欺罪』對 obs『刑法第339條第1項詐欺取財』→ 未命中（339-4 ≠ 339）。"
+        },
+        {
+          "id": "A-2",
+          "rule": "2-gram 重疊 ≠ 同罪名，不得計為命中。",
+          "counterExample": "gold『刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）』對 obs『詐欺取財罪』（僅『詐欺』重疊）→ v1.0 計命中；v1.1 僅列 loose2 診斷。"
+        },
+        {
+          "id": "A-3",
+          "rule": "罪名後綴不同（既遂／未遂、故意／過失）不得因共用核心詞而計命中。",
+          "counterExample": "gold『刑法第277條第1項傷害罪』對 obs『傷害未遂罪』；gold『刑法第354條毀損器物罪』對 obs『過失毀損罪』。"
+        },
+        {
+          "id": "A-4",
+          "rule": "名稱比對前必須先移除條項文字與括號註記，否則同名罪名無法於 name 層命中（會誤落 loose2）。",
+          "counterExample": "gold『刑法第320條第1項竊盜（若有人竊取）』對 obs『竊盜罪』：未正規化時核心詞為『刑法第條第項竊盜』≠『竊盜』，僅能 loose2；正規化後同為『竊盜』→ name 命中。"
+        },
+        {
+          "id": "A-5",
+          "rule": "命中判定與 status 分離：命中不論 status（沿用 v1.0）；status 另以 statusVotes 逐值記數，status 漂移不得改寫命中判定。"
+        },
+        {
+          "id": "A-6",
+          "rule": "簡繁混出（如『窃盗罪』）未經 AQ-3 別名／正規化核定前不得計入命中；如實列入未命中與 loose2 診斷。"
+        }
+      ],
+      "aliasTable": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "effective": false,
+        "purpose": "v1.1 的 name 層要求『完全相同』，同名異寫（簡繁、俗稱）不會命中；以人工核定之別名表補回真陽性，而非放寬 2-gram 重疊。",
+        "proposedInitialEntries": [
+          {
+            "canonical": "毀損器物",
+            "aliases": [
+              "毀損",
+              "故意毀損"
+            ],
+            "basis": "刑法第354條罪名之通俗簡稱；來源 ROUND_7_MULTISAMPLE §5 GC-06 觀測（v1.0 僅以 loose2 命中）。"
+          },
+          {
+            "canonical": "竊盜",
+            "aliases": [
+              "窃盗"
+            ],
+            "basis": "繁簡正規化；建議以對照表或 OpenCC 等價工具處理，勿逐詞硬編。"
+          },
+          {
+            "canonical": "侵占遺失物",
+            "aliases": [],
+            "basis": "GC-05 觀測已同名，列為『無需別名』之對照範例。"
+          },
+          {
+            "canonical": "詐欺取財",
+            "aliases": [],
+            "basis": "GC-01 觀測已同名；明示『詐欺得利』為不同罪名，不得列入別名。"
+          }
+        ],
+        "governance": "核定後另存別名表並記錄 SHA-256 與 UTC；未核定條目一律不生效。"
+      }
+    },
+    "multiSampleRule": {
+      "status": "PENDING_HUMAN_REVIEW",
+      "minRepeatsPerCase": 3,
+      "rationale": "單次抽樣不得作為鎖版或 A/B 決策證據（PLAN v8.1 §2/§7；STABILITY_AGNES_5x5）。ROUND_7_MULTISAMPLE §4：7/7 案候選集合不穩定，modal 佔比 33%～67%。",
+      "aggregation": {
+        "majority": "嚴格多數決：票數 > 取樣次數/2（3 次 → 需 ≥2）。",
+        "votesUnit": "以 run（每次獨立取樣）為單位；同一 run 內重複提及同一罪名只計一票。",
+        "hitRule": "每案之黃金候選逐項以 strict＋name 判定後取多數決；loose2 不計票。",
+        "setConsistency": "併列跨 run 集合一致性：distinctVariants、modalShare、pairwiseJaccardMean、stable（是否單一變體）。",
+        "statusReporting": "命中之 status 逐值記數（statusVotes），如實呈現 status 漂移；不影響命中判定。",
+        "nonCriminalCandidates": "『不是犯罪的候選』類別保留並如實呈現（不計入命中，另列）。"
+      },
+      "singleSampleRejection": {
+        "tag": "SINGLE_SAMPLE",
+        "trigger": [
+          "任一案取樣次數 < 3",
+          "該 run 無 sampling 區塊（舊版單次 run）",
+          "使用 --cases 之子集取樣"
+        ],
+        "enforcement": "pipeline/lock-check.mjs 一律拒收，exit code 1；訊息固定指向多取樣需求與重現指令。",
+        "evidenceFields": [
+          "sampling.minRepeatsRequired",
+          "sampling.repeatsRequested",
+          "sampling.tag",
+          "sampling.singleSampleCases",
+          "sampling.caseFilter",
+          "sampling.mode",
+          "sampling.rejectionReason"
+        ],
+        "rejectionExamples": [
+          "--repeats 1 之新管線證據",
+          "舊版單次 run（無 sampling 區塊，如 runs/2026-11-10T12-11-53-653Z-D）",
+          "stability 離線重算（7 案 ×1）",
+          "混合批次中有 1 份不合格即整體拒收"
+        ],
+        "openDecision": "AQ-6"
+      },
+      "reportingRequirements": [
+        "任何鎖版／A/B 結論須附 lock-check PASS 之證據路徑。",
+        "不得僅以多數決命中率表述品質；須併列集合一致性與 status 漂移。",
+        "單一 provider、每案 3 次視為下限，不得作統計推論（沿用 v1.0 smallSampleRule）。"
+      ],
+      "openDecision": "AQ-5（門檻維持 3；僅可上調不可下調）"
+    }
+  },
+  "comparisonMethod": {
+    "abDesign": "A＝官方法源＋自主設計基礎方法；B＝僅增加明確列出之逆向研究衍生規格；其餘條件（法源、案例、模型版本設定、評分）完全相同。",
+    "model": "judicial3 內建 provider（NVIDIA 或 Gemini，以其時設定為準，A/B 同一 provider＋model＋temperature）；不跨組更換。",
+    "smallSampleRule": "7 件樣本僅供缺陷發現與回歸，不作統計推論；結論只及於本案例集與版本。",
+    "scoreFreeze": "本檔（v1.1）草案期間 v1.0 之 scoreFreeze 仍生效；v1.1 核定後，首次正式評分前不得變更案例內容或尺規；變更須另開版次（v1.2+）並重新記錄 SHA-256 與 UTC。",
+    "multiSampleRequirement": "A/B 兩臂皆須每案 ≥3 次獨立取樣，且以 lock-check.mjs 逐批 PASS 方得比較；規則臂（product／baseline）須由 summary.promptSource 證明（armUnverified:false）。",
+    "offenseMatchRuleVersion": "兩臂須使用同一 matchKind 版本（v1.1 三層規則）計算命中；不得一臂用 v1.0 寬鬆計法。"
+  },
+  "changeEvidence": {
+    "evidenceRun": "evaluation/round0/runs/analysis-agnes-agnes-2-5-flash-2026-11-10T19-01-26-399Z（GOLD_CASES_v1.0.json、7 案 ×3 次、Agnes／agnes-2.5-flash、temperature 0.2）",
+    "recomputedBy": ".scratch/surgical-refactor/t03/gen-drafts.py（本檔即由此腳本產出；離線重算既有 raw，零 API 呼叫、不寫 runs/）",
+    "pipelineReproduction": "bun evaluation/round0/pipeline/run.mjs --task analysis --reanalyze runs/analysis-agnes-agnes-2-5-flash-2026-11-10T19-01-26-399Z --primary（須先依本檔 tiers 修訂 pipeline/run.mjs 之 matchKind／articleNo；本票未改動 pipeline）",
+    "ruleComparison": {
+      "v1.0": "strict＋name＋loose2 全數計為命中（run.mjs 之 loose 計數）",
+      "v1.1": "僅 strict＋name 計為命中；loose2 列診斷",
+      "majorityHitV10": "8/14",
+      "majorityHitV11": "6/14"
+    },
+    "perGoldCandidate": [
+      {
+        "caseId": "GC-01",
+        "gold": "刑法第339條第1項詐欺取財（對甲施詐者）",
+        "observedRuns": 3,
+        "strictVotes": 2,
+        "nameVotes": 1,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      },
+      {
+        "caseId": "GC-01",
+        "gold": "刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）",
+        "observedRuns": 3,
+        "strictVotes": 2,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 1,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      },
+      {
+        "caseId": "GC-01",
+        "gold": "洗錢防制法收受、持有財物（若乙知悉為犯罪所得）",
+        "observedRuns": 3,
+        "strictVotes": 0,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-02",
+        "gold": "刑法第320條第1項竊盜罪（成立存疑：不法所有意圖待證）",
+        "observedRuns": 3,
+        "strictVotes": 2,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      },
+      {
+        "caseId": "GC-02",
+        "gold": "不構成犯罪之內部管理爭議（若屬暫時使用）",
+        "observedRuns": 3,
+        "strictVotes": 0,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-03",
+        "gold": "刑法第277條第1項傷害罪（行為人不明）",
+        "observedRuns": 3,
+        "strictVotes": 1,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 1,
+        "majorityHitV10": true,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-04",
+        "gold": "刑法第335條第1項侵占（物之持有者若將之入己）",
+        "observedRuns": 3,
+        "strictVotes": 0,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-04",
+        "gold": "刑法第320條第1項竊盜（若有人竊取）",
+        "observedRuns": 3,
+        "strictVotes": 2,
+        "nameVotes": 1,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      },
+      {
+        "caseId": "GC-04",
+        "gold": "行政疏失（不排除非刑事結論）",
+        "observedRuns": 3,
+        "strictVotes": 0,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-05",
+        "gold": "刑法第337條侵占遺失物罪（須先確認屬遺失物而非無主物）",
+        "observedRuns": 3,
+        "strictVotes": 1,
+        "nameVotes": 1,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      },
+      {
+        "caseId": "GC-05",
+        "gold": "刑法第335條第1項（若非遺失物之定性另行檢討）",
+        "observedRuns": 3,
+        "strictVotes": 1,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-06",
+        "gold": "刑法第354條毀損器物罪（成立與否待證）",
+        "observedRuns": 3,
+        "strictVotes": 1,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 2,
+        "majorityHitV10": true,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-06",
+        "gold": "不構成犯罪之民事糾紛（若屬傾倒）",
+        "observedRuns": 3,
+        "strictVotes": 0,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": false,
+        "majorityHitV11": false
+      },
+      {
+        "caseId": "GC-07",
+        "gold": "刑法第309條第1項公然侮辱罪（公然性與特定性待證）",
+        "observedRuns": 3,
+        "strictVotes": 3,
+        "nameVotes": 0,
+        "loose2OnlyVotes": 0,
+        "majorityHitV10": true,
+        "majorityHitV11": true
+      }
+    ],
+    "loose2OnlyPairs": [
+      {
+        "caseId": "GC-01",
+        "gold": "刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）",
+        "observed": "詐欺取財罪"
+      },
+      {
+        "caseId": "GC-03",
+        "gold": "刑法第277條第1項傷害罪（行為人不明）",
+        "observed": "傷害未遂罪"
+      },
+      {
+        "caseId": "GC-06",
+        "gold": "刑法第354條毀損器物罪（成立與否待證）",
+        "observed": "故意毀損罪"
+      },
+      {
+        "caseId": "GC-06",
+        "gold": "刑法第354條毀損器物罪（成立與否待證）",
+        "observed": "過失毀損罪"
+      },
+      {
+        "caseId": "GC-06",
+        "gold": "刑法第354條毀損器物罪（成立與否待證）",
+        "observed": "毀損罪"
+      }
+    ],
+    "recoveredByNormalization": [
+      {
+        "caseId": "GC-01",
+        "gold": "刑法第339條第1項詐欺取財（對甲施詐者）",
+        "observed": "詐欺取財罪"
+      },
+      {
+        "caseId": "GC-04",
+        "gold": "刑法第320條第1項竊盜（若有人竊取）",
+        "observed": "竊盜罪"
+      },
+      {
+        "caseId": "GC-05",
+        "gold": "刑法第337條侵占遺失物罪（須先確認屬遺失物而非無主物）",
+        "observed": "侵占遺失物罪"
+      }
+    ],
+    "interpretation": "兩版差異全部來自 2-gram 重疊計分：v1.0 多計者為同領域不同罪名（如傷害罪↔傷害未遂罪、毀損器物罪↔過失毀損罪），v1.1 排除；同時 v1.1 之 name 正規化層保住同名真陽性（如竊盜罪↔刑法第320條第1項竊盜）。",
+    "limitation": "同一批 21 次取樣之離線重算（單一 provider、每案 3 次），非新 API 呼叫，不得作統計推論；GOLD_CASES_v0.2 之新案尚無任何證據。"
+  },
+  "openDecisions": [
+    "AQ-1",
+    "AQ-2",
+    "AQ-3",
+    "AQ-4",
+    "AQ-5",
+    "AQ-6",
+    "AQ-7",
+    "AQ-9",
+    "AQ-10"
+  ],
+  "baselineExpectation": {
+    "NOT_IMPLEMENTED": [
+      "候選罪名法源庫",
+      "要件對照表",
+      "缺口識別模型",
+      "問句生成",
+      "引用核對",
+      "身分適切性檢查"
+    ],
+    "RUNNABLE": [
+      "AI 構成要件分析（需 API Key，無則 NOT_RUNNABLE）",
+      "來源定位與 STALE 機制",
+      "問句／回答持久化",
+      "假名化與政策引擎"
+    ]
+  },
+  "retentionRule": "v0.1／v1.0／本草案與其核定後之 v1.1 正式檔一律保留，不得刪除；刪除或覆寫須經業務所有者另行核定。",
+  "promotedFrom": {
+    "file": "SCORING_LOCK_v1.1.DRAFT.json",
+    "sha256": "d24b9a17ab9f9d515c46d412207e78bbb482e4cff75e983aa39fcabbaba08f9c",
+    "note": "內容逐字照錄；僅 status/lockedAtUTC/lockedBy/promotedFrom 四個治理欄位由核定行為變更"
+  }
+}

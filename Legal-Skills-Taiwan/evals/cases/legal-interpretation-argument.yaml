@@ -1,0 +1,12 @@
+slug: legal-interpretation-argument
+why: 解釋方法以臺灣法源語彙
+must_include:
+- 文義解釋
+- 體系解釋
+- 立法理由
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

@@ -1,0 +1,13 @@
+{
+ "caseId": "GC-05",
+ "latencyMs": 11201,
+ "contractErrors": [
+  "purpose: 釐清事实"
+ ],
+ "coverage": {
+  "hit": 2,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 8
+}

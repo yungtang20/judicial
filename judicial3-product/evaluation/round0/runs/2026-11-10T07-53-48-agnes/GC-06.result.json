@@ -1,0 +1,11 @@
+{
+ "caseId": "GC-06",
+ "model": "agnes-2.5-flash",
+ "inputSha": "878e0052c26debfb",
+ "outputSha": "7b393dce0c3e76a3",
+ "latencyMs": 6032,
+ "contractErrors": [
+  "basisQuote not verbatim: \"鄰居癸稱聽見碰撞聲並看到壬從辛家門口快步離開，但未直擊碰撞瞬間\"",
+  "basisQuote not verbatim: \"鄰居癸稱聽見碰撞聲並看到壬從辛家門口快步離開\""
+ ]
+}

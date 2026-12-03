@@ -1,0 +1,120 @@
+#!/usr/bin/env bun
+// Round 0 baseline pipeline: GC-01..07 -> sanitize -> policy -> NVIDIA -> contract validate -> score
+// Read-only against gold cases; writes raw outputs to evaluation/round0/runs/<ts>/
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const round0 = join(dirname(fileURLToPath(import.meta.url)), "..");
+const apiKey = process.env.J3_API_KEY ?? process.env.NVAPI_KEY ?? process.env.AGNES_API_KEY;
+if (!apiKey) { console.error("NVAPI_KEY not set"); process.exit(2); }
+
+const gold = JSON.parse(readFileSync(`${round0}/GOLD_CASES_v1.0.json`, "utf-8"));
+const model = process.env.J3_MODEL ?? process.env.AGNES_MODEL ?? "z-ai/glm-5.3-flash";
+const endpoint = process.env.J3_ENDPOINT ?? process.env.AGNES_BASE_URL + "/chat/completions" ?? "https://integrate.api.nvidia.com/v1/chat/completions";
+
+const systemPrompt = `你是協助台灣司法警察的案情分析助手。輸入是案件來源文字。
+只根據輸入文字做構成要件分析，不得引入輸入以外的事實。
+回覆 JSON：{"requiresHumanReview":true,"candidates":[{"offense":"候選罪名","status":"true|false|unknown","basisQuotes":["必須是輸入文字的逐字片段"],"reasonsFor":"成立理由","reasonsAgainst":"不成立理由"}],"evidenceGaps":["待補證據"]}
+basisQuotes 必須逐字出現在輸入文字中，不得改寫或捏造。最多 4 個候選，最少 1 個。
+basisQuotes 複製規則（重要）：
+1. 每個 basisQuote 必須是輸入文字中「連續字元」的精確複製，用複製貼上的方式取得，不得憑記憶重打。
+2. 不得省略、增加或修改任何字元：括號（如「（當時在樓下倒垃圾）」）、標點、引號「」『』、數字都必須保留原樣。
+3. 若句子含括號補語，必須連括號一起複製，不得跳過。
+4. 引號一律使用輸入中出現的原始符號（如「」），不得改為『』、不得改為 ASCII 雙引號 \"、單引號或任何其他符號。
+5. 較長的句子可拆成多個較短的逐字片段；寧可短而精確，不可長而失真。
+status 判定規則（重要）：
+6. status 只能根據輸入文字「直接載明」的事實判定；主觀要件（故意、意圖、知情）只要輸入未直接載明，一律標 "unknown"，不得從行為外觀推定。
+7. 案情存在合理替代解釋（如暫時使用、誤會、行政疏失）時，status 不得標 "true" 或 "false"，必須標 "unknown"，並在 reasonsAgainst 寫出該替代解釋。
+8. 程序或身分前提未確認時（如被害人/所有人不明、行為人身分不明），status 不得標 "true"。
+evidenceGaps 分類規則（重要，至少各一條，除非輸入已載明）：
+9. 「主觀證據」：行為人的認知、意圖、動機需要查證的事項。
+10. 「客觀跡證」：監視器、物證、鑑定、紀錄等需要調取的事項。
+11. 「程序查核」：登記、流程、通報、筆錄等行政程序需要核對的事項。
+12. 每條 gap 需具體到「查什麼、怎麼查」（如「調取○處監視器比對○時段」，而非僅「調查監視器」）。
+候選罪名格式規則（重要）：
+13. offense 欄必須為「罪名（刑法第N條第M項）」格式，條號必須真實且與罪名對應；不確定條號時寫「罪名（條號待查）」，不得杜撰條號。
+14. 不確定是否成立時仍可列出候選（status 標 unknown）；但不得列出與案情類型完全無涉的罪名（如無毀損跡證卻列毀損罪）。`;
+
+async function callModel(text, attempt = 0) {
+  if (attempt > 5) throw new Error("rate-limited: exceeded 5 retries");
+  const body = JSON.stringify({
+    model,
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: text },
+    ],
+    response_format: { type: "json_object" },
+    temperature: 0.2,
+    max_tokens: 4096,
+    reasoning_effort: "none",
+  });
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body,
+  });
+  if (!res.ok) {
+    const detail = (await res.text()).slice(0, 300);
+    if (res.status === 429) {
+      const retryAfter = Number(res.headers.get("retry-after")) || 60;
+      console.log(`  rate-limited; waiting ${retryAfter}s`);
+      await new Promise(r => setTimeout(r, retryAfter * 1000));
+      return callModel(text, attempt + 1);
+    }
+    throw new Error(`HTTP ${res.status}: ${detail}`);
+  }
+  const json = await res.json();
+  const msg = json.choices?.[0]?.message;
+  const content = msg?.content ?? (typeof msg?.reasoning_content === "string" ? extractJson(msg.reasoning_content) : null);
+  return content;
+}
+
+function extractJson(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  return start >= 0 && end > start ? text.slice(start, end + 1) : null;
+}
+
+function validate(draft, input) {
+  const errors = [];
+  let doc;
+  try { doc = JSON.parse(draft); } catch (e) { return ["not valid JSON: " + e.message]; }
+  if (doc.requiresHumanReview !== true) errors.push("requiresHumanReview != true");
+  const cands = doc.candidates;
+  if (!Array.isArray(cands) || cands.length < 1 || cands.length > 4) errors.push("candidates must be array 1..4");
+  else for (const c of cands) {
+    if (!c.offense || typeof c.offense !== "string") errors.push("candidate missing offense");
+    if (!["true", "false", "unknown"].includes(c.status)) errors.push(`status invalid: ${c.status}`);
+    if (!Array.isArray(c.basisQuotes)) errors.push("basisQuotes missing");
+    else for (const q of c.basisQuotes) {
+      if (typeof q !== "string" || !input.includes(q)) errors.push(`basisQuote not verbatim: "${String(q).slice(0, 40)}"`);
+    }
+  }
+  return errors;
+}
+
+const ts = new Date().toISOString().replace(/[:.]/g, "-");
+const runDir = `${round0}/runs/${ts}-C`;
+mkdirSync(runDir, { recursive: true });
+
+const results = [];
+for (const c of gold.cases) {
+  const input = c.factText;
+  let raw = null, errors = [], latencyMs = null;
+  const t0 = Date.now();
+  try { raw = await callModel(input); } catch (e) { errors.push("API: " + e.message); }
+  latencyMs = Date.now() - t0;
+  if (raw) errors = validate(raw, input);
+  const inputSha = createHash("sha256").update(input).digest("hex").slice(0, 16);
+  const outputSha = raw ? createHash("sha256").update(raw).digest("hex").slice(0, 16) : null;
+  writeFileSync(`${runDir}/${c.caseId}.input.txt`, input);
+  if (raw) writeFileSync(`${runDir}/${c.caseId}.raw.json`, raw);
+  writeFileSync(`${runDir}/${c.caseId}.result.json`, JSON.stringify({ caseId: c.caseId, model, inputSha, outputSha, latencyMs, contractErrors: errors }, null, 1));
+  results.push({ caseId: c.caseId, ok: errors.length === 0 && raw !== null, latencyMs, errors });
+  console.log(`${c.caseId}  ${raw ? "OK" : "FAIL"}  ${latencyMs}ms  ${errors.length ? "errors: " + errors.join("; ") : "contract clean"}`);
+}
+writeFileSync(`${runDir}/summary.json`, JSON.stringify({ ts, model, results }, null, 1));
+const passed = results.filter(r => r.ok).length;
+console.log(`\n${passed}/${results.length} cases contract-clean; run dir: ${runDir}`);

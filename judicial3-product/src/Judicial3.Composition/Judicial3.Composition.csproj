@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Judicial3.Application/Judicial3.Application.csproj" />
+    <ProjectReference Include="../Judicial3.Storage/Judicial3.Storage.csproj" />
+    <ProjectReference Include="../Judicial3.Ai/Judicial3.Ai.csproj" />
+    <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
+  </ItemGroup>
+</Project>

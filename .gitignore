@@ -1,46 +1,83 @@
-node_modules/
+# Build output
+**/bin/
+**/obj/
+**/artifacts/
+**/publish/
+**/TestResults/
 build/
 dist/
 coverage/
 test-results/
 playwright-report/
-temp/
-.DS_Store
-*.log
-.env*
-!.env.example
+.vs/
+*.user
+*.suo
+*.trx
 
-# Husky 自動產生的 hook 腳本，由 `npm run prepare`（husky）重建。
-# 內容隨 husky 版本與平台而異，追蹤只會製造無意義的合併衝突。
-.husky/_/
+# Node and Python
+**/node_modules/
+node_modules/
+**/.venv/
+__pycache__/
 
-# Local Database Caches
+# Local databases and generated web output
 .cache/
 data/*.sqlite
 data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.sqlite-journal
 data/official-templates/output/
-# Extracted ODT/PDF caches (rebuildable from the .odt/.pdf sources)
 data/official-templates/files/*/
 
-# Temporary Scratch & Patch Scripts
+# Local scratch, logs, and verification evidence
+**/.scratch/
+**/.audit/
+/.audit/
+*.log
+temp/
+tmp/
+/)
+/--nologo
+/Program.cs
+/616835c8-2485-4ad2-a149-b19d333f10c6.png
+
+# Secrets and machine-local configuration
+.env*
+!.env.example
+opencode.json
+opencode.json.backup.*
+.opencode/
+
+# Generated hooks and temporary patch scripts
+.husky/_/
 fix_*.py
 fix_*.cjs
 fix_*.sh
 patch_*.py
 patch_*.cjs
-odt-probe.ts
-tmp/
-
-# Tool-local agent config (self-ignores its node_modules)
-.opencode/
 patch_*.sh
+odt-probe.ts
 update_*.py
 update_*.cjs
 test_*.cjs
 !scripts/maintenance/*
 
-# AOCI agent host integration (machine-bound; do not commit)
-opencode.json
-opencode.json.backup.*
+# L0 runtime cache
+L0/l0-*.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Reverse-engineering work dirs and browser profiles
+M0_check/
+M1_diagnostics/
+M2_research/
+M3_observations/
+product/rea/
+**/chrome-profile/
+
+# Legal skill private research cache: descriptors only, never data
+/legal-skill/knowledge/private/*
+!/legal-skill/knowledge/private/.gitignore
+!/legal-skill/knowledge/private/PRIVATE_SOURCE.json

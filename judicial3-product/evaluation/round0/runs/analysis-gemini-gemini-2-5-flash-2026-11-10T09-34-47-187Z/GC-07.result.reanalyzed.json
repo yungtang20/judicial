@@ -1,0 +1,111 @@
+{
+ "caseId": "GC-07",
+ "title": "網路留言謾罵（公然侮辱：公然性與特定性缺口）",
+ "attempts": 1,
+ "validRuns": 0,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 1,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "公然侮辱罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第309條第1項公然侮辱罪（公然性與特定性待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "309",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 1,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/1",
+  "majorityHitName": "0/1",
+  "majorityHit": "0/1",
+  "loose2DiagnosticOnly": [
+   "刑法第309條第1項公然侮辱罪（公然性與特定性待證）"
+  ],
+  "modalStrictHit": "0/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "公然侮辱罪",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "公然侮辱罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "公然侮辱罪"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "deliverableAggregate": null,
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": false,
+   "errorClass": "structure",
+   "structureErrors": [
+    "evidenceGaps 非陣列"
+   ],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "ae650649345d83377a4fab3da10a67576d4d7ee8112d35c3beb93c8cf37c15b1",
+   "rawFile": "GC-07-r0.raw.json",
+   "offenseKeys": [
+    "name:公然侮辱"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

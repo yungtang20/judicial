@@ -1,0 +1,219 @@
+{
+ "caseId": "GC-02",
+ "title": "同事取用公司物资爭議（缺一構成要件：不法所有意圖）",
+ "attempts": 3,
+ "validRuns": 3,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 10470,
+  "min": 8957,
+  "max": 12121
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "侵占罪（刑法第335條第1項）",
+      "article": "335",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     1
+    ],
+    "offenses": [
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "業務侵占罪（刑法第336條第2項）",
+      "article": "336",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第320條第1項竊盜罪（成立存疑：不法所有意圖待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "320",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 3
+    }
+   },
+   {
+    "gold": "不構成犯罪之內部管理爭議（若屬暫時使用）",
+    "goldNonCriminal": true,
+    "goldArticle": null,
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "1/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "1/2",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "1/2",
+  "majorityCandidateSet": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "業務侵占罪（刑法第336條第2項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "侵占罪（刑法第335條第1項）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "業務侵占罪（刑法第336條第2項）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 3,
+   "modalVariant": [
+    "竊盜罪（刑法第320條第1項）",
+    "侵占罪（刑法第335條第1項）"
+   ],
+   "modalCount": 1,
+   "modalShare": 0.3333333333333333,
+   "pairwiseJaccardMean": 0.4444444444444444,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 10332,
+   "outputSha": "721eba194394",
+   "rawFile": "GC-02-r0.raw.json",
+   "offenseKeys": [
+    "art:320",
+    "art:335"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 12121,
+   "outputSha": "7058ab7c011d",
+   "rawFile": "GC-02-r1.raw.json",
+   "offenseKeys": [
+    "art:320",
+    "art:336"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 8957,
+   "outputSha": "86555f1e5936",
+   "rawFile": "GC-02-r2.raw.json",
+   "offenseKeys": [
+    "art:320"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

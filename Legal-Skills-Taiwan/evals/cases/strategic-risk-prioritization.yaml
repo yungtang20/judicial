@@ -1,0 +1,12 @@
+slug: strategic-risk-prioritization
+why: 風險排序以臺灣法域
+must_include:
+- 公平交易法
+- 勞動事件法
+must_exclude:
+- 市場監管
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

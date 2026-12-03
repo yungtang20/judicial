@@ -1,0 +1,54 @@
+{
+ "ts": "2026-11-10T08-07-39-452Z",
+ "model": "agnes-2.5-flash",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": true,
+   "latencyMs": 3907,
+   "errors": []
+  },
+  {
+   "caseId": "GC-02",
+   "ok": false,
+   "latencyMs": 2422,
+   "errors": [
+    "candidate missing offense",
+    "status invalid: undefined",
+    "basisQuotes missing"
+   ]
+  },
+  {
+   "caseId": "GC-03",
+   "ok": false,
+   "latencyMs": 3135,
+   "errors": [
+    "basisQuote not verbatim: \"監視器顯示...己位於距離現場約200公尺的另一攤位結帳\""
+   ]
+  },
+  {
+   "caseId": "GC-04",
+   "ok": true,
+   "latencyMs": 2264,
+   "errors": []
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 4975,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": true,
+   "latencyMs": 4151,
+   "errors": []
+  },
+  {
+   "caseId": "GC-07",
+   "ok": true,
+   "latencyMs": 7152,
+   "errors": []
+  }
+ ]
+}

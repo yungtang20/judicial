@@ -1,0 +1,132 @@
+{
+ "caseId": "GC-10",
+ "title": "散布前交往對象私密影像（假名化敏感場景：性影像、就醫紀錄、住居資訊）",
+ "attempts": 3,
+ "validRuns": 2,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 13547.666666666666,
+  "min": 11177,
+  "max": 16750
+ },
+ "aggregate": {
+  "participants": 4,
+  "coverageStats": {
+   "n": 3,
+   "mean": 4,
+   "min": 4,
+   "max": 4
+  },
+  "perTarget": [
+   {
+    "targetId": "01",
+    "role": "Victim",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "02",
+    "role": "Witness",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "03",
+    "role": "Suspect",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "04",
+    "role": "Other",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   }
+  ],
+  "majorityCoverage": "4/4",
+  "neutralityFlags": [],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "modalCount": 3,
+   "modalShare": 1,
+   "pairwiseJaccardMean": 1,
+   "stable": true
+  },
+  "targetVariants": [
+   {
+    "targetIds": [
+     "01",
+     "02",
+     "03",
+     "04"
+    ],
+    "count": 3,
+    "runIndexes": [
+     0,
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"某社群群組出現甲之私密影像，並附有甲\""
+   ],
+   "apiError": null,
+   "latencyMs": 12716,
+   "outputSha": "6cbbda2f2aa8",
+   "rawFile": "GC-10-r0.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 16750,
+   "outputSha": "01b93aa9fa7e",
+   "rawFile": "GC-10-r1.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 11177,
+   "outputSha": "81f512fcc40e",
+   "rawFile": "GC-10-r2.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  }
+ ]
+}

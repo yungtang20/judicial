@@ -1,0 +1,50 @@
+{
+ "ts": "2026-11-10T08-12-53-930Z",
+ "model": "agnes-2.5-flash",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": false,
+   "latencyMs": 4650,
+   "errors": [
+    "basisQuote not verbatim: \"在某一二手交易平台向暱稱「小芸」的賣家購買手機\""
+   ]
+  },
+  {
+   "caseId": "GC-02",
+   "ok": true,
+   "latencyMs": 2790,
+   "errors": []
+  },
+  {
+   "caseId": "GC-03",
+   "ok": true,
+   "latencyMs": 4260,
+   "errors": []
+  },
+  {
+   "caseId": "GC-04",
+   "ok": true,
+   "latencyMs": 5600,
+   "errors": []
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 3284,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": true,
+   "latencyMs": 4730,
+   "errors": []
+  },
+  {
+   "caseId": "GC-07",
+   "ok": true,
+   "latencyMs": 14693,
+   "errors": []
+  }
+ ]
+}

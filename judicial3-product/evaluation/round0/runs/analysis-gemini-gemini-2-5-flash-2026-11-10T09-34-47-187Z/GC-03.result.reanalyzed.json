@@ -1,0 +1,109 @@
+{
+ "caseId": "GC-03",
+ "title": "夜市口角毆打（證據矛盾：指認與監視器時間不一致）",
+ "attempts": 1,
+ "validRuns": 1,
+ "observedRuns": 1,
+ "unobservedRuns": 0,
+ "sampleTier": "SINGLE_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 0,
+  "mean": null,
+  "min": null,
+  "max": null
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "傷害罪",
+      "article": null,
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第277條第1項傷害罪（行為人不明）",
+    "goldNonCriminal": false,
+    "goldArticle": "277",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 1,
+    "observedRuns": 1,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "0/1",
+  "majorityHitName": "0/1",
+  "majorityHit": "0/1",
+  "loose2DiagnosticOnly": [
+   "刑法第277條第1項傷害罪（行為人不明）"
+  ],
+  "modalStrictHit": "0/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "傷害罪",
+    "votes": 1,
+    "ofRuns": 1,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 1
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "傷害罪",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 1,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "傷害罪"
+   ],
+   "modalCount": 1,
+   "modalShare": 1,
+   "pairwiseJaccardMean": null,
+   "stable": true
+  }
+ },
+ "deliverableAggregate": null,
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": null,
+   "outputSha": "bbfd6990bff32a4f319db69d0234fcc707a6580f16914f1e6044ed70e8745d10",
+   "rawFile": "GC-03-r0.raw.json",
+   "offenseKeys": [
+    "name:傷害"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

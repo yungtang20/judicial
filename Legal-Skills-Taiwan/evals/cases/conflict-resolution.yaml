@@ -1,0 +1,12 @@
+slug: conflict-resolution
+why: 衝突解決改臺灣位階規則
+must_include:
+- 中央法規標準法
+- 地方制度法
+must_exclude:
+- 立法法
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

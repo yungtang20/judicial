@@ -1,0 +1,22 @@
+{
+  "requiresHumanReview": true,
+  "candidates": [
+    {
+      "offense": "竊盜罪",
+      "status": "unknown",
+      "basisQuotes": [
+        "有器材短少",
+        "懷疑是內部人員拿走",
+        "近三個月有5件器材短少紀錄"
+      ],
+      "reasonsFor": "有器材短少且懷疑是內部人員拿走，並有短少紀錄，可能構成竊盜罪。",
+      "reasonsAgainst": "缺乏具體證據指向特定人為竊盜行為，且無監視器及借用登記，難以證明竊盜犯意及行為人。",
+      "evidenceGaps": [
+        "特定行為人",
+        "竊盜犯意",
+        "竊盜行為",
+        "器材短少原因"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "caseId": "GC-04",
+ "latencyMs": 37903,
+ "contractErrors": [
+  "quote: \"某機關管理室接獲匿名投書，稱該機關附設活\"",
+  "quote: \"但缺少借用登记\"",
+  "purpose: 证据取得",
+  "quote: \"管理室盘点后确认近三个月有5件器材短少纪\"",
+  "purpose: 厘清事實",
+  "quote: \"无监视器涵盖器材室\"",
+  "purpose: 厘清事實",
+  "quote: \"亦无特定被指涉\"",
+  "purpose: 证据调查",
+  "quote: \"怀疑是内部人员拿走\"",
+  "purpose: 证据取得",
+  "quote: \"无监视器涵盖器材室\""
+ ],
+ "coverage": {
+  "hit": 2,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 7
+}

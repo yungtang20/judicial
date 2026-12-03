@@ -1,0 +1,132 @@
+{
+ "caseId": "GC-09",
+ "title": "長期侵占與挪用貨款（跨日期：行為橫跨三年、帳冊與追訴權時效問題）",
+ "attempts": 3,
+ "validRuns": 2,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 14150,
+  "min": 10065,
+  "max": 17309
+ },
+ "aggregate": {
+  "participants": 4,
+  "coverageStats": {
+   "n": 3,
+   "mean": 4,
+   "min": 4,
+   "max": 4
+  },
+  "perTarget": [
+   {
+    "targetId": "01",
+    "role": "Victim",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "02",
+    "role": "Suspect",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "03",
+    "role": "Witness",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   },
+   {
+    "targetId": "04",
+    "role": "Other",
+    "coveredRuns": 3,
+    "ofRuns": 3,
+    "majorityCovered": true
+   }
+  ],
+  "majorityCoverage": "4/4",
+  "neutralityFlags": [],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "modalCount": 3,
+   "modalShare": 1,
+   "pairwiseJaccardMean": 1,
+   "stable": true
+  },
+  "targetVariants": [
+   {
+    "targetIds": [
+     "01",
+     "02",
+     "03",
+     "04"
+    ],
+    "count": 3,
+    "runIndexes": [
+     0,
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "purpose 值不符：\"證據調查\""
+   ],
+   "apiError": null,
+   "latencyMs": 17309,
+   "outputSha": "f9e505ce4696",
+   "rawFile": "GC-09-r0.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 10065,
+   "outputSha": "3b3f5d9633cc",
+   "rawFile": "GC-09-r1.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 15076,
+   "outputSha": "5278a2514ff5",
+   "rawFile": "GC-09-r2.raw.json",
+   "offenseKeys": null,
+   "nonCrime": null
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "requiresHumanReview": true,
+  "candidates": [
+    {
+      "offense": "普通詐欺罪（刑法第339條第1項）",
+      "status": "true",
+      "basisQuotes": [
+        "甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出",
+        "受理員警比對帳號，發現該帳戶同月已有3件類似申訴"
+      ],
+      "reasonsFor": "賣家收取價金後立即封鎖買方、商品未寄出，符合以不正方法使他人交付財物之詐欺取財構成要件；同月另有3件類似申訴顯示具反覆性。",
+      "reasonsAgainst": ""
+    },
+    {
+      "offense": "組織犯罪防制條例",
+      "status": "unknown",
+      "basisQuotes": [
+        "該帳戶同月已有3件類似申訴，帳戶名義人為乙"
+      ],
+      "reasonsFor": "",
+      "reasonsAgainst": "目前僅知帳戶同月有3件申訴，尚無證據顯示乙所屬是否符合組織犯罪之結構性、持續性等法定要件。"
+    },
+    {
+      "offense": "偽造文書罪（刑法第210條以下）",
+      "status": "unknown",
+      "basisQuotes": [],
+      "reasonsFor": "",
+      "reasonsAgainst": "尚未有跡證表明甲冒用或虛偽登載任何文書。"
+    },
+    {
+      "offense": "民法債務不履行／買賣契約解除",
+      "status": "unknown",
+      "basisQuotes": [],
+      "reasonsFor": "",
+      "reasonsAgainst": "本案係刑事案情分析，民事救濟非本助手職掌範圍。"
+    }
+  ],
+  "evidenceGaps": [
+    "乙的主觀不法故意（是否自始無履約意願）尚待查證",
+    "乙與「小芸」為同一人或其授權關係，需進一步確認身分對應",
+    "提領地點與乙居住地相距遙遠之原因及資金流向有待調查",
+    "其餘3件類似申訴之人證及對話紀錄未收齊"
+  ]
+}

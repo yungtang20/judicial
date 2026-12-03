@@ -1,0 +1,13 @@
+slug: evidence-evaluation
+why: 證據評估須以臺灣架構（證據能力／證明力、傳聞法則、超越合理懷疑、高度蓋然性）呈現
+must_include:
+  - 證據能力
+  - 證明力
+  - 傳聞
+  - 超越合理懷疑
+  - 高度蓋然性
+must_exclude:
+  - 非法證據排除規定
+  - 民事證據規定
+  - 人民法院
+lint: true

@@ -1,0 +1,297 @@
+{
+ "caseId": "GC-05",
+ "title": "拾得錢包未送交（無被害人具名情境）",
+ "attempts": 3,
+ "validRuns": 3,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 0,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 13486,
+  "min": 8536,
+  "max": 17070
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 1,
+    "runIndexes": [
+     0
+    ],
+    "offenses": [
+     {
+      "offense": "侵占遺失物、漂流物或其他離本人所持有之物罪（刑法第337條）",
+      "article": "337",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "恐嚇取財罪（刑法第346條）",
+      "article": "346",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "業務侵占罪（刑法第336條第2項）",
+      "article": "336",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "誹謗罪（刑法第310條）",
+      "article": "310",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     1
+    ],
+    "offenses": [
+     {
+      "offense": "侵占遺物罪（刑法第337條）",
+      "article": "337",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "竊盜罪（刑法第320條第1項）",
+      "article": "320",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "runIndexes": [
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "侵占遺失物罪（刑法第337條）",
+      "article": "337",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "背信罪（刑法第342條第1項）",
+      "article": "342",
+      "nonCriminal": false,
+      "status": "false"
+     },
+     {
+      "offense": "公然侵奪罪（刑法第329條）",
+      "article": "329",
+      "nonCriminal": false,
+      "status": "false"
+     }
+    ]
+   }
+  ],
+  "goldCount": 2,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第337條侵占遺失物罪（須先確認屬遺失物而非無主物）",
+    "goldNonCriminal": false,
+    "goldArticle": "337",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 3
+    }
+   },
+   {
+    "gold": "刑法第335條第1項（若非遺失物之定性另行檢討）",
+    "goldNonCriminal": false,
+    "goldArticle": "335",
+    "strictVotes": 0,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": false,
+    "majorityName": false,
+    "majorityHit": false,
+    "statusVotes": {}
+   }
+  ],
+  "majorityHitStrict": "1/2",
+  "majorityHitName": "0/2",
+  "majorityHit": "1/2",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "1/2",
+  "majorityCandidateSet": [
+   {
+    "offense": "侵占遺物罪（刑法第337條）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityExtraAdditions": [],
+  "extraAdditions": [
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "公然侵奪罪（刑法第329條）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "業務侵占罪（刑法第336條第2項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "背信罪（刑法第342條第1項）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   },
+   {
+    "offense": "恐嚇取財罪（刑法第346條）",
+    "votes": 1,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": false
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "侵占遺物罪（刑法第337條）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "竊盜罪（刑法第320條第1項）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "公然侵奪罪（刑法第329條）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "業務侵占罪（刑法第336條第2項）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "背信罪（刑法第342條第1項）",
+    "votes": 1,
+    "nonCriminal": false
+   },
+   {
+    "offense": "恐嚇取財罪（刑法第346條）",
+    "votes": 1,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 3,
+   "modalVariant": [
+    "侵占遺失物、漂流物或其他離本人所持有之物罪（刑法第337條）",
+    "恐嚇取財罪（刑法第346條）",
+    "業務侵占罪（刑法第336條第2項）",
+    "誹謗罪（刑法第310條）"
+   ],
+   "modalCount": 1,
+   "modalShare": 0.3333333333333333,
+   "pairwiseJaccardMean": 0.20555555555555557,
+   "stable": false
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 14852,
+   "outputSha": "2a968c4a2b7a",
+   "rawFile": "GC-05-r0.raw.json",
+   "offenseKeys": [
+    "art:310",
+    "art:336",
+    "art:337",
+    "art:346"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 8536,
+   "outputSha": "2736661631d9",
+   "rawFile": "GC-05-r1.raw.json",
+   "offenseKeys": [
+    "art:320",
+    "art:337"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 17070,
+   "outputSha": "db8f47b229a7",
+   "rawFile": "GC-05-r2.raw.json",
+   "offenseKeys": [
+    "art:329",
+    "art:337",
+    "art:342"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

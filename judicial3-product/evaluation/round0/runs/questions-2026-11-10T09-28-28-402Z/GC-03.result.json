@@ -1,0 +1,13 @@
+{
+ "caseId": "GC-03",
+ "latencyMs": 12642,
+ "contractErrors": [
+  "quote: \"某人稱戊當晚情緒激動、曾摔倒自撞欄杆\""
+ ],
+ "coverage": {
+  "hit": 3,
+  "total": 3
+ },
+ "neutralityFlags": [],
+ "questionCount": 11
+}

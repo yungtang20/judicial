@@ -1,0 +1,11 @@
+slug: case-lifecycle-planning
+why: 案件生命週期以臺灣程序節點
+must_include:
+- 審判期日
+- 強制執行
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

@@ -1,0 +1,56 @@
+{
+ "ts": "2026-11-10T09-09-44-403Z",
+ "model": "agnes-2.5-flash",
+ "repeats": 5,
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": "5/5",
+   "offenseSetVariants": 5,
+   "statusVariants": 5,
+   "detail": "0:OK 1:OK 2:OK 3:OK 4:OK"
+  },
+  {
+   "caseId": "GC-02",
+   "ok": "4/5",
+   "offenseSetVariants": 4,
+   "statusVariants": 4,
+   "detail": "0:FAIL(quote: \"丁表示：部門臨時開会需要紙張，先取用3箱\") 1:OK 2:OK 3:OK 4:OK"
+  },
+  {
+   "caseId": "GC-03",
+   "ok": "2/5",
+   "offenseSetVariants": 3,
+   "statusVariants": 3,
+   "detail": "0:FAIL(quote: \"戊指认同行的朋友己即為動手者\") 1:FAIL(quote: \"己否認動手，稱戊當晚情緒激动、曾摔倒自撞\") 2:OK 3:FAIL(quote: \"在人發生口角，遭一名穿黑色外套的男子揮拳\") 4:OK"
+  },
+  {
+   "caseId": "GC-04",
+   "ok": "2/5",
+   "offenseSetVariants": 3,
+   "statusVariants": 3,
+   "detail": "0:FAIL(no offense) 1:OK 2:FAIL(quote: \"某機關管理室接獲匿名投書，稱該機關附設活\") 3:FAIL(quote: \"該機關管理室\") 4:OK"
+  },
+  {
+   "caseId": "GC-05",
+   "ok": "5/5",
+   "offenseSetVariants": 4,
+   "statusVariants": 4,
+   "detail": "0:OK 1:OK 2:OK 3:OK 4:OK"
+  },
+  {
+   "caseId": "GC-06",
+   "ok": "5/5",
+   "offenseSetVariants": 5,
+   "statusVariants": 5,
+   "detail": "0:OK 1:OK 2:OK 3:OK 4:OK"
+  },
+  {
+   "caseId": "GC-07",
+   "ok": "3/5",
+   "offenseSetVariants": 4,
+   "statusVariants": 4,
+   "detail": "0:FAIL(quote: \"不堪字眼謾罵『昨天在市場罵人的那個女人』\") 1:OK 2:FAIL(quote: \"公开社团中有一则留言\") 3:OK 4:OK"
+  }
+ ]
+}

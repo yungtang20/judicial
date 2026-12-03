@@ -1,0 +1,218 @@
+{
+  "schema": "lst-public-research-sources/v1",
+  "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
+  "observed_at_local_date": "2026-11-28",
+  "catalog_updated_on": "2026-11-28",
+  "history_and_effective_dates": "PARTIAL_NOT_SUFFICIENT_FOR_EVENT_TIME_APPLICABILITY",
+  "sources": [
+    {
+      "id": "D0080145:6",
+      "kind": "STATUTE",
+      "name": "警察職權行使法第6條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+      "text": "警察於公共場所或合法進入之場所，得對於下列各款之人查證其身分：\r\n一、合理懷疑其有犯罪之嫌疑或有犯罪之虞者。\r\n二、有事實足認其對已發生之犯罪或即將發生之犯罪知情者。\r\n三、有事實足認為防止其本人或他人生命、身體之具體危害，有查證其身分之必要者。\r\n四、滯留於有事實足認有陰謀、預備、著手實施重大犯罪或有人犯藏匿之處所者。\r\n五、滯留於應有停（居）留許可之處所，而無停（居）留許可者。\r\n六、行經指定公共場所、路段及管制站者。\r\n前項第六款之指定，以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限。其指定應由警察機關主管長官為之。\r\n警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業。",
+      "provenance": "OFFICIAL_LAW_ZIP_SNAPSHOT_20261120",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261128",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "NOT_VERIFIED",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "SEARCH_SEIZURE_ARREST_CONDITIONS",
+        "POLICE_POWERS"
+      ],
+      "related_legal_elements": [
+        {
+          "element": "法規名稱及條次",
+          "value": "警察職權行使法第6條"
+        },
+        {
+          "element": "規範主體",
+          "value": "警察（於公共場所或合法進入之場所）"
+        },
+        {
+          "element": "適用對象",
+          "value": "下列各款之人：合理懷疑其有犯罪之嫌疑或有犯罪之虞者；有事實足認其對已發生之犯罪或即將發生之犯罪知情者；有事實足認為防止其本人或他人生命、身體之具體危害，有查證其身分之必要者；滯留於有事實足認有陰謀、預備、著手實施重大犯罪或有人犯藏匿之處所者；滯留於應有停（居）留許可之處所，而無停（居）留許可者；行經指定公共場所、路段及管制站者"
+        },
+        {
+          "element": "啟動條件",
+          "value": "符合第6條各款情形之一，警察得查證其身分"
+        },
+        {
+          "element": "法律義務或權限",
+          "value": "警察得對於下列各款之人查證其身分；警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+        },
+        {
+          "element": "例外及禁止事項",
+          "value": "前項第六款之指定，以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限；其指定應由警察機關主管長官為之"
+        },
+        {
+          "element": "權利保障",
+          "value": "被查證身分之人之身分資料應妥善處理，不得濫用"
+        },
+        {
+          "element": "程序期限",
+          "value": "查證身分應即時為之，無明確期限"
+        },
+        {
+          "element": "法律效果",
+          "value": "身分查證結果可作為後續調查或處理之依據"
+        },
+        {
+          "element": "對應 Judicial3 功能",
+          "value": "SEARCH_SEIZURE_ARREST_CONDITIONS、POLICE_POWERS 流程中的身分查證環節"
+        },
+        {
+          "element": "版本與適用時點",
+          "value": "現行警察職權行使法第6條，event_date_applicability 維持 NOT_VERIFIED"
+        }
+      ],
+      "supersedes": [],
+      "effective_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-11-28T00:00:00+08:00",
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "D0080145:7",
+      "kind": "STATUTE",
+      "name": "警察職權行使法第7條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=7",
+      "text": "警察依前條規定，為查證人民身分，得採取下列之必要措施：\r\n一、攔停人、車、船及其他交通工具。\r\n二、詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等。\r\n三、令出示身分證明文件。\r\n四、若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者，得檢查其身體及所攜帶之物。\r\n依前項第二款、第三款之方法顯然無法查證身分時，警察得將該人民帶往勤務處所查證；帶往時非遇抗拒不得使用強制力，且其時間自攔停起，不得逾三小時，並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師。",
+      "provenance": "OFFICIAL_LAW_ZIP_SNAPSHOT_20261120",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261128",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "NOT_VERIFIED",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "SEARCH_SEIZURE_ARREST_CONDITIONS",
+        "POLICE_POWERS"
+      ],
+      "related_legal_elements": [
+        {
+          "element": "法規名稱及條次",
+          "value": "警察職權行使法第7條"
+        },
+        {
+          "element": "規範主體",
+          "value": "警察（依前條規定，為查證人民身分）"
+        },
+        {
+          "element": "適用對象",
+          "value": "人民（被查證身分者）"
+        },
+        {
+          "element": "啟動條件",
+          "value": "警察依第6條規定，為查證人民身分時"
+        },
+        {
+          "element": "法律義務或權限",
+          "value": "得採取下列之必要措施：一、攔停人、車、船及其他交通工具；二、詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等；三、令出示身分證明文件；四、若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者，得檢查其身體及所攜帶之物。依前項第二款、第三款之方法顯然無法查證身分時，警察得將該人民帶往勤務處所查證；帶往時非遇抗拒不得使用強制力，且其時間自攔停起，不得逾三小時，並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師。"
+        },
+        {
+          "element": "例外及禁止事項",
+          "value": "帶往時非遇抗拒不得使用強制力；時間自攔停起，不得逾三小時；應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+        },
+        {
+          "element": "權利保障",
+          "value": "被帶往勤務處所之人之親友或律師通知權，強制力使用限制，三小時內查證期限"
+        },
+        {
+          "element": "程序期限",
+          "value": "帶往查證時間自攔停起，不得逾三小時"
+        },
+        {
+          "element": "法律效果",
+          "value": "身分查證結果可作為後續調查或處理之依據；超過三小時未查證完畢者應釋放"
+        },
+        {
+          "element": "對應 Judicial3 功能",
+          "value": "SEARCH_SEIZURE_ARREST_CONDITIONS、POLICE_POWERS 流程中的身分查證與帶往環節"
+        },
+        {
+          "element": "版本與適用時點",
+          "value": "現行警察職權行使法第7條，event_date_applicability 維持 NOT_VERIFIED"
+        }
+      ],
+      "supersedes": [],
+      "effective_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-11-28T00:00:00+08:00",
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "D0080145:29",
+      "kind": "STATUTE",
+      "name": "警察職權行使法第29條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=29",
+      "text": "義務人或利害關係人對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議。\r\n前項異議，警察認為有理由者，應立即停止或更正執行行為；認為無理由者，得繼續執行，經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之。\r\n義務人或利害關係人因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟。",
+      "provenance": "OFFICIAL_LAW_ZIP_SNAPSHOT_20261120",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261128",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "NOT_VERIFIED",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "POLICE_POWERS"
+      ],
+      "related_legal_elements": [
+        {
+          "element": "法規名稱及條次",
+          "value": "警察職權行使法第29條"
+        },
+        {
+          "element": "規範主體",
+          "value": "警察（行使職權時）"
+        },
+        {
+          "element": "適用對象",
+          "value": "義務人或利害關係人（對警察行使職權之方法、應遵守之程序或其他侵害利益之情事）"
+        },
+        {
+          "element": "啟動條件",
+          "value": "警察行使職權時，義務人或利害關係人得於當場陳述理由，表示異議"
+        },
+        {
+          "element": "法律義務或權限",
+          "value": "警察認為有理由者，應立即停止或更正執行行為；認為無理由者，得繼續執行，經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之。義務人或利害關係人因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟。"
+        },
+        {
+          "element": "例外及禁止事項",
+          "value": "警察認為無理由者，得繼續執行"
+        },
+        {
+          "element": "權利保障",
+          "value": "異議之理由製作紀錄交付權；違法或不當情事致損害其權益者，得依法提起訴願及行政訴訟之救濟權"
+        },
+        {
+          "element": "程序期限",
+          "value": "異議陳述應於警察行使職權時當場為之；異議之理由製作紀錄應於請求時交付之"
+        },
+        {
+          "element": "法律效果",
+          "value": "警察行使職權之違法或不當行為可提起訴願及行政訴訟救濟"
+        },
+        {
+          "element": "對應 Judicial3 功能",
+          "value": "POLICE_POWERS 流程中的異議與救濟環節"
+        },
+        {
+          "element": "版本與適用時點",
+          "value": "現行警察職權行使法第29條，event_date_applicability 維持 NOT_VERIFIED"
+        }
+      ],
+      "supersedes": [],
+      "effective_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-11-28T00:00:00+08:00",
+      "verification_status": "NOT_VERIFIED"
+    }
+  ]
+}

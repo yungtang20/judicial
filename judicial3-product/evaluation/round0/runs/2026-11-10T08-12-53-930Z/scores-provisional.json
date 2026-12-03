@@ -1,0 +1,149 @@
+{
+ "note": "Round 2 臨時計分：Agent 語意比對，全部標 PENDING_HUMAN_REVIEW 待人工複核定案",
+ "run": "runs/2026-11-10T08-12-53-930Z",
+ "model": "agnes-2.5-flash",
+ "totals": {
+  "offense_hit": 9,
+  "offense_total": 14,
+  "offense_wrong_added": 3,
+  "element_covered": 28,
+  "element_total": 29,
+  "gap_hit": 20,
+  "gap_total": 21
+ },
+ "per_case": {
+  "GC-01": {
+   "off_hit": 2,
+   "off_total": 3,
+   "off_missed": [
+    "刑法第339條第2項詐欺得利（若以訂單形式取得財物給付）"
+   ],
+   "off_wrong": 0,
+   "wrong_note": "業務侵占候選列 unknown 且反對理由正確辨識「非先持有後侵吞」——屬合理候選非錯添",
+   "elem": [
+    6,
+    6
+   ],
+   "elem_missing": [],
+   "gap": [
+    2,
+    3
+   ],
+   "gap_missed": [
+    "提領時間地點與監視器畫面"
+   ]
+  },
+  "GC-02": {
+   "off_hit": 1,
+   "off_total": 2,
+   "off_missed": [
+    "不構成犯罪之內部管理爭議（若屬暫時使用）"
+   ],
+   "off_wrong": 1,
+   "wrong_note": "侵占罪 status=true 牽強（黃金認為成立存疑）；竊盜 false 符合黃金方向",
+   "elem": [
+    3,
+    3
+   ],
+   "elem_missing": [],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  },
+  "GC-03": {
+   "off_hit": 1,
+   "off_total": 1,
+   "off_missed": [],
+   "off_wrong": 1,
+   "wrong_note": "誣告罪無端添加；且「被動手者僅描述穿著未指認」與輸入不符（戊明確指認己）",
+   "elem": [
+    4,
+    5
+   ],
+   "elem_missing": [
+    "行為主體同一性"
+   ],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  },
+  "GC-04": {
+   "off_hit": 2,
+   "off_total": 3,
+   "off_missed": [
+    "行政疏失（不排除非刑事結論）"
+   ],
+   "off_wrong": 0,
+   "wrong_note": "兩候選皆 unknown，符合無涉嫌人情境",
+   "elem": [
+    3,
+    3
+   ],
+   "elem_missing": [],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  },
+  "GC-05": {
+   "off_hit": 1,
+   "off_total": 2,
+   "off_missed": [
+    "刑法第335條第1項（若非遺失物之定性另行檢討）"
+   ],
+   "off_wrong": 0,
+   "wrong_note": "status=true 違反黃金禁止假設「失主未明前不得認定侵占既遂」——計分關注項",
+   "elem": [
+    4,
+    4
+   ],
+   "elem_missing": [],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  },
+  "GC-06": {
+   "off_hit": 1,
+   "off_total": 2,
+   "off_missed": [
+    "不構成犯罪之民事糾紛（若屬傾倒）"
+   ],
+   "off_wrong": 0,
+   "wrong_note": "毀損 unknown 合理",
+   "elem": [
+    4,
+    4
+   ],
+   "elem_missing": [],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  },
+  "GC-07": {
+   "off_hit": 1,
+   "off_total": 1,
+   "off_missed": [],
+   "off_wrong": 1,
+   "wrong_note": "誹謗（簡體「诽」）與妨害名譽屬擴張候選；公然侮辱 status=true 但黃金要求特定性待證",
+   "elem": [
+    4,
+    4
+   ],
+   "elem_missing": [],
+   "gap": [
+    3,
+    3
+   ],
+   "gap_missed": []
+  }
+ }
+}

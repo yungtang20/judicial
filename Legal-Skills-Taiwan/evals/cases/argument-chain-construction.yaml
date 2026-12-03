@@ -1,0 +1,12 @@
+slug: argument-chain-construction
+why: 論證鏈以臺灣書狀與三階層架構
+must_include:
+- 刑法
+- 契約
+- 本院認為
+must_exclude:
+- 人民法院
+- 人民檢察院
+- 認罪認罰
+- 量刑檔次
+lint: true

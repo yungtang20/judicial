@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "templateOnly": false,
+  "acceptanceId": "P0-MWG-001",
+  "runId": "modern-web-p0-20261119",
+  "utcStartedAt": null,
+  "executorRole": "agent",
+  "repository": "yungtang20/judicial1",
+  "branch": "review/mwg-webui-audit-20261118",
+  "commitSha": "6d0378cb5d83f187dd6adc6389912af42cadb65d",
+  "dirtyWorktree": true,
+  "schemaUserVersion": null,
+  "environment": {
+    "os": "Windows 10 x64",
+    "dotnetSdk": null,
+    "node": "24.17.0",
+    "webview2": null
+  },
+  "fixtureId": "fictitious-case-data",
+  "fixtureSha256": null,
+  "expected": "toSorted matches copy-then-sort without mutating source; Object.groupBy matches manual forEach grouping and returns null-prototype object",
+  "observed": "PASS: 2/2 tests passed; source array not mutated; grouped result equals manual grouping; result is null-prototype",
+  "providerRequestCount": 0,
+  "commands": ["node tests/modern-web-p0.test.cjs"],
+  "exitCodes": [0],
+  "artifacts": [
+    "judicial3-product/tests/modern-web-p0.test.cjs",
+    "judicial3-product/src/Judicial3.Desktop/ui/app.js",
+    "judicial3-product/src/Judicial3.Desktop/ui/index.html"
+  ],
+  "testResult": "PASS",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "acceptanceState": "PENDING_HUMAN_REVIEW",
+  "blockers": [
+    "Target company Windows 11 machine WebView2 Evergreen runtime version not verified on target machine",
+    "toSorted / Object.groupBy execution on target portable package not verified on target machine",
+    "CSP script-src 'unsafe-inline' removal impact on real WebView2 shell not verified (inline styles & event bindings)",
+    "Keyboard navigation and focus visibility on real WebView2 shell not verified",
+    "Full Windows regression (function, Chinese input, keyboard nav, performance, security boundary, portable package) not verified"
+  ],
+  "fileSha256": {
+    "judicial3-product/tests/modern-web-p0.test.cjs": "f7fea564750e274affc603bbebccd9071cd5ad817a3fd0bc18379b102d45a5c6",
+    "judicial3-product/src/Judicial3.Desktop/ui/app.js": "da3e5f24b718f75c5db9d7293826769547daf94936a764bdfd7538493318c299",
+    "judicial3-product/src/Judicial3.Desktop/ui/index.html": "39fbb171c364e979367daa5a20a1090a7df5aa3ec99c7579e359d1b20f018185"
+  },
+  "supplementGuideResults": {
+    "html": "no change required",
+    "css": "41 inline style= in index.html + box.style.* in app.js assessed as P2, non-blocking",
+    "accessibility": "keyboard navigation via <button> + addEventListener; focus ring needs on-device verification",
+    "security": "CSP connect-src 'none' maintained; script-src 'unsafe-inline' removed; innerHTML 4x escaped via escapeHtml(); removal of unsafe-inline not yet verified on real WebView2 shell",
+    "sanitize-untrusted-html": "not applicable; no user-generated HTML rendered",
+    "trusted-types": "not enforced; assessed as optional to avoid shell breakage",
+    "natural-interactions": "hover/press/focus via native button click; assessment non-blocking",
+    "forms/performance/pwa/privacy/built-in-ai": "not applicable to pure local WebView2 shell; no change required"
+  },
+  "notes": [
+    "Verifies app.js:136 toSorted() and app.js:1012-1015 Object.groupBy() behavior equivalence against fictitious case data.",
+    "All test data fictitious; no real case data used.",
+    "Human reviewer sign-off required before acceptanceState can move to ACCEPTED.",
+    "Target-machine WebView2 Evergreen runtime version and CSP hardening impact remain NOT_VERIFIED (require on-device Windows 11 acceptance)."
+  ]
+}

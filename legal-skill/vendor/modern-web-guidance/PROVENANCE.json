@@ -1,0 +1,17 @@
+{
+  "schema": "lsk-vendored-skill/v1",
+  "name": "modern-web-guidance",
+  "upstream": "https://github.com/GoogleChrome/modern-web-guidance-src",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "scope": "WEB_UI_ONLY_NOT_LEGAL",
+  "auto_load": false,
+  "source_files": {
+    "SKILL.md": "9c4cc19931777ad44297265a7ebd84be136749814672a573c09f2a44e51bab01",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "notes": [
+    "Nested under vendor/ so legal-skill loaders do not treat it as a legal sub-skill.",
+    "Load only for building or reviewing the skill's web interface and tooling."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "caseId": "GC-02",
+ "latencyMs": 12367,
+ "contractErrors": [],
+ "coverage": {
+  "hit": 2,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 4
+}

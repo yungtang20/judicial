@@ -1,0 +1,8 @@
+{
+ "caseId": "GC-04",
+ "model": "z-ai/glm-5.3-flash",
+ "inputSha": "743e7a53323314bd",
+ "outputSha": "9e0eb71312a238f7",
+ "latencyMs": 220747,
+ "contractErrors": []
+}

@@ -1,0 +1,13 @@
+{
+ "caseId": "GC-07",
+ "latencyMs": 5162,
+ "contractErrors": [
+  "quote: \"附上了一張模糊側拍照片\""
+ ],
+ "coverage": {
+  "hit": 1,
+  "total": 2
+ },
+ "neutralityFlags": [],
+ "questionCount": 4
+}

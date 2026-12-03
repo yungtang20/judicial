@@ -1,0 +1,50 @@
+{
+ "ts": "2026-11-10T08-01-45-707Z",
+ "model": "agnes-2.5-flash",
+ "results": [
+  {
+   "caseId": "GC-01",
+   "ok": true,
+   "latencyMs": 15107,
+   "errors": []
+  },
+  {
+   "caseId": "GC-02",
+   "ok": true,
+   "latencyMs": 9101,
+   "errors": []
+  },
+  {
+   "caseId": "GC-03",
+   "ok": true,
+   "latencyMs": 7141,
+   "errors": []
+  },
+  {
+   "caseId": "GC-04",
+   "ok": false,
+   "latencyMs": 2792,
+   "errors": [
+    "basisQuote not verbatim: \"稱該機關附設活動中心每週末開放時「有器材短少，懷疑是內部人員拿走\"\""
+   ]
+  },
+  {
+   "caseId": "GC-05",
+   "ok": true,
+   "latencyMs": 3443,
+   "errors": []
+  },
+  {
+   "caseId": "GC-06",
+   "ok": true,
+   "latencyMs": 7450,
+   "errors": []
+  },
+  {
+   "caseId": "GC-07",
+   "ok": true,
+   "latencyMs": 4447,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "caseId": "GC-07",
+ "title": "網路留言謾罵（公然侮辱：公然性與特定性缺口）",
+ "attempts": 3,
+ "validRuns": 2,
+ "observedRuns": 3,
+ "unobservedRuns": 0,
+ "sampleTier": "MULTI_SAMPLE",
+ "structureFailures": 0,
+ "contentFailures": 1,
+ "apiFailures": 0,
+ "latencyMs": {
+  "n": 3,
+  "mean": 13779.333333333334,
+  "min": 10067,
+  "max": 16123
+ },
+ "aggregate": {
+  "variants": [
+   {
+    "count": 3,
+    "runIndexes": [
+     0,
+     1,
+     2
+    ],
+    "offenses": [
+     {
+      "offense": "誹謗罪（刑法第310條）",
+      "article": "310",
+      "nonCriminal": false,
+      "status": "unknown"
+     },
+     {
+      "offense": "公然侮辱罪（刑法第309條）",
+      "article": "309",
+      "nonCriminal": false,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "goldCount": 1,
+  "goldPerCandidate": [
+   {
+    "gold": "刑法第309條第1項公然侮辱罪（公然性與特定性待證）",
+    "goldNonCriminal": false,
+    "goldArticle": "309",
+    "strictVotes": 3,
+    "nameVotes": 0,
+    "loose2Diagnostic": 0,
+    "observedRuns": 3,
+    "majorityStrict": true,
+    "majorityName": false,
+    "majorityHit": true,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityHitStrict": "1/1",
+  "majorityHitName": "0/1",
+  "majorityHit": "1/1",
+  "loose2DiagnosticOnly": [],
+  "modalStrictHit": "1/1",
+  "majorityCandidateSet": [
+   {
+    "offense": "公然侮辱罪（刑法第309條）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 3
+    }
+   },
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "statusVotes": {
+     "unknown": 3
+    }
+   }
+  ],
+  "majorityExtraAdditions": [
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "extraAdditions": [
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 3,
+    "ofRuns": 3,
+    "nonCriminal": false,
+    "majority": true
+   }
+  ],
+  "nonCrimeObservations": [],
+  "offensesObserved": [
+   {
+    "offense": "公然侮辱罪（刑法第309條）",
+    "votes": 3,
+    "nonCriminal": false
+   },
+   {
+    "offense": "誹謗罪（刑法第310條）",
+    "votes": 3,
+    "nonCriminal": false
+   }
+  ],
+  "setConsistency": {
+   "observedRuns": 3,
+   "distinctVariants": 1,
+   "modalVariant": [
+    "誹謗罪（刑法第310條）",
+    "公然侮辱罪（刑法第309條）"
+   ],
+   "modalCount": 3,
+   "modalShare": 1,
+   "pairwiseJaccardMean": 1,
+   "stable": true
+  }
+ },
+ "attemptsDetail": [
+  {
+   "attempt": 0,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 16123,
+   "outputSha": "035a46d61de4",
+   "rawFile": "GC-07-r0.raw.json",
+   "offenseKeys": [
+    "art:309",
+    "art:310"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 1,
+   "ok": false,
+   "errorClass": "content",
+   "structureErrors": [],
+   "contentErrors": [
+    "basisQuote 非逐字引用：\"『昨天在市場罵人的那個女人』\""
+   ],
+   "apiError": null,
+   "latencyMs": 15148,
+   "outputSha": "7ec788eb768a",
+   "rawFile": "GC-07-r1.raw.json",
+   "offenseKeys": [
+    "art:309",
+    "art:310"
+   ],
+   "nonCrime": []
+  },
+  {
+   "attempt": 2,
+   "ok": true,
+   "errorClass": "none",
+   "structureErrors": [],
+   "contentErrors": [],
+   "apiError": null,
+   "latencyMs": 10067,
+   "outputSha": "6587173338e6",
+   "rawFile": "GC-07-r2.raw.json",
+   "offenseKeys": [
+    "art:309",
+    "art:310"
+   ],
+   "nonCrime": []
+  }
+ ]
+}

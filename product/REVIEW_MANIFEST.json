@@ -1,0 +1,225 @@
+{
+  "artifact": "judicial3-all-product-md-2026-11-14-revA",
+  "status": "DOCUMENT_DRAFT_COMPLETE_STATIC_VALIDATED",
+  "generatedOn": "2026-11-14",
+  "sourceRepository": "yungtang20/judicial1",
+  "remoteMainSha": "fa03b1c902f4d088d8faef7c778f2d571a693a52",
+  "pr7": {
+    "number": 7,
+    "headSha": "b70f289dba7b6d14e6e7ea709ea3b5454403be17",
+    "draft": true,
+    "merged": false,
+    "ciRun": 43366536595,
+    "ciConclusion": "success"
+  },
+  "localReportedSha": "ebc334a878a3196b695798a5f0035d9103ac34ef",
+  "localIndependentlyVerified": false,
+  "upstreamDeidCommit": "1f7b9298f94a9728cf6d181f84cfcce48c39d968",
+  "runtimeTestsExecutedThisTurn": false,
+  "windowsCompanyTestsExecutedThisTurn": false,
+  "legalQualityJudgmentExecutedThisTurn": false,
+  "githubMutationsExecutedThisTurn": false,
+  "assuranceBoundaries": "Static Markdown/CSV/JSON checks and authorized access to a private first-party GitHub repository; repo-external relative paths require the original authorized checkout. No Windows or product acceptance performed.",
+  "staticValidation": {
+    "md_count": 12,
+    "yaml_valid": 12,
+    "docs": [
+      {
+        "name": "ACCEPTANCE.md",
+        "doc_id": "ACC-001",
+        "version": "1.1",
+        "h1_count": 1,
+        "fence_markers": 8,
+        "md_links_and_yaml_refs": 42
+      },
+      {
+        "name": "AGENTS.md",
+        "doc_id": "AGENT-001",
+        "version": "1.1",
+        "h1_count": 1,
+        "fence_markers": 4,
+        "md_links_and_yaml_refs": 26
+      },
+      {
+        "name": "Architecture.md",
+        "doc_id": "ARCH-001",
+        "version": "1.6",
+        "h1_count": 1,
+        "fence_markers": 6,
+        "md_links_and_yaml_refs": 36
+      },
+      {
+        "name": "CONSISTENCY_AUDIT.md",
+        "doc_id": "AUD-001",
+        "version": "1.1",
+        "h1_count": 1,
+        "fence_markers": 0,
+        "md_links_and_yaml_refs": 35
+      },
+      {
+        "name": "DATA_MODEL.md",
+        "doc_id": "DATA-001",
+        "version": "1.4",
+        "h1_count": 1,
+        "fence_markers": 6,
+        "md_links_and_yaml_refs": 45
+      },
+      {
+        "name": "README.md",
+        "doc_id": "INDEX-001",
+        "version": "1.1",
+        "h1_count": 1,
+        "fence_markers": 2,
+        "md_links_and_yaml_refs": 27
+      },
+      {
+        "name": "SCOPE.md",
+        "doc_id": "SCOPE-001",
+        "version": "1.0",
+        "h1_count": 1,
+        "fence_markers": 0,
+        "md_links_and_yaml_refs": 35
+      },
+      {
+        "name": "SECURITY.md",
+        "doc_id": "SEC-001",
+        "version": "1.4",
+        "h1_count": 1,
+        "fence_markers": 2,
+        "md_links_and_yaml_refs": 33
+      },
+      {
+        "name": "TECHNICAL_DESIGN.md",
+        "doc_id": "TECH-001",
+        "version": "1.5",
+        "h1_count": 1,
+        "fence_markers": 14,
+        "md_links_and_yaml_refs": 32
+      },
+      {
+        "name": "process.md",
+        "doc_id": "PROC-001",
+        "version": "1.5",
+        "h1_count": 1,
+        "fence_markers": 6,
+        "md_links_and_yaml_refs": 30
+      },
+      {
+        "name": "rule.md",
+        "doc_id": "RULE-001",
+        "version": "1.4",
+        "h1_count": 1,
+        "fence_markers": 0,
+        "md_links_and_yaml_refs": 37
+      },
+      {
+        "name": "todo.md",
+        "doc_id": "TODO-001",
+        "version": "1.1",
+        "h1_count": 1,
+        "fence_markers": 4,
+        "md_links_and_yaml_refs": 90
+      }
+    ],
+    "product_links_resolved": 218,
+    "external_repo_links": 78,
+    "external_repo_unique": 29,
+    "web_links": 172,
+    "all_link_occurrences": 468,
+    "acceptance_count": 48,
+    "acceptance_covered_by_todo": 48,
+    "todo_count": 25,
+    "issue_count": 33,
+    "issue_states": {
+      "closed": 17,
+      "open": 16
+    },
+    "errors": []
+  },
+  "files": [
+    {
+      "path": "product/ACCEPTANCE.md",
+      "bytes": 38550,
+      "sha256": "18970339c2772d22afd5d50f9fc959ce34474ccb699368dc9d46b1dce82cce5d"
+    },
+    {
+      "path": "product/ACCEPTANCE_INDEX.csv",
+      "bytes": 2180,
+      "sha256": "412cea3cea7c5b700e8b2c7e90c65dc17e72e48a58098ddb7c0ce307e3cd42c9"
+    },
+    {
+      "path": "product/AGENTS.md",
+      "bytes": 15059,
+      "sha256": "384ceef3d6e4dcf7516eefcb7f3f51401011f0ebbbe0454f54fe8afd74d544e3"
+    },
+    {
+      "path": "product/Architecture.md",
+      "bytes": 18711,
+      "sha256": "6fd7d7f51352f2d22268a5ee6ba376afb7e6019c0d6a3b391217be0f66887a62"
+    },
+    {
+      "path": "product/CONSISTENCY_AUDIT.md",
+      "bytes": 13877,
+      "sha256": "1e916052452efb8c95a433a78dcb6114566c066fcc7286e65ceeb71f6109948c"
+    },
+    {
+      "path": "product/DATA_MODEL.md",
+      "bytes": 34264,
+      "sha256": "043d191b7e0dcc5a7cff00a84faf1ea3952e0c43bc11e03340df3763eefde538"
+    },
+    {
+      "path": "product/EVIDENCE_MANIFEST_TEMPLATE.json",
+      "bytes": 759,
+      "sha256": "e1f6e48bb7df158dc2840b6329785c511c2a29bcdff6484dd181a77f819dc660"
+    },
+    {
+      "path": "product/ISSUE_STATUS_SNAPSHOT.csv",
+      "bytes": 5291,
+      "sha256": "59dc2d8b552d85d8604462aa086a55d5ab4238534fe4b38071161068d985f7a4"
+    },
+    {
+      "path": "product/README.md",
+      "bytes": 6928,
+      "sha256": "0c7827ccbc3b5ec0e1b53027e2a30f169729d792596cf504619758d2ddb64425"
+    },
+    {
+      "path": "product/SCOPE.md",
+      "bytes": 16409,
+      "sha256": "cf22bdfb16c9f6b2eac903cf0a8d5ec9cf56d8a528f4dfaea6669599b7950145"
+    },
+    {
+      "path": "product/SECURITY.md",
+      "bytes": 33703,
+      "sha256": "a79bba0bc85b20c69eaa4484ab57ca4e1da2ed6bc6c22fcf4ef5246d73029357"
+    },
+    {
+      "path": "product/TECHNICAL_DESIGN.md",
+      "bytes": 27407,
+      "sha256": "18523c68b95e7ca3b3c2180e02c3ee19fa7b7896727d8278a152091f7a2438a3"
+    },
+    {
+      "path": "product/TODO_INDEX.csv",
+      "bytes": 8179,
+      "sha256": "aff231b23ff34ae45257d609ba52c54b4ced0c5f08b3b7a489df234dea2e05fa"
+    },
+    {
+      "path": "product/process.md",
+      "bytes": 20874,
+      "sha256": "2ef0f859dcf6ec0b4ebdb00bcb1665bf5b04ba4c01b5cc9b67c5da4df03499c2"
+    },
+    {
+      "path": "product/rule.md",
+      "bytes": 20990,
+      "sha256": "1b90611f6ef85622d2d00e08762d61474af406d9d7d58509e6b2dd49d2c0bc2f"
+    },
+    {
+      "path": "product/todo.md",
+      "bytes": 24021,
+      "sha256": "d9e2bba101aa4241e876126524751a5ad380cad2ceb48b8328da14092a5643c9"
+    }
+  ],
+  "manifestHashPolicy": "Manifest files[] covers 16 other files, excluding REVIEW_MANIFEST.json itself; ZIP contains 17 entries.",
+  "sourceRepositoryVisibility": "private",
+  "sourceAccessMethod": "authorized GitHub connector; not anonymously accessible",
+  "sourceAccessVerifiedOn": "2026-11-14"
+}

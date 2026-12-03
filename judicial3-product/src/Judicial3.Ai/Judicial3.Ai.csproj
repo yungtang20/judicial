@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 案情分析 prompt 的單一事實來源；評測管線讀取同一檔案（evaluation/round0/pipeline/analysis-ruleset.mjs）。 -->
+    <EmbeddedResource Include="Rules\analysis-prompt.txt" LogicalName="Judicial3.Ai.Rules.analysis-prompt.txt" />
+  </ItemGroup>
+</Project>
