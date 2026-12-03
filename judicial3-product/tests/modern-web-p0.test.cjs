@@ -50,3 +50,41 @@ test('Object.groupBy matches manual forEach grouping (fictitious answers)', () =
     assert.deepStrictEqual(a, b);
   }
 });
+
+test('index.html keeps all tab panels as siblings and balanced div tags', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '../src/Judicial3.Desktop/ui/index.html'), 'utf8');
+  const panels = ['tab-panel-case-data', 'tab-panel-legal-analysis', 'tab-panel-interview',
+    'tab-panel-brief', 'tab-panel-photos', 'tab-panel-system-settings'];
+  const depths = new Map();
+  let depth = 0;
+  for (const match of html.matchAll(/<\/?div\b[^>]*>/g)) {
+    const tag = match[0];
+    if (tag.startsWith('</')) {
+      depth--;
+      assert.ok(depth >= 0, 'index.html 出現多餘的 </div>');
+      continue;
+    }
+    depth++;
+    for (const id of panels) {
+      if (tag.includes(`id="${id}"`)) depths.set(id, depth);
+    }
+  }
+  assert.strictEqual(depth, 0, 'index.html 有未關閉的 <div>');
+  const expected = depths.get('tab-panel-case-data');
+  for (const id of panels) {
+    assert.strictEqual(depths.get(id), expected, `${id} 必須與其他頁籤同層，目前深度 ${depths.get(id)}`);
+  }
+});
+
+test('every UI call has a WebMessageTrustBoundary contract', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const js = fs.readFileSync(path.join(__dirname, '../src/Judicial3.Desktop/ui/app.js'), 'utf8');
+  const cs = fs.readFileSync(path.join(__dirname, '../src/Judicial3.Application/WebMessageTrustBoundary.cs'), 'utf8');
+  const calls = [...js.matchAll(/call\(\s*'([^']+)'/g)].map(m => m[1]);
+  const contracts = new Set([...cs.matchAll(/\["([a-z][a-z0-9_.-]+)"\]\s*=\s*new\(/g)].map(m => m[1]));
+  const missing = [...new Set(calls)].filter(c => !contracts.has(c)).sort();
+  assert.deepStrictEqual(missing, [], `信任邊界缺少命令契約：${missing.join('、')}`);
+});

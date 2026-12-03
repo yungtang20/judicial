@@ -1,0 +1,19 @@
+{
+  "schema": "j3-law-snapshot-fixture-provenance/v1",
+  "generated_on": "2026-11-28",
+  "python": "3.14.6",
+  "python_executable": "D:/工作用/_refs/datasys/.local/dev-venv/Scripts/python.exe",
+  "source": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "command": "import_snapshot(...) then diff_snapshots(old, new, 'A0000001') on synthetic feeds built with knowledge/law_snapshot.py test helpers",
+  "inputs": {
+    "description": "Two synthetic snapshots; each feed contains one synthetic law row and one synthetic order row. No real case or provider data.",
+    "old_law_zip_sha256": "1e885f16327651f0f80c96ac9c4944cccda5eb862915e1d9f65ed48e054ed50f",
+    "old_order_zip_sha256": "4c5ee8cbd4c6dd8af0678061e91c2865789fc7dbe674a9622057a5ba9273d717",
+    "new_law_zip_sha256": "907ac23bbabd08f2b0a07e316ff78959136c2bd8fb522fc6cd500ffed1d96872",
+    "new_order_zip_sha256": "323571eb7850aad514c56111b6beb83b5a3895f8b1b89984a14111165dde3864"
+  },
+  "notes": [
+    "diff_expected.json only keeps laws and articles; feed rows carry import timestamps and ZIP hashes that cannot match across implementations.",
+    "C# fixtures rebuild the same content with System.Text.Json, so ZIP bytes differ while decoded text and SHA-256 values must match."
+  ]
+}

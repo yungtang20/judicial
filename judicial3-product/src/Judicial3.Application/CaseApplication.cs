@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
+using Judicial3.Application.FollowUp;
+using Judicial3.Application.LegalResearch;
 using Judicial3.Domain;
 
 namespace Judicial3.Application;
@@ -30,6 +32,10 @@ public interface ICaseStore
     string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length);
     Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases);
     IReadOnlyList<Participant> ListParticipants(CaseId id);
+    RoleAssignmentRecord AddRoleAssignment(CaseId id, Guid participantId, string roleCode, DateTimeOffset effectiveFrom,
+        string basisKind, string basisRef, DateTimeOffset? effectiveTo = null, string? note = null, string? supersedesId = null);
+    IReadOnlyList<RoleAssignmentRecord> ListRoleAssignments(CaseId id, Guid? participantId = null);
+    IReadOnlyList<RoleAssignmentRecord> ListEffectiveRoleAssignments(CaseId id, Guid participantId, DateTimeOffset at);
     FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources);
     FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources);
     IReadOnlyList<FactRecord> ListFacts(CaseId id);
@@ -69,6 +75,41 @@ public interface ICaseStore
     QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null);
     IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id);
     IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest);
+    void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
+        string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
+        bool elementVerified, DateTimeOffset recordedAt);
+    IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
+        string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId);
+    FollowUpSessionRecord? ReadFollowUpSession(CaseId caseId);
+    IReadOnlyList<FollowUpElementRecord> ReadFollowUpElements(CaseId caseId);
+    IReadOnlyList<FollowUpDraftRecord> ReadFollowUpDrafts(CaseId caseId);
+    IReadOnlyList<FollowUpAnswerRecord> ReadFollowUpAnswers(CaseId caseId);
+    IReadOnlyList<FollowUpEventRecord> ReadFollowUpEvents(CaseId caseId);
+    void CommitFollowUpStart(CaseId caseId, FollowUpSessionRecord session, IReadOnlyList<FollowUpElementRecord> elements,
+        IReadOnlyList<FollowUpDraftRecord> drafts, IReadOnlyList<FollowUpEventWrite> events);
+    void CommitFollowUpDecision(CaseId caseId, FollowUpSessionRecord session, FollowUpAnswerRecord answer,
+        IReadOnlyList<FollowUpDraftRecord> drafts, IReadOnlyList<FollowUpEventWrite> events);
+    void CommitFollowUpReview(CaseId caseId, Guid questionId, string disposition, string text, FollowUpEventWrite reviewEvent);
+    void CommitFollowUpEnd(CaseId caseId, FollowUpSessionRecord session, FollowUpEventWrite endEvent);
+
+    IssueRecord AddIssue(
+        CaseId id, Guid? runId, IssueKind kind, string text, DateTimeOffset createdAt,
+        IReadOnlyList<Guid> elementIds, IReadOnlyList<string> candidateOffenseIds,
+        IReadOnlyList<SourceReference> basisQuotes);
+    void UpdateIssueStatus(
+        CaseId id, IssueId issueId, IssueStatus newStatus,
+        string basis, string recordedBy, DateTimeOffset recordedAt);
+    void ConfirmIssue(
+        CaseId id, IssueId issueId, string confirmedBy, DateTimeOffset confirmedAt,
+        IssueId? supersededBy = null);
+    GapRecord AddGap(
+        CaseId id, Guid? runId, GapCategory category, string text, DateTimeOffset createdAt,
+        IReadOnlyList<IssueId> issueIds, IReadOnlyList<Guid> elementIds);
+    void UpdateGapStatus(
+        CaseId id, GapId gapId, GapStatus newStatus,
+        string basis, string recordedBy, DateTimeOffset recordedAt);
+    IReadOnlyList<IssueRecord> ListIssues(CaseId id);
+    IReadOnlyList<GapRecord> ListGaps(CaseId id);
 }
 
 public interface ICaseStoreFactory
@@ -80,6 +121,8 @@ public interface ICaseStoreFactory
 public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory, string databasePath)
 {
     private const string DatabaseFileName = "development.sqlite3";
+    private readonly FollowUpApplication followUps = new(store);
+    private readonly OfflineLegalResearchApplication offlineResearch = new(store);
 
     public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory)
     {
@@ -161,6 +204,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length) => store.VerifySourceQuote(id, sourceId, revision, start, length);
     public Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases) => store.AddParticipant(id, name, role, aliases);
     public IReadOnlyList<Participant> ListParticipants(CaseId id) => store.ListParticipants(id);
+    public RoleAssignmentRecord AddRoleAssignment(CaseId id, Guid participantId, string roleCode, DateTimeOffset effectiveFrom,
+        string basisKind, string basisRef, DateTimeOffset? effectiveTo = null, string? note = null, string? supersedesId = null) =>
+        store.AddRoleAssignment(id, participantId, roleCode, effectiveFrom, basisKind, basisRef, effectiveTo, note, supersedesId);
+    public IReadOnlyList<RoleAssignmentRecord> ListRoleAssignments(CaseId id, Guid? participantId = null) => store.ListRoleAssignments(id, participantId);
+    public IReadOnlyList<RoleAssignmentRecord> ListEffectiveRoleAssignments(CaseId id, Guid participantId, DateTimeOffset at) => store.ListEffectiveRoleAssignments(id, participantId, at);
     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, sources);
     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, kind, sources);
     public IReadOnlyList<FactRecord> ListFacts(CaseId id) => store.ListFacts(id);
@@ -202,4 +250,59 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null) => store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
     public IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id) => store.ListQuestionTraces(id);
     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest) => store.AcceptAiQuestionBatch(id, revision, questions, operationId, inputDigest);
+    public void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
+        string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
+        bool elementVerified, DateTimeOffset recordedAt) =>
+        store.SaveQuestionMeta(caseId, questionId, status, round, followUpRound, element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, recordedAt);
+    public IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
+        string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId) =>
+        store.ReadAllQuestionMeta(caseId);
+
+    public OfflineLegalResearchResult RunOfflineResearch(
+        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null) =>
+        offlineResearch.Run(caseId, revision, target, recordedAt, legalSkillRoot);
+
+    public FollowUpSessionView? ReadFollowUp(CaseId caseId) => followUps.Read(caseId);
+
+    public FollowUpSessionView StartFollowUp(CaseId caseId, Guid targetId, Guid runId,
+        int? maxFollowUpRounds, int? maxQuestionsPerRound, DateTimeOffset now) =>
+        followUps.Start(caseId, targetId, runId, maxFollowUpRounds, maxQuestionsPerRound, now);
+
+    public FollowUpDecisionView AnswerFollowUp(CaseId caseId, Guid questionId, string answerText, DateTimeOffset now) =>
+        followUps.Answer(caseId, questionId, answerText, now);
+
+    public FollowUpSessionView ReviewFollowUp(CaseId caseId, Guid questionId, string action, string? newText, string reviewer, DateTimeOffset now) =>
+        followUps.Review(caseId, questionId, action, newText, reviewer, now);
+
+    public FollowUpSessionView EndFollowUp(CaseId caseId, string reviewer, DateTimeOffset now) =>
+        followUps.End(caseId, reviewer, now);
+
+    public IssueRecord AddIssue(
+        CaseId id, Guid? runId, Judicial3.Domain.IssueKind kind, string text, DateTimeOffset createdAt,
+        IReadOnlyList<Guid> elementIds, IReadOnlyList<string> candidateOffenseIds,
+        IReadOnlyList<Judicial3.Domain.SourceReference> basisQuotes) =>
+        store.AddIssue(id, runId, kind, text, createdAt, elementIds, candidateOffenseIds, basisQuotes);
+
+    public void UpdateIssueStatus(
+        CaseId id, Judicial3.Domain.IssueId issueId, Judicial3.Domain.IssueStatus newStatus,
+        string basis, string recordedBy, DateTimeOffset recordedAt) =>
+        store.UpdateIssueStatus(id, issueId, newStatus, basis, recordedBy, recordedAt);
+
+    public void ConfirmIssue(
+        CaseId id, Judicial3.Domain.IssueId issueId, string confirmedBy, DateTimeOffset confirmedAt,
+        Judicial3.Domain.IssueId? supersededBy = null) =>
+        store.ConfirmIssue(id, issueId, confirmedBy, confirmedAt, supersededBy);
+
+    public GapRecord AddGap(
+        CaseId id, Guid? runId, Judicial3.Domain.GapCategory category, string text, DateTimeOffset createdAt,
+        IReadOnlyList<Judicial3.Domain.IssueId> issueIds, IReadOnlyList<Guid> elementIds) =>
+        store.AddGap(id, runId, category, text, createdAt, issueIds, elementIds);
+
+    public void UpdateGapStatus(
+        CaseId id, Judicial3.Domain.GapId gapId, Judicial3.Domain.GapStatus newStatus,
+        string basis, string recordedBy, DateTimeOffset recordedAt) =>
+        store.UpdateGapStatus(id, gapId, newStatus, basis, recordedBy, recordedAt);
+
+    public IReadOnlyList<IssueRecord> ListIssues(CaseId id) => store.ListIssues(id);
+    public IReadOnlyList<GapRecord> ListGaps(CaseId id) => store.ListGaps(id);
 }

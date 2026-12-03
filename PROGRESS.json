@@ -1,0 +1,836 @@
+{
+ "schema": "legal-skill-goal-progress/v1",
+ "updated_on": "2026-12-04",
+ "authority": "GOAL.md",
+ "acceptance_criteria": "ACCEPTANCE_CRITERIA.json",
+ "gap_register": "GAP_REGISTER.json",
+ "status_vocabulary": [
+  "DONE",
+  "PARTIAL",
+  "NOT_IMPLEMENTED",
+  "BLOCKED"
+ ],
+ "gate_status_vocabulary": [
+  "PASS",
+  "PARTIAL",
+  "FAIL",
+  "NOT_RUN",
+  "BLOCKED"
+ ],
+ "baseline": {
+  "repository": "D:/工作用/judicial",
+  "branch": "main",
+  "head": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "dirty_worktree": true,
+  "recorded_at_utc": "2026-11-27T18:55:09Z",
+  "environment": {
+   "os": "Windows",
+   "dotnet_sdk": "10.0.403",
+   "target_framework": "net10.0-windows"
+  },
+  "test_run": {
+   "command": "dotnet test Judicial3.sln -c Release --nologo",
+   "exit_code": 0,
+   "result": "PASS",
+   "projects": 7,
+   "tests": 492,
+   "failed": 0,
+   "scope": "ENGINEERING_ONLY",
+   "note": "工作樹有未提交變更；不是 clean checkout 驗收，也不代表法律或正式勤務驗收。"
+  },
+  "data_integrity": {
+   "command": "plan §9.1 integrity script in legal-skill/knowledge/public",
+   "result": "PASS",
+   "catalogs": 5,
+   "source_rows": 60,
+   "unique_source_ids": 56,
+   "coverage_items": 12,
+   "provided": 10,
+   "pending": 2,
+   "additional_areas": 1,
+   "missing_basis": 0
+  }
+ },
+ "governance": {
+  "decision_record": "product/evidence/GOVERNANCE_DECISION_2026-11-28-02.md",
+  "decisions": {
+   "GAP-028": "正式驗收前所有 P0 必須關閉；P0 不得以具名接受替代。ACCEPTANCE_CRITERIA revision 1.1，GATE-08 與 GATE-12 一致。",
+   "HR-18": "採 B 方案：保留原始登錄、註記失效、調查原因並重建證據；原登錄不改寫。",
+   "HR-19": "CASE_DIVERSION、SPECIAL_CASE_PROCEDURES 維持 PENDING；僅供開發與合成資料測試，不用於正式勤務。",
+   "GAP-023": "僅查核原始核定紀錄、版本與雜湊；不變更法律核定狀態，維持 BLOCKED_HUMAN_REVIEW。"
+  },
+  "legal_review_integration": "法律 Agent 尚未回報；法律結論維持 WITHHELD，未核定任何法源、分析、問句或程序合法性。"
+ },
+ "engineering_acceptance": {
+  "run_id": "ENG-ACCEPT-20261128",
+  "scope": "ENGINEERING_ONLY",
+  "environment": {
+   "os": "Windows 10.0.26200",
+   "architecture": "x64",
+   "dotnet_sdk": "10.0.403",
+   "dotnet_runtime": "10.0.14",
+   "powershell": "7.6.9",
+   "worktree_head": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+   "dirty_worktree": true
+  },
+  "build": {
+   "command": "dotnet build Judicial3.sln -c Release --nologo",
+   "exit_code": 0,
+   "errors": 0,
+   "warnings": 1,
+   "warning_detail": "MSB3277 WindowsBase 版本衝突（測試專案參考），既有已知警告",
+   "log": "product/evidence/engineering-acceptance-20261128/build-final.log",
+   "log_sha256": "73eab0816b6ba5083f97b54e916923264f5bde7936569814b7c7ce2a65a04da4"
+  },
+  "tests": {
+   "command": "dotnet test Judicial3.sln -c Release --nologo",
+   "exit_code": 0,
+   "projects": 8,
+   "tests": 529,
+   "passed": 529,
+   "failed": 0,
+   "skipped": 0,
+   "log": "product/evidence/engineering-acceptance-20261128/full-test-final.log",
+   "log_sha256": "f4d54867011a2bafc4ad5a684f3c3249189a26d736343887079801b98a8e3496"
+  },
+  "node_ui_tests": {
+   "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs",
+   "exit_code": 0,
+   "tests": 17,
+   "passed": 17,
+   "failed": 0,
+   "log": "product/evidence/engineering-acceptance-20261128/node-ui-tests-final3.log",
+   "log_sha256": "2bddebc1e21d12f67e96b3ac2b691cf91c3bf092c5506fef2664c63ceec5a600"
+  },
+  "desktop_e2e": {
+   "phase3": {
+    "scenario": "ai-unavailable",
+    "result": "PASS",
+    "scope": "建案、來源、設定頁記憶體金鑰、AI 預覽取消、被害人、開放式第一題、確認、標記已提出、回答、受理條陳、重開讀回",
+    "log": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3.log",
+    "log_sha256": "9860ba13e55febb86f9095c57add129a012bf4ff1c5f6cce7e87e43d468aa9e9",
+    "evidence": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3/evidence-ai-unavailable.json",
+    "evidence_sha256": "b36e05df74856ebfc517456226e584a36372f1b51ce2b942a092f6d6226a6b1a",
+    "ai_available": "NOT_RUNNABLE（未提供授權 Key）"
+   },
+   "phase4": {
+    "result": "PASS",
+    "scope": "破獲全鏈路、涉嫌人問句中立性、來源修訂 STALE、破獲條陳、更名格式、移送書登記、重開讀回",
+    "log": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final.log",
+    "log_sha256": "3684986d20b6cd0ec48bb42093539f00c8d36424baee6b82461f7e0fbd2e7c4a",
+    "evidence": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final/evidence-phase4-exit.json",
+    "evidence_sha256": "46a70a06b78ff8eabb51de6086d74f98c745bee25a9b0faacc68e041c7246b36"
+   }
+  },
+  "backup_restore": {
+   "command": "pwsh tools/verify-backup-restore.ps1",
+   "exit_code": 0,
+   "checks": 16,
+   "passed": 16,
+   "failed": 0,
+   "log": "product/evidence/engineering-acceptance-20261128/backup-restore-rerun3.log",
+   "log_sha256": "d150d96d9a684be097a3c4dc23e34ddf987761a13c28a9bf10c31f0ae599c675"
+  },
+  "zero_install": {
+   "command": "pwsh tools/verify-zero-install.ps1",
+   "exit_code": 0,
+   "checks": 9,
+   "passed": 9,
+   "not_verified": [
+    "ZI-08/ZI-09：UIA 無法可靠寫入 WebView2 密碼欄位；API Key 記憶體暫存與清除由 Phase3 CDP E2E 驗證",
+    "公司機未簽章 EXE 政策、Word 開檔、USB／共用搬入、指定程式資料夾可寫",
+    "子程序與 UDP 監聽、冷啟動時間與記憶體",
+    "WebView2 無 Runtime 機器的降級行為",
+    "WebView2 虛擬主機 URL 未以 UIA 讀取"
+   ],
+   "package": "self-contained win-x64，297 檔、137,652,630 bytes，Desktop.exe SHA-256 41be976b…",
+   "log": "product/evidence/engineering-acceptance-20261128/zero-install-final.log",
+   "log_sha256": "f9cc333481c12bfd33d09d3128b8fae774d279e6b75a3bdbcd52b4d3ad63b12d"
+  },
+  "fixed_defects": [
+   "GAP-032",
+   "GAP-033",
+   "GAP-034",
+   "GAP-035",
+   "GAP-036",
+   "GAP-037",
+   "GAP-038",
+   "GAP-039"
+  ],
+  "screenshots": [
+   "product/evidence/engineering-acceptance-20261128/screenshots/initial.png",
+   "product/evidence/engineering-acceptance-20261128/screenshots/phase4-rerun2-live.png",
+   "product/evidence/engineering-acceptance-20261128/screenshots/tab-interview.png",
+   "product/evidence/engineering-acceptance-20261128/screenshots/tab-photos.png",
+   "product/evidence/engineering-acceptance-20261128/screenshots/tab-settings.png",
+   "product/evidence/engineering-acceptance-20261128/screenshots/zero-install-live.png"
+  ],
+  "limitations": [
+   "AI-available、live Provider、法律分析草稿生成與重新分析未執行（GAP-013 授權）。",
+   "程序檢查與證據事件無主程式 UI（GAP-030、GAP-031）。",
+   "動態追問僅引擎／儲存／Node UI 測試，無桌面 E2E（缺分析 run 與 Provider）。",
+   "非乾淨 Windows 機器、非目標機關環境；GATE-10／GATE-11 不得據此 PASS。",
+   "法律審查、獨立安全審查、正式勤務核准均未完成。"
+  ],
+  "function_status": "見 product/SYSTEM_READINESS_REPORT_20261128.md"
+ },
+ "goals": {
+  "G01": {
+   "status": "DONE",
+   "summary": "已完成本輪基線盤點：程式、測試、資料、移植對照與主要缺口均已登錄。",
+   "evidence": [
+    "product/evidence/legal-skill-goal-baseline-20261128.json",
+    "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log",
+    "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
+    "GAP_REGISTER.json"
+   ],
+   "next": "隨其他目標變更持續更新；基線需在 clean checkout 重跑。"
+  },
+  "G02": {
+   "status": "PARTIAL",
+   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
+   "evidence": [
+    "product/evidence/legal-agent-phase1-report-20261128.md",
+    "product/evidence/legal-gap-019-correction-20261129.md",
+    "product/evidence/legal-gap-021-research-20261129.md",
+    "legal-skill/knowledge/public/",
+    "legal-skill/LEGAL_AGENT_PLAN.md",
+    "legal-skill/AGENT_TASKS.json",
+    "product/evidence/legal-review-20261128-advisory.md",
+    "product/evidence/legal-review-20261128-advisory-02.md"
+   ],
+   "next": "補正 GAP-001（CASE_DIVERSION／SPECIAL_CASE_PROCEDURES）與 GAP-021（警政署現行單一窗口要點全文、文號、版本）；核對 GAP-041 的逐字與去空白比對證據。GATE-01 維持 PARTIAL，等待獨立法律審查者。"
+  },
+  "G03": {
+   "status": "PARTIAL",
+   "summary": "要件導向分析已移植：詐欺／民事、性騷擾、跟騷及證據研究目錄連結候選、問句、追溯與證據失效；法律結論維持 WITHHELD。民事法源目錄23筆；第169條接入代理研究問句，第226、227、227-1條接入給付不能、不完全給付與人格權侵害研究候選及角色問句。民事公開裁判僅供研究，未完成歷審確定性查證或獨立法律審查。告訴程序研究累計12則、21段引文；尚未形成完整可重跑評分案例。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Analysis/",
+    "judicial3-product/src/Judicial3.Legal/Trace/TraceGraph.cs",
+    "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
+    "product/evidence/20261128-research-port-g03-g11.json",
+    "product/evidence/legal-complaint-case-research-20261129.md",
+    "product/evidence/harassment-engine-20261130.md",
+    "product/evidence/civil-remedy-research-20261203.md",
+    "legal-skill/references/complaint-procedure.md",
+    "legal-skill/references/sexual-harassment.md",
+    "legal-skill/references/stalking-harassment.md",
+    "legal-skill/references/civil-remedies.md",
+    "legal-skill/references/theft.md",
+    "judicial3-product/tests/Judicial3.Legal.Tests/CivilRemedyAnalysisTests.cs",
+    "legal-skill/MIGRATION.json"
+   ],
+   "next": "由法律審查者依 ACC-G3-* 檢視要件目錄、缺口分類與追溯狀態用語。"
+  },
+  "G04": {
+   "status": "PARTIAL",
+   "summary": "QuestionPlanner 依角色與要件優先序產生問句草稿，未覆蓋要件列缺口；QuestionPrompt 新增要件／缺口覆蓋清單但明示不得當成已證實事實。問句仍為 UNAPPROVED_RESEARCH_DRAFT，法律審查未完成。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Questions/QuestionPlanner.cs",
+    "judicial3-product/src/Judicial3.Ai/QuestionPrompt.cs",
+    "judicial3-product/tests/Judicial3.Ai.Tests/QuestionFocusPromptTests.cs",
+    "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs"
+   ],
+   "next": "法律審查問句中立性、角色分配與未覆蓋要件提示；GAP-009 仍 OPEN。"
+  },
+  "G05": {
+   "status": "PARTIAL",
+   "summary": "C# 動態追問引擎與 Application／Desktop 介接已完成：要件缺口可產生初輪草稿、回答分類、停止條件、輪次上限、重複偵測、完整歷史與人工接受／修改／拒絕／結束；草稿與回答以 schema v18 落庫並可還原，Desktop 詢問頁籤可操作。法律審查仍待完成。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Interview/FollowUpContract.cs",
+    "judicial3-product/src/Judicial3.Legal/Interview/FollowUpEngine.cs",
+    "judicial3-product/src/Judicial3.Legal/Interview/RightsGuard.cs",
+    "judicial3-product/src/Judicial3.Application/FollowUp/FollowUpApplication.cs",
+    "judicial3-product/src/Judicial3.Storage/SourceStore.FollowUp.cs",
+    "judicial3-product/src/Judicial3.Desktop/ui/app.js",
+    "judicial3-product/tests/Judicial3.Legal.Tests/FollowUpEngineTests.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/FollowUpPersistenceTests.cs",
+    "judicial3-product/tests/followup-ui.test.cjs",
+    "product/evidence/20261128-followup-001.json",
+    "product/evidence/20261128-followup-ui-001.json"
+   ],
+   "next": "FOLLOWUP-REVIEW-001 完成法律審查與 ACC-G5-* 證據。"
+  },
+  "G06": {
+   "status": "PARTIAL",
+   "summary": "證據新增／撤回／修改會產生 EvidenceStaleness，列出受影響要件、問句與候選；Storage 分析 run 以來源修訂判定 IsStale 並已由整合測試驗證。矛盾與撤回只在引擎層驗證，Desktop 端到端與法律審查未完成。2026-11-28 工程驗收確認：EvidenceInvalidation 尚無 Application／Desktop 操作路徑（GAP-031），來源 revision 造成的 STALE 呈現則已實測。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
+    "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
+    "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs"
+   ],
+   "next": "以 Desktop 命令層補證據撤回／矛盾的操作路徑與 GATE-08 證據。"
+  },
+  "G07": {
+   "status": "PARTIAL",
+   "summary": "Police.Review 與 Police.Powers 已移植：程序檢查點、警權 13 項檢查、條文引註鎖定與嚴格版本選擇；引註文字以公開目錄雜湊與逐字子字串交叉驗證。涵蓋圖仍有 2 個 PENDING（HR-19 裁示維持），法律審查未完成。2026-11-28 工程驗收確認：兩模組尚未接入 Application／Desktop，主程式內無操作路徑與狀態呈現（GAP-030）。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Police/",
+    "judicial3-product/tests/Judicial3.Legal.Tests/PoliceReviewTests.cs",
+    "judicial3-product/tests/Judicial3.Legal.Tests/PoliceCatalogCrossCheckTests.cs",
+    "legal-skill/knowledge/public/police_powers_public_sources.json"
+   ],
+   "next": "獨立法律審查程序檢查點與警權界線；CASE_DIVERSION／SPECIAL_CASE_PROCEDURES 維持 PENDING（GAP-001）。"
+  },
+  "G08": {
+   "status": "PARTIAL",
+   "summary": "GATE-09 測試以虛構案件呼叫 Application，並由測試手工呼叫 Legal 分析與問句引擎、轉換結果後落庫；來源前進後 run 標為過期。測試不證明主程式已接入研究引擎，檔名搜尋亦不能證明單一載入器（GAP-042、GAP-043）。正式端到端與獨立審查未完成。",
+   "evidence": [
+    "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs",
+    "judicial3-product/tests/Judicial3.Architecture.Tests/ArchitectureTests.cs",
+    "product/evidence/20261128-research-port-g03-g11.json"
+   ],
+   "next": "處理 GAP-042 的法源載入器與 GAP-043 的研究引擎實際產品入口；GATE-09 另需契約對照與獨立審查簽認，不因工程測試通過升格。"
+  },
+  "G09": {
+   "status": "PARTIAL",
+   "summary": "AiGateway 與 Provider client 存在，逐次外傳確認有測試；未以授權 Provider 實際驗證，C# 無 live probe。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Ai/AiGateway.cs",
+    "judicial3-product/src/Judicial3.Ai/GeminiClient.cs",
+    "GAP_REGISTER.json GAP-013"
+   ],
+   "next": "取得授權後執行合成資料探針；未授權期間保持 BLOCKED。"
+  },
+  "G10": {
+   "status": "PARTIAL",
+   "summary": "延續已移植的官方快照、比對、候選更新與影響分流；新增 LawHistory 沿革驗證（來源身分、版本排序、最新文字差異、擷取失敗狀態），公布日不得當成施行日。官方端點未 live 實測，事件日適用性維持 NOT_VERIFIED。",
+   "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Sources/LawSnapshot.cs",
+    "judicial3-product/src/Judicial3.Legal/Sources/LawHistory.cs",
+    "judicial3-product/tests/Judicial3.Legal.Tests/LawHistoryTests.cs",
+    "product/evidence/20261128-research-port-g03-g11.json"
+   ],
+   "next": "官方端點與版本適用性仍需授權與人工核對；GAP-012／GAP-018 維持 OPEN。"
+  },
+  "G11": {
+   "status": "PARTIAL",
+   "summary": "product/SECURITY.md 新增研究版威脅模型與負例對照；新增安全負例測試：提示注入視為資料、真實立場確認前 HTTP 0 次、未核准 Provider 不改道、稽核與 DB 無金鑰／姓名／原文、偽造引文整份拒收。獨立安全審查與實機 E2E 未完成。 第二份 AI 複核指出 GATE-08 允許 P0 具名接受、GATE-12 要求全部 P0 關閉，兩者衝突；已登錄 GAP-028。2026-11-28 治理裁示：P0 一律不得以接受替代關閉，ACCEPTANCE_CRITERIA 升 revision 1.1，GAP-028 關閉；GATE-08 仍為 PARTIAL。",
+   "evidence": [
+    "product/SECURITY.md",
+    "judicial3-product/tests/Judicial3.Architecture.Tests/SecurityNegativeCaseTests.cs",
+    "judicial3-product/tests/Judicial3.Ai.Tests/EgressTicketTests.cs",
+    "product/evidence/20261128-research-port-g03-g11.json"
+   ],
+   "next": "優先處理 GAP-044 的法源項次誤標核驗；GAP-016 獨立審查、GATE-02 授權探針與 Windows E2E 仍需人工或外部環境。"
+  },
+  "G12": {
+   "status": "PARTIAL",
+   "summary": "可建置與測試；未完成乾淨環境安裝、桌面 E2E、可攜性與獨立驗證。",
+   "evidence": [
+    "product/ACCEPTANCE.md",
+    "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log"
+   ],
+   "next": "執行乾淨環境 E2E 與 publish 驗收。"
+  }
+ },
+ "gates": {
+  "GATE-01": "PARTIAL",
+  "GATE-02": "BLOCKED",
+  "GATE-03": "PARTIAL",
+  "GATE-04": "PARTIAL",
+  "GATE-05": "PARTIAL",
+  "GATE-06": "PARTIAL",
+  "GATE-07": "PARTIAL",
+  "GATE-08": "PARTIAL",
+  "GATE-09": "PARTIAL",
+  "GATE-10": "NOT_RUN",
+  "GATE-11": "NOT_RUN",
+  "GATE-12": "NOT_RUN"
+ },
+ "next_units": [
+  {
+   "priority": 1,
+   "goal": "G02",
+   "unit": "LEGAL-000",
+   "title": "公開法源紀錄欄位 additive 補齊",
+   "owner_role": "LEGAL_SKILL_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "欄位齊備、未知值標 NOT_VERIFIED、text 與 hash 未變、RESULT PASS、Legal tests 通過。"
+  },
+  {
+   "priority": 2,
+   "goal": "G02",
+   "unit": "LEGAL-001",
+   "title": "補齊 2 個 PENDING 項目的公開法源或缺口",
+   "owner_role": "LEGAL_SKILL_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "有直接法源才 PROVIDED；否則 PENDING 且 open_questions 完整。"
+  },
+  {
+   "priority": 3,
+   "goal": "G02",
+   "unit": "LEGAL-002",
+   "title": "獨立重查 11 個 PROVIDED 項目",
+   "owner_role": "LEGAL_SKILL_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "11 項兩輪 TEXT_MATCH；不一致者降回 PENDING。"
+  },
+  {
+   "priority": 4,
+   "goal": "G05",
+   "unit": "FOLLOWUP-001",
+   "title": "動態追問契約與引擎",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "回答驅動、停止條件、歷史保留、無循環；正反例通過。"
+  },
+  {
+   "priority": 5,
+   "goal": "G05",
+   "unit": "FOLLOWUP-UI-001",
+   "title": "追問引擎介接 Application／Desktop 與 question_meta",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "初輪提案、落庫、還原、人工審查與 Desktop 面板完成；444 項 .NET 測試與 3 項 UI 測試通過。法律審查另列 FOLLOWUP-REVIEW-001。"
+  },
+  {
+   "priority": 6,
+   "goal": "G05",
+   "unit": "FOLLOWUP-REVIEW-001",
+   "title": "追問適切性法律審查與 ACC-G5-* 證據",
+   "owner_role": "HUMAN_REVIEWER / LEGAL_REVIEWER",
+   "blocked_by": [
+    "法律審查者"
+   ],
+   "completion": "法律審查者依 ACC-G5-* 判定 GATE-05 法律層；未完成前維持 PARTIAL。"
+  },
+  {
+   "priority": 7,
+   "goal": "G10",
+   "unit": "LAW-REFRESH-001",
+   "title": "C# 法規快照與影響分析移植",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completion": "離線 fixture 可重現匯入、比對與受影響項目；baseline 不覆寫，候選已存在即拒絕，重導向／空檔／批次日期不一致 fail closed；Legal 69 項、方案 452 項測試通過。官方端點與 law-history 未驗證。",
+   "completed": true
+  },
+  {
+   "priority": 8,
+   "goal": "G03/G04",
+   "unit": "ANALYSIS-QUESTIONS-001",
+   "title": "要件／缺口→分析與問句對應",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completion": "FraudDebtAnalyzer、TraceGraph、QuestionPlanner、EvidenceStaleness 與 tests 完成；假設仍全為合成資料，法律審查未完成。",
+   "completed": true
+  },
+  {
+   "priority": 9,
+   "goal": "G09",
+   "unit": "LIVE-PROBE-001",
+   "title": "授權 Provider 合成資料探針",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [
+    "Provider 授權",
+    "API 金鑰與額度",
+    "外傳範圍確認"
+   ],
+   "completion": "Provider／Base URL／Key／Model 實際可用；負例呼叫數 0；證據保存。"
+  },
+  {
+   "priority": 10,
+   "goal": "G11/G12",
+   "unit": "DELIVERY-001",
+   "title": "乾淨環境 E2E、可攜性與獨立驗證",
+   "owner_role": "PROGRAM_AGENT / HUMAN_REVIEWER",
+   "blocked_by": [
+    "乾淨 Windows 環境",
+    "獨立審查者"
+   ],
+   "completion": "GATE-10、GATE-11、GATE-12 依證據通過。"
+  },
+  {
+   "priority": 11,
+   "goal": "G02/G07",
+   "unit": "LEGAL-REVIEW-GATE-01",
+   "title": "等待獨立法律審查者判定 GATE-01 法律層",
+   "owner_role": "LEGAL_REVIEWER",
+   "blocked_by": [
+    "獨立法律審查者"
+   ],
+   "completed": false,
+   "completion": "獨立法律審查者依 ACC-G1-* 判定 GATE-01 法律層通過；若通過則依 §14 進入第二階段法律審查工作包。"
+  },
+  {
+   "priority": 12,
+   "goal": "G07",
+   "unit": "POLICE-001",
+   "title": "移植 police_review 與 police_powers_screen",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "ProcedureReview、PolicePowersScreen、11 項行為測試與 2 項目錄交叉驗證通過。2026-12-03 GAP-024 工程修正：legal_assessment（HUMAN_REVIEW_REQUIRED）與 product_field_use（NOT_PERMITTED）分離為獨立欄位，移除 field_use；新增三態負例（支持／不支持／缺輸入均維持 HUMAN_REVIEW_REQUIRED）；131/131 測試通過，解決方案 7 專案 524 項全通過。狀態定義待 ADR-0011 法律審查確認。"
+  },
+  {
+   "priority": 13,
+   "goal": "G10",
+   "unit": "LAW-HISTORY-001",
+   "title": "移植法規沿革驗證",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [],
+   "completed": true,
+   "completion": "LawHistory 6 項測試通過；只處理呼叫端提供的官方回應，未連外。"
+  },
+  {
+   "priority": 14,
+   "goal": "G08",
+   "unit": "GATE09-INTERFACE-001",
+   "title": "GATE-09 介接與單一載入器測試",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [
+    "獨立契約審查",
+    "全域單一法源權威決策"
+   ],
+   "completed": false,
+   "completion": "2026-12-04 正式 research.run → CaseApplication.RunOfflineResearch → Legal → SQLite 已由隔離 CDP 桌面 E2E 驗證建案、研究、法源與問句讀回及 STALE；缺法源／版本保持未核驗。全方案 570 項與 UI 12 項測試通過。GAP-042 維持 OPEN（全域載入器未整併），GAP-043 為 IN_PROGRESS；GATE-09 因獨立契約審查與全域法源權威決策未完成維持 PARTIAL。"
+  },
+  {
+   "priority": 15,
+   "goal": "G11",
+   "unit": "G11-NEGATIVE-001",
+   "title": "安全威脅模型與負例",
+   "owner_role": "PROGRAM_AGENT",
+   "blocked_by": [
+    "GAP-016"
+   ],
+   "completed": true,
+   "completion": "SECURITY.md 第 12 節與 4 項負例測試；獨立安全審查仍 BLOCKED_HUMAN_REVIEW。"
+  }
+ ],
+ "blocked": [
+  {
+   "gap": "GAP-013",
+   "goal": "G09",
+   "reason": "缺 Provider 授權、API 金鑰與額度；不得以 mock 代替。",
+   "resume_when": "取得授權並確認可外傳的合成資料範圍。"
+  },
+  {
+   "gap": "GAP-014",
+   "goal": "G12",
+   "reason": "缺乾淨 Windows 環境與目標機關環境。",
+   "resume_when": "取得可用環境與安裝權限。"
+  },
+  {
+   "gap": "GAP-015",
+   "goal": "G12",
+   "reason": "缺桌面實機操作與 E2E 證據。",
+   "resume_when": "乾淨環境可用並安排操作者。"
+  },
+  {
+   "gap": "GAP-016",
+   "goal": "G11",
+   "reason": "缺法律、安全與正式勤務核准者。",
+   "resume_when": "安排具資格人員依指定證據審查。"
+  },
+  {
+   "gap": "GAP-001",
+   "goal": "G02",
+   "severity": "P1",
+   "status": "OPEN",
+   "title": "CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍為 PENDING",
+   "detail": "官方檢索（2026-11-28）確認多項先前遺漏或誤述的法源：刑訴 §229–231、§242（司法警察官／司法警察職權、調查義務、受理）及 §232–242（告訴／告發，另列 GAP-019）；少年事件處理法 §3、§3-1、§18 與《少年法院與相關機關處理少年事件聯繫辦法》（C0010034）為少年事件分流依據；行政程序法 §3 第 3 項第 3 款排除刑事偵查，§17／§18 僅於行政行為適用；毒品 §25 與《採驗尿液實施辦法》（I0030029）為警察採尿程序；毒品 §32-1 主體包含刑訴 §229 之司法警察官（GAP-020 已於 2026-11-28 更正描述）；組織犯罪防制條例 §11 為檢舉人保密程序；證人保護法為證人保護依據；《警察機關受理刑事案件報案單一窗口實施要點》全國法規資料庫查無。刑訴 §232–242 已於 2026-11-29 補入目錄並完成兩輪 TEXT_MATCH／雜湊／PROVENANCE（GAP-019 已關閉）；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 其餘分流及特別程序法源仍未補齊，維持 PENDING。",
+   "evidence": [
+    "legal-skill/knowledge/public/police_coverage_map.json",
+    "legal-skill/LEGAL_AGENT_PLAN.md §5",
+    "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
+    "product/evidence/legal-review-20261128-advisory.md",
+    "product/evidence/legal-gap-020-correction-20261128.md"
+   ],
+   "impact": "GATE-01 與 GATE-07 仍無法完整通過；已知遺漏範圍已縮小，但另發現一處主體描述錯誤（GAP-020），不得以候選條文或常識補洞。",
+   "next_action": "依 LEGAL_REVIEW_DECISION_2026-11-28 逐項完成官方原文、兩輪 TEXT_MATCH、text_sha256、PROVENANCE 後，才得更新 legal_basis 或改 PROVIDED；§32-1／§11 描述已更正（GAP-020），《警察機關受理刑事案件報案單一窗口實施要點》另取原文（GAP-021）。",
+   "blocked_by": [],
+   "owner_role": "LEGAL_SKILL_AGENT"
+  },
+  {
+   "gap": "GAP-018",
+   "goal": "G02",
+   "severity": "P1",
+   "status": "OPEN",
+   "title": "所有來源的行為時適用性均為 NOT_VERIFIED",
+   "detail": "所有來源 event_date_applicability 均為 NOT_VERIFIED；不得對特定行為日宣稱版本適用。",
+   "evidence": [
+    "legal-skill/knowledge/public/PROVENANCE.json"
+   ],
+   "impact": "GATE-01 日期條件與 GATE-03 舊法案例受限。",
+   "next_action": "待具資格人員完成行為時法審查；無法確認者維持 NOT_VERIFIED。",
+   "blocked_by": [
+    "官方日期與沿革資料",
+    "法律審查"
+   ],
+   "owner_role": "LEGAL_SKILL_AGENT"
+  },
+  {
+   "gap": "GAP-023",
+   "goal": "G11",
+   "reason": "黃金案例 v0.2 核定狀態衝突（APPROVED／DRAFT／PENDING_HUMAN_REVIEW 並存），GC-08～GC-10 待逐欄核實。",
+   "resume_when": "評測負責人與法律審查者核對原始核定文件、範圍與版本 SHA-256。"
+  },
+  {
+   "gap": "GAP-029",
+   "goal": "G01",
+   "reason": "HR-18 重建證據 EV-REBUILD-20261128-01 尚未由非實作者確認新雜湊與取代關係。",
+   "resume_when": "獨立驗證者依 manifest 重跑建置與測試並確認。"
+  }
+ ],
+ "evidence": [
+  {
+   "path": "product/evidence/legal-skill-goal-baseline-20261128.json",
+   "kind": "manifest",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log",
+   "kind": "test_log",
+   "sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
+   "kind": "data_integrity_log",
+   "sha256": "6a60226caf8d4e95cfb87ef8a7cf0cb71adba7e2243e9594cfb7d9c7afe65998",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-p0-reconcile.json",
+   "kind": "manifest",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-p0-reconcile.build.log",
+   "kind": "build_log",
+   "sha256": "e18d9e6015a406709b729aa2252a150248828df35ae67e4bea22a5035b090a72",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-p0-reconcile.dotnet-test.log",
+   "kind": "test_log",
+   "sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-p0-reconcile.provenance.log",
+   "kind": "data_integrity_log",
+   "sha256": "1612a9b0179dcb5063de6cec1da73ac566f4c2de7926d06f54bbf0170fbd23a3",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-law-refresh-001.json",
+   "kind": "manifest",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-law-refresh-001.build.log",
+   "kind": "build_log",
+   "sha256": "e18d9e6015a406709b729aa2252a150248828df35ae67e4bea22a5035b090a72",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-law-refresh-001.dotnet-test.log",
+   "kind": "test_log",
+   "sha256": "65cc9394313007be90cba9d5b5355fe473090d9833f6de25e654405d6f0343f3",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-law-refresh-001.legal-tests.log",
+   "kind": "test_log",
+   "sha256": "25a16e6538474aab44f0764d9e595f5e8b2674dd0e4915992144f96a1e93e0d7",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-research-port-g03-g11.json",
+   "kind": "manifest",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-research-port-g03-g11.dotnet-test.log",
+   "kind": "test_log",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-research-port-g03-g11.legal-tests.log",
+   "kind": "test_log",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-review-20261128-advisory.md",
+   "kind": "advisory_record",
+   "sha256": "05690db241258c98a08241d06bc0d425e6a1b3462f9679a21a5cd59321c492b4",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/LEGAL_REVIEW_DECISION_2026-11-28.md",
+   "kind": "advisory_decision",
+   "sha256": "cff7f4c9b020932231bf1b3e8ae320378db2a791663269304dd4d8e071efa3e0",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-gap-020-correction-20261128.md",
+   "kind": "correction_record",
+   "sha256": "6ac6f32a67b8ff90e0e2f853e0784a2f1f2fc24f94b039ec1069b9a0ed68e61d",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-gap-020-correction-20261128.dotnet-test.log",
+   "kind": "test_log",
+   "sha256": "158e8fb0e37a44880f87d67d256430ced0aa9f69412e7f6083c9bff93518d4a7",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-gap-020-correction-20261128.integrity.log",
+   "kind": "data_integrity_log",
+   "sha256": "623b33afb9a73f9eb084aa1c41d2bd671498400b7e0c0436b1ccae7ead6389f1",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/legal-review-20261128-advisory-02.md",
+   "kind": "advisory_record",
+   "sha256": "a7d95f7fb65cf214caea8139869b199e52cc00a05711a6c97ea752569cb63c66",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/GOVERNANCE_DECISION_2026-11-28-02.md",
+   "kind": "governance_decision",
+   "sha256": "b0227bd0900c0448ccb947fc2b00947c7de6772ff60b60dc7581c182d24a34a2",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/build.log",
+   "kind": "build_log",
+   "sha256": "bbeb58211e24d3b81e335f909f2c5eaef92f07aa917400e69d5710f3ed174efd",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/full-test.log",
+   "kind": "test_log",
+   "sha256": "6e651841bac4a5598823e06ca5e4cfc191191f047c8ab6a1fb7792065890291b",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-evidence-rebuild/manifest.json",
+   "kind": "evidence_manifest",
+   "sha256": "a94e2cb28a75ff80fff538a57083860358a6e97f24d8f0b583d4506988ad3197",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-evidence-rebuild/build.log",
+   "kind": "build_log",
+   "sha256": "bbeb58211e24d3b81e335f909f2c5eaef92f07aa917400e69d5710f3ed174efd",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/20261128-evidence-rebuild/full-test.log",
+   "kind": "test_log",
+   "sha256": "6e651841bac4a5598823e06ca5e4cfc191191f047c8ab6a1fb7792065890291b",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/_invalidated-20261128/",
+   "kind": "invalidated_evidence_archive",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/SYSTEM_READINESS_REPORT_20261128.md",
+   "kind": "readiness_report",
+   "sha256": "7cced881f27c0271cf2e0d1aff161f86c07f755d64cba6e8ca3455744f6ff51a",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/build-final.log",
+   "kind": "build_log",
+   "sha256": "73eab0816b6ba5083f97b54e916923264f5bde7936569814b7c7ce2a65a04da4",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/full-test-final.log",
+   "kind": "test_log",
+   "sha256": "f4d54867011a2bafc4ad5a684f3c3249189a26d736343887079801b98a8e3496",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/node-ui-tests-final3.log",
+   "kind": "test_log",
+   "sha256": "2bddebc1e21d12f67e96b3ac2b691cf91c3bf092c5506fef2664c63ceec5a600",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3.log",
+   "kind": "e2e_log",
+   "sha256": "9860ba13e55febb86f9095c57add129a012bf4ff1c5f6cce7e87e43d468aa9e9",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3/evidence-ai-unavailable.json",
+   "kind": "e2e_evidence",
+   "sha256": "b36e05df74856ebfc517456226e584a36372f1b51ce2b942a092f6d6226a6b1a",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final.log",
+   "kind": "e2e_log",
+   "sha256": "3684986d20b6cd0ec48bb42093539f00c8d36424baee6b82461f7e0fbd2e7c4a",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final/evidence-phase4-exit.json",
+   "kind": "e2e_evidence",
+   "sha256": "46a70a06b78ff8eabb51de6086d74f98c745bee25a9b0faacc68e041c7246b36",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/backup-restore-rerun3.log",
+   "kind": "test_log",
+   "sha256": "d150d96d9a684be097a3c4dc23e34ddf987761a13c28a9bf10c31f0ae599c675",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/zero-install-final.log",
+   "kind": "test_log",
+   "sha256": "f9cc333481c12bfd33d09d3128b8fae774d279e6b75a3bdbcd52b4d3ad63b12d",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/engineering-acceptance-20261128/zero-install-final/zero-install-evidence.json",
+   "kind": "test_evidence",
+   "sha256": "88c4e8680912d61eb9fad6dbb75daee999b0a7f51f92886f3118a925a63783e7",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/loop4-20261204/offline-research-e2e.json",
+   "kind": "e2e_evidence",
+   "sha256": "36c8911ecacd28445dfae74874d40d28ac07aca5d67b064541690e9a29c16b46",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/loop4-20261204/offline-research-e2e.log",
+   "kind": "e2e_log",
+   "sha256": "3f2b648d67d09f9026f0712ce4dd26be169fcdc093fc79538e312e884c198537",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/loop4-20261204/loop5-full-solution-tests.log",
+   "kind": "test_log",
+   "sha256": "e29fda2ac54f84c5bf447e8b39529217a3bf867612174ab9bb289df246cf7de5",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  },
+  {
+   "path": "product/evidence/loop4-20261204/loop5-ui-tests.log",
+   "kind": "test_log",
+   "sha256": "7a916ff50e763a4e879cfb7c8a2fe30e9b47b37a8417e22b0297898d574689a9",
+   "classification": "SYNTHETIC_OR_REDACTED"
+  }
+ ],
+ "constraints": {
+  "uncommitted_worktree": true,
+  "commits_created": false,
+  "real_case_data_used": false,
+  "private_cache_used": false,
+  "legal_conclusions": "WITHHELD",
+  "event_date_applicability_default": "NOT_VERIFIED"
+ }
+}

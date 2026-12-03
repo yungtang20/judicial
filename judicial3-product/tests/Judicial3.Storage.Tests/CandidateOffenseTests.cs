@@ -75,7 +75,7 @@ public sealed class CandidateOffenseTests : IDisposable
     {
         SourceStore.CreateNew(Pathname);
         using var connection = OpenRaw();
-        Assert.Equal(15L, ReadVersion(connection));
+        Assert.Equal(19L, ReadVersion(connection));
 
         using var objects = connection.CreateCommand();
         objects.CommandText = """
@@ -111,15 +111,15 @@ public sealed class CandidateOffenseTests : IDisposable
         Assert.Empty(reopened.ListReporterClaimedOffenses(id));
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v13-*.bak"));
         using var connection = OpenRaw();
-        Assert.Equal(15L, ReadVersion(connection));
+        Assert.Equal(19L, ReadVersion(connection));
     }
 
     [Fact]
-    public void VersionAboveFifteenIsRefusedFailClosed()
+    public void VersionAboveNineteenIsRefusedFailClosed()
     {
         SourceStore.CreateNew(Pathname);
         using (var connection = OpenRaw())
-            Execute(connection, "PRAGMA user_version = 16");
+            Execute(connection, "PRAGMA user_version = 20");
         Assert.Throws<InvalidDataException>(() => SourceStore.OpenExisting(Pathname));
     }
 

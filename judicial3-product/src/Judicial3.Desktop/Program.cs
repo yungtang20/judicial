@@ -1,12 +1,15 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Judicial3.Ai;
 using Judicial3.Application;
+using Judicial3.Application.FollowUp;
 using Judicial3.Composition;
 using Judicial3.Domain;
+using Judicial3.Legal.Police;
 using SourceReference = Judicial3.Domain.SourceReference;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -42,7 +45,7 @@ internal sealed class Workbench : Form
     private static readonly string[] AcceptanceKeywords = ["受理", "遭詐欺", "Acceptance"];
     private static readonly string[] SolvedKeywords = ["查獲", "破獲", "涉嫌", "Solved"];
     private static readonly string[] TransferKeywords = ["移送", "Transfer"];
-    private static readonly string[] SettingKeys = ["unit", "phone", "fax", "address", "officer", "email", "ai_provider", "ai_model"];
+    private static readonly string[] SettingKeys = ["unit", "phone", "fax", "address", "officer_title", "officer_name", "email", "ai_provider", "ai_model"];
     private static readonly string[] LongSettingKeys = ["brief_tpl_acceptance", "brief_tpl_solved_victim", "brief_tpl_solved_novictim"];
     private static readonly string[] CaseFieldKeys = ["accept_date", "offense", "handler", "archived", "photos"];
 
@@ -125,6 +128,9 @@ internal sealed class Workbench : Form
                 "analysis.review" => ReviewAnalysis(root),
                 "participant.list" => ListParticipants(root),
                 "participant.add" => AddParticipant(root),
+                "participant.role.assign" => AssignRole(root),
+                "participant.role.list" => ListRoleAssignments(root),
+                "participant.role.effective" => ListEffectiveRoleAssignments(root),
                 "fact.list" => ListFacts(root),
                 "fact.add" => AddFact(root),
                 "reporter.list" => ListReporterClaims(root),
@@ -132,12 +138,27 @@ internal sealed class Workbench : Form
                 "candidate.list" => ListCandidateOffenses(root),
                 "candidate.decide" => DecideCandidateOffense(root),
                 "candidate.history" => ListCandidateOffenseHistory(root),
+                "issue.list" => ListIssues(root),
+                "issue.add" => AddIssue(root),
+                "issue.status" => UpdateIssueStatus(root),
+                "issue.confirm" => ConfirmIssue(root),
+                "gap.list" => ListGaps(root),
+                "gap.add" => AddGap(root),
+                "gap.status" => UpdateGapStatus(root),
                 "question.list" => ListQuestions(root),
                 "question.add" => AddQuestion(root),
                 // 票 Core 03：開放式第一題（不預設罪名）與「已實際提出」標記；兩者皆為人工命令。
                 "question.add_opening" => AddOpeningQuestion(root),
                 "question.mark_asked" => MarkQuestionAsked(root),
                 "question.review" => ReviewQuestion(root),
+                "question.meta.save" => SaveQuestionMeta(root),
+                "question.meta.list" => ReadAllQuestionMeta(root),
+                // FOLLOWUP-UI-001：動態追問草稿落庫與人工審查（接受／修改／拒絕／結束）。
+                "followup.list" => ListFollowUp(root),
+                "followup.start" => StartFollowUp(root),
+                "followup.answer" => AnswerFollowUp(root),
+                "followup.review" => ReviewFollowUp(root),
+                "followup.end" => EndFollowUp(root),
                 "answer.list" => ListAnswers(root),
                 "answer.add" => AddAnswer(root),
                 "settings.get" => GetSetting(root),
@@ -157,9 +178,14 @@ internal sealed class Workbench : Form
                 "ai.get_settings" => GetAiSettings(),
                 "ai.save_settings" => SaveAiSettings(root),
                 "ai.clear_key" => ClearAiKey(),
+                "ai.delete_config" => DeleteAiConfig(root),
+                "ai.set_default" => SetDefaultAiConfig(root),
                 // 以下 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
                 // WinForms UI SynchronizationContext 造成死結（票 03 實測 300 秒無回應）。
                 // Task.Run 讓整段在執行緒集區完成，回應再由 PostWebMessageAsJson 送回。
+                "field-mapping.list" => ListFieldMapping(root),
+                "field-mapping.export" => ExportFieldMapping(root),
+                "field-mapping.import" => ImportFieldMapping(root),
                 "ai.prepare_connection" => PrepareAiConnection(),
                 "ai.test_connection" => Task.Run(() => TestAiConnectionAsync(root)).GetAwaiter().GetResult(),
                 // SEC-DEC-20261114-01：AI 出站兩步——預覽（純本機）→ 人工確認 → 送出（一次性票據）。
@@ -167,14 +193,29 @@ internal sealed class Workbench : Form
                 "ai.send" => Task.Run(() => SendPreparedEgress(root)).GetAwaiter().GetResult(),
                 "ai.cancel" => CancelEgress(root),
                 "analysis.runs" => AnalysisRuns(root),
+                "research.run" => RunOfflineResearch(root),
+                "legal-source.list" => ListLegalSources(root),
+                "legal-source.register" => RegisterLegalSource(root),
+                // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
+                "procedure.review" => RunProcedureReview(root),
+                "police-powers.review" => RunPolicePowersReview(root),
                 _ => throw new ArgumentException()
             };
             Reply(new { requestId, ok = true, result });
+        }
+        catch (FollowUpException ex)
+        {
+            Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
         }
         catch (AiException ex)
         {
             // AI 失敗必須回報可理解的訊息，不得只回通用錯誤。
             Reply(new { requestId, ok = false, error = ex.Message });
+        }
+        catch (PoliceContractException ex)
+        {
+            // GAP-030：篩檢引擎 fail closed，輸入形狀不合回可讀訊息，不得以預設值冒充結果。
+            Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
         }
         catch (AggregateException)
         {
@@ -182,7 +223,7 @@ internal sealed class Workbench : Form
         }
         catch (Exception ex)
         {
-            try { File.AppendAllText(Path.Combine(dataDirectory, "desktop-command-errors.log"), $"{DateTimeOffset.Now:O} action={actionForLog} {ex.GetType().Name}\n"); } catch { }
+            try { File.AppendAllText(Path.Combine(dataDirectory, "desktop-command-errors.log"), $"{DateTimeOffset.Now:O} action={actionForLog} {ex.GetType().Name}{(ex is ArgumentException ? ":" + ex.Message : "")}\n"); } catch { }
             Reply(new { requestId, ok = false, error = "命令無效、資料已變更或作業失敗；請重新載入後確認。" });
         }
     }
@@ -717,7 +758,65 @@ internal sealed class Workbench : Form
             list.Add(alias);
         }
         var participant = cases!.AddParticipant(id, participantName, participantRole, list);
+        // 同步建立預設程序身分指派（Manual），角色與參加者綁定
+        cases!.AddRoleAssignment(id, participant.Id.Value, role.GetString()!, DateTimeOffset.Now,
+            "Manual", participantName);
         return new { id = participant.Id.Value };
+    }
+
+    private object AssignRole(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var participant = root.GetProperty("participantId");
+        var roleCode = root.GetProperty("roleCode");
+        var basisKind = root.GetProperty("basisKind");
+        var basisRef = root.GetProperty("basisRef");
+        var effectiveFrom = root.GetProperty("effectiveFrom");
+        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
+            throw new ArgumentException();
+        if (roleCode.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        if (basisKind.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        if (basisRef.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        if (effectiveFrom.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(effectiveFrom.GetString(), out var fromAt))
+            throw new ArgumentException();
+        DateTimeOffset? toAt = null;
+        if (root.TryGetProperty("effectiveTo", out var toEl) && toEl.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(toEl.GetString()))
+            toAt = DateTimeOffset.Parse(toEl.GetString()!);
+        string? note = null;
+        if (root.TryGetProperty("note", out var noteEl) && noteEl.ValueKind == JsonValueKind.String) note = noteEl.GetString();
+        var assigned = cases!.AddRoleAssignment(id, participantId, roleCode.GetString()!, fromAt,
+            basisKind.GetString()!, basisRef.GetString()!, toAt, note);
+        return new { assignmentId = assigned.AssignmentId, roleCode = assigned.RoleCode };
+    }
+
+    private object ListRoleAssignments(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var p = root.GetProperty("participantId");
+        Guid? participantId = null;
+        if (p.ValueKind == JsonValueKind.String && Guid.TryParse(p.GetString(), out var pid) && pid != Guid.Empty)
+            participantId = pid;
+        var rows = cases!.ListRoleAssignments(id, participantId)
+            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
+                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
+                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
+        return rows;
+    }
+
+    private object ListEffectiveRoleAssignments(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var participant = root.GetProperty("participantId");
+        var at = root.GetProperty("at");
+        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
+            throw new ArgumentException();
+        if (at.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(at.GetString(), out var atTime))
+            throw new ArgumentException();
+        var rows = cases!.ListEffectiveRoleAssignments(id, participantId, atTime)
+            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
+                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
+                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
+        return rows;
     }
 
     private object ListFacts(JsonElement root) => cases!.ListFacts(ReadCaseId(root))
@@ -843,25 +942,188 @@ internal sealed class Workbench : Form
         return new { id = updated.Id, disposition = updated.Disposition.ToString() };
     }
 
-    private object ListQuestions(JsonElement root) => cases!.ListQuestionTraces(ReadCaseId(root))
-        .Select(q => new
+    private object ListIssues(JsonElement root) => cases!.ListIssues(ReadCaseId(root))
+        .Select(ProjectIssue).ToArray();
+
+    private object AddIssue(JsonElement root)
+    {
+        CaseId caseId = ReadCaseId(root);
+        Guid? runId = root.TryGetProperty("runId", out _) ? ReadRequiredGuid(root, "runId") : null;
+        IssueKind kind = ReadEnum<IssueKind>(root, "kind");
+        string text = ReadText(root, "text", 2_000);
+        Guid[] elementIds = ReadGuidArray(root, "elementIds");
+        string[] offenseIds = ReadStringArray(root, "candidateOffenseIds", 100);
+        IReadOnlyList<SourceReference> quotes = ReadSourceReferenceArray(root, "sources");
+        return ProjectIssue(cases!.AddIssue(caseId, runId, kind, text, DateTimeOffset.Now,
+            elementIds, offenseIds, quotes));
+    }
+
+    private object UpdateIssueStatus(JsonElement root)
+    {
+        CaseId caseId = ReadCaseId(root);
+        IssueId issueId = new(ReadRequiredGuid(root, "issueId"));
+        IssueStatus status = ReadEnum<IssueStatus>(root, "status");
+        string basis = ReadText(root, "basis", 2_000);
+        string recordedBy = ReadText(root, "recordedBy", 200);
+        cases!.UpdateIssueStatus(caseId, issueId, status, basis, recordedBy, DateTimeOffset.Now);
+        return new { updated = true };
+    }
+
+    private object ConfirmIssue(JsonElement root)
+    {
+        CaseId caseId = ReadCaseId(root);
+        IssueId issueId = new(ReadRequiredGuid(root, "issueId"));
+        string confirmedBy = ReadText(root, "confirmedBy", 200);
+        IssueId? supersededBy = root.TryGetProperty("supersededBy", out _)
+            ? new IssueId(ReadRequiredGuid(root, "supersededBy"))
+            : null;
+        cases!.ConfirmIssue(caseId, issueId, confirmedBy, DateTimeOffset.Now, supersededBy);
+        return new { confirmed = true };
+    }
+
+    private object ListGaps(JsonElement root) => cases!.ListGaps(ReadCaseId(root))
+        .Select(ProjectGap).ToArray();
+
+    private object AddGap(JsonElement root)
+    {
+        CaseId caseId = ReadCaseId(root);
+        Guid? runId = root.TryGetProperty("runId", out _) ? ReadRequiredGuid(root, "runId") : null;
+        GapCategory category = ReadEnum<GapCategory>(root, "category");
+        string text = ReadText(root, "text", 2_000);
+        IssueId[] issueIds = ReadGuidArray(root, "issueIds").Select(id => new IssueId(id)).ToArray();
+        Guid[] elementIds = ReadGuidArray(root, "elementIds");
+        return ProjectGap(cases!.AddGap(caseId, runId, category, text, DateTimeOffset.Now,
+            issueIds, elementIds));
+    }
+
+    private object UpdateGapStatus(JsonElement root)
+    {
+        CaseId caseId = ReadCaseId(root);
+        GapId gapId = new(ReadRequiredGuid(root, "gapId"));
+        GapStatus status = ReadEnum<GapStatus>(root, "status");
+        string basis = ReadText(root, "basis", 2_000);
+        string recordedBy = ReadText(root, "recordedBy", 200);
+        cases!.UpdateGapStatus(caseId, gapId, status, basis, recordedBy, DateTimeOffset.Now);
+        return new { updated = true };
+    }
+
+    private static object ProjectIssue(IssueRecord record) => new
+    {
+        id = record.Id.Value,
+        runId = record.RunId,
+        kind = record.Kind.ToString(),
+        text = record.Text,
+        status = record.Status.ToString(),
+        createdAt = record.CreatedAt,
+        confirmedBy = record.ConfirmedBy,
+        confirmedAt = record.ConfirmedAt,
+        supersededBy = record.SupersededBy?.Value,
+        elementIds = record.ElementIds,
+        candidateOffenseIds = record.CandidateOffenseIds,
+        sources = record.BasisQuotes.Select(q => new
+        {
+            sourceId = q.SourceId.Value,
+            revision = q.Revision,
+            start = q.Start,
+            length = q.Length
+        }).ToArray()
+    };
+
+    private static object ProjectGap(GapRecord record) => new
+    {
+        id = record.Id.Value,
+        runId = record.RunId,
+        category = record.Category.ToString(),
+        text = record.Text,
+        status = record.Status.ToString(),
+        issueIds = record.IssueIds.Select(id => id.Value).ToArray(),
+        elementIds = record.ElementIds
+    };
+
+    private static TEnum ReadEnum<TEnum>(JsonElement root, string name) where TEnum : struct, Enum
+    {
+        string value = ReadText(root, name, 40);
+        if (!Enum.TryParse(value, out TEnum result) || !Enum.IsDefined(result)) throw new ArgumentException();
+        return result;
+    }
+
+    private static Guid[] ReadGuidArray(JsonElement root, string name)
+    {
+        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
+        var result = new List<Guid>();
+        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
+        {
+            if (result.Count >= 100 || item.ValueKind != JsonValueKind.String ||
+                !Guid.TryParse(item.GetString(), out Guid id) || id == Guid.Empty)
+                throw new ArgumentException();
+            result.Add(id);
+        }
+        return result.ToArray();
+    }
+
+    private static string[] ReadStringArray(JsonElement root, string name, int maxLength)
+    {
+        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
+        var result = new List<string>();
+        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
+        {
+            if (result.Count >= 100 || item.ValueKind != JsonValueKind.String ||
+                string.IsNullOrWhiteSpace(item.GetString()) || item.GetString()!.Length > maxLength)
+                throw new ArgumentException();
+            result.Add(item.GetString()!);
+        }
+        return result.ToArray();
+    }
+
+    private static IReadOnlyList<SourceReference> ReadSourceReferenceArray(JsonElement root, string name)
+    {
+        if (root.GetProperty(name).ValueKind != JsonValueKind.Array) throw new ArgumentException();
+        var result = new List<SourceReference>();
+        foreach (JsonElement item in root.GetProperty(name).EnumerateArray())
+        {
+            if (result.Count >= 100 || item.ValueKind != JsonValueKind.Object) throw new ArgumentException();
+            Guid sourceId = ReadRequiredGuid(item, "sourceId");
+            if (!item.GetProperty("revision").TryGetInt64(out long revision) ||
+                !item.GetProperty("start").TryGetInt32(out int start) ||
+                !item.GetProperty("length").TryGetInt32(out int length))
+                throw new ArgumentException();
+            result.Add(new SourceReference(new SourceId(sourceId), revision, start, length));
+        }
+        return result;
+    }
+
+    private object ListQuestions(JsonElement root)
+    {
+        CaseId id = ReadCaseId(root);
+        var metadata = cases!.ReadAllQuestionMeta(id);
+        return cases.ListQuestionTraces(id).Select(q => new
         {
             id = q.Id.Value,
             targetId = q.Target.Value,
             text = q.Text,
             purpose = q.Purpose,
             review = q.Review.ToString(),
-            // 票 Core 03：建立者、建立時間、實際提出時間與是否為開放式第一題。
-            // askedState 三態：Unknown（升級前既有問句，未回填）／NotAsked／Asked；askedAt 只在 Asked 時有值。
             origin = q.Origin.ToString(),
             isOpening = q.IsOpening,
-            // openingState 三態：Unknown（升級前既有問句，順序角色未記錄）／Opening／NotOpening。
             openingState = q.OpeningState.ToString(),
             createdAt = q.CreatedAt,
             askedAt = q.AskedAt,
             askedState = q.AskedState.ToString(),
-            sources = q.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray()
+            sources = q.Sources.Select(s => new { id = s.SourceId.Value, revision = s.Revision, start = s.Start, length = s.Length }).ToArray(),
+            meta = metadata.TryGetValue(q.Id.Value.ToString("D"), out var item) ? new
+            {
+                status = item.Status,
+                round = item.Round,
+                followUpRound = item.FollowUpRound,
+                element = item.Element,
+                factToAscertain = item.FactToAscertain,
+                legalBasis = item.LegalBasis,
+                articleKey = item.ArticleKey,
+                lawVersionId = item.LawVersionId,
+                elementVerified = item.ElementVerified
+            } : null
         }).ToArray();
+    }
 
     private object AddQuestion(JsonElement root)
     {
@@ -963,6 +1225,182 @@ internal sealed class Workbench : Form
             throw new ArgumentException();
         cases!.ReviewQuestion(ReadCaseId(root), new QuestionId(questionId), approve.GetBoolean());
         return new { reviewed = true };
+    }
+
+    private object SaveQuestionMeta(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var question = root.GetProperty("questionId");
+        if (question.ValueKind != JsonValueKind.String || !Guid.TryParse(question.GetString(), out var questionId) || questionId == Guid.Empty)
+            throw new ArgumentException();
+        var status = root.GetProperty("status");
+        var roundEl = root.GetProperty("round");
+        if (status.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        if (!roundEl.TryGetInt32(out int round) || round < 1) throw new ArgumentException();
+        int? followUpRound = null;
+        if (root.TryGetProperty("followUpRound", out var fu) && fu.ValueKind == JsonValueKind.Number) followUpRound = fu.GetInt32();
+        string? element = ReadOptionalString(root, "element");
+        string? factToAscertain = ReadOptionalString(root, "factToAscertain");
+        string? legalBasis = ReadOptionalString(root, "legalBasis");
+        string? articleKey = ReadOptionalString(root, "articleKey");
+        string? lawVersionId = ReadOptionalString(root, "lawVersionId");
+        bool elementVerified = false;
+        if (root.TryGetProperty("elementVerified", out var ev) && ev.ValueKind == JsonValueKind.True) elementVerified = true;
+        cases!.SaveQuestionMeta(id, questionId, status.GetString()!, round, followUpRound,
+            element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, DateTimeOffset.Now);
+        return new { saved = true };
+    }
+
+    private object ReadAllQuestionMeta(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var dict = cases!.ReadAllQuestionMeta(id);
+        return dict.Select(kv => new
+        {
+            questionId = kv.Key,
+            status = kv.Value.Status,
+            round = kv.Value.Round,
+            followUpRound = kv.Value.FollowUpRound,
+            element = kv.Value.Element,
+            factToAscertain = kv.Value.FactToAscertain,
+            legalBasis = kv.Value.LegalBasis,
+            articleKey = kv.Value.ArticleKey,
+            lawVersionId = kv.Value.LawVersionId,
+            elementVerified = kv.Value.ElementVerified
+        }).ToArray();
+    }
+
+    private object ListFollowUp(JsonElement root)
+    {
+        FollowUpSessionView? view = cases!.ReadFollowUp(ReadCaseId(root));
+        return view is null ? new { exists = false } : ProjectFollowUp(view);
+    }
+
+    private object StartFollowUp(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        var targetId = ReadRequiredGuid(root, "targetId");
+        var runId = ReadRequiredGuid(root, "runId");
+        int? maxRounds = ReadOptionalInt(root, "maxFollowUpRounds");
+        int? maxQuestions = ReadOptionalInt(root, "maxQuestionsPerRound");
+        return ProjectFollowUp(cases!.StartFollowUp(caseId, targetId, runId, maxRounds, maxQuestions, DateTimeOffset.Now));
+    }
+
+    private object AnswerFollowUp(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        var questionId = ReadRequiredGuid(root, "questionId");
+        string text = ReadLooseText(root, "text");
+        FollowUpDecisionView decision = cases!.AnswerFollowUp(caseId, questionId, text, DateTimeOffset.Now);
+        return new
+        {
+            action = decision.Action,
+            stopReason = decision.StopReason,
+            reason = decision.Reason,
+            answerClass = decision.AnswerClass,
+            answerStatus = decision.AnswerStatus,
+            nextFollowUpRound = decision.NextFollowUpRound,
+            drafts = decision.Drafts.Select(ProjectFollowUpDraft).ToArray()
+        };
+    }
+
+    private object ReviewFollowUp(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        var questionId = ReadRequiredGuid(root, "questionId");
+        string action = ReadText(root, "action", 20);
+        string? newText = ReadOptionalQuestionText(root, "text");
+        string reviewer = ReadText(root, "reviewer", 200);
+        return ProjectFollowUp(cases!.ReviewFollowUp(caseId, questionId, action, newText, reviewer, DateTimeOffset.Now));
+    }
+
+    private object EndFollowUp(JsonElement root)
+    {
+        var caseId = ReadCaseId(root);
+        string reviewer = ReadText(root, "reviewer", 200);
+        return ProjectFollowUp(cases!.EndFollowUp(caseId, reviewer, DateTimeOffset.Now));
+    }
+
+    private static Guid ReadRequiredGuid(JsonElement root, string name)
+    {
+        var element = root.GetProperty(name);
+        if (element.ValueKind != JsonValueKind.String || !Guid.TryParse(element.GetString(), out var value) || value == Guid.Empty)
+            throw new ArgumentException();
+        return value;
+    }
+
+    private static int? ReadOptionalInt(JsonElement root, string name)
+    {
+        if (!root.TryGetProperty(name, out var element) || element.ValueKind == JsonValueKind.Null) return null;
+        if (element.ValueKind != JsonValueKind.Number || !element.TryGetInt32(out int value)) throw new ArgumentException();
+        return value;
+    }
+
+    private static string ReadLooseText(JsonElement root, string name)
+    {
+        var element = root.GetProperty(name);
+        if (element.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? value = element.GetString();
+        if (value is null || value.Length > 50_000) throw new ArgumentException();
+        return value;
+    }
+
+    private static object ProjectFollowUp(FollowUpSessionView view) => new
+    {
+        exists = true,
+        caseId = view.CaseId,
+        targetId = view.TargetId,
+        followUpRound = view.FollowUpRound,
+        rightsExercised = view.RightsExercised,
+        humanEnded = view.HumanEnded,
+        maxFollowUpRounds = view.MaxFollowUpRounds,
+        maxQuestionsPerRound = view.MaxQuestionsPerRound,
+        updatedAt = view.UpdatedAt,
+        elements = view.Elements.Select(e => new
+        {
+            elementKey = e.ElementKey,
+            elementName = e.ElementName,
+            legalBasis = e.LegalBasis,
+            evidenceGap = e.EvidenceGap,
+            status = e.Status,
+            priority = e.Priority
+        }).ToArray(),
+        drafts = view.Drafts.Select(ProjectFollowUpDraft).ToArray(),
+        answers = view.Answers.Select(a => new { questionId = a.QuestionId, answerClass = a.AnswerClass, text = a.Text, recordedAt = a.RecordedAt }).ToArray(),
+        events = view.Events.Select(e => new { kind = e.Kind, followUpRound = e.FollowUpRound, questionId = e.QuestionId, detail = e.Detail, recordedAt = e.RecordedAt }).ToArray()
+    };
+
+    private static object ProjectFollowUpDraft(FollowUpDraftView draft) => new
+    {
+        questionId = draft.QuestionId,
+        targetId = draft.TargetId,
+        followUpRound = draft.FollowUpRound,
+        elementKey = draft.ElementKey,
+        elementName = draft.ElementName,
+        legalBasis = draft.LegalBasis,
+        basisStatus = draft.BasisStatus,
+        evidenceGap = draft.EvidenceGap,
+        purpose = draft.Purpose,
+        text = draft.Text,
+        reason = draft.Reason,
+        intent = draft.Intent,
+        triggerAnswerClass = draft.TriggerAnswerClass,
+        sourceQuestionId = draft.SourceQuestionId,
+        disposition = draft.Disposition,
+        requiresHumanReview = draft.RequiresHumanReview,
+        fieldUsePermitted = draft.FieldUsePermitted,
+        legalConclusion = draft.LegalConclusion,
+        status = draft.Status
+    };
+
+    private static string? ReadOptionalString(JsonElement root, string name)
+    {
+        if (root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.String)
+        {
+            var v = el.GetString();
+            return string.IsNullOrWhiteSpace(v) ? null : v;
+        }
+        return null;
     }
 
     private object ListAnswers(JsonElement root) => cases!.ListAnswers(ReadCaseId(root))
@@ -1151,6 +1589,8 @@ internal sealed class Workbench : Form
         return new { documentId = version.Id.Value, versionNumber = version.VersionNumber, fileName, sha256, bytes = info.Length };
     }
 
+    // 單一使用中的 API Key 名稱；與 CaseHost.BuildAiGateway 的 keySupplier 一致。
+    private const string AiKeyName = "ai-api-key";
     private readonly IAiKeyProvider aiKeys = new InMemoryAiKeyProvider();
     private IAiKeyProvider AiKeys => aiKeys;
     private string AiProvider
@@ -1160,7 +1600,7 @@ internal sealed class Workbench : Form
             SystemSetting? s;
             try { s = cases!.GetSystemSetting("ai_provider"); }
             catch (KeyNotFoundException) { return "Gemini"; } // 尚未設定（06-02：缺失鍵不得遮蔽為通用錯誤）
-            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA") ? v : "Gemini";
+            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA" || v == "LightVela") ? v : "Gemini";
         }
     }
     private string AiModel
@@ -1174,41 +1614,180 @@ internal sealed class Workbench : Form
         }
     }
 
+    // --- AI 多組設定（各組含名稱／提供者／BaseURL／Model／InvokeUrl／是否預設） ---
+    // API Key 不存於 SQLite（明文風險），僅透過 IAiKeyProvider（DPAPI）以設定名稱作 key 儲存。
+
     private object GetAiSettings() => new
     {
-        provider = AiProvider,
-        model = AiModel,
-        hasKey = AiKeys.Load("ai-api-key") is not null
+        configs = ListAiConfigs(),
+        activeProvider = AiProvider,
+        activeModel = AiModel,
+        activeKeyName = GetActiveAiKeyName(),
+        hasKey = AiKeys.Load(AiKeyName) is not null
     };
+
+    private string GetActiveAiKeyName()
+    {
+        try
+        {
+            var s = cases!.GetSystemSetting("ai_active_config");
+            return string.IsNullOrWhiteSpace(s.Value) ? "default" : s.Value.Trim();
+        }
+        catch { return "default"; }
+    }
+
+    private List<object> ListAiConfigs()
+    {
+        var result = new List<object>();
+        try
+        {
+            foreach (var s in cases!.ListSystemSettings().Where(x => x.Key.StartsWith("ai:config:", StringComparison.Ordinal)))
+            {
+                var parts = s.Key.Split(':');
+                if (parts.Length < 3) continue;
+                var name = string.Join(":", parts.Skip(2));
+                try
+                {
+                    using var doc = System.Text.Json.JsonDocument.Parse(s.Value);
+                    var r = doc.RootElement;
+                    result.Add(new
+                    {
+                        name,
+                        provider = r.TryGetProperty("provider", out var p) ? p.GetString() : "Gemini",
+                        baseUrl = r.TryGetProperty("baseUrl", out var b) ? b.GetString() : "",
+                        model = r.TryGetProperty("model", out var m) ? m.GetString() : "",
+                        invokeUrl = r.TryGetProperty("invokeUrl", out var i) ? i.GetString() : null,
+                        isDefault = r.TryGetProperty("isDefault", out var d) && d.GetBoolean(),
+                        updatedAt = s.UpdatedAt,
+                        hasKey = AiKeys.Load(AiKeyName) is not null
+                    });
+                }
+                catch { result.Add(new { name, error = "設定無法解析" }); }
+            }
+        }
+        catch { /* 儲存空則回傳空清單 */ }
+        if (result.Count == 0)
+        {
+            result.Add(new { name = "default", provider = "Gemini", baseUrl = "", model = "gemini-2.5-flash", invokeUrl = (string?)null, isDefault = true, updatedAt = (string?)null, hasKey = false });
+        }
+        return result;
+    }
 
     private object SaveAiSettings(JsonElement root)
     {
+        var nameElement = root.GetProperty("name");
         var providerElement = root.GetProperty("provider");
         var modelElement = root.GetProperty("model");
+        var baseUrlElement = root.GetProperty("baseUrl");
         var keyElement = root.GetProperty("apiKey");
-        if (providerElement.ValueKind != JsonValueKind.String || modelElement.ValueKind != JsonValueKind.String || keyElement.ValueKind != JsonValueKind.String)
+        var isDefaultElement = root.GetProperty("isDefault");
+        if (nameElement.ValueKind != JsonValueKind.String || providerElement.ValueKind != JsonValueKind.String ||
+            modelElement.ValueKind != JsonValueKind.String || baseUrlElement.ValueKind != JsonValueKind.String ||
+            keyElement.ValueKind != JsonValueKind.String || isDefaultElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
             throw new ArgumentException();
+        string? name = nameElement.GetString();
         string? provider = providerElement.GetString();
         string? model = modelElement.GetString();
+        string? baseUrl = baseUrlElement.GetString();
         string? apiKey = keyElement.GetString();
-        if (provider is not ("Gemini" or "NVIDIA")) throw new ArgumentException("provider must be Gemini or NVIDIA.");
+        bool isDefault = isDefaultElement.GetBoolean();
+        if (string.IsNullOrWhiteSpace(name) || name.Length > 100) throw new ArgumentException("Config name required.");
+        if (provider is not ("Gemini" or "NVIDIA" or "LightVela")) throw new ArgumentException("provider must be Gemini, NVIDIA or LightVela.");
         if (string.IsNullOrWhiteSpace(model) || model.Length > 200) throw new ArgumentException();
-        cases!.SetSystemSetting("ai_provider", provider);
-        cases!.SetSystemSetting("ai_model", model.Trim());
+        if (!string.IsNullOrWhiteSpace(baseUrl) && baseUrl.Length > 500) throw new ArgumentException();
+        string configJson = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            provider, model, baseUrl,
+            invokeUrl = root.TryGetProperty("invokeUrl", out var iu) && iu.ValueKind == JsonValueKind.String ? iu.GetString() : null,
+            isDefault
+        });
+        cases!.SetSystemSetting($"ai:config:{name}", configJson);
+        if (isDefault)
+        {
+            cases!.SetSystemSetting("ai_active_config", name);
+            cases!.SetSystemSetting("ai_provider", provider);
+            cases!.SetSystemSetting("ai_model", model.Trim());
+        }
         bool keySaved = false;
         if (!string.IsNullOrWhiteSpace(apiKey))
         {
             if (apiKey.Length > 500) throw new ArgumentException();
-            AiKeys.Save("ai-api-key", apiKey.Trim());
+            AiKeys.Save(AiKeyName, apiKey.Trim());
             keySaved = true;
         }
-        return new { provider, model = model.Trim(), keySaved, hasKey = AiKeys.Load("ai-api-key") is not null };
+        return new { name, provider, model = model.Trim(), keySaved, hasKey = AiKeys.Load(AiKeyName) is not null, isDefault };
+    }
+
+    private object DeleteAiConfig(JsonElement root)
+    {
+        var nameElement = root.GetProperty("name");
+        if (nameElement.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? name = nameElement.GetString();
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException();
+        var active = GetActiveAiKeyName();
+        if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("不可刪除目前啟用中的 AI 設定；請先切換至其他設定。");
+        cases!.SetSystemSetting($"ai:config:{name}", string.Empty);
+        AiKeys.Clear(name);
+        if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
+            cases!.SetSystemSetting("ai_active_config", "default");
+        return new { name, deleted = true };
+    }
+
+    private object SetDefaultAiConfig(JsonElement root)
+    {
+        var nameElement = root.GetProperty("name");
+        if (nameElement.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? name = nameElement.GetString();
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException();
+        var cfg = cases!.GetSystemSetting($"ai:config:{name}");
+        if (string.IsNullOrWhiteSpace(cfg.Value)) throw new KeyNotFoundException("AI 設定不存在。");
+        cases!.SetSystemSetting("ai_active_config", name);
+        return new { name, isDefault = true };
     }
 
     private object ClearAiKey()
     {
-        bool removed = AiKeys.Clear("ai-api-key");
-        return new { removed, hasKey = false };
+        string name = GetActiveAiKeyName();
+        bool removed = AiKeys.Clear(AiKeyName);
+        return new { name, removed, hasKey = false };
+    }
+
+    private object ListFieldMapping(JsonElement root)
+    {
+        var mappings = new[]
+        {
+            new { sourceField = "accept_date", dataType = "日期", targetDocument = "受理條陳", targetLocation = "受理日期", required = true, formatRule = "民國年月日" },
+            new { sourceField = "offense", dataType = "文字", targetDocument = "受理條陳／破獲條陳", targetLocation = "案由", required = true, formatRule = "原文" },
+            new { sourceField = "officer_name", dataType = "文字", targetDocument = "所有條陳", targetLocation = "處理員警", required = true, formatRule = "原文" },
+            new { sourceField = "officer_title", dataType = "文字", targetDocument = "所有條陳", targetLocation = "員警職稱", required = true, formatRule = "原文" },
+            new { sourceField = "sources", dataType = "長文本", targetDocument = "條陳案情摘要", targetLocation = "案情欄位", required = false, formatRule = "逐字片段" },
+            new { sourceField = "case_occurrence_time", dataType = "日期時間", targetDocument = "受理條陳／破獲條陳", targetLocation = "案發時間", required = true, formatRule = "民國年月日時分" },
+            new { sourceField = "case_report_time", dataType = "日期時間", targetDocument = "受理條陳", targetLocation = "報案時間", required = true, formatRule = "民國年月日時分" },
+            new { sourceField = "case_inquiry_time", dataType = "日期時間", targetDocument = "詢問筆錄", targetLocation = "詢問時間", required = false, formatRule = "民國年月日時分" },
+            new { sourceField = "document_produce_time", dataType = "日期時間", targetDocument = "所有文書", targetLocation = "製作時間", required = true, formatRule = "系統自動填入" }
+        };
+        return mappings;
+    }
+
+    private object ExportFieldMapping(JsonElement root)
+    {
+        var mapping = ListFieldMapping(root);
+        return new { mapping, exportedAt = DateTimeOffset.UtcNow.ToString("O") };
+    }
+
+    private object ImportFieldMapping(JsonElement root)
+    {
+        var mappingElement = root.GetProperty("mapping");
+        if (mappingElement.ValueKind != JsonValueKind.Array) throw new ArgumentException("mapping must be an array.");
+        int count = 0;
+        foreach (var item in mappingElement.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) throw new ArgumentException("Each mapping entry must be an object.");
+            if (!item.TryGetProperty("sourceField", out var sf) || sf.ValueKind != JsonValueKind.String) throw new ArgumentException("sourceField required.");
+            count++;
+        }
+        return new { imported = count, importedAt = DateTimeOffset.UtcNow.ToString("O") };
     }
 
     private object PrepareAiConnection()
@@ -1518,7 +2097,125 @@ internal sealed class Workbench : Form
         };
     }
 
+    /// <summary>列出已登錄的 Legal-Skills-Taiwan 法源來源（本機檔案系統，不外傳）。</summary>
+    private object ListLegalSources(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        string dir = Path.Combine(AppContext.BaseDirectory, "evaluation", "legal-sources");
+        var sources = new List<object>();
+        if (Directory.Exists(dir))
+        {
+            foreach (var file in Directory.GetFiles(dir, "*.json", SearchOption.AllDirectories).OrderBy(f => f))
+            {
+                try
+                {
+                    var json = File.ReadAllText(file);
+                    using var doc = System.Text.Json.JsonDocument.Parse(json);
+                    var rootEl = doc.RootElement;
+                    sources.Add(new {
+                        file = Path.GetFileName(file),
+                        name = rootEl.TryGetProperty("name", out var n) ? n.GetString() : Path.GetFileNameWithoutExtension(file),
+                        version = rootEl.TryGetProperty("version", out var v) ? v.GetString() : "未知",
+                        retrievedAt = rootEl.TryGetProperty("retrieved_at", out var r) ? r.GetString() : null,
+                        articleCount = rootEl.TryGetProperty("articles", out var a) ? a.GetArrayLength() : 0
+                    });
+                }
+                catch { sources.Add(new { file = Path.GetFileName(file), error = "無法解析" }); }
+            }
+        }
+        return sources;
+    }
+
+
+    /// <summary>
+    /// GAP-030：程序檢查／警權篩檢唯讀介接。回傳引擎的研究報告（RESEARCH_ONLY、
+    /// legal_assessment=HUMAN_REVIEW_REQUIRED、product_field_use=NOT_PERMITTED），
+    /// 不落庫、不外傳、不產生個案法律結論；輸入形狀不合由引擎 fail closed。
+    /// </summary>
+    private object RunProcedureReview(JsonElement root)
+    {
+        var state = new Dictionary<string, string?>(StringComparer.Ordinal);
+        if (root.TryGetProperty("state", out var stateEl) && stateEl.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var property in stateEl.EnumerateObject())
+            {
+                if (property.Value.ValueKind != JsonValueKind.String && property.Value.ValueKind != JsonValueKind.Null)
+                    throw new ArgumentException();
+                state[property.Name] = property.Value.ValueKind == JsonValueKind.Null ? null : property.Value.GetString();
+            }
+        }
+        ProcedureReviewResult result = ProcedureReview.Review(state);
+        return JsonSerializer.SerializeToElement(result);
+    }
+
+    private object RunPolicePowersReview(JsonElement root)
+    {
+        if (!root.TryGetProperty("checks", out var checksEl) || checksEl.ValueKind != JsonValueKind.Object)
+            throw new ArgumentException();
+        // 引擎要求 published_version 與 checks 兩個頂層欄位；版本未提供時由引擎 fail closed（版本選擇流程）。
+        var payload = new JsonObject
+        {
+            ["published_version"] = root.TryGetProperty("published_version", out var versionEl) &&
+                                    versionEl.ValueKind == JsonValueKind.String
+                ? versionEl.GetString()
+                : null,
+            ["checks"] = JsonNode.Parse(checksEl.GetRawText()),
+        };
+        return JsonNode.Parse(PolicePowersScreen.Review(payload).ToJsonString(PoliceJsonOptions))!.Deserialize<JsonElement>();
+    }
+
+    private static readonly JsonSerializerOptions PoliceJsonOptions = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>登錄 Legal-Skills-Taiwan 法源 manifest（僅本機，不寫入案件資料）。</summary>
+    private object RegisterLegalSource(JsonElement root)
+    {
+        var path = root.GetProperty("path");
+        if (path.ValueKind != JsonValueKind.String) throw new ArgumentException();
+        string? filePath = path.GetString();
+        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            throw new ArgumentException("法源 manifest 檔案不存在。");
+        try
+        {
+            var json = File.ReadAllText(filePath);
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var rootEl = doc.RootElement;
+            if (!rootEl.TryGetProperty("articles", out var _)) throw new ArgumentException("缺少 articles 欄位。");
+            return new { registered = true, file = Path.GetFileName(filePath), articleCount = rootEl.GetProperty("articles").GetArrayLength() };
+        }
+        catch (Exception ex) { throw new ArgumentException("法源 manifest 無效：" + ex.Message); }
+    }
+
     /// <summary>讀回本案元素級分析 runs（含 IsStale）；UI 用於呈現結構化要件表並標示過期 run。</summary>
+    private object RunOfflineResearch(JsonElement root)
+    {
+        CaseId id = ReadCaseId(root);
+        if (!root.GetProperty("revision").TryGetInt64(out long revision) || revision <= 0)
+            throw new ArgumentException();
+        ParticipantId target = new(ReadRequiredGuid(root, "targetId"));
+        var result = cases!.RunOfflineResearch(id, revision, target, DateTimeOffset.Now);
+        return new
+        {
+            runId = result.Run.RunId.ToString("D"),
+            questionIds = result.Questions.Select(question => question.Id.Value.ToString("D")).ToArray(),
+            legalSourceDigest = result.LegalSourceDigest,
+            legalConclusion = "WITHHELD",
+            requiresHumanReview = true,
+            sources = result.Sources.Select(source => new
+            {
+                id = source.Id,
+                found = source.Found,
+                name = source.Name,
+                url = source.Url,
+                textSha256 = source.TextSha256,
+                eventDateApplicability = source.EventDateApplicability,
+                isVerified = source.IsVerified
+            }).ToArray()
+        };
+    }
+
     private object AnalysisRuns(JsonElement root)
     {
         var id = ReadCaseId(root);
@@ -1539,6 +2236,7 @@ internal sealed class Workbench : Form
             requiresHumanReview = r.Run.RequiresHumanReview,
             legalSourceDigest = r.Run.LegalSourceDigest,
             legalSourceLegacy = r.Run.IsLegalSourceLegacy,
+            researchSources = ReadOfflineResearchSources(r.Run.RawJson),
             createdAt = r.Run.CreatedAt,
             isStale = r.IsStale,
             candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
@@ -1587,6 +2285,23 @@ internal sealed class Workbench : Form
             }).ToArray(),
         }).ToArray();
         return new { runs };
+    }
+
+    private static object[] ReadOfflineResearchSources(string rawJson)
+    {
+        using var document = JsonDocument.Parse(rawJson);
+        if (!document.RootElement.TryGetProperty("sources", out JsonElement sources)) return [];
+        if (sources.ValueKind != JsonValueKind.Array) throw new InvalidDataException("Offline research sources must be an array.");
+        return sources.EnumerateArray().Select(source => (object)new
+        {
+            id = source.GetProperty("id").GetString(),
+            found = source.GetProperty("found").GetBoolean(),
+            name = source.GetProperty("name").GetString(),
+            url = source.GetProperty("url").GetString(),
+            textSha256 = source.GetProperty("textSha256").GetString(),
+            eventDateApplicability = source.GetProperty("eventDateApplicability").GetString(),
+            isVerified = source.GetProperty("isVerified").GetBoolean()
+        }).ToArray();
     }
 
     private static object ReadCandidateSummary(string rawJson, SourceRecord? source)

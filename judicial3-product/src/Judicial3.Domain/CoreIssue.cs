@@ -78,7 +78,7 @@ public sealed record IssueStatusChange(
 public sealed record GapRecord(
     GapId Id,
     CaseId CaseId,
-    Guid RunId,
+    Guid? RunId,
     GapCategory Category,
     string Text,
     GapStatus Status,

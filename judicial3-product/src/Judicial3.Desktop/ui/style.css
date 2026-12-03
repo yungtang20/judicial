@@ -555,3 +555,12 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .tab-content { display: block; }
 .tab-content[hidden] { display: none; }
 .mt-0-3 { margin-top: 0.3rem; }
+
+/* 動態追問（研究草稿） */
+.w-180 { width: 180px; }
+.followup-draft { padding: 0.75rem; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); margin-bottom: 0.75rem; }
+.followup-draft-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+.followup-draft-text { white-space: pre-wrap; word-break: break-word; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 0.35rem; }
+.followup-draft-meta { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 0.5rem; white-space: pre-wrap; }
+.followup-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: flex-start; }
+.followup-answer { flex: 1; min-width: 220px; }

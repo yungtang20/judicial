@@ -28,7 +28,19 @@ public readonly record struct AnswerId
     public static AnswerId New() => new(Guid.NewGuid());
 }
 
-public enum ParticipantRole { Victim, Suspect, Witness, Other }
+public enum ParticipantRole { Victim, Complainant, Suspect, Witness, InterestedParty, Other }
+
+/// <summary>問句處理狀態：草稿→已採用→已略過／已拒絕；來源前進後轉為 STALE。</summary>
+public enum QuestionStatus { Draft, Adopted, Skipped, Rejected, Stale }
+
+/// <summary>單一問句要素：對應的犯罪構成要件、待查明事實、法條依據。</summary>
+public sealed record QuestionElement(
+    string Element,            // 對應的構成要件
+    string? FactToAscertain,   // 待查明事實
+    string? LegalBasis,        // 法條依據（如 中華民國刑法#339#1）
+    string? ArticleKey,        // 凍結法源鍵（已核驗時）
+    string? LawVersionId,      // 法源版本
+    bool ElementVerified);      // 要件是否已核驗成立；false 表示待查
 
 public enum FactConfidence { Asserted, Corroborated, Disputed, Unknown }
 
@@ -42,7 +54,19 @@ public sealed record Participant(ParticipantId Id, CaseId CaseId, string Name, P
 
 public sealed record FactRecord(FactId Id, CaseId CaseId, string Text, FactConfidence Confidence, IReadOnlyList<SourceReference> Sources, FactKind Kind = FactKind.Unknown);
 
-public sealed record QuestionRecord(QuestionId Id, CaseId CaseId, ParticipantId Target, ParticipantId? CreatedBy, string Text, string Purpose, IReadOnlyList<SourceReference> Sources, DraftState Review);
+public sealed record QuestionRecord(
+    QuestionId Id,
+    CaseId CaseId,
+    ParticipantId Target,
+    ParticipantId? CreatedBy,
+    string Text,
+    string Purpose,
+    IReadOnlyList<SourceReference> Sources,
+    DraftState Review,
+    QuestionStatus Status = QuestionStatus.Draft,
+    IReadOnlyList<QuestionElement> Elements = null,
+    int Round = 1,
+    int? FollowUpRound = null);
 
 public sealed record AnswerRecord(AnswerId Id, CaseId CaseId, QuestionId QuestionId, ParticipantId? RespondentId, string Text, DateTimeOffset RecordedAt);
 
@@ -86,7 +110,8 @@ public sealed class CaseContent
         return fact;
     }
 
-    public QuestionRecord AddQuestion(ParticipantId target, ParticipantId? createdBy, string text, string purpose, IEnumerable<SourceReference> sources)
+    public QuestionRecord AddQuestion(ParticipantId target, ParticipantId? createdBy, string text, string purpose, IEnumerable<SourceReference> sources,
+        QuestionStatus status = QuestionStatus.Draft, IReadOnlyList<QuestionElement>? elements = null, int round = 1, int? followUpRound = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
         ArgumentException.ThrowIfNullOrWhiteSpace(purpose);
@@ -98,7 +123,8 @@ public sealed class CaseContent
             if (source.SourceId.Value == Guid.Empty) throw new ArgumentException("Source ID is required.", nameof(source.SourceId));
             if (source.Revision <= 0) throw new ArgumentOutOfRangeException(nameof(source.Revision));
         }
-        var question = new QuestionRecord(QuestionId.New(), CaseId, target, createdBy, text, purpose, sources.ToArray(), DraftState.Draft);
+        if (round < 1) throw new ArgumentOutOfRangeException(nameof(round));
+        var question = new QuestionRecord(QuestionId.New(), CaseId, target, createdBy, text, purpose, sources.ToArray(), DraftState.Draft, status, elements ?? [], round, followUpRound);
         questions.Add(question);
         return question;
     }
@@ -171,3 +197,16 @@ public sealed class CaseContent
         return candidate;
     }
 }
+
+/// <summary>多重程序身分指派（票 03 契約）。</summary>
+public sealed record RoleAssignmentRecord(
+    string AssignmentId,
+    Guid CaseId,
+    Guid ParticipantId,
+    string RoleCode,
+    string EffectiveFrom,
+    string? EffectiveTo,
+    string BasisKind,
+    string BasisRef,
+    string RecordedAt,
+    string? Note);

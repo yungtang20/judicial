@@ -78,7 +78,7 @@ public sealed class OpeningQuestionTests : IDisposable
     {
         SourceStore.CreateNew(Pathname);
         using var connection = OpenRaw();
-        Assert.Equal(15L, ReadVersion(connection));
+        Assert.Equal(19L, ReadVersion(connection));
         Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
     }
 
@@ -211,7 +211,7 @@ public sealed class OpeningQuestionTests : IDisposable
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v12-*.bak"));
         using (var connection = OpenRaw())
         {
-            Assert.Equal(15L, ReadVersion(connection));
+            Assert.Equal(19L, ReadVersion(connection));
             Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
         }
         var legacy = Assert.Single(reopened.ListQuestionTraces(id));
@@ -256,7 +256,7 @@ public sealed class OpeningQuestionTests : IDisposable
 
         using (var connection = OpenRaw())
         {
-            Assert.Equal(15L, ReadVersion(connection));
+            Assert.Equal(19L, ReadVersion(connection));
             Assert.Equal(4L, CountQuestionColumns(connection, "'created_at', 'asked_at', 'is_opening', 'created_by'"));
         }
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v12-*.bak"));

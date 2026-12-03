@@ -66,7 +66,8 @@
       "judicial3.application": {
         "type": "Project",
         "dependencies": {
-          "Judicial3.Domain": "[1.0.0, )"
+          "Judicial3.Domain": "[1.0.0, )",
+          "Judicial3.Legal": "[1.0.0, )"
         }
       },
       "judicial3.composition": {
@@ -80,6 +81,12 @@
       },
       "judicial3.domain": {
         "type": "Project"
+      },
+      "judicial3.legal": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Data.Sqlite": "[10.0.14, )"
+        }
       },
       "judicial3.privacy": {
         "type": "Project"

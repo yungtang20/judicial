@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Judicial3.Domain/Judicial3.Domain.csproj" />
+    <ProjectReference Include="../Judicial3.Legal/Judicial3.Legal.csproj" />
   </ItemGroup>
 </Project>

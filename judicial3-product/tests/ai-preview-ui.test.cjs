@@ -95,3 +95,16 @@ test('connection test shows actual request and sends only after confirmation', a
   assert.deepEqual(x.messages.map(m => m.command), ['ai.prepare_connection', 'ai.test_connection']);
   assert.equal(x.messages[1].confirmed, true);
 });
+
+test('egress preview markup contains every element id used by showEgressPreview', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../src/Judicial3.Desktop/ui/index.html'), 'utf8');
+  const required = [
+    'egress-context', 'egress-limitations', 'egress-revision', 'egress-sha',
+    'egress-system-prompt', 'egress-payload-text', 'egress-token-list',
+    'egress-policy-line', 'egress-pending-fields', 'egress-confirm-check',
+    'egress-send-error', 'modal-egress-preview', 'btn-egress-confirm'
+  ];
+  for (const id of required) {
+    assert.ok(html.includes(`id="${id}"`), `index.html 缺少出站預覽元素 id="${id}"`);
+  }
+});

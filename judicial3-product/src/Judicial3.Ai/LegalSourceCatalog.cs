@@ -83,7 +83,9 @@ public sealed class LegalSourceCatalog
             string version = RequiredString(article, "lawVersionDateISO");
             string textSha256 = RequiredString(article, "textSha256");
             string snapshotId = RequiredString(article, "snapshotId");
-            if (textSha256.Length != 64)
+            string text = RequiredString(article, "text");
+            string computedHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+            if (!string.Equals(computedHash, textSha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException($"Legal article '{articleKey}' has an invalid textSha256.");
             int? paragraph = article.TryGetProperty("paragraph", out var p) && p.ValueKind == JsonValueKind.Number && p.TryGetInt32(out int value)
                 ? value
@@ -97,7 +99,7 @@ public sealed class LegalSourceCatalog
 
     /// <summary>
     /// 解析模型主張。空白／缺值回傳 null 鍵；格式合法但對不到快照者保留原字串並標未核驗。
-    /// 條號對得上但項次與快照不同者亦不核驗，避免張冠李戴。
+    /// 主張項次時，快照必須明確標示相同項次；否則保留主張並標未核驗。
     /// </summary>
     public LegalCitation Resolve(string? claimedKey)
     {
@@ -112,7 +114,7 @@ public sealed class LegalSourceCatalog
         int? claimedParagraph = match.Groups["paragraph"].Success
             ? int.Parse(match.Groups["paragraph"].Value, System.Globalization.CultureInfo.InvariantCulture)
             : null;
-        if (claimedParagraph is not null && snapshot.Paragraph is int expected && expected != claimedParagraph)
+        if (claimedParagraph is not null && snapshot.Paragraph != claimedParagraph)
             return new(claim, null, null);
 
         int? canonicalParagraph = claimedParagraph ?? snapshot.Paragraph;

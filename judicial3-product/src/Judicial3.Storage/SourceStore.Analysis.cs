@@ -561,4 +561,24 @@ public sealed partial class SourceStore
 
     /// <summary>把 ISO-8601 "O" 格式讀回為 UTC <see cref="DateTimeOffset"/>（與 <c>NowO</c> 互為反演）。</summary>
     private static DateTimeOffset ParseO(string value) => DateTimeOffset.ParseExact(value, "O", CultureInfo.InvariantCulture);
+    /// <summary>v16 → v17（T04）：analysis_element 核驗狀態擴充 FAILED／OUTDATED。</summary>
+    private const string ContentSchemaV17 = """
+        ALTER TABLE analysis_element DROP COLUMN verification_status;
+        ALTER TABLE analysis_element ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'LEGAL_SOURCE_UNVERIFIED'
+            CHECK(verification_status IN ('VERIFIED', 'LEGAL_SOURCE_UNVERIFIED', 'FAILED', 'OUTDATED'));
+        PRAGMA user_version = 17;
+        """;
+
+    private partial void Migrate16To17()
+    {
+        string backup = databasePath + ".migrate-v16-" + DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + ".bak";
+        BackupSqliteToNewFile(backup);
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = ContentSchemaV17;
+        command.ExecuteNonQuery();
+        transaction.Commit();
+    }
 }

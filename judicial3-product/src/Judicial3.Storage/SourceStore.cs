@@ -9,7 +9,7 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore : ICaseStore
 {
     private const int ApplicationId = 1244877363;
-    private const int SchemaVersion = 15;
+    private const int SchemaVersion = 19;
 
     private const string ContentSchemaV1 = """
         CREATE TABLE IF NOT EXISTS case_record (
@@ -185,8 +185,8 @@ public sealed partial class SourceStore : ICaseStore
             command.Transaction = transaction;
             command.CommandText = """
                 PRAGMA application_id = 1244877363;
-                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + """
-                PRAGMA user_version = 15;
+                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + ContentSchemaV16 + ContentSchemaV17 + ContentSchemaV18 + ContentSchemaV19 + """
+                PRAGMA user_version = 19;
                 """;
             command.ExecuteNonQuery();
             transaction.Commit();
@@ -230,6 +230,10 @@ public sealed partial class SourceStore : ICaseStore
                 else if (version == 12) { store.Migrate12To13(); version = 13; }
                 else if (version == 13) { store.Migrate13To14(); version = 14; }
                 else if (version == 14) { store.Migrate14To15(); version = 15; }
+                else if (version == 15) { store.Migrate15To16(); version = 16; }
+                else if (version == 16) { store.Migrate16To17(); version = 17; }
+                else if (version == 17) { store.Migrate17To18(); version = 18; }
+                else if (version == 18) { store.Migrate18To19(); version = 19; }
                 else throw new InvalidDataException($"Unsupported schema version {version}.");
             }
             if (version != SchemaVersion) throw new InvalidDataException($"Unsupported schema version {version}.");
@@ -349,6 +353,26 @@ public sealed partial class SourceStore : ICaseStore
     /// 實作在 SourceStore.Analysis.cs（先備份、單一交易、可重入）。
     /// </summary>
     private partial void Migrate14To15();
+    /// <summary>
+    /// v15 → v16（智慧問句單元）：問句狀態、構成要件、待查明事實、法條依據、輪次。
+    /// 實作在 SourceStore.Inquiry.cs（question_meta 表，可重入）。
+    /// </summary>
+    private partial void Migrate15To16();
+    /// <summary>
+    /// v16 → v17（T04）：analysis_element 核驗狀態擴充 FAILED／OUTDATED。
+    /// 實作在 SourceStore.Analysis.cs（ALTER TABLE verification_status CHECK）。
+    /// </summary>
+    private partial void Migrate16To17();
+    /// <summary>
+    /// v17 → v18（FOLLOWUP-UI-001）：動態追問工作階段、要件快照、草稿、回答與事件。
+    /// 實作在 SourceStore.FollowUp.cs（只追加；草稿僅人工審查可改處置與文字）。
+    /// </summary>
+    private partial void Migrate17To18();
+    /// <summary>
+    /// v18 → v19（G5 第 4 階段）：核心爭點與證據缺口持久化。
+    /// 實作在 SourceStore.CoreIssue.cs（先備份、單一交易、可重入）。
+    /// </summary>
+    private partial void Migrate18To19();
 
     public void CreateCase(CaseId id, string initialName)
     {

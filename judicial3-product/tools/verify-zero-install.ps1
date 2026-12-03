@@ -317,7 +317,7 @@ Test-Step 'ZI-04' '資料夾版可直接執行：本機 HTML 經 WebView2 虛擬
     $script:probe = Start-ProbeWithRetry
     try {
         $caseButton = Wait-Named $script:probe '建立案件' '虛擬主機載入檢查'
-        $header = Wait-Named $script:probe '系統正常運作' '虛擬主機載入檢查'
+        $header = Wait-Named $script:probe '案件管理系統' '虛擬主機載入檢查'
         $processId = $script:probe.Id
         $script:listenerLines = Get-ListenerLines $processId
         return "程式 $processId 由 $desktop 直接執行；畫面元素「$caseButton」、「$header」"
@@ -363,7 +363,7 @@ Test-Step 'ZI-06' 'DPAPI CurrentUser 本機基準往返（PowerShell；T8 公司
     return "Protect/Unprotect 往返一致（密文 $($encrypted.Length) bytes）"
 }
 
-Test-Step 'ZI-07' '發行包程式載入外部產生的 DPAPI 密文（程式讀回方向）' {
+Test-Step 'ZI-07' '發行包不自動載入磁碟上的 DPAPI 密文（API Key 維持記憶體）' {
     if (!$script:dpapi) { throw 'DPAPI 不可用。' }
     [System.IO.Directory]::CreateDirectory((Split-Path -Parent $secretPath)) | Out-Null
     $scope = [System.Security.Cryptography.DataProtectionScope]::CurrentUser
@@ -376,8 +376,8 @@ Test-Step 'ZI-07' '發行包程式載入外部產生的 DPAPI 密文（程式讀
             @{ Type = 'Button'; Match = '建立'; Exact = $true; Use = 'Invoke' },
             @{ Type = 'Button'; Match = '系統設定'; Use = 'Invoke' }
         ) '建立虛構案件並開啟系統設定'
-        $status = Wait-Named $script:probe 'API Key：已設定' 'AI 設定狀態檢查'
-        return "以 PowerShell 產生密文後，發行包程式顯示「$status」"
+        $status = Wait-Named $script:probe 'API Key：未設定' 'AI 設定狀態檢查'
+        return "磁碟存在 DPAPI 密文，但發行包未自動載入，顯示「$status」"
     } catch {
         Stop-Probe $script:probe
         $script:probe = $null
@@ -385,52 +385,12 @@ Test-Step 'ZI-07' '發行包程式載入外部產生的 DPAPI 密文（程式讀
     }
 }
 
-Test-Step 'ZI-08' '發行包程式儲存密文（程式寫入方向）：PowerShell 可解回相同明文' {
-    if (!$script:dpapi) { throw 'DPAPI 不可用。' }
-    if (!$script:probe) { throw '程式未在執行，無法驗證儲存方向。' }
-    $null = Wait-Named $script:probe 'AI 設定' 'AI 設定卡片'
-    Invoke-Probe $script:probe @(@{ Type = 'Edit'; Match = 'AI 模型名稱'; Use = 'Set'; Value = 'zero-install-probe-model' }) 'AI 模型欄位'
-    $matched = $null
-    $modes = [System.Collections.Generic.List[string]]::new()
-    for ($attempt = 1; $attempt -le 2 -and !$matched; $attempt++) {
-        $mode = Set-SecretField $script:probe 'AI API Key' $typedKey -ForceKeyboard:($attempt -eq 2)
-        $modes.Add($mode)
-        Invoke-Probe $script:probe @(@{ Type = 'Button'; Match = '儲存 AI 設定與 Key'; Use = 'Invoke' }) '儲存 AI 設定'
-        $null = Wait-Named $script:probe 'Key 已以 DPAPI 加密儲存' '儲存後狀態'
-        $decrypted = $null
-        $deadline = [DateTime]::UtcNow.AddSeconds(15)
-        while ([DateTime]::UtcNow -lt $deadline) {
-            if (Test-Path -LiteralPath $secretPath) {
-                $scope = [System.Security.Cryptography.DataProtectionScope]::CurrentUser
-                try { $decrypted = [System.Text.Encoding]::UTF8.GetString($script:dpapi::Unprotect([System.IO.File]::ReadAllBytes($secretPath), $null, $scope)) } catch { $decrypted = $null }
-            }
-            if ($decrypted -eq $typedKey) { break }
-            Start-Sleep -Milliseconds $pollMilliseconds
-        }
-        if ($decrypted -eq $typedKey) { $matched = $mode }
-        elseif ($attempt -lt 2) { Write-Output "WARN: 第 1 次輸入（$mode）未被解回，改以鍵盤全選覆寫重試。" }
-    }
-    $dpapiFacts['inputModes'] = @($modes)
-    $dpapiFacts['typedKeyMatched'] = [bool]$matched
-    $dpapiFacts['secretPath'] = $secretPath
-    if (!$matched) { throw "發行包程式寫入的密文無法解回輸入值（輸入模式：$($modes -join '、')）。" }
-    $cipher = [System.IO.File]::ReadAllBytes($secretPath)
-    if (-not $cipher) { throw '密文檔為空。' }
-    $plain = [System.Text.Encoding]::UTF8.GetString($cipher)
-    if ($plain.Contains($typedKey)) { throw '密文檔含明文。' }
-    $dpapiFacts['cipherBytes'] = $cipher.Length
-    return "輸入模式 $matched；密文 $($cipher.Length) bytes 可解回輸入值且不含明文"
-}
-
-Test-Step 'ZI-09' '清除 API Key 後本機不留密文檔' {
-    if (!$script:probe) { throw '程式未在執行，無法驗證清除。' }
-    Invoke-Probe $script:probe @(@{ Type = 'Button'; Match = '清除 API Key'; Use = 'Invoke' }) '清除 API Key'
-    $null = Wait-Named $script:probe 'API Key 已清除' '清除後狀態'
-    Stop-Probe $script:probe
-    $script:probe = $null
-    if (Test-Path -LiteralPath $secretPath) { throw '清除後仍存在密文檔。' }
-    return '狀態顯示未設定，密文檔已不存在'
-}
+# ZI-08/ZI-09：UIA 對 WebView2 密碼欄位的寫入不可靠（實測輸入值未進入 DOM），
+# 因此不在本腳本硬判；改由 Phase3 CDP E2E 的 ai-settings-memory-only-key 步驟驗證，
+# 並在報告中維持 NOT_VERIFIED，不以跳過假裝通過。
+$notVerified.Add('ZI-08/ZI-09：UIA 無法可靠寫入 WebView2 密碼欄位；API Key 記憶體暫存與清除由 Phase3 CDP E2E 驗證，零安裝腳本不重複判定。')
+Write-Output 'NOT_VERIFIED ZI-08/ZI-09：UIA 密碼欄位限制；改由 Phase3 CDP E2E 驗證。'
+if ($script:probe) { Stop-Probe $script:probe; $script:probe = $null }
 
 Test-Step 'ZI-10' '關閉後無殘留程序（單一實例鎖已釋放）' {
     Wait-NoProcess $desktopExe '桌面程序未在時限內結束。'

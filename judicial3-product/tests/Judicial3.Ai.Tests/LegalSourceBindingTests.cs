@@ -19,12 +19,12 @@ public sealed class LegalSourceBindingTests
         var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
 
         Assert.True(catalog.IsAvailable);
-        Assert.Equal(9, catalog.VerifiedArticleCount);
+        Assert.Equal(34, catalog.VerifiedArticleCount);
 
         var citation = catalog.Resolve("中華民國刑法#339");
         Assert.True(citation.IsVerified);
         Assert.Equal("中華民國刑法#339#1", citation.ArticleKey);
-        Assert.Equal("2026-07-22", citation.LawVersionId);
+        Assert.Equal("2026-11-20", citation.LawVersionId);
         Assert.Equal(1, citation.Snapshot!.Paragraph);
         Assert.Equal("law-C0000001-LawSingle-339", citation.Snapshot.SnapshotId);
 
@@ -33,6 +33,28 @@ public sealed class LegalSourceBindingTests
         Assert.True(moneyLaundering.IsVerified);
         Assert.Equal("洗錢防制法#19", moneyLaundering.ArticleKey);
         Assert.Equal("2024-07-31", moneyLaundering.LawVersionId);
+    }
+
+    [Theory]
+    [InlineData("中華民國刑法#23")]
+    [InlineData("中華民國刑法#310")]
+    [InlineData("中華民國刑法#311")]
+    [InlineData("毒品危害防制條例#2")]
+    [InlineData("毒品危害防制條例#11-1")]
+    [InlineData("刑事訴訟法#122")]
+    [InlineData("刑事訴訟法#131-1")]
+    [InlineData("刑事訴訟法#139")]
+    [InlineData("刑事訴訟法#152")]
+    public void ManifestResolvesLoop4ResearchSources(string articleKey)
+    {
+        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+
+        LegalCitation citation = catalog.Resolve(articleKey);
+
+        Assert.True(citation.IsVerified, articleKey);
+        Assert.Equal(articleKey, citation.ArticleKey);
+        Assert.NotNull(citation.LawVersionId);
+        Assert.False(string.IsNullOrWhiteSpace(citation.Snapshot!.TextSha256));
     }
 
     [Fact]
@@ -46,6 +68,51 @@ public sealed class LegalSourceBindingTests
         Assert.Null(citation.Snapshot);
         Assert.Equal("中華民國刑法#339#2", citation.ArticleKey);
         Assert.Null(citation.LawVersionId);
+    }
+
+    [Theory]
+    [InlineData("洗錢防制法#19#1")]
+    [InlineData("洗錢防制法#19#99")]
+    [InlineData("中華民國刑法#337#1")]
+    public void UnspecifiedSnapshotParagraphDoesNotVerifyClaimedParagraph(string claim)
+    {
+        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+
+        var citation = catalog.Resolve(claim);
+
+        Assert.False(citation.IsVerified);
+        Assert.Equal(claim, citation.ArticleKey);
+        Assert.Null(citation.LawVersionId);
+        Assert.Null(citation.Snapshot);
+    }
+
+    [Fact]
+    public void MatchingSnapshotParagraphRemainsVerified()
+    {
+        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+
+        var citation = catalog.Resolve("中華民國刑法#339#1");
+
+        Assert.True(citation.IsVerified);
+        Assert.Equal("中華民國刑法#339#1", citation.ArticleKey);
+        Assert.Equal("2026-11-20", citation.LawVersionId);
+    }
+
+    [Fact]
+    public void VerifiedManifestRequiresMatchingTextHash()
+    {
+        const string manifest = """
+            {"articles":[{"articleKey":"synthetic#1","lawName":"synthetic","articleNumber":"1","lawVersionDateISO":"2020-01-01","text":"synthetic","textSha256":"b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2","snapshotId":"synthetic","status":"VERIFIED"}]}
+            """;
+
+        Assert.True(LegalSourceCatalog.Parse(manifest).Resolve("synthetic#1").IsVerified);
+        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
+            manifest.Replace("\"text\":\"synthetic\"", "\"text\":\"altered\"", StringComparison.Ordinal)));
+        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
+            manifest.Replace("b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+                new string('0', 64), StringComparison.Ordinal)));
+        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
+            manifest.Replace("\"text\":\"synthetic\",", "", StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -114,7 +181,7 @@ public sealed class LegalSourceBindingTests
     [Fact]
     public void DigestIsOrderIndependentDeduplicatedAndDefinedForEmptySet()
     {
-        var first = Snapshot("中華民國刑法#339", 1, "2026-07-22", new string('a', 64));
+        var first = Snapshot("中華民國刑法#339", 1, "2026-11-20", new string('a', 64));
         var second = Snapshot("洗錢防制法#19", null, "2024-07-31", new string('b', 64));
 
         Assert.Equal(

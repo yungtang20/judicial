@@ -93,9 +93,9 @@ Check("E2E-01", "以虛構案建立資料：建案、改名、追加來源、分
         application.AddParticipant(caseId, "陳○華", ParticipantRole.Suspect, []);
         var reference = new SourceReference(first.Id, first.Revision, 0, 6);
         application.AddFact(caseId, "虛構事證：被害人於虛構時間交付虛構款項。", FactConfidence.Corroborated, [reference]);
-        var question = application.AddOpeningQuestion(caseId, victim.Id, null, null, [reference]);
+        var question = application.AddOpeningQuestion(caseId, victim.Id, "虛構問句：請說明交付經過。", "釐清虛構事實（備份還原驗證）", [reference], started.AddMinutes(3));
         application.ReviewQuestion(caseId, question.Id, approve: true);
-        application.MarkQuestionAsked(caseId, question.Id, victim.Id);
+        application.MarkQuestionAsked(caseId, question.Id, started.AddMinutes(3), victim.Id);
         application.RecordAnswer(caseId, question.Id, "虛構回答：於虛構時間在虛構地點交付。", started.AddMinutes(3), victim.Id);
         var brief = application.AddBrief(caseId, DocumentSlot.Acceptance, 2,
             [new BriefSection(0, "虛構標題", "虛構條陳內容，僅供備份還原驗證。", [reference])]);
@@ -248,12 +248,12 @@ Check("E2E-14", "還原拒絕目前資料資料夾與非空目標（負向）", 
 {
     string blocked = "";
     try { application!.RestoreBackupToNewDirectory(backupPath!, original); throw new InvalidOperationException("未拒絕目前資料資料夾。"); }
-    catch (InvalidOperationException ex) when (ex.Message.Contains("目前資料資料夾", StringComparison.Ordinal)) { blocked += "目前資料資料夾 "; }
+    catch (InvalidOperationException ex) when (ex.Message.Contains("current data directory", StringComparison.OrdinalIgnoreCase)) { blocked += "目前資料資料夾 "; }
     string nonEmpty = Path.Combine(workspace, "non-empty");
     Directory.CreateDirectory(nonEmpty);
     File.WriteAllText(Path.Combine(nonEmpty, "已經有檔案.txt"), "虛構內容");
     try { application!.RestoreBackupToNewDirectory(backupPath!, nonEmpty); throw new InvalidOperationException("未拒絕非空目標。"); }
-    catch (InvalidOperationException ex) when (ex.Message.Contains("必須為空", StringComparison.Ordinal)) { blocked += "非空目標 "; }
+    catch (InvalidOperationException ex) when (ex.Message.Contains("must be empty", StringComparison.OrdinalIgnoreCase)) { blocked += "非空目標 "; }
     if (blocked.Length == 0) throw new InvalidOperationException("負向情境未被拒絕。");
     return "拒絕情境：" + blocked.Trim();
 });

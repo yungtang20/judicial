@@ -120,6 +120,46 @@ public sealed class ArchitectureTests
     }
 
     [Fact]
+    public void OnlyLegalSourcesSubNamespaceTouchesSnapshotDatabaseOrOfficialDownloads()
+    {
+        // 官方法源快照與候選下載是 Legal 內唯一允許 SQLite／HttpClient 的邊界；
+        // 其餘 Legal 型別維持純邏輯，Refresh 也必須由呼叫端注入 HttpClient（無環境網路）。
+        var assembly = typeof(Judicial3.Legal.Sources.LawSnapshot).Assembly;
+        Type[] dependents = Types.InAssembly(assembly)
+            .That().HaveDependencyOnAny("Microsoft.Data.Sqlite", "System.Net.Http")
+            .GetTypes()
+            .ToArray();
+
+        Assert.Contains(typeof(Judicial3.Legal.Sources.LawSnapshot), dependents);
+        Assert.All(dependents, type =>
+            Assert.StartsWith("Judicial3.Legal.Sources", type.Namespace ?? string.Empty, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void NonSourcesLegalNamespacesStayPureOfDatabaseAndNetwork()
+    {
+        // 只有 Legal.Sources 可碰 SQLite／HttpClient；Analysis、Trace、Questions、Police
+        // 必須維持純邏輯，官方下載與快照只能由呼叫端注入。
+        var assembly = typeof(Judicial3.Legal.Sources.LawSnapshot).Assembly;
+        string[] pureNamespaces =
+        [
+            "Judicial3.Legal.Analysis",
+            "Judicial3.Legal.Trace",
+            "Judicial3.Legal.Questions",
+            "Judicial3.Legal.Police"
+        ];
+        Type[] dependents = Types.InAssembly(assembly)
+            .That().HaveDependencyOnAny("Microsoft.Data.Sqlite", "System.Net.Http")
+            .GetTypes()
+            .Where(type => pureNamespaces.Any(ns =>
+                string.Equals(type.Namespace, ns, StringComparison.Ordinal) ||
+                (type.Namespace?.StartsWith(ns + ".", StringComparison.Ordinal) ?? false)))
+            .ToArray();
+
+        Assert.Empty(dependents);
+    }
+
+    [Fact]
     public void GatewayFactoryDefaultsToRealCaseAndBlocksUnapprovedEgress()
     {
         var keys = new Judicial3.Ai.InMemoryAiKeyProvider();

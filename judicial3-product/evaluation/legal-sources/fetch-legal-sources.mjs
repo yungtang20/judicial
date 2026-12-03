@@ -138,6 +138,12 @@ const STATUTE_MAP = [
 ];
 // 額外存查（非黃金案例直接引用）：GC-01 的洗錢防制法條次自標待核定，
 // 現行條文之洗錢罪條次由同一法源沿革查得後一併快照，供引用核對比對。
+const RESEARCH_ARTICLE_MAP = [
+  ["中華民國刑法", ["10", "13", "23", "25", "278", "310", "311"]],
+  ["毒品危害防制條例", ["2", "4", "10", "11", "11-1"]],
+  ["刑事訴訟法", ["122", "128", "130", "131", "131-1", "132", "133", "136", "137", "139", "140", "142", "152"]],
+];
+
 const CROSS_CHECK_ARTICLES = [
   {
     citedAs: null,
@@ -148,6 +154,15 @@ const CROSS_CHECK_ARTICLES = [
     recordedBecause:
       "GC-01 引用『洗錢防制法第15條（現行條次待核定）』；本條文一併快照以支援引用核對（洗錢防制法第15條現行內容與洗錢罪無關）。",
   },
+  ...RESEARCH_ARTICLE_MAP.flatMap(([lawName, articleNumbers]) =>
+    articleNumbers.map((articleNumber) => ({
+      citedAs: null,
+      lawName,
+      articleNumber,
+      paragraph: null,
+      goldCases: [],
+      recordedBecause: "Loop 4 研究要件引用的現行官方條文；行為時適用性仍須逐案人工核對。",
+    }))),
 ];
 
 const EXTERNAL_DOCS = [

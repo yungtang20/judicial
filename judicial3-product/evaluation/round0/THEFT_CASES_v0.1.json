@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "0.1",
+  "status": "DRAFT",
+  "documentKind": "fictional-case-set",
+  "humanReviewStatus": "NOT_REVIEWED",
+  "legalReviewStatus": "NOT_REVIEWED",
+  "notice": "本案例集（FTC-01～FTC-03）完全虛構：所有人物、社區名稱、物品、日期與對話均為工程測試而設計，不對應任何真實人、事、物。情境類型取材自 references/theft.md 兩則公開裁判的研究問題（移置行為與不法所有意圖的區辨、事後返還與行為時意圖的關係），但所有事實、金額與對話均為虛構，不重製任何裁判案情。用途僅限工程驗證：作為竊盜候選要件（THEFT_OBJECT／THEFT_TAKING／THEFT_INTENT）之元素級分析與智慧問句的逐案重跑素材，刻意包含意圖證據不足（FTC-02）與要件多数支持（FTC-01、FTC-03）之反差。本文件未經任何人工法律審閱，不得宣稱已受法律審查、不得作為法律意見或辦案依據；引擎輸出固定 WITHHELD，本案例集不是已核定評分基準。caseElements 為引擎可重跑輸入（呼叫端聲稱的支持方向，不構成已證實要件）；candidateOffenses 與其正反理由為人工研究判斷，供日後評分比對。",
+  "cases": [
+    {
+      "caseId": "FTC-01",
+      "title": "虛構社區深夜搬走鄰居電鑽並以自己名義轉售（要件多數獲支持）",
+      "factText": "2026年9月12日凌晨，甲進入虛構社區「和風一街」地下室的共同置物區，以自備螺絲起子拆下鄰居乙掛於牆上之電鑽並放入自己的工具袋帶離。甲事後在虛構二手平台以自己帳號刊登「九成新電鑽出售」，三日後以新臺幣1,200元售予丙，並於對話中自述「社區拿的，便宜賣」。乙發現電鑽遺失後調閱社區監視器，畫面顯示甲搬走電鑽之過程。甲到案後改稱「以為是無人要的廢棄物」。",
+      "factVersion": "FTC-01 v0.1（虛構；案件時序 2026-09-12～2026-09-15）",
+      "caseElements": {
+        "facts": [
+          { "id": "F1", "personId": "P-A", "text": "合成：甲於深夜自地下室共同置物區拆下乙的電鑽並帶離。", "elementIds": ["THEFT_OBJECT", "THEFT_TAKING"] },
+          { "id": "F2", "personId": "P-A", "text": "合成：甲以自己帳號刊登出售並以自有名義售予丙。", "elementIds": ["THEFT_INTENT"] }
+        ],
+        "evidence": [
+          { "id": "E1", "description": "合成：社區監視器畫面（甲搬走電鑽）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
+          { "id": "E2", "description": "合成：二手平台刊登與對話紀錄（自述社區拿的）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTED" } }
+        ]
+      },
+      "knownFacts": [
+        "甲於深夜自乙所屬的共同置物區拆下電鑽並帶離（監視器）",
+        "甲以自己帳號刊登出售並售得1,200元",
+        "甲於對話自述物品來源為社區拿的",
+        "乙為電鑽所有人"
+      ],
+      "unknownFacts": [
+        "甲拆除當時的確切認知（是否知悉為乙所有）",
+        "甲是否曾向任何人主張借用的說法及其時間點"
+      ],
+      "disputedFacts": [
+        "甲『以為是廢棄物』的辯詞與其拆解、轉售行為的評價"
+      ],
+      "candidateOffenses": ["刑法第320條第1項竊盜罪"],
+      "candidateOffenseReasons": {
+        "刑法第320條第1項竊盜罪": {
+          "reasonsFor": ["他人動產、破壞占有並建立新占有、事後以所有人姿態出售（不法所有意圖之間接事實）"],
+          "reasonsAgainst": ["甲辯稱誤為廢棄物；意圖須以取用當時為準，事後處置只是間接證據"]
+        }
+      }
+    },
+    {
+      "caseId": "FTC-02",
+      "title": "虛構工地把別人磚塊搬到自己圍籬內堆放（意圖證據不足，對照案例）",
+      "factText": "2026年10月3日，甲見隔壁虛構工地圍籬外堆放數十塊磚塊數日無人理會，以推車把其中二十塊搬進自己工地內堆放，打算用來修補自家圍籬，並告訴工人「先用，之後再說」。工地負責人乙兩日後發現磚塊減少並調閱監視器，畫面顯示甲搬走磚塊。乙主張甲竊盜；甲則說「磚塊放在路邊很久沒人管，我先搬進來保管，要用會再跟乙買」。磚塊堆放處緊鄰公共走道，乙無法提出該批磚塊已編號、圍籬內部存放或有人看守的證明；甲搬入後磚塊仍在原地堆放未使用、未轉售，甲亦未拒絕返還。",
+      "factVersion": "FTC-02 v0.1（虛構；案件時序 2026-10-03～2026-10-05）",
+      "caseElements": {
+        "facts": [
+          { "id": "F1", "personId": "P-A", "text": "合成：甲把堆放於公共走道旁的磚塊搬進自己工地內堆放。", "elementIds": ["THEFT_OBJECT", "THEFT_TAKING"] },
+          { "id": "F2", "personId": "P-A", "text": "合成：甲表示先用再說，磚塊堆放未使用、未轉售且未拒絕返還。", "elementIds": ["THEFT_INTENT"] }
+        ],
+        "evidence": [
+          { "id": "E1", "description": "合成：監視器畫面（甲搬運磚塊）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
+          { "id": "E2", "description": "合成：磚塊現況與甲的說法（未使用、未轉售、未拒絕返還）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "OPPOSED" } }
+        ]
+      },
+      "knownFacts": [
+        "甲把堆放於公共走道旁的磚塊搬進自己工地（監視器）",
+        "磚塊搬入後未使用、未轉售，堆放於甲的工地內",
+        "甲表示先用再說、要用會再向乙購買，且未拒絕返還",
+        "乙主張磚塊為其所屬工地所有，但未能提出占有管領的具體證明"
+      ],
+      "unknownFacts": [
+        "磚塊搬移當時是否確實仍處於乙的占有之下",
+        "甲所稱保管與日後購買的說法是否可採",
+        "甲搬移當時對磚塊歸屬的認知"
+      ],
+      "disputedFacts": [
+        "搬移行為是竊取還是占有脫離物的先占或暫時保管",
+        "『先用再說』的陳述與不法所有意圖的評價"
+      ],
+      "candidateOffenses": ["刑法第320條第1項竊盜罪"],
+      "candidateOffenseReasons": {
+        "刑法第320條第1項竊盜罪": {
+          "reasonsFor": ["移置行為客觀上存在，且物品未必屬無主物"],
+          "reasonsAgainst": ["事後處置顯示未以所有人自居、未拒絕返還；占有歸屬與行為時意圖均待補強，證據不足以確信不法所有意圖"]
+        }
+      }
+    },
+    {
+      "caseId": "FTC-03",
+      "title": "虛構借來機車後長期占用並拆除號牌（事後返還不排除行為時意圖）",
+      "factText": "2026年8月1日，甲向友人乙謊稱母親住院需接送，向乙借用虛構機車一輛，約定三日後歸還。乙嗣後多次催討，甲以各種理由推託，長達一個月未歸還，期間甲把機車號牌拆除、更換自己的舊坐墊，並把機車停放到自己住處地下室機位。乙於9月5日報警，警方於9月8日在甲住處地下室尋獲機車；甲當場表示「本來就打算還，只是最近沒空」。本案偵查中甲主觀上主張僅是借用逾期的民事糾紛。",
+      "factVersion": "FTC-03 v0.1（虛構；案件時序 2026-08-01～2026-09-08）",
+      "caseElements": {
+        "facts": [
+          { "id": "F1", "personId": "P-A", "text": "合成：甲以不實理由借車後長期推託不還。", "elementIds": ["THEFT_OBJECT", "THEFT_TAKING"] },
+          { "id": "F2", "personId": "P-A", "text": "合成：甲拆除號牌、更換坐墊並停放到自己住處機位。", "elementIds": ["THEFT_INTENT"] }
+        ],
+        "evidence": [
+          { "id": "E1", "description": "合成：借車對話與催討紀錄（不實理由、長期推託）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
+          { "id": "E2", "description": "合成：號牌拆除、坐墊更換與停放位置（排除他人使用之外觀）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTED" } },
+          { "id": "E3", "description": "合成：尋獲時甲稱本來就打算還", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "OPPOSED" } }
+        ]
+      },
+      "knownFacts": [
+        "甲以不實理由借車，約定三日歸還但長達一個月未還",
+        "期間拆除號牌、更換坐墊並停放於自己住處地下室",
+        "9月8日尋獲時甲稱本來就打算還"
+      ],
+      "unknownFacts": [
+        "甲借車之初是否已有不歸還的意思",
+        "拆除號牌與更換坐墊的確切時間與動機",
+        "甲所稱打算歸還是否屬實及其依據"
+      ],
+      "disputedFacts": [
+        "長期占用與處分行為與『本來就打算還』陳述的取捨"
+      ],
+      "candidateOffenses": ["刑法第320條第1項竊盜罪"],
+      "candidateOffenseReasons": {
+        "刑法第320條第1項竊盜罪": {
+          "reasonsFor": ["以不實理由取得占有、長期推託、拆除號牌更換零件並停於自處，呈現排除他人支配的處置"],
+          "reasonsAgainst": ["甲主張僅為借用逾期民事糾紛；行為時意圖須綜合當時與其後行為認定，不得僅因最終歸還或有意歸還即排除"]
+        }
+      }
+    }
+  ]
+}

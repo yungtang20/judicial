@@ -26,8 +26,8 @@
 
   <div class="header-status">
     <div class="status-pill">
-      <span class="status-dot"></span>
-      <span>系統正常運作</span>
+      <span class="status-dot" id="ai-status-dot"></span>
+      <span id="ai-status-text">AI：未連線</span>
     </div>
   </div>
 </header>
@@ -200,7 +200,27 @@
             <button type="button" id="btn-ai-generate" class="btn-primary">🤖 AI 生成分析草稿</button>
             <span id="ai-generate-status" class="hint-text m-0">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
           </div>
+          <form id="offline-research-form" action="" method="post" class="mt-0-6" aria-labelledby="offline-research-title">
+            <h5 id="offline-research-title">離線詐欺／債務研究（不呼叫 AI Provider）</h5>
+            <div class="input-row">
+              <label for="offline-research-target">問句對象</label>
+              <select id="offline-research-target" name="targetId" class="form-control" required></select>
+              <button type="submit" id="btn-offline-research" class="btn-secondary">產生離線研究草稿</button>
+            </div>
+            <p id="offline-research-status" class="hint-text" role="status" aria-live="polite">候選與法律結論維持 WITHHELD；法源版本或項次不足時標為未核驗。</p>
+          </form>
         </div>
+
+        <div class="section-divider">
+          <h4 class="section-title">⚖ 行為時法律 vs 現行法律</h4>
+          <p class="hint-text">法律分析須區分「行為時法律」（案發時已生效）與「現行法律」（當下生效）。法律修正後，舊案件的分析可能過期，需人工重新查核。</p>
+          <div class="input-row">
+            <label class="form-label w-110">案發日期：</label>
+            <input type="date" id="behavior-date-input" class="form-control w-140" placeholder="案發日期" aria-label="案發日期">
+            <label class="form-label w-110">法條版本日期：</label>
+            <input type="date" id="law-version-date-input" class="form-control w-140" placeholder="法條版本日期" aria-label="法條版本日期">
+          </div>
+          <div id="law-version-comparison" class="hint-text mt-0-3">尚未設定日期；請輸入案發日期與法條版本日期以比較適用法。</div>
 
         <div class="section-divider">
           <h4 class="section-title">📋 分析紀錄（含覆核狀態）</h4>
@@ -212,9 +232,73 @@
             <div id="candidate-list"></div>
             <div id="candidate-history-list" class="hint-text mt-0-6"></div>
           </div>
+          <div class="section-divider">
+            <h4 class="section-title">🎯 核心爭點與證據缺口</h4>
+            <p class="hint-text">僅記錄真正影響法律評價的事實或法律問題；建立、狀態變更與確認都保留歷史，不代表犯罪成立或法律審查通過。</p>
+            <form id="issue-add-form" action="" method="post" aria-labelledby="issue-add-title">
+              <h5 id="issue-add-title">新增核心爭點</h5>
+              <div class="input-row">
+                <label for="issue-kind-select">爭點類型</label>
+                <select id="issue-kind-select" name="kind" class="form-control w-130">
+                  <option value="Fact">事實爭點</option>
+                  <option value="Law">法律爭點</option>
+                </select>
+                <label for="issue-run-select">分析紀錄（選填）</label>
+                <select id="issue-run-select" name="runId" class="form-control w-180"><option value="">不連結分析紀錄</option></select>
+              </div>
+              <div class="input-row mt-0-4">
+                <label for="issue-text-input">爭點內容</label>
+                <input type="text" id="issue-text-input" name="text" class="form-control" maxlength="2000" required>
+              </div>
+              <div class="input-row mt-0-4">
+                <label for="issue-element-select">關聯要件（選填）</label>
+                <select id="issue-element-select" name="elementId" class="form-control"><option value="">不連結要件</option></select>
+                <label for="issue-candidate-select">關聯候選（選填）</label>
+                <select id="issue-candidate-select" name="candidateId" class="form-control"><option value="">不連結候選</option></select>
+                <button type="submit" class="btn-secondary btn-compact">新增爭點</button>
+              </div>
+            </form>
+            <ul id="issue-list" class="item-list"></ul>
+
+            <form id="gap-add-form" action="" method="post" aria-labelledby="gap-add-title" class="mt-1">
+              <h5 id="gap-add-title">新增證據缺口</h5>
+              <div class="input-row">
+                <label for="gap-issue-select">所屬爭點</label>
+                <select id="gap-issue-select" name="issueId" class="form-control" required></select>
+                <label for="gap-category-select">缺口類型</label>
+                <select id="gap-category-select" name="category" class="form-control w-180">
+                  <option value="ObjectiveTrace">客觀事證</option>
+                  <option value="SubjectiveEvidence">主觀事證</option>
+                  <option value="ProcedureCheck">程序查核</option>
+                </select>
+              </div>
+              <div class="input-row mt-0-4">
+                <label for="gap-text-input">待查內容</label>
+                <input type="text" id="gap-text-input" name="text" class="form-control" maxlength="2000" required>
+                <label for="gap-element-select">關聯要件（選填）</label>
+                <select id="gap-element-select" name="elementId" class="form-control"><option value="">不連結要件</option></select>
+                <button type="submit" class="btn-secondary btn-compact">新增缺口</button>
+              </div>
+            </form>
+            <ul id="gap-list" class="item-list"></ul>
+            <p id="core-issue-status" class="hint-text" role="status" aria-live="polite"></p>
+          </div>
           <div id="review-items-container" class="mt-1"></div>
+
+        <div class="section-divider">
+          <h4 class="section-title">⚖ Legal-Skills-Taiwan 法源整合</h4>
+          <p class="hint-text">透過 Legal-Skills-Taiwan 技能登錄已查核法源（刑法、刑事訴訟法等），並顯示法條查證狀態。技能負責法律查詢與要件分析；主程式負責 UI 與案件資料。</p>
+          <div class="input-row">
+            <input type="text" id="legal-source-path" class="form-control" placeholder="法源 manifest JSON 檔案路徑" aria-label="法源 manifest 路徑">
+            <button type="button" id="btn-register-legal-source" class="btn-secondary btn-compact">登錄法源</button>
+          </div>
+          <div id="legal-source-list" class="item-list"></div>
+          <div id="legal-source-status" class="hint-text mt-0-3">VERIFIED＝已核驗；UNVERIFIED＝尚未查證；FAILED＝查證失敗；OUTDATED＝資料可能已過期。</div>
+        </div>
+
         </div>
       </div>
+    </div>
     </div>
 
     <!-- 頁籤 3：詢問與筆錄 -->
@@ -259,6 +343,29 @@
               <button type="button" id="btn-add-question" class="btn-secondary btn-compact">加入問句</button>
             </div>
             <div class="input-row mt-0-5">
+              <label class="form-label w-80">構成要件：</label>
+              <input type="text" id="qa-element-input" class="form-control w-120" placeholder="如：詐欺行為" aria-label="構成要件">
+              <label class="form-label w-80">待查明事實：</label>
+              <input type="text" id="qa-fact-input" class="form-control w-120" placeholder="待查明事實" aria-label="待查明事實">
+              <label class="form-label w-80">法條依據：</label>
+              <input type="text" id="qa-legalbasis-input" class="form-control w-120" placeholder="中華民國刑法#339#1" aria-label="法條依據">
+            </div>
+            <div class="input-row mt-0-5">
+              <label class="form-label w-80">輪次：</label>
+              <select id="qa-round-select" class="form-control w-80">
+                <option value="1">第1輪</option>
+                <option value="2">第2輪</option>
+              </select>
+              <select id="qa-status-select" class="form-control w-100">
+                <option value="Draft">草稿</option>
+                <option value="Adopted">已採用</option>
+                <option value="Skipped">已略過</option>
+                <option value="Rejected">已拒絕</option>
+              </select>
+              <button type="button" id="btn-save-question-meta" class="btn-secondary btn-compact">儲存問句要素</button>
+              <span id="qa-meta-hint" class="hint-text m-0">每題最多三題／輪，同一問答最多兩輪；AI 推論不得標成已確認事實。</span>
+            </div>
+            <div class="input-row mt-0-5">
               <button type="button" id="btn-start-opening-question" class="btn-secondary btn-compact" aria-label="開始正式詢問並建立開放式第一題">▶ 開始正式詢問：開放式第一題</button>
               <span id="qa-opening-status" class="hint-text m-0">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
             </div>
@@ -268,6 +375,33 @@
             </div>
             <div id="qa-container"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="card card-mt-1-5">
+        <div class="card-header">
+          <h3 class="card-title"><span>🔁</span> 動態追問（研究草稿）</h3>
+        </div>
+        <p class="hint-text">草稿一律為未核准研究草稿、法律結論 WITHHELD；回答僅記為未驗證陳述，不得當成事實或法律結論。所有問句須人工接受或修改後才可回答。</p>
+        <div class="input-row">
+          <select id="followup-target-select" class="form-control w-130" aria-label="追問對象"></select>
+          <select id="followup-run-select" class="form-control w-180" aria-label="分析紀錄"></select>
+          <label class="form-label w-110">最多輪次：</label>
+          <input type="number" id="followup-max-rounds" class="form-control w-80" min="1" max="10" value="3" aria-label="最多追問輪次">
+          <label class="form-label w-110">每輪最多題：</label>
+          <input type="number" id="followup-max-questions" class="form-control w-80" min="1" max="12" value="2" aria-label="每輪最多問句">
+          <button type="button" id="btn-followup-start" class="btn-secondary btn-compact">開始追問</button>
+          <button type="button" id="btn-followup-refresh" class="btn-secondary btn-compact">重新載入</button>
+        </div>
+        <div class="input-row">
+          <input type="text" id="followup-reviewer-input" class="form-control w-130" placeholder="審查者" aria-label="審查者">
+          <button type="button" id="btn-followup-end" class="btn-secondary btn-compact">結束追問</button>
+          <span id="followup-status" class="hint-text m-0">尚未建立追問工作階段。</span>
+        </div>
+        <div id="followup-drafts"></div>
+        <div class="section-divider">
+          <h4 class="section-title">📜 追問事件與回答</h4>
+          <ul id="followup-events" class="item-list"></ul>
         </div>
       </div>
     </div>
@@ -337,8 +471,12 @@
           <input type="text" id="sys-setting-address" class="form-control" placeholder="台北市信義區吳興街262號">
         </div>
         <div class="form-group">
-          <label class="form-label">承辦警員</label>
-          <input type="text" id="sys-setting-officer" class="form-control" placeholder="蘇詠棠">
+          <label class="form-label">承辦員警職稱</label>
+          <input type="text" id="sys-setting-officer-title" class="form-control" placeholder="巡官">
+        </div>
+        <div class="form-group">
+          <label class="form-label">承辦員警姓名</label>
+          <input type="text" id="sys-setting-officer-name" class="form-control" placeholder="蘇詠棠">
         </div>
         <div class="form-group">
           <label class="form-label">電子郵件</label>
@@ -393,6 +531,105 @@
           <button type="button" id="btn-ai-clear-key" class="btn-secondary">清除 API Key</button>
         </div>
         <div id="ai-settings-status" class="mt-0-5 fs-0-85 text-gray-500">出站 host 僅允許 generativelanguage.googleapis.com 與 integrate.api.nvidia.com；連線測試亦須逐次預覽確認，真實案件須在核准範圍內才允許出站。</div>
+      </div>
+
+      <!-- Word/Excel 欄位映射套表設定卡片 -->
+      <div class="card card-mt-1-5">
+        <div class="card-header">
+          <h3 class="card-title"><span>📋</span> Word／Excel 套表欄位映射</h3>
+        </div>
+        <p class="hint-text mb-0-75">定義案件欄位到目標文件位置的映射表。映射以欄位名稱為鍵，指定目標位置、格式與是否必填；產出文件時由程式依此表填寫，不由 AI 自行判斷位置。</p>
+        <table class="form-control" style="width:100%; border-collapse: collapse; margin-top: 0.5rem;">
+          <thead>
+            <tr>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">來源欄位</th>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">資料型別</th>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">目標文件</th>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">目標位置</th>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">必填</th>
+              <th style="text-align:left; border:1px solid #ddd; padding:4px;">格式轉換</th>
+            </tr>
+          </thead>
+          <tbody id="field-mapping-table-body">
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">accept_date</td>
+              <td style="border:1px solid #ddd; padding:4px;">日期</td>
+              <td style="border:1px solid #ddd; padding:4px;">受理條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">受理日期</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">民國年月日</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">offense</td>
+              <td style="border:1px solid #ddd; padding:4px;">文字</td>
+              <td style="border:1px solid #ddd; padding:4px;">受理條陳／破獲條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">案由</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">原文</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">officer_name</td>
+              <td style="border:1px solid #ddd; padding:4px;">文字</td>
+              <td style="border:1px solid #ddd; padding:4px;">所有條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">處理員警</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">原文</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">officer_title</td>
+              <td style="border:1px solid #ddd; padding:4px;">文字</td>
+              <td style="border:1px solid #ddd; padding:4px;">所有條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">員警職稱</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">原文</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">sources</td>
+              <td style="border:1px solid #ddd; padding:4px;">長文本</td>
+              <td style="border:1px solid #ddd; padding:4px;">條陳案情摘要</td>
+              <td style="border:1px solid #ddd; padding:4px;">案情欄位</td>
+              <td style="border:1px solid #ddd; padding:4px;">否</td>
+              <td style="border:1px solid #ddd; padding:4px;">逐字片段</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">case_occurrence_time</td>
+              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">受理條陳／破獲條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">案發時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">case_report_time</td>
+              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">受理條陳</td>
+              <td style="border:1px solid #ddd; padding:4px;">報案時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">case_inquiry_time</td>
+              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">詢問筆錄</td>
+              <td style="border:1px solid #ddd; padding:4px;">詢問時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">否</td>
+              <td style="border:1px solid #ddd; padding:4px;">民國年月日時分</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #ddd; padding:4px;">document_produce_time</td>
+              <td style="border:1px solid #ddd; padding:4px;">日期時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">所有文書</td>
+              <td style="border:1px solid #ddd; padding:4px;">製作時間</td>
+              <td style="border:1px solid #ddd; padding:4px;">是</td>
+              <td style="border:1px solid #ddd; padding:4px;">系統自動填入</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-0-5">
+          <button type="button" id="btn-export-mapping" class="btn-secondary btn-compact">匯出映射表 JSON</button>
+          <button type="button" id="btn-import-mapping" class="btn-secondary btn-compact">匯入映射表 JSON</button>
+        </div>
+        <div id="field-mapping-status" class="mt-0-3 fs-0-85 text-gray-500"></div>
       </div>
 
       <!-- 條陳格式設定卡片 -->
@@ -504,6 +741,8 @@
       <p class="hint-text m-0">以下內容將送交 AI 服務。請逐段核對；確認前不會有任何資料外傳。</p>
       <p id="egress-context" class="hint-text"></p>
       <p id="egress-limitations" class="hint-text"></p>
+      <p id="egress-revision" class="hint-text"></p>
+      <p id="egress-sha" class="hint-text"></p>
       <div class="section-divider">
         <h4 class="section-title">本次外傳 system prompt</h4>
         <pre id="egress-system-prompt" class="pre-wrap-break-200"></pre>
@@ -535,6 +774,7 @@
       <button type="button" id="btn-egress-confirm" class="btn-primary" disabled>確認送出</button>
     </div>
   </div>
+</div>
 </div>
 
 <!-- 全域狀態提示 -->

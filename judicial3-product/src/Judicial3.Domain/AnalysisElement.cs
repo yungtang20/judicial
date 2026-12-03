@@ -7,7 +7,7 @@ public enum ElementStatus { Satisfied, NotSatisfied, Unknown, Disputed }
 public enum ElementInference { ConfirmedFact, AiInference, SourceMissing }
 
 /// <summary>要件所引法條的核驗狀態；未取得凍結快照者一律不得標為 <see cref="Verified"/>。</summary>
-public enum LegalVerificationStatus { Verified, LegalSourceUnverified }
+public enum LegalVerificationStatus { Verified, LegalSourceUnverified, Failed, Outdated }
 
 /// <summary>法條核驗狀態的落庫字串（DB CHECK 以此為準）。</summary>
 public static class LegalVerificationStatusValues

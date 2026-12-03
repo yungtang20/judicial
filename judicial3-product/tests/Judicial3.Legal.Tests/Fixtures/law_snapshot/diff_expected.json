@@ -1,0 +1,39 @@
+{
+  "laws": [
+    {
+      "pcode": "A0000001",
+      "status": "CHANGED",
+      "old_sha256": "5d921a331ba02a1861516c7212dd66935e542acb9f8365cca1b946994f989760",
+      "new_sha256": "5eef1c411e9c997bc19133b4979009bfa1854a40c78b1db333b39fdf89bcba35",
+      "metadata_changed_fields": ["LawAbandonNote", "LawCategory", "LawEffectiveDate"],
+      "effect_metadata_changes": {
+        "LawEffectiveDate": { "before": "99991231", "after": "20880101" },
+        "LawAbandonNote": { "before": "", "after": "廢" },
+        "LawCategory": { "before": "測試", "after": "測試（條文已停止適用）" }
+      }
+    }
+  ],
+  "articles": [
+    {
+      "pcode": "A0000001",
+      "number": "1",
+      "status": "CHANGED",
+      "old_sha256": "5980bd9bb9baab5c1c24d4cb86201d070631e00877d23f86bd69f2cd01a8b60b",
+      "new_sha256": "91e80c1a0fc81176710120cf68a638c39a886c13e66d60e08bc1e2b585a0ed7a"
+    },
+    {
+      "pcode": "A0000001",
+      "number": "2",
+      "status": "REMOVED",
+      "old_sha256": "b836fac18276e8f83dcfc8b0fb68a79642df396ece9c3249122c8f7ffdf0fbd8",
+      "new_sha256": null
+    },
+    {
+      "pcode": "A0000001",
+      "number": "3-1",
+      "status": "ADDED",
+      "old_sha256": null,
+      "new_sha256": "0006d696d8e1ec28a134667ab0b633e632f11501e4938a9c617ba7212e2e1bf3"
+    }
+  ]
+}

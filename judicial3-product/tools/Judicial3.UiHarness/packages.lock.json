@@ -47,6 +47,21 @@
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.13"
         }
+      },
+      "judicial3.ai": {
+        "type": "Project",
+        "dependencies": {
+          "Judicial3.Privacy": "[1.0.0, )"
+        }
+      },
+      "judicial3.legal": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Data.Sqlite": "[10.0.14, )"
+        }
+      },
+      "judicial3.privacy": {
+        "type": "Project"
       }
     },
     "net10.0-windows7.0/win-x64": {

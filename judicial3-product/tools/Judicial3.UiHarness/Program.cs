@@ -38,6 +38,8 @@ public static class Program
         {
             // 票 06：Phase 3 退出條件 E2E（--phase3-e2e）；票 07：Phase 4 退出條件 E2E（--phase4-e2e）；
             // 預設仍為既有的 UI 持久化 harness。
+            if (Array.IndexOf(args, "--offline-research-e2e") >= 0) return OfflineResearchE2E.Run(args);
+            if (Array.IndexOf(args, "--loop4-eval") >= 0) return Loop4Evaluation.Run(args);
             if (Array.IndexOf(args, "--phase3-e2e") >= 0) return Phase3E2E.Run(args);
             if (Array.IndexOf(args, "--phase4-e2e") >= 0) return Phase4E2E.Run(args);
             return Run(args);

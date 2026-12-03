@@ -15,11 +15,28 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 預設測試資料路徑為 `%LOCALAPPDATA%\Judicial3-Development`，與 L0 路徑分離；不應放置真實案件。啟動時若已有未知或不支援版本的資料庫，程式不會自動覆寫或遷移。開發測試可透過 `JUDICIAL3_DEV_DATA_DIRECTORY` 指定獨立資料夾；此開發用途設定不是正式產品的資料位置政策。
 
+## 離線詐欺／債務研究
+
+在「AI分析與覆核」頁籤選擇問句對象，然後按「產生離線研究草稿」。程式會從最新案情產生詐欺／債務候選、構成要件、未驗證的正反主張、證據缺口與問句草稿。這條路徑不呼叫 AI Provider，也不開啟網路連線。
+
+`research.run` 依序呼叫 `CaseApplication.RunOfflineResearch`、`FraudDebtAnalyzer`、`QuestionPlanner` 與既有 SQLite 儲存。離線流程只使用 `PublicSourceCatalog` 的公開法源；既有 AI manifest 與 AI 流程是另一個載入器，全域整併仍列 GAP-042。法源版本、項次或快照不足時標為未核驗，法律結論一律 `WITHHELD`。
+
+問句保存為人工 `Draft`，每批 1 至 12 題，並記錄要件、法源與審查狀態。關閉程式後可重開同案讀回；追加案情後，舊分析與關聯問句會標為 `STALE`。這些操作只允許虛構案件與隔離資料目錄，不是法律審查或正式勤務功能。
+
+使用下列命令驗證正式桌面入口。`--evidence` 必須指定新的輸出檔，程式會保存畫面與唯讀 SQLite 交叉證據：
+
+```powershell
+dotnet run --project tools/Judicial3.UiHarness -c Release -- --offline-research-e2e --exe .\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe --evidence "$env:TEMP\judicial3-offline-research-unique.json"
+```
+
+目前全方案測試為 570 項，桌面 UI 靜態測試為 12 項。GATE-09 仍為 `PARTIAL`，尚缺非實作者的獨立契約審查與全域法源權威決策。
+
 ## 可重跑驗證
 
 ```powershell
 dotnet test tests/Judicial3.Domain.Tests/Judicial3.Domain.Tests.csproj
 dotnet test tests/Judicial3.Storage.Tests/Judicial3.Storage.Tests.csproj
+dotnet test tests/Judicial3.Legal.Tests/Judicial3.Legal.Tests.csproj
 dotnet run --project tools/Judicial3.TemplateCheck -- .\templates\reception-brief-v1.docx reception-brief
 dotnet run --project tools/Judicial3.TemplateCheck -- .\templates\indictment-brief-v1.docx indictment-brief
 pwsh -NoProfile -File tools/check-desktop.ps1 -ExePath .\artifacts\desktop\Judicial3.Desktop.exe
@@ -43,10 +60,12 @@ pwsh -NoProfile -File tools/verify-zero-install.ps1 -Dotnet dotnet -EvidenceDire
 ## 已知限制
 
 - 公司端 L0、機關外傳核准範圍、B0/G0 專家評測、UI v1.4 原件及正式受理／破獲 Word 範本仍須取得對應證據。
-- 開啟 v2 測試資料庫時會依既有遷移鏈（v2→v3→…→v13，每步先寫一份遷移前備份）升級至目前 schema v13；正式資料遷移與公司實機驗收仍未完成。早期錯誤版本已建立的 v6 缺表資料庫不在本次自動補建範圍。
+- 開啟 v2 測試資料庫時會依既有遷移鏈（v2→v3→…→v19，每步先寫一份遷移前備份）升級至目前 schema v19；正式資料遷移與公司實機驗收仍未完成。早期錯誤版本已建立的 v6 缺表資料庫不在本次自動補建範圍。
 - 備份還原只接受本程式產生的備份檔名（解析到資料資料夾的 `backups/`），或以原生檔案對話框挑選的外部備份檔；還原目標資料夾一律由原生資料夾對話框選擇，還原只寫入該空資料夾，不會覆蓋目前資料庫。驗證方式見 `tools/verify-backup-restore.ps1`。
 - WebView2 NuGet 參考產生 `MSB3277` 的 WindowsBase 版本衝突警告；尚未完成根因排除與公司環境驗證。
-- AI 產出的分析與問句皆為草稿，須人工確認。元素級分析可儲存來源引文座標，但尚未連結已核驗的法源版本；動態追問與偵查品質檢查尚未打通。
+- 官方法規快照（`Judicial3.Legal.Sources.LawSnapshot`／`LawRefresh`／`LawImpact`）只有程式庫與離線測試，尚未介接 Application／Desktop，也未對官方端點實測；匯入結果固定 `IMPORTED_NOT_LEGALLY_REVIEWED`，事件日適用性固定 `NOT_VERIFIED`，影響清單只供人工分流、不宣告規則變更。`LawHistory` 只驗證呼叫端提供的官方回應；`ImpactTargetRegistry` 已補警權檢查點並由測試核對，其餘模組仍須逐項核對。
+- 詐欺／債務離線研究已接入 Desktop，其他警政程序與案類尚未接入。警政結果固定 `RESEARCH_ONLY`／`NOT_PERMITTED`，分析候選與法律結論固定 `WITHHELD`，問句為 `UNAPPROVED_RESEARCH_DRAFT`。Python golden fixture 逐欄對照與法律審查均未完成。
+- AI 產出的分析與問句皆為草稿，須人工確認。元素級分析可儲存來源引文座標，但尚未連結已核驗的法源版本；動態追問已可在詢問頁籤產生、審查、回答與結束，草稿固定 `WITHHELD`、回答僅為未驗證陳述，法律適切性審查尚未完成；偵查品質檢查尚未打通。
 - API Key 僅留在目前程式行程的記憶體中，重啟後需重新輸入；既有本機密鑰檔不會自動讀取或刪除。連線測試與案件出站都須逐次預覽並確認；真實案件缺少已核實的授權範圍時仍會阻擋。
 - 預覽中的自動假名化僅涵蓋已登錄姓名，未登錄姓名、聯絡方式及其他可識別資訊可能仍在外傳內容；人工必須檢視全文，系統不保證完整去識別化。AI 操作失敗時只丟棄仍為 Pending 的紀錄；若無法確認其狀態，介面會提示檢查本機資料。
 - 評測管線對新的 product 分析使用元素級契約；歷史離線重算預設保留舊版契約。契約通過不代表法律品質已獲人工驗收。

@@ -105,6 +105,8 @@ internal static class Phase4E2E
             AiState = apiKey is null || apiKey.Length == 0 ? "no-key" : $"key-available:{provider}/{model}",
         };
 
+        apiKey = Phase3E2E.GuardExternalAiKey(apiKey, provider, model);
+
         Console.WriteLine($"桌面程式：{exe}");
         Console.WriteLine($"證據目錄：{evidenceDir}");
         Console.WriteLine($"AI Key：{(apiKey is null || apiKey.Length == 0 ? "無（AI 步驟預期 NOT_RUNNABLE）" : $"有（{provider}／{model}）")}");
@@ -236,26 +238,47 @@ internal static class Phase4E2E
                 await cdp.WaitForAsync("!document.getElementById('tab-panel-legal-analysis').hidden", "AI 分析頁籤開啟", TimeSpan.FromSeconds(20));
                 await cdp.ClickAsync("#btn-ai-generate");
 
-                if (!aiAvailable)
+                // 現行 UI 先顯示出站預覽，確認後才送出；無 Key 時取消預覽即可驗證 fail-closed。
+                await cdp.WaitForAsync(
+                    "!document.getElementById('modal-egress-preview').hidden || document.getElementById('toast-message').textContent.startsWith('預覽失敗')",
+                    "AI 出站預覽或可理解的預覽失敗",
+                    TimeSpan.FromSeconds(60));
+                bool previewOpen = await cdp.BoolAsync("!document.getElementById('modal-egress-preview').hidden");
+                if (!previewOpen)
                 {
-                    await cdp.WaitForAsync(
-                        "document.getElementById('ai-generate-status').textContent.startsWith('生成失敗：') || document.getElementById('analysis-drafts-container').textContent.includes('草稿')",
-                        "AI 生成結果（失敗訊息或草稿）",
-                        TimeSpan.FromSeconds(120));
-                    string failedStatus = await cdp.TextAsync("#ai-generate-status");
-                    string drafts = await cdp.TextAsync("#analysis-drafts-container");
-                    if (drafts.Contains("草稿", StringComparison.Ordinal)) return new Outcome("FAIL", $"無 Key 竟產生草稿：{Truncate(drafts, 200)}");
-                    if (!failedStatus.StartsWith("生成失敗：", StringComparison.Ordinal)) return new Outcome("FAIL", $"未觀察到失敗訊息：{Truncate(failedStatus, 200)}");
-                    ev.AiGenerateStatusNoKey = failedStatus.Trim();
-                    return NotRunnable($"無 Key：{Truncate(failedStatus.Trim(), 200)}；未產生任何草稿（fail-closed）");
+                    string previewError = await cdp.TextAsync("#toast-message");
+                    bool unexpectedDrafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                    if (unexpectedDrafts) return new Outcome("FAIL", "AI 預覽失敗但仍產生分析草稿，違反 fail-closed。");
+                    ev.AiGenerateStatusNoKey = previewError.Trim();
+                    return NotRunnable($"無 Key：{Truncate(previewError.Trim(), 200)}；未外傳、未產生草稿（fail-closed）");
                 }
 
+                string payload = await cdp.TextAsync("#egress-payload-text");
+                string policy = await cdp.TextAsync("#egress-policy-line");
+                if (string.IsNullOrWhiteSpace(payload)) return new Outcome("FAIL", "出站預覽未顯示實際外傳內容。");
+
+                if (!aiAvailable)
+                {
+                    await cdp.ClickAsync("#btn-egress-cancel");
+                    await cdp.WaitForAsync("document.getElementById('modal-egress-preview').hidden", "取消後關閉出站預覽", TimeSpan.FromSeconds(20));
+                    bool drafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                    if (drafts) return new Outcome("FAIL", "取消外傳後仍產生分析草稿，違反 fail-closed。");
+                    ev.AiGenerateStatusNoKey = $"policy={policy.Trim()}";
+                    return NotRunnable($"無 Key：已顯示外傳預覽（{policy.Trim()}）並取消；未外傳、未產生草稿");
+                }
+
+                if (!policy.Contains("AllowApproved", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"出站政策非 AllowApproved：{policy}");
+                await cdp.EvaluateAsync(
+                    "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
+                await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "確認送出按鈕可用", TimeSpan.FromSeconds(20));
+                await cdp.ClickAsync("#btn-egress-confirm");
                 await cdp.WaitForAsync(
-                    "document.getElementById('analysis-drafts-container').textContent.includes('草稿｜') || document.getElementById('ai-generate-status').textContent.startsWith('生成失敗')",
-                    "AI 草稿產生或失敗",
+                    "document.getElementById('analysis-drafts-container').textContent.includes('草稿｜') || document.getElementById('toast-message').textContent.includes('送出失敗')",
+                    "AI 草稿產生或送出失敗",
                     TimeSpan.FromSeconds(240));
-                string status = await cdp.TextAsync("#ai-generate-status");
-                if (status.StartsWith("生成失敗", StringComparison.Ordinal))
+                string status = await cdp.TextAsync("#toast-message");
+                if (status.Contains("送出失敗", StringComparison.Ordinal))
                     throw new InvalidOperationException($"AI 生成失敗（已提供 Key）：{status}");
                 return Ok($"draft={Truncate(await cdp.TextAsync("#analysis-drafts-container"), 200)}");
             }, fatal: !aiAvailable);
@@ -292,7 +315,7 @@ internal static class Phase4E2E
                 await SelectTargetAsync(cdp, VictimName);
                 await cdp.ReplaceTextAsync("#qa-text-input", VictimQuestion);
                 await cdp.ReplaceTextAsync("#qa-purpose-input", VictimQuestionPurpose);
-                await cdp.ClickAsync("#btn-add-question");
+                await cdp.ClickAsync("#btn-start-opening-question");
                 await cdp.WaitForAsync(
                     "document.getElementById('qa-container').textContent.includes(" + Js(VictimQuestionMarker) + ")",
                     "被害人問句加入問答清單",
@@ -315,6 +338,11 @@ internal static class Phase4E2E
             await StepAsync(ev, "record-victim-answer", async () =>
             {
                 string qid = await QuestionIdAsync(cdp, VictimQuestionMarker);
+                await cdp.ClickAsync($"#qa-container .btn-qa-asked[data-qid=\"{qid}\"]");
+                await cdp.WaitForAsync(
+                    $"document.querySelector('#qa-container .qa-answer-input[data-qid=\\\"{qid}\\\"]') && !document.querySelector('#qa-container .qa-answer-input[data-qid=\\\"{qid}\\\"]').disabled",
+                    "被害人問句標記已提出後回答欄可用",
+                    TimeSpan.FromSeconds(30));
                 await cdp.ReplaceTextAsync($"#qa-container .qa-answer-input[data-qid=\"{qid}\"]", VictimAnswer);
                 await cdp.ClickAsync($"#qa-container .btn-qa-answer[data-qid=\"{qid}\"]");
                 await cdp.WaitForAsync(
@@ -385,7 +413,7 @@ internal static class Phase4E2E
                 await SelectTargetAsync(cdp, SuspectName);
                 await cdp.ReplaceTextAsync("#qa-text-input", SuspectQuestion);
                 await cdp.ReplaceTextAsync("#qa-purpose-input", SuspectQuestionPurpose);
-                await cdp.ClickAsync("#btn-add-question");
+                await cdp.ClickAsync("#btn-start-opening-question");
                 await cdp.WaitForAsync(
                     "document.getElementById('qa-container').textContent.includes(" + Js(SuspectQuestionMarker) + ")",
                     "涉嫌人問句加入問答清單",
@@ -436,6 +464,11 @@ internal static class Phase4E2E
             await StepAsync(ev, "record-suspect-answer", async () =>
             {
                 string qid = await QuestionIdAsync(cdp, SuspectQuestionMarker);
+                await cdp.ClickAsync($"#qa-container .btn-qa-asked[data-qid=\"{qid}\"]");
+                await cdp.WaitForAsync(
+                    $"document.querySelector('#qa-container .qa-answer-input[data-qid=\\\"{qid}\\\"]') && !document.querySelector('#qa-container .qa-answer-input[data-qid=\\\"{qid}\\\"]').disabled",
+                    "涉嫌人問句標記已提出後回答欄可用",
+                    TimeSpan.FromSeconds(30));
                 await cdp.ReplaceTextAsync($"#qa-container .qa-answer-input[data-qid=\"{qid}\"]", SuspectAnswer);
                 await cdp.ClickAsync($"#qa-container .btn-qa-answer[data-qid=\"{qid}\"]");
                 await cdp.WaitForAsync(

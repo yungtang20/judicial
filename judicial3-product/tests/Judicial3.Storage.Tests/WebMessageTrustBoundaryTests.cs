@@ -59,6 +59,29 @@ public sealed class WebMessageTrustBoundaryTests
     }
 
     [Fact]
+    public void CoreIssueCommandsAcceptPrecisePayloads()
+    {
+        string caseId = "\"" + Id() + "\"";
+        string entityId = "\"" + Id() + "\"";
+        Assert.Equal(WebMessageRejection.None, Check(Message("issue.list", Id(), ("caseId", caseId))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("issue.add", Id(),
+            ("caseId", caseId), ("runId", entityId), ("kind", "\"Fact\""), ("text", "\"虛構爭點\""),
+            ("elementIds", "[]"), ("candidateOffenseIds", "[]"), ("sources", "[]"))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("issue.status", Id(),
+            ("caseId", caseId), ("issueId", entityId), ("status", "\"Investigating\""),
+            ("basis", "\"待查監視器\""), ("recordedBy", "\"審查者\""))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("issue.confirm", Id(),
+            ("caseId", caseId), ("issueId", entityId), ("confirmedBy", "\"審查者\""))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("gap.list", Id(), ("caseId", caseId))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("gap.add", Id(),
+            ("caseId", caseId), ("runId", entityId), ("category", "\"ObjectiveTrace\""),
+            ("text", "\"虛構缺口\""), ("issueIds", "[]"), ("elementIds", "[]"))));
+        Assert.Equal(WebMessageRejection.None, Check(Message("gap.status", Id(),
+            ("caseId", caseId), ("gapId", entityId), ("status", "\"Obtained\""),
+            ("basis", "\"取得畫面\""), ("recordedBy", "\"審查者\""))));
+    }
+
+    [Fact]
     public void ExpectedSourceIsOriginPlusTheSingleAllowedDocument() =>
         Assert.Equal(WebMessageTrustBoundary.Origin + "index.html", WebMessageTrustBoundary.ExpectedSource);
 

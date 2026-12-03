@@ -153,19 +153,6 @@ public sealed partial class SourceStore
     }
 }
 
-/// <summary>多重程序身分指派（票 03 契約）。</summary>
-public sealed record RoleAssignmentRecord(
-    string AssignmentId,
-    Guid CaseId,
-    Guid ParticipantId,
-    string RoleCode,
-    string EffectiveFrom,
-    string? EffectiveTo,
-    string BasisKind,
-    string BasisRef,
-    string RecordedAt,
-    string? Note);
-
 /// <summary>詢問場次（票 03 契約）。</summary>
 public sealed record InquirySessionRecord(
     string SessionId,
@@ -534,5 +521,138 @@ public sealed partial class SourceStore
         command.Parameters.AddWithValue("$origin", origin);
         command.Parameters.AddWithValue("$id", questionId.Value.ToString("D"));
         if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("Question origin is already set or question missing.");
+    }
+
+/// <summary>v16（智慧問句單元）：question_meta 存儲問句狀態、要件、待查明事實、法條依據、輪次。</summary>
+private const string ContentSchemaV16 = """
+    CREATE TABLE IF NOT EXISTS question_meta (
+        question_id TEXT PRIMARY KEY NOT NULL REFERENCES question(id),
+        status TEXT NOT NULL CHECK(status IN ('Draft', 'Adopted', 'Skipped', 'Rejected', 'Stale')),
+        round INTEGER NOT NULL CHECK(round >= 1),
+        follow_up_round INTEGER CHECK(follow_up_round IS NULL OR follow_up_round >= 0),
+        element TEXT,
+        fact_to_ascertain TEXT,
+        legal_basis TEXT,
+        article_key TEXT,
+        law_version_id TEXT,
+        element_verified INTEGER NOT NULL DEFAULT 0 CHECK(element_verified IN (0, 1)),
+        recorded_at TEXT NOT NULL
+    );
+    CREATE TRIGGER IF NOT EXISTS question_meta_no_delete BEFORE DELETE ON question_meta BEGIN SELECT RAISE(ABORT, 'question meta is append only'); END;
+    PRAGMA user_version = 16;
+    """;
+
+    private partial void Migrate15To16()
+    {
+        string backup = databasePath + ".migrate-v15-" + DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + ".bak";
+        BackupSqliteToNewFile(backup);
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = ContentSchemaV16;
+        command.ExecuteNonQuery();
+        transaction.Commit();
+    }
+
+    /// <summary>寫入／更新單一問句的智慧問句中繼資料（狀態、要件、法條、輪次）。</summary>
+    public void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
+        string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
+        bool elementVerified, DateTimeOffset recordedAt)
+    {
+        if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
+        if (questionId == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(questionId));
+        if (status is not ("Draft" or "Adopted" or "Skipped" or "Rejected" or "Stale"))
+            throw new ArgumentException("Unknown question status.", nameof(status));
+        if (round < 1) throw new ArgumentOutOfRangeException(nameof(round));
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        // 驗證問題屬於該案
+        using var exists = connection.CreateCommand();
+        exists.Transaction = transaction;
+        exists.CommandText = "SELECT COUNT(1) FROM question WHERE id = $qid AND case_id = $case";
+        exists.Parameters.AddWithValue("$qid", questionId.ToString("D"));
+        exists.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+        if ((long)(exists.ExecuteScalar() ?? 0L) != 1) throw new InvalidOperationException("Question not found in this case.");
+        // upsert meta
+        using var upsert = connection.CreateCommand();
+        upsert.Transaction = transaction;
+        upsert.CommandText = """
+            INSERT INTO question_meta(question_id, status, round, follow_up_round, element, fact_to_ascertain, legal_basis, article_key, law_version_id, element_verified, recorded_at)
+            VALUES ($qid, $status, $round, $followUpRound, $element, $factToAscertain, $legalBasis, $articleKey, $lawVersionId, $elementVerified, $recordedAt)
+            ON CONFLICT(question_id) DO UPDATE SET
+                status = excluded.status,
+                round = excluded.round,
+                follow_up_round = excluded.follow_up_round,
+                element = excluded.element,
+                fact_to_ascertain = excluded.fact_to_ascertain,
+                legal_basis = excluded.legal_basis,
+                article_key = excluded.article_key,
+                law_version_id = excluded.law_version_id,
+                element_verified = excluded.element_verified,
+                recorded_at = excluded.recorded_at
+            """;
+        upsert.Parameters.AddWithValue("$qid", questionId.ToString("D"));
+        upsert.Parameters.AddWithValue("$status", status);
+        upsert.Parameters.AddWithValue("$round", round);
+        upsert.Parameters.AddWithValue("$followUpRound", (object?)followUpRound ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$element", (object?)element ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$factToAscertain", (object?)factToAscertain ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$legalBasis", (object?)legalBasis ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$articleKey", (object?)articleKey ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$lawVersionId", (object?)lawVersionId ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$elementVerified", elementVerified ? 1 : 0);
+        upsert.Parameters.AddWithValue("$recordedAt", NowO(recordedAt));
+        upsert.ExecuteNonQuery();
+        transaction.Commit();
+    }
+
+    /// <summary>讀取單一問句的智慧問句中繼資料。</summary>
+    public (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
+        string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)? ReadQuestionMeta(QuestionId questionId)
+    {
+        if (questionId.Value == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(questionId));
+        using var connection = Connect();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT status, round, follow_up_round, element, fact_to_ascertain, legal_basis, article_key, law_version_id, element_verified
+            FROM question_meta WHERE question_id = $qid
+            """;
+        command.Parameters.AddWithValue("$qid", questionId.Value.ToString("D"));
+        using var reader = command.ExecuteReader();
+        if (!reader.Read()) return null;
+        return (reader.GetString(0), reader.GetInt32(1), reader.IsDBNull(2) ? null : reader.GetInt32(2),
+            reader.IsDBNull(3) ? null : reader.GetString(3), reader.IsDBNull(4) ? null : reader.GetString(4),
+            reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetString(6),
+            reader.IsDBNull(7) ? null : reader.GetString(7), reader.GetInt64(8) == 1);
+    }
+
+    /// <summary>讀取本案全部問句的智慧問句中繼資料（以 question_id 鍵）。</summary>
+    public IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element,
+        string? FactToAscertain, string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)>
+        ReadAllQuestionMeta(CaseId caseId)
+    {
+        if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
+        var result = new Dictionary<string, (string, int, int?, string?, string?, string?, string?, string?, bool)>();
+        using var connection = Connect();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT qm.question_id, qm.status, qm.round, qm.follow_up_round, qm.element, qm.fact_to_ascertain,
+                   qm.legal_basis, qm.article_key, qm.law_version_id, qm.element_verified
+            FROM question_meta qm
+            JOIN question q ON q.id = qm.question_id
+            WHERE q.case_id = $case
+            """;
+        command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            var qid = reader.GetString(0);
+            result[qid] = (reader.GetString(1), reader.GetInt32(2), reader.IsDBNull(3) ? null : reader.GetInt32(3),
+                reader.IsDBNull(4) ? null : reader.GetString(4), reader.IsDBNull(5) ? null : reader.GetString(5),
+                reader.IsDBNull(6) ? null : reader.GetString(6), reader.IsDBNull(7) ? null : reader.GetString(7),
+                reader.IsDBNull(8) ? null : reader.GetString(8), reader.GetInt64(9) == 1);
+        }
+        return result;
     }
 }
