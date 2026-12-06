@@ -132,7 +132,7 @@
    "log_sha256": "103826c14968c67cd59953501a08d98ea18cff802cb6753e7a5fc442e239a15e"
   },
   "zero_install": {
-   "command": "pwsh tools/verify-zero-install.ps1",
+   "command": "pwsh tools/verify-zero-install.ps1 -DesktopFolder <v21-publish-folder> -EvidenceDirectory product/evidence/formal-release-20261205/zero-install-v21",
    "exit_code": 0,
    "checks": 9,
    "passed": 9,
@@ -143,9 +143,9 @@
     "WebView2 無 Runtime 機器的降級行為",
     "WebView2 虛擬主機 URL 未以 UIA 讀取"
    ],
-   "package": "self-contained win-x64，297 檔、137,652,630 bytes，Desktop.exe SHA-256 41be976b…",
-   "log": "product/evidence/engineering-acceptance-20261128/zero-install-final.log",
-   "log_sha256": "f9cc333481c12bfd33d09d3128b8fae774d279e6b75a3bdbcd52b4d3ad63b12d"
+   "package": "self-contained win-x64，435 檔、145,866,613 bytes，Desktop.exe SHA-256 a208fca0f0e4f5a0a4b0698953a3448bc4bba671c78c274960bd21580be0ddd6",
+   "log": "product/evidence/formal-release-20261205/zero-install-v21/zero-install-evidence.json",
+   "log_sha256": "eb5c9d235d86d9f2baa08523cac9c239fda280ed43341a84cd542112bc82b2a5"
   },
   "fixed_defects": [
    "GAP-032",
