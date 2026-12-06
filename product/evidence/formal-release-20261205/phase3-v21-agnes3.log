@@ -1,0 +1,118 @@
+桌面程式：C:\Users\yungtang\AppData\Local\Temp\judicial3-release-external-20261205-v21\Judicial3.Desktop.exe
+證據目錄：C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\product\evidence\formal-release-20261205\phase3-v21-agnes3
+AI Key：有（Agnes／agnes-3.0-flash）
+案情來源：GOLD_CASES_v1.0.json:GC-01（核定虛構案例）
+
+===== 情境：ai-unavailable =====
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9；名稱=【虛構】1151111E2E詐欺測試案（d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9）
+[PASS] append-source — DOM click fallback；來源 1｜敘事｜2026-12-06T12:24:34.2529577+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。
+[PASS] ai-settings-memory-only-key — 已儲存：Gemini｜gemini-2.5-flash｜Key 僅暫存於本次執行記憶體
+[PASS] ai-generate-analysis — 未提供 Key：已顯示外傳預覽（policy=政策結果：AllowSynthetic）並取消；未外傳、未產生草稿
+[PASS] add-participant-victim — 甲｜角色=Victim｜id=28fc316e-420c-4bf5-97de-42ea9faa1ffa
+[PASS] add-opening-question — 
+      
+        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+        開放式第一題草稿
+      
+      目的：釐清詐術內容與交付財物過程（虛構測試）
+      
+      人工建立｜建立：2026/12/6 下午12:24:35｜尚未實際提出
+      
+      
+      
+      人工確認問句
+      
+      待確認
+    
+[PASS] confirm-question — 已確認
+[PASS] mark-question-asked — 已標記為實際提出
+[PASS] record-answer — 對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+[PASS] edit-and-save-brief — toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=327
+[PASS] word-cta-removed — btn-export-brief-docx 不存在；btn-copy-brief-output 存在
+[PASS] attach-second-run — https://judicial3-dev.local/index.html
+[PASS] reopen-case-persisted — caseId=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9
+[PASS] reopen-readback-chain — 條陳版本 1｜狀態：已確認｜槽位：Acceptance
+  OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.
+  查詢：case_record → id=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9 revision=1 name=【虛構】1151111E2E詐欺測試案
+  OK: 來源已寫入且為虛構案情 → 1 筆；revision=1
+  OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1
+  查詢：analysis_run → 0 筆（AI 步驟 NOT_RUNNABLE，無元素級分析）
+  OK: 虛構被害人已寫入 → 甲/Victim
+  OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+  OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1
+  OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+  OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1
+  OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1
+  OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳
+  OK: 條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付） → 無任何 document_version（受理條陳純文字交付，不產 Word）
+[PASS] no-console-errors — title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0
+證據：C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\product\evidence\formal-release-20261205\phase3-v21-agnes3\evidence-ai-unavailable.json
+
+===== 情境：ai-available =====
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=4d61c54c-a02a-4adb-ac02-10aa9592b9d3；名稱=【虛構】1151111E2E詐欺測試案（4d61c54c-a02a-4adb-ac02-10aa9592b9d3）
+[PASS] append-source — DOM click fallback；來源 1｜敘事｜2026-12-06T12:25:18.4202574+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。
+[PASS] ai-settings-save-key — 連線成功：Agnes｜agnes-3.0-flash
+[PASS] ai-generate-analysis — draft=元素級分析草稿｜來源版本 1｜須人工查核法源摘要：9adf2a2b3deb…｜已核驗 5 件／未核驗 0 件AI 候選：詐欺取財（刑法第339條第1項）｜無法判定，待查證
+支持理由：行為人收受12,000元價金後未交付商品，且封鎖聯絡方式，符合施用詐術使人陷於錯誤並處分財產之客觀樣態。
+反向理由：輸入文字未直接載明行為人具有「不法所有意圖」，亦未確認「小芸」帳號所有權人或實際操控者身分，可能存在民事違約或轉讓後之商業糾紛等替代解釋。
+法源與適用版本待人工核對。詐欺取財（刑法第339條第1項）｜施用詐術｜來源支持（非事實認定）／來源有記載，尚需查證
+法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對
+事實連結：僅來源座標（未結構化為事實）
+支持：賣家收錢後「封鎖甲的聯絡方式，商品始終未寄出」，該客觀行為構成使相對人陷於錯誤之詐術。
+反對：（無）
+來源：賣家隨即封鎖…
+[PASS] review-analysis-run — 元素級分析草稿｜來源版本 1｜須人工查核法源摘要：9adf2a2b3deb…｜已核驗 5 件／未核驗 0 件AI 候選：詐欺取財（刑法第339條第1項）｜無法判定，待查證
+支持理由：行為人收受12,000元價金後未交付商品，且封鎖聯絡方式，符合施用詐術使人陷於錯誤並處分財產之客觀樣態。
+反向理由：輸入文字未直接載明行為人具有「不法所有意圖」，亦未確認「小芸」帳號所有權人或實際操控者身分，可能存在民事違約或轉讓後之商業糾紛等替代解釋。
+法源與適用版本待人工核對。詐欺取財（刑法第339條第1項）｜施用詐術｜來源支持（非事實認定）／來源有記載，尚需查證
+法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對
+事實連結：僅來源座標（未結構化為事實）
+支持：賣家收錢後「封鎖甲的聯絡方式，商品始終未寄出」，該客觀行為構成使相對人陷於錯誤之詐術。
+反對：（無）
+來源：賣家隨即封鎖甲的聯絡方式…
+[PASS] add-participant-victim — 甲｜角色=Victim｜id=2d716055-de1e-485e-af70-59d1d2f3c127
+[PASS] add-opening-question — 
+      
+        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+        開放式第一題草稿
+      
+      目的：釐清詐術內容與交付財物過程（虛構測試）
+      
+      人工建立｜建立：2026/12/6 下午12:25:32｜尚未實際提出
+      
+      
+      
+      人工確認問句
+      
+      待確認
+    
+[PASS] confirm-question — 已確認
+[PASS] mark-question-asked — 已標記為實際提出
+[PASS] record-answer — 對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+[PASS] edit-and-save-brief — toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=327
+[PASS] word-cta-removed — btn-export-brief-docx 不存在；btn-copy-brief-output 存在
+[PASS] attach-second-run — https://judicial3-dev.local/index.html
+[PASS] reopen-case-persisted — caseId=4d61c54c-a02a-4adb-ac02-10aa9592b9d3
+[PASS] reopen-readback-chain — 條陳版本 1｜狀態：已確認｜槽位：Acceptance
+  OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.
+  查詢：case_record → id=4d61c54c-a02a-4adb-ac02-10aa9592b9d3 revision=1 name=【虛構】1151111E2E詐欺測試案
+  OK: 來源已寫入且為虛構案情 → 1 筆；revision=1
+  OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1
+  查詢：analysis_run → 1 筆：Complete/rev1
+  OK: 虛構被害人已寫入 → 甲/Victim
+  OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+  OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1
+  OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+  OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1
+  OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1
+  OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳
+  OK: 條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付） → 無任何 document_version（受理條陳純文字交付，不產 Word）
+[PASS] no-console-errors — title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0
+證據：C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\product\evidence\formal-release-20261205\phase3-v21-agnes3\evidence-ai-available.json
+
+=== 結果 ===
+ai-unavailable：PASS
+ai-available：PASS
+RESULT: PASS

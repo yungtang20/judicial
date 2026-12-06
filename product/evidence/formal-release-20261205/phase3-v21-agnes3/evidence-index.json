@@ -1,0 +1,312 @@
+[
+  {
+    "scenario": "ai-unavailable",
+    "status": "PASS",
+    "startedAtUtc": "2026-12-06T04:24:00.6547840+00:00",
+    "finishedAtUtc": "2026-12-06T04:24:44.9695989+00:00",
+    "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v21\\Judicial3.Desktop.exe",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-4af1b44391f842e1924788da3c4a4992",
+    "caseId": "d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9",
+    "sourceOrigin": "GOLD_CASES_v1.0.json:GC-01（核定虛構案例）",
+    "aiState": "no-key-egress-cancelled",
+    "outcome": "PASS",
+    "titleFirstRun": "案件管理系統",
+    "titleSecondRun": "案件管理系統",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2753
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9；名稱=【虛構】1151111E2E詐欺測試案（d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9）",
+        "ms": 360
+      },
+      {
+        "step": "append-source",
+        "status": "PASS",
+        "detail": "DOM click fallback；來源 1｜敘事｜2026-12-06T12:24:34.2529577+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。",
+        "ms": 30402
+      },
+      {
+        "step": "ai-settings-memory-only-key",
+        "status": "PASS",
+        "detail": "已儲存：Gemini｜gemini-2.5-flash｜Key 僅暫存於本次執行記憶體",
+        "ms": 563
+      },
+      {
+        "step": "ai-generate-analysis",
+        "status": "PASS",
+        "detail": "未提供 Key：已顯示外傳預覽（policy=政策結果：AllowSynthetic）並取消；未外傳、未產生草稿",
+        "ms": 517
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "PASS",
+        "detail": "甲｜角色=Victim｜id=28fc316e-420c-4bf5-97de-42ea9faa1ffa",
+        "ms": 249
+      },
+      {
+        "step": "add-opening-question",
+        "status": "PASS",
+        "detail": "\n      \n        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？\n        開放式第一題草稿\n      \n      目的：釐清詐術內容與交付財物過程（虛構測試）\n      \n      人工建立｜建立：2026/12/6 下午12:24:35｜尚未實際提出\n      \n      \n      \n      人工確認問句\n      \n      待確認\n    ",
+        "ms": 205
+      },
+      {
+        "step": "confirm-question",
+        "status": "PASS",
+        "detail": "已確認",
+        "ms": 173
+      },
+      {
+        "step": "mark-question-asked",
+        "status": "PASS",
+        "detail": "已標記為實際提出",
+        "ms": 185
+      },
+      {
+        "step": "record-answer",
+        "status": "PASS",
+        "detail": "對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+        "ms": 189
+      },
+      {
+        "step": "edit-and-save-brief",
+        "status": "PASS",
+        "detail": "toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=327",
+        "ms": 496
+      },
+      {
+        "step": "word-cta-removed",
+        "status": "PASS",
+        "detail": "btn-export-brief-docx 不存在；btn-copy-brief-output 存在",
+        "ms": 3
+      },
+      {
+        "step": "attach-second-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2951
+      },
+      {
+        "step": "reopen-case-persisted",
+        "status": "PASS",
+        "detail": "caseId=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9",
+        "ms": 200
+      },
+      {
+        "step": "reopen-readback-chain",
+        "status": "PASS",
+        "detail": "條陳版本 1｜狀態：已確認｜槽位：Acceptance",
+        "ms": 157
+      },
+      {
+        "step": "sqlite-readonly-chain",
+        "status": "PASS",
+        "detail": "13 項查核，失敗 0 項",
+        "ms": 77
+      },
+      {
+        "step": "no-console-errors",
+        "status": "PASS",
+        "detail": "title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0",
+        "ms": 1
+      }
+    ],
+    "findings": [],
+    "sqlChain": [
+      "OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.",
+      "查詢：case_record → id=d8163fd4-ba73-4a48-af1c-e8fcd19eb3f9 revision=1 name=【虛構】1151111E2E詐欺測試案",
+      "OK: 來源已寫入且為虛構案情 → 1 筆；revision=1",
+      "OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1",
+      "查詢：analysis_run → 0 筆（AI 步驟 NOT_RUNNABLE，無元素級分析）",
+      "OK: 虛構被害人已寫入 → 甲/Victim",
+      "OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？",
+      "OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1",
+      "OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+      "OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1",
+      "OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1",
+      "OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳",
+      "OK: 條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付） → 無任何 document_version（受理條陳純文字交付，不產 Word）"
+    ],
+    "database": {
+      "sourcePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-4af1b44391f842e1924788da3c4a4992\\development.sqlite3",
+      "readOnlyCopyPath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\phase3-v21-agnes3\\artifacts-ai-unavailable\\development-readonly-copy.sqlite3",
+      "sha256": "b1eab74464e5237656bc451ec4abdfe5582fd6b1a517cbde6c63a6668664c3f3",
+      "bytes": 491520,
+      "tables": {
+        "case_record": 1,
+        "source_record": 1,
+        "analysis_run": 0,
+        "participant": 1,
+        "question": 1,
+        "answer_record": 1,
+        "brief": 1,
+        "document_version": 0
+      }
+    }
+  },
+  {
+    "scenario": "ai-available",
+    "status": "PASS",
+    "startedAtUtc": "2026-12-06T04:24:44.9788051+00:00",
+    "finishedAtUtc": "2026-12-06T04:25:41.6716409+00:00",
+    "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v21\\Judicial3.Desktop.exe",
+    "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-0500127d70a644ec906aede99ab60357",
+    "caseId": "4d61c54c-a02a-4adb-ac02-10aa9592b9d3",
+    "sourceOrigin": "GOLD_CASES_v1.0.json:GC-01（核定虛構案例）",
+    "aiState": "key-available:Agnes/agnes-3.0-flash",
+    "outcome": "PASS",
+    "titleFirstRun": "案件管理系統",
+    "titleSecondRun": "案件管理系統",
+    "consoleErrorsFirstRun": [],
+    "consoleErrorsSecondRun": [],
+    "steps": [
+      {
+        "step": "attach-first-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 783
+      },
+      {
+        "step": "create-case",
+        "status": "PASS",
+        "detail": "caseId=4d61c54c-a02a-4adb-ac02-10aa9592b9d3；名稱=【虛構】1151111E2E詐欺測試案（4d61c54c-a02a-4adb-ac02-10aa9592b9d3）",
+        "ms": 320
+      },
+      {
+        "step": "append-source",
+        "status": "PASS",
+        "detail": "DOM click fallback；來源 1｜敘事｜2026-12-06T12:25:18.4202574+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。",
+        "ms": 30391
+      },
+      {
+        "step": "ai-settings-save-key",
+        "status": "PASS",
+        "detail": "連線成功：Agnes｜agnes-3.0-flash",
+        "ms": 1686
+      },
+      {
+        "step": "ai-generate-analysis",
+        "status": "PASS",
+        "detail": "draft=元素級分析草稿｜來源版本 1｜須人工查核法源摘要：9adf2a2b3deb…｜已核驗 5 件／未核驗 0 件AI 候選：詐欺取財（刑法第339條第1項）｜無法判定，待查證\n支持理由：行為人收受12,000元價金後未交付商品，且封鎖聯絡方式，符合施用詐術使人陷於錯誤並處分財產之客觀樣態。\n反向理由：輸入文字未直接載明行為人具有「不法所有意圖」，亦未確認「小芸」帳號所有權人或實際操控者身分，可能存在民事違約或轉讓後之商業糾紛等替代解釋。\n法源與適用版本待人工核對。詐欺取財（刑法第339條第1項）｜施用詐術｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：賣家收錢後「封鎖甲的聯絡方式，商品始終未寄出」，該客觀行為構成使相對人陷於錯誤之詐術。\n反對：（無）\n來源：賣家隨即封鎖甲的聯絡方式，商品始終未寄出詐欺取財（刑法第339條第1項）｜相對人陷於錯誤｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：甲基於「購買手機」之對話紀錄進行「轉帳12,000元」，顯示甲因對方展示賣家身分及收訖商品之表象而陷入錯誤。\n反對：（無）\n來源：甲在某二手交易平台向暱稱「小芸」的賣家購買手機；甲依對方提供的帳號轉帳12,000元詐欺取財（刑法第339條第1項）｜因錯誤處分財產｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：甲「依對方提供的帳號轉帳12,000元」，完成財產之處分。\n反對：（無）\n來源：甲依對方提供的帳號轉帳12,000元後詐欺取財（刑法第339條第1項）｜行為人或第三人取得財產｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：賣家（乙）「同月已有3件類似申訴」，顯示有財產流入。\n反對：（無）\n來源：帳戶名義人為乙，但提領地點與乙的居住地相距遙遠詐欺取財（刑法第339條第1項）｜不法所有意圖｜未知／來源未載明\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：（無）\n反對：輸入未記載乙或「小芸」之認知、動機，無從推斷是否具有不法所有意圖，亦不排除可能是代轉帳或其他民事理由。\n來源：無待查證（SubjectiveEvidence）：調訊帳號名義人乙及疑似實際操作者，查驗其認知、動機，確認是否具有「不法所有意圖」（是否明知無交付商品能力仍刻意詐取）。待查證（ObjectiveTrace）：調取該帳戶同月「3件類似申訴」之全數交易紀錄與IP位置追蹤，比對「提領地點與乙的居住地相距遙遠」之物理軌跡，確認是否為同一人操控或團伙作業。待查證（ProcedureCheck）：核對「甲保存的轉帳明細與完整對話紀錄」之證據取得過程是否合法，並查驗該二手交易平台是否有「乙」之註冊身分資料與驗證紀錄。",
+        "ms": 12194
+      },
+      {
+        "step": "review-analysis-run",
+        "status": "PASS",
+        "detail": "元素級分析草稿｜來源版本 1｜須人工查核法源摘要：9adf2a2b3deb…｜已核驗 5 件／未核驗 0 件AI 候選：詐欺取財（刑法第339條第1項）｜無法判定，待查證\n支持理由：行為人收受12,000元價金後未交付商品，且封鎖聯絡方式，符合施用詐術使人陷於錯誤並處分財產之客觀樣態。\n反向理由：輸入文字未直接載明行為人具有「不法所有意圖」，亦未確認「小芸」帳號所有權人或實際操控者身分，可能存在民事違約或轉讓後之商業糾紛等替代解釋。\n法源與適用版本待人工核對。詐欺取財（刑法第339條第1項）｜施用詐術｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：賣家收錢後「封鎖甲的聯絡方式，商品始終未寄出」，該客觀行為構成使相對人陷於錯誤之詐術。\n反對：（無）\n來源：賣家隨即封鎖甲的聯絡方式，商品始終未寄出詐欺取財（刑法第339條第1項）｜相對人陷於錯誤｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：甲基於「購買手機」之對話紀錄進行「轉帳12,000元」，顯示甲因對方展示賣家身分及收訖商品之表象而陷入錯誤。\n反對：（無）\n來源：甲在某二手交易平台向暱稱「小芸」的賣家購買手機；甲依對方提供的帳號轉帳12,000元詐欺取財（刑法第339條第1項）｜因錯誤處分財產｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：甲「依對方提供的帳號轉帳12,000元」，完成財產之處分。\n反對：（無）\n來源：甲依對方提供的帳號轉帳12,000元後詐欺取財（刑法第339條第1項）｜行為人或第三人取得財產｜來源支持（非事實認定）／來源有記載，尚需查證\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：賣家（乙）「同月已有3件類似申訴」，顯示有財產流入。\n反對：（無）\n來源：帳戶名義人為乙，但提領地點與乙的居住地相距遙遠詐欺取財（刑法第339條第1項）｜不法所有意圖｜未知／來源未載明\n法源：中華民國刑法#339#1｜版本 2026-11-20｜已核對\n事實連結：僅來源座標（未結構化為事實）\n支持：（無）\n反對：輸入未記載乙或「小芸」之認知、動機，無從推斷是否具有不法所有意圖，亦不排除可能是代轉帳或其他民事理由。\n來源：無待查證（SubjectiveEvidence）：調訊帳號名義人乙及疑似實際操作者，查驗其認知、動機，確認是否具有「不法所有意圖」（是否明知無交付商品能力仍刻意詐取）。待查證（ObjectiveTrace）：調取該帳戶同月「3件類似申訴」之全數交易紀錄與IP位置追蹤，比對「提領地點與乙的居住地相距遙遠」之物理軌跡，確認是否為同一人操控或團伙作業。待查證（ProcedureCheck）：核對「甲保存的轉帳明細與完整對話紀錄」之證據取得過程是否合法，並查驗該二手交易平台是否有「乙」之註冊身分資料與驗證紀錄。",
+        "ms": 4
+      },
+      {
+        "step": "add-participant-victim",
+        "status": "PASS",
+        "detail": "甲｜角色=Victim｜id=2d716055-de1e-485e-af70-59d1d2f3c127",
+        "ms": 260
+      },
+      {
+        "step": "add-opening-question",
+        "status": "PASS",
+        "detail": "\n      \n        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？\n        開放式第一題草稿\n      \n      目的：釐清詐術內容與交付財物過程（虛構測試）\n      \n      人工建立｜建立：2026/12/6 下午12:25:32｜尚未實際提出\n      \n      \n      \n      人工確認問句\n      \n      待確認\n    ",
+        "ms": 206
+      },
+      {
+        "step": "confirm-question",
+        "status": "PASS",
+        "detail": "已確認",
+        "ms": 182
+      },
+      {
+        "step": "mark-question-asked",
+        "status": "PASS",
+        "detail": "已標記為實際提出",
+        "ms": 186
+      },
+      {
+        "step": "record-answer",
+        "status": "PASS",
+        "detail": "對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+        "ms": 203
+      },
+      {
+        "step": "edit-and-save-brief",
+        "status": "PASS",
+        "detail": "toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=327",
+        "ms": 367
+      },
+      {
+        "step": "word-cta-removed",
+        "status": "PASS",
+        "detail": "btn-export-brief-docx 不存在；btn-copy-brief-output 存在",
+        "ms": 1
+      },
+      {
+        "step": "attach-second-run",
+        "status": "PASS",
+        "detail": "https://judicial3-dev.local/index.html",
+        "ms": 2693
+      },
+      {
+        "step": "reopen-case-persisted",
+        "status": "PASS",
+        "detail": "caseId=4d61c54c-a02a-4adb-ac02-10aa9592b9d3",
+        "ms": 310
+      },
+      {
+        "step": "reopen-readback-chain",
+        "status": "PASS",
+        "detail": "條陳版本 1｜狀態：已確認｜槽位：Acceptance",
+        "ms": 75
+      },
+      {
+        "step": "sqlite-readonly-chain",
+        "status": "PASS",
+        "detail": "13 項查核，失敗 0 項",
+        "ms": 6
+      },
+      {
+        "step": "no-console-errors",
+        "status": "PASS",
+        "detail": "title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0",
+        "ms": 0
+      }
+    ],
+    "findings": [],
+    "sqlChain": [
+      "OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.",
+      "查詢：case_record → id=4d61c54c-a02a-4adb-ac02-10aa9592b9d3 revision=1 name=【虛構】1151111E2E詐欺測試案",
+      "OK: 來源已寫入且為虛構案情 → 1 筆；revision=1",
+      "OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1",
+      "查詢：analysis_run → 1 筆：Complete/rev1",
+      "OK: 虛構被害人已寫入 → 甲/Victim",
+      "OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？",
+      "OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1",
+      "OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。",
+      "OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1",
+      "OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1",
+      "OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳",
+      "OK: 條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付） → 無任何 document_version（受理條陳純文字交付，不產 Word）"
+    ],
+    "database": {
+      "sourcePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-e2e-0500127d70a644ec906aede99ab60357\\development.sqlite3",
+      "readOnlyCopyPath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\phase3-v21-agnes3\\artifacts-ai-available\\development-readonly-copy.sqlite3",
+      "sha256": "4b15516ffc1554a86d0a4eaddeba4c2b9dfcb08f29e569fa745e6b6113c6dbae",
+      "bytes": 495616,
+      "tables": {
+        "case_record": 1,
+        "source_record": 1,
+        "analysis_run": 1,
+        "participant": 1,
+        "question": 1,
+        "answer_record": 1,
+        "brief": 1,
+        "document_version": 0
+      }
+    }
+  }
+]

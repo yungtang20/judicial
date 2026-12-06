@@ -1,2 +1,3 @@
 # Public source hashes require the exact checked-in bytes; do not normalize line endings.
 legal-skill/knowledge/public/*.json -text
+judicial3-product/evaluation/legal-sources/raw/** -text

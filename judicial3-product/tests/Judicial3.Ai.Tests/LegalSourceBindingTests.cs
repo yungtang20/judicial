@@ -28,6 +28,10 @@ public sealed class LegalSourceBindingTests
         Assert.Equal(1, citation.Snapshot!.Paragraph);
         Assert.Equal("law-C0000001-LawSingle-339", citation.Snapshot.SnapshotId);
 
+        var embezzlement = catalog.Resolve("中華民國刑法#335");
+        Assert.True(embezzlement.IsVerified);
+        Assert.Equal("中華民國刑法#335#1", embezzlement.ArticleKey);
+
         // 無項次的條文不得被代填項次。
         var moneyLaundering = catalog.Resolve("洗錢防制法#19");
         Assert.True(moneyLaundering.IsVerified);
@@ -37,6 +41,15 @@ public sealed class LegalSourceBindingTests
 
     [Theory]
     [InlineData("中華民國刑法#23")]
+    [InlineData("中華民國刑法#185-3")]
+    [InlineData("中華民國刑法#210")]
+    [InlineData("中華民國刑法#211")]
+    [InlineData("中華民國刑法#216")]
+    [InlineData("中華民國刑法#217")]
+    [InlineData("中華民國刑法#302")]
+    [InlineData("中華民國刑法#304")]
+    [InlineData("中華民國刑法#349")]
+    [InlineData("道路交通安全規則#114")]
     [InlineData("中華民國刑法#310")]
     [InlineData("中華民國刑法#311")]
     [InlineData("毒品危害防制條例#2")]

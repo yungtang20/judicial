@@ -85,6 +85,116 @@ public sealed class OffenseCoverageTests
     }
 
     [Fact]
+    public void Driving_review_separates_alcohol_drug_and_impairment_paths()
+    {
+        Assert.Equal("C0000001:185-3", OffenseCatalog.Find("DRIVING_POWERED_VEHICLE").Statute);
+        Assert.Equal("C0000001:185-3", OffenseCatalog.Find("ALCOHOL_CONCENTRATION_THRESHOLD").Statute);
+        Assert.Equal("C0000001:185-3", OffenseCatalog.Find("DRUG_CONCENTRATION_THRESHOLD").Statute);
+        Assert.Equal("K0040013:114", OffenseCatalog.Find("ROAD_ADMIN_ALCOHOL_LIMIT").Statute);
+
+        FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(
+            new SyntheticFraudDebtCase("TEST-DRIVING-001", [], [])).Draft;
+
+        CandidateOffenseDraft alcoholThreshold = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "DUI_ALCOHOL_THRESHOLD");
+        CandidateOffenseDraft alcoholUnsafe = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "DUI_ALCOHOL_UNSAFE");
+        CandidateOffenseDraft drugThreshold = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "DUI_DRUG_THRESHOLD");
+        CandidateOffenseDraft drugUnsafe = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "DUI_DRUG_UNSAFE");
+
+        Assert.DoesNotContain("ALCOHOL_IMPAIRED_DRIVING", alcoholThreshold.ElementIds);
+        Assert.Contains("ALCOHOL_IMPAIRED_DRIVING", alcoholUnsafe.ElementIds);
+        Assert.DoesNotContain("DRUG_IMPAIRED_DRIVING", drugThreshold.ElementIds);
+        Assert.Contains("DRUG_IMPAIRED_DRIVING", drugUnsafe.ElementIds);
+        Assert.Contains(draft.CandidateOffenses, candidate => candidate.CandidateId == "ROAD_ADMIN_ALCOHOL_CHECK");
+        Assert.All(draft.CandidateOffenses, candidate => Assert.Equal(FraudDebtAnalyzer.Withheld, candidate.Status));
+    }
+
+    [Fact]
+    public void Liberty_review_separates_detention_coercion_and_attempts()
+    {
+        Assert.Equal("C0000001:302", OffenseCatalog.Find("LIBERTY_DEPRIVATION").Statute);
+        Assert.Equal("C0000001:304", OffenseCatalog.Find("COERCION_METHOD").Statute);
+
+        FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(
+            new SyntheticFraudDebtCase("TEST-LIBERTY-001", [], [])).Draft;
+
+        CandidateOffenseDraft detention = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "UNLAWFUL_DETENTION");
+        CandidateOffenseDraft coercion = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "COERCION");
+
+        Assert.Contains("LIBERTY_ILLEGAL_METHOD", detention.ElementIds);
+        Assert.Contains("LIBERTY_DEPRIVATION", detention.ElementIds);
+        Assert.DoesNotContain("LIBERTY_ATTEMPT", detention.ElementIds);
+        Assert.Contains("COERCION_METHOD", coercion.ElementIds);
+        Assert.Contains("COERCION_ACT", coercion.ElementIds);
+        Assert.DoesNotContain("COERCION_ATTEMPT", coercion.ElementIds);
+        Assert.Contains(draft.Gaps, gap => gap.ElementIds.Contains("LIBERTY_ATTEMPT"));
+        Assert.Contains(draft.Gaps, gap => gap.ElementIds.Contains("COERCION_ATTEMPT"));
+    }
+
+    [Fact]
+    public void Property_review_separates_general_embezzlement_lost_property_and_stolen_property()
+    {
+        Assert.Equal("C0000001:335", OffenseCatalog.Find("EMBEZZLEMENT_GENERAL_ACT").Statute);
+        Assert.Equal("C0000001:349", OffenseCatalog.Find("STOLEN_PROPERTY_ACT").Statute);
+
+        FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(
+            new SyntheticFraudDebtCase("TEST-PROPERTY-001", [], [])).Draft;
+
+        CandidateOffenseDraft embezzlement = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "EMBEZZLEMENT_GENERAL");
+        CandidateOffenseDraft stolen = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "STOLEN_PROPERTY");
+
+        Assert.Contains("EMBEZZLEMENT_HELD_OBJECT", embezzlement.ElementIds);
+        Assert.Contains("EMBEZZLEMENT_GENERAL_ACT", embezzlement.ElementIds);
+        Assert.Contains("EMBEZZLEMENT_GENERAL_INTENT", embezzlement.ElementIds);
+        Assert.DoesNotContain("EMBEZZLEMENT_GENERAL_ATTEMPT", embezzlement.ElementIds);
+        Assert.DoesNotContain("EMBEZZLEMENT_LOST_OBJECT", embezzlement.ElementIds);
+        Assert.Contains("STOLEN_PROPERTY_OBJECT", stolen.ElementIds);
+        Assert.Contains("STOLEN_PROPERTY_ACT", stolen.ElementIds);
+        Assert.Contains(draft.CandidateOffenses, candidate => candidate.CandidateId == "EMBEZZLEMENT_LOST_PROPERTY");
+    }
+
+    [Fact]
+    public void Document_review_separates_private_public_exercise_and_seal_paths()
+    {
+        Assert.Equal("C0000001:210", OffenseCatalog.Find("PRIVATE_DOCUMENT_ALTERATION").Statute);
+        Assert.Equal("C0000001:211", OffenseCatalog.Find("PUBLIC_DOCUMENT_ALTERATION").Statute);
+        Assert.Equal("C0000001:216", OffenseCatalog.Find("DOCUMENT_EXERCISE").Statute);
+        Assert.Equal("C0000001:217", OffenseCatalog.Find("SEAL_FORGERY_ACT").Statute);
+
+        FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(
+            new SyntheticFraudDebtCase("TEST-DOCUMENT-001", [], [])).Draft;
+
+        CandidateOffenseDraft privateDocument = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "PRIVATE_DOCUMENT_FORGERY");
+        CandidateOffenseDraft publicDocument = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "PUBLIC_DOCUMENT_FORGERY");
+        CandidateOffenseDraft exercise = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "EXERCISE_FORGED_DOCUMENT");
+        CandidateOffenseDraft forgedSeal = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "FORGED_SEAL");
+        CandidateOffenseDraft misusedSeal = Assert.Single(draft.CandidateOffenses,
+            candidate => candidate.CandidateId == "MISUSED_SEAL");
+
+        Assert.Contains("PRIVATE_DOCUMENT_OBJECT", privateDocument.ElementIds);
+        Assert.DoesNotContain("PUBLIC_DOCUMENT_OBJECT", privateDocument.ElementIds);
+        Assert.Contains("PUBLIC_DOCUMENT_OBJECT", publicDocument.ElementIds);
+        Assert.Contains("DOCUMENT_EXERCISE", exercise.ElementIds);
+        Assert.Contains("DOCUMENT_EXERCISE_RANGE", exercise.ElementIds);
+        Assert.Contains("SEAL_FORGERY_ACT", forgedSeal.ElementIds);
+        Assert.DoesNotContain("SEAL_MISUSE_ACT", forgedSeal.ElementIds);
+        Assert.Contains("SEAL_MISUSE_ACT", misusedSeal.ElementIds);
+        Assert.All(new[] { privateDocument, publicDocument, exercise, forgedSeal, misusedSeal },
+            candidate => Assert.Equal(FraudDebtAnalyzer.Withheld, candidate.Status));
+    }
+
+    [Fact]
     public void Violence_review_covers_killing_abandonment_abortion_and_domestic_procedure()
     {
         Assert.Equal("C0000001:271", OffenseCatalog.Find("HOMICIDE_ACT").Statute);
@@ -187,6 +297,43 @@ public sealed class OffenseCoverageTests
     }
 
     [Theory]
+    [InlineData("C0000001:185-3")]
+    [InlineData("C0000001:302")]
+    [InlineData("C0000001:304")]
+    [InlineData("C0000001:335")]
+    [InlineData("C0000001:349")]
+    [InlineData("C0000001:210")]
+    [InlineData("C0000001:211")]
+    [InlineData("C0000001:216")]
+    [InlineData("C0000001:217")]
+    [InlineData("K0040013:114")]
+    public void Batch_two_statutes_resolve_in_the_public_source_catalog(string sourceId)
+    {
+        Catalog.PublicSourceCatalog catalog = Catalog.PublicSourceCatalog.LoadDirectory(
+            LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+
+        Assert.True(catalog.TryGet(sourceId, out Catalog.PublicSource? source));
+        Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        Assert.Equal(64, source.TextSha256.Length);
+    }
+
+    [Theory]
+    [InlineData("PRIVATE_DOCUMENT_ALTERATION", "Suspect")]
+    [InlineData("PUBLIC_DOCUMENT_OBJECT", "Victim")]
+    [InlineData("DOCUMENT_EXERCISE", "Witness")]
+    [InlineData("SEAL_MISUSE_ACT", "Suspect")]
+    [InlineData("SEAL_DAMAGE_RISK", "Other")]
+    [InlineData("EMBEZZLEMENT_GENERAL_ACT", "Suspect")]
+    [InlineData("STOLEN_PROPERTY_OBJECT", "Victim")]
+    [InlineData("STOLEN_PROPERTY_ACT", "Witness")]
+    [InlineData("LIBERTY_DEPRIVATION", "Victim")]
+    [InlineData("COERCION_METHOD", "Suspect")]
+    [InlineData("COERCION_ACT", "Witness")]
+    [InlineData("DRIVING_POWERED_VEHICLE", "Suspect")]
+    [InlineData("ALCOHOL_CONCENTRATION_THRESHOLD", "Other")]
+    [InlineData("ALCOHOL_IMPAIRED_DRIVING", "Witness")]
+    [InlineData("DRUG_CONCENTRATION_THRESHOLD", "Other")]
+    [InlineData("ROAD_ADMIN_ALCOHOL_LIMIT", "Other")]
     [InlineData("EMBEZZLEMENT_LOST_OBJECT", "Victim")]
     [InlineData("POSSESSION_AT_ACT_TIME", "Victim")]
     [InlineData("JUSTIFICATION_PRESENT", "Suspect")]

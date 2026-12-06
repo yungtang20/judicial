@@ -34,6 +34,11 @@ data/official-templates/files/*/
 **/.audit/
 /.audit/
 *.log
+!product/evidence/formal-release-20261205/final-v21-*.log
+!product/evidence/formal-release-20261205/ui-v21.log
+!product/evidence/formal-release-20261205/offline-research-events-v21.log
+!product/evidence/formal-release-20261205/phase3-v21-agnes3.log
+!product/evidence/formal-release-20261205/phase4-v21-agnes3.log
 temp/
 tmp/
 /)
