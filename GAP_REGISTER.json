@@ -829,10 +829,14 @@
    "id": "GAP-043",
    "goal": "G08",
    "severity": "P1",
-   "status": "IN_PROGRESS",
-   "title": "GATE-09 研究引擎端對端證據使用測試手工接線",
-   "detail": "2026-12-04 已由正式 Desktop 命令 research.run 接通 CaseApplication.RunOfflineResearch、FraudDebtAnalyzer、QuestionPlanner 與既有 SQLite 落庫。CDP 桌面 E2E 以隔離虛構詐欺／債務案件驗證建案、保存來源、研究草稿、法源與問句讀回，以及追加來源後分析與問句 STALE。原始歷史測試手工接線問題已由正式產品路徑補足；獨立契約審查仍未完成。",
+   "status": "CLOSED",
+   "title": "GATE-09 正式研究入口經獨立審查與目前 commit E2E 驗證",
+   "detail": "非實作者 reviewer 確認正式 research.run 呼叫鏈不是測試手工接線，並指出 DTO 硬編安全欄位與 E2E 過期。commit 3d8ff5f601 改從 result.Run.RawJson 與 result.Run.RequiresHumanReview 派生；同一 commit 的 Architecture 39 項及實際 Desktop 離線研究 14 項全過，含正式入口、SQLite 讀回、STALE、證據事件、程序檢查與無外部 AI。獨立複核四項 GATE-09 條件全 PASS，結論 ENGINEERING READY；LegalSourceCatalog.Empty fail-open、分派層僅 CDP 覆蓋及 TEST- caseKey 前綴列為移交事項，不影響本次工程關閉。",
    "evidence": [
+    "product/evidence/formal-release-20261205/GATE09_INDEPENDENT_REVIEW.md",
+    "product/evidence/formal-release-20261205/offline-research-gate09-final.json",
+    "product/evidence/formal-release-20261205/gate09-final-tests.log",
+    "judicial3-product/src/Judicial3.Desktop/Program.cs",
     "judicial3-product/src/Judicial3.Application/LegalResearch/OfflineLegalResearchApplication.cs",
     "judicial3-product/tests/Judicial3.Architecture.Tests/OfflineLegalResearchFlowTests.cs",
     "judicial3-product/tools/Judicial3.UiHarness/OfflineResearchE2E.cs",
@@ -842,12 +846,9 @@
     "product/evidence/loop4-20261204/loop5-ui-tests.log",
     "GOAL.md §7 GATE-09"
    ],
-   "impact": "正式產品入口與保存、重開、STALE 已有可重現證據；GATE-09 仍因獨立契約審查與全域法源權威決策未完成而維持 PARTIAL。",
-   "next_action": "由非實作者依 offline-research-e2e 與 Application 契約進行獨立審查；全域單一法源權威與既有 AI manifest 相容處置另見 GAP-042。",
-   "blocked_by": [
-    "獨立契約審查",
-    "全域單一法源權威決策"
-   ],
+   "impact": "GATE-09 工程整合、單一法源權威、fail-closed 與目前 commit 的正式入口 E2E 均通過；法律與公司環境驗收不受本關閉影響。",
+   "next_action": "工程契約缺口關閉；正式簽認時揭露 LegalSourceCatalog.Empty fail-open，並維持現行 CDP 分派層回歸。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {

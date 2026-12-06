@@ -29,6 +29,7 @@
 | 追問守門與持久化 | 身分轉換、有利證據、誘導問句反例；Legal 218、Storage 212 項 PASS | `final-followup-rights-tests.log` |
 | 原工作樹完整 Phase4 | PASS；同版本另有一次 Provider 空 JSON FAIL | `phase4-v29-pro-r2.log`、`phase4-v29-pro.log` |
 | 乾淨 checkout 建置與 Phase4 | PASS | `clean-v29-build.log`、`phase4-clean-v29.log` |
+| GATE-09 獨立審查 | Architecture 39、Desktop 離線研究 14 項 PASS | `GATE09_INDEPENDENT_REVIEW.md`、`offline-research-gate09-final.json` |
 | R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |
 | 零安裝 | 9/9 PASS；ZI-08／09 由 Phase3 CDP 驗證 | `zero-install-v29/zero-install-evidence.json` |
 | 備份還原 | 16/16 PASS；schema v21、雜湊與完整性一致 | `restore-v29/restore-evidence.json` |
@@ -49,7 +50,7 @@
 | GATE-06 證據與程序 | PARTIAL | 詞義、時點與程序核定未完成。 |
 | GATE-07 法源更新 | PARTIAL | 官方端點、版本適用性與人工核對未完成。 |
 | GATE-08 安全與外傳 | PARTIAL | 獨立安全審查與正式勤務核准未完成。 |
-| GATE-09 主程式整合 | PARTIAL | 非實作者契約審查未完成。 |
+| GATE-09 主程式整合 | PASS | 非實作者四項契約審查與目前 commit E2E 均通過；fail-open 限制另列。 |
 | GATE-10 端到端 | PARTIAL | 本機 Phase4 與還原已通過；目標環境與完整指定操作鏈未驗收。 |
 | GATE-11 可移植性 | PARTIAL | self-contained 與零安裝已通過；指定機關安裝、政策與回滾未驗證。 |
 | GATE-12 獨立驗證 | NOT_RUN | 非實作者重跑、P0 關閉及分層簽認未完成。 |
@@ -60,6 +61,7 @@
 - `GAP-022`、`GAP-024`、`GAP-044`：P0 缺口尚未全部關閉，GATE-12 不得通過。
 - 公司機 AppLocker、SmartScreen、Word、USB 或內部共用搬入、指定資料夾權限與回滾均未驗證。
 - Provider 空 JSON、漏引文或改寫引文時，`AnalysisContract` 會拒收。一次 Phase4 PASS 不代表 Provider 每次都能產生可用輸出。
+- `LegalSourceCatalog.Empty` 在 manifest 缺失時不阻斷本機作業，所有引用只標未核驗。這是 fail-open 可用性選擇，不是法源核驗或 fail-closed 證明。
 - 本基線的接受狀態為 `NOT_ACCEPTED`。工程測試通過不等於法律品質或正式勤務核准。
 
 ## 重跑入口

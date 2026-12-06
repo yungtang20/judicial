@@ -157,6 +157,17 @@
    "log_sha256": "ae00f2917c4ea686fd4eb7b93dd05c4182ffe1896f3b786336cec5806534a6a5",
    "legal_review": "NOT_VERIFIED"
   },
+  "gate09_independent_review": {
+   "commit": "3d8ff5f6016aabfa986d50c01470505d961c8e52",
+   "result": "PASS",
+   "scope": "非實作者四項契約審查；DTO 從實際 run 派生；Architecture 39 項、正式 Desktop 離線研究 14 項全過",
+   "review": "product/evidence/formal-release-20261205/GATE09_INDEPENDENT_REVIEW.md",
+   "evidence": "product/evidence/formal-release-20261205/offline-research-gate09-final.json",
+   "evidence_sha256": "eb487ce35c561ff6def4593883c7636c15e73d4bf1776b6e92c5f1b93cb42b59",
+   "log": "product/evidence/formal-release-20261205/gate09-final-tests.log",
+   "log_sha256": "d70964a30687b92ddafab24508b17fa5d890b5f3e1f0350c7cd9c6a846a95a72",
+   "residual": "LegalSourceCatalog.Empty fail-open 揭露、Desktop 分派層由 CDP 覆蓋、TEST- caseKey 維護事項"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",
@@ -432,7 +443,7 @@
   "GATE-06": "PARTIAL",
   "GATE-07": "PARTIAL",
   "GATE-08": "PARTIAL",
-  "GATE-09": "PARTIAL",
+  "GATE-09": "PASS",
   "GATE-10": "PARTIAL",
   "GATE-11": "PARTIAL",
   "GATE-12": "NOT_RUN"
