@@ -56,6 +56,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/final-police-python-golden-legal-tests.log
 !product/evidence/formal-release-20261205/final-followup-rights-tests.log
 !product/evidence/formal-release-20261205/gate09-final-tests.log
+!product/evidence/formal-release-20261205/gap044-security-tests.log
 temp/
 tmp/
 /)

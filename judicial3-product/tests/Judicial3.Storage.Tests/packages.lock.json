@@ -1,7 +1,7 @@
 {
   "version": 2,
   "dependencies": {
-    "net10.0": {
+    "net10.0-windows7.0": {
       "Microsoft.NET.Test.Sdk": {
         "type": "Direct",
         "requested": "[17.14.1, )",
@@ -128,6 +128,14 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "judicial3.ai": {
+        "type": "Project",
+        "dependencies": {
+          "Judicial3.Legal": "[1.0.0, )",
+          "Judicial3.Privacy": "[1.0.0, )",
+          "System.Security.Cryptography.ProtectedData": "[10.0.14, )"
+        }
+      },
       "judicial3.application": {
         "type": "Project",
         "dependencies": {
@@ -143,6 +151,9 @@
         "dependencies": {
           "Microsoft.Data.Sqlite": "[10.0.14, )"
         }
+      },
+      "judicial3.privacy": {
+        "type": "Project"
       },
       "judicial3.storage": {
         "type": "Project",
@@ -162,9 +173,15 @@
           "SQLitePCLRaw.bundle_e_sqlite3": "2.1.13",
           "SQLitePCLRaw.core": "2.1.13"
         }
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.14, )",
+        "resolved": "10.0.14",
+        "contentHash": "UuaBUHgmtc9h6CMxaQqFDDJxkS5JVy7XEB+DbtCvD68GFcVM9/AccuNwFpARx8nwCnvjaxzoOBjG3gPz32P1Eg=="
       }
     },
-    "net10.0/win-x64": {
+    "net10.0-windows7.0/win-x64": {
       "SQLitePCLRaw.lib.e_sqlite3": {
         "type": "Transitive",
         "resolved": "2.1.13",

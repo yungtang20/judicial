@@ -1,4 +1,5 @@
 using System.Globalization;
+using Judicial3.Ai;
 using Judicial3.Application;
 using Judicial3.Application.FollowUp;
 using Judicial3.Domain;
@@ -50,6 +51,17 @@ public sealed class FollowUpPersistenceTests : IDisposable
                     ElementInference.AiInference, []),
             ], [], At);
         return (app, summary.Id, target, run.RunId);
+    }
+
+    private static string ManifestPath()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        for (int depth = 0; depth < 8 && directory is not null; depth++, directory = directory.Parent)
+        {
+            string candidate = Path.Combine(directory.FullName, "evaluation", "legal-sources", "manifest.json");
+            if (File.Exists(candidate)) return candidate;
+        }
+        throw new InvalidOperationException("找不到法源 manifest");
     }
 
     private SqliteConnection OpenRaw()
@@ -206,6 +218,40 @@ public sealed class FollowUpPersistenceTests : IDisposable
         FollowUpException noTarget = Assert.Throws<FollowUpException>(() =>
             fresh.App.StartFollowUp(fresh.Case, Guid.NewGuid(), fresh.RunId, null, null, At));
         Assert.Equal("TARGET_NOT_FOUND", noTarget.Code);
+    }
+
+    [Fact]
+    public void UnspecifiedSnapshotParagraphStaysUnverifiedThroughRunAndFollowUp()
+    {
+        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        LegalCitation citation = catalog.Resolve("洗錢防制法#19#99");
+        Assert.False(citation.IsVerified);
+        var app = Open();
+        var summary = app.CreateCase(At, "虛構未核對項次案");
+        var source = app.AppendSource(summary.Id, 0, Text, At);
+        var target = app.AddParticipant(summary.Id, "虛構被害人", ParticipantRole.Victim, []).Id;
+        var run = app.AddAnalysisRun(
+            summary.Id, source.Revision, "rules-v1", "fake-model", Digest, legalSourceDigest: null,
+            operationId: null, requiresHumanReview: true, rawJson: "{}",
+            [
+                new AnalysisElementInput("洗錢", "主觀意圖", "項次未核對", "", ElementStatus.Unknown,
+                    ElementInference.SourceMissing, [], ArticleKey: citation.ArticleKey ?? AnalysisElementInput.UnspecifiedArticleKey,
+                    LawVersionId: citation.LawVersionId ?? AnalysisElementInput.UnresolvedLawVersionId,
+                    VerificationStatus: citation.IsVerified ? LegalVerificationStatus.Verified : LegalVerificationStatus.LegalSourceUnverified)
+            ], [], At);
+
+        FollowUpSessionView session = app.StartFollowUp(summary.Id, target.Value, run.RunId, null, null, At);
+
+        Assert.NotEmpty(session.Drafts);
+        Assert.All(session.Drafts, draft =>
+        {
+            Assert.Null(draft.LegalBasis);
+            Assert.Equal("NOT_PROVIDED", draft.BasisStatus);
+            Assert.Equal("WITHHELD", draft.LegalConclusion);
+            Assert.False(draft.FieldUsePermitted);
+        });
+        Assert.All(app.ListAnalysisRuns(summary.Id).Single().Elements,
+            element => Assert.Equal(LegalVerificationStatus.LegalSourceUnverified, element.VerificationStatus));
     }
 
     [Fact]
