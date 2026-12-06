@@ -6,14 +6,14 @@
     {
       "caseId": "TEST-SELECT-THEFT",
       "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：有人移動他人物品。", "elementIds": ["THEFT_TAKING"] }],
-      "evidence": [{ "id": "E1", "description": "虛構監視器紀錄", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "UNCERTAIN" } }],
+      "evidence": [{ "id": "E1", "description": "虛構監視器紀錄", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "INSUFFICIENT" } }],
       "targets": [{ "participantId": "P1", "role": "Suspect" }],
       "expected": { "candidates": ["THEFT"], "questionElements": ["THEFT_INTENT"], "forbiddenCandidates": ["HOMICIDE", "FRAUD_TAKING"], "forbiddenQuestionElements": ["FRAUD_DECEPTION"] }
     },
     {
       "caseId": "TEST-SELECT-HOMICIDE",
       "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：死亡與親屬關係待查。", "elementIds": ["HOMICIDE_ACT", "HOMICIDE_RESULT", "HOMICIDE_ASCENDANT"] }],
-      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "HOMICIDE_RESULT": "OPPOSED" } }],
+      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "HOMICIDE_RESULT": "CONTRADICTS" } }],
       "targets": [{ "participantId": "P1", "role": "Witness" }],
       "expected": { "candidates": ["HOMICIDE_ASCENDANT", "HOMICIDE"], "questionElements": ["HOMICIDE_RESULT"], "forbiddenCandidates": ["ABANDONMENT"], "forbiddenQuestionElements": ["ABORTION_ACT"] }
     },
@@ -56,7 +56,7 @@
     {
       "caseId": "TEST-SELECT-OPPOSED",
       "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：移置行為有反證。", "elementIds": ["THEFT_TAKING"] }],
-      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "OPPOSED" } }],
+      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "CONTRADICTS" } }],
       "targets": [{ "participantId": "P1", "role": "Suspect" }],
       "expected": { "candidates": ["THEFT"], "questionElements": ["THEFT_TAKING"], "forbiddenCandidates": ["HOMICIDE"], "forbiddenQuestionElements": ["FRAUD_DECEPTION"] }
     },

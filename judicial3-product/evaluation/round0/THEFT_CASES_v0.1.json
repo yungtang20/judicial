@@ -17,8 +17,8 @@
           { "id": "F2", "personId": "P-A", "text": "合成：甲以自己帳號刊登出售並以自有名義售予丙。", "elementIds": ["THEFT_INTENT"] }
         ],
         "evidence": [
-          { "id": "E1", "description": "合成：社區監視器畫面（甲搬走電鑽）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
-          { "id": "E2", "description": "合成：二手平台刊登與對話紀錄（自述社區拿的）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTED" } }
+          { "id": "E1", "description": "合成：社區監視器畫面（甲搬走電鑽）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTS", "THEFT_TAKING": "SUPPORTS" } },
+          { "id": "E2", "description": "合成：二手平台刊登與對話紀錄（自述社區拿的）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTS" } }
         ]
       },
       "knownFacts": [
@@ -53,8 +53,8 @@
           { "id": "F2", "personId": "P-A", "text": "合成：甲表示先用再說，磚塊堆放未使用、未轉售且未拒絕返還。", "elementIds": ["THEFT_INTENT"] }
         ],
         "evidence": [
-          { "id": "E1", "description": "合成：監視器畫面（甲搬運磚塊）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
-          { "id": "E2", "description": "合成：磚塊現況與甲的說法（未使用、未轉售、未拒絕返還）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "OPPOSED" } }
+          { "id": "E1", "description": "合成：監視器畫面（甲搬運磚塊）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTS", "THEFT_TAKING": "SUPPORTS" } },
+          { "id": "E2", "description": "合成：磚塊現況與甲的說法（未使用、未轉售、未拒絕返還）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "CONTRADICTS" } }
         ]
       },
       "knownFacts": [
@@ -91,9 +91,9 @@
           { "id": "F2", "personId": "P-A", "text": "合成：甲拆除號牌、更換坐墊並停放到自己住處機位。", "elementIds": ["THEFT_INTENT"] }
         ],
         "evidence": [
-          { "id": "E1", "description": "合成：借車對話與催討紀錄（不實理由、長期推託）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTED", "THEFT_TAKING": "SUPPORTED" } },
-          { "id": "E2", "description": "合成：號牌拆除、坐墊更換與停放位置（排除他人使用之外觀）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTED" } },
-          { "id": "E3", "description": "合成：尋獲時甲稱本來就打算還", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "OPPOSED" } }
+          { "id": "E1", "description": "合成：借車對話與催討紀錄（不實理由、長期推託）", "factIds": ["F1"], "elementDirections": { "THEFT_OBJECT": "SUPPORTS", "THEFT_TAKING": "SUPPORTS" } },
+          { "id": "E2", "description": "合成：號牌拆除、坐墊更換與停放位置（排除他人使用之外觀）", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "SUPPORTS" } },
+          { "id": "E3", "description": "合成：尋獲時甲稱本來就打算還", "factIds": ["F2"], "elementDirections": { "THEFT_INTENT": "CONTRADICTS" } }
         ]
       },
       "knownFacts": [

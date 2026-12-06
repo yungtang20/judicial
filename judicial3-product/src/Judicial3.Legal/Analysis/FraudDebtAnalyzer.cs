@@ -66,7 +66,9 @@ public sealed record EvidenceRelation(
     string EvidenceId,
     string ElementId,
     string Direction,
-    string DirectionStatus);
+    string DirectionStatus,
+    string AdmissibilityStatus = "ADMISSIBILITY_UNKNOWN",
+    string ProbativeValueStatus = "PROBATIVE_VALUE_UNDETERMINED");
 
 public sealed record EvidenceGap(
     string GapId,
@@ -106,15 +108,18 @@ public sealed record FraudDebtAnalysis(FraudDebtDraft Draft, TraceGraphResult Tr
 public static class FraudDebtAnalyzer
 {
     public const string NotDetermined = "NOT_DETERMINED";
-    public const string Supported = "SUPPORTED";
-    public const string Opposed = "OPPOSED";
-    public const string Uncertain = "UNCERTAIN";
+    public const string Supports = "SUPPORTS";
+    public const string Contradicts = "CONTRADICTS";
+    public const string Insufficient = "INSUFFICIENT";
+    public const string Withdrawn = "WITHDRAWN";
+    public const string AdmissibilityUnknown = "ADMISSIBILITY_UNKNOWN";
+    public const string ProbativeValueUndetermined = "PROBATIVE_VALUE_UNDETERMINED";
     public const string Withheld = "WITHHELD";
     public const string NotLegallyReviewed = "ANALYSIS_NOT_LEGALLY_REVIEWED";
     public const string NotVerified = "NOT_VERIFIED";
     public const string CallerAsserted = "CALLER_ASSERTED_UNVERIFIED";
 
-    private static readonly string[] Directions = [Supported, Opposed, Uncertain];
+    private static readonly string[] Directions = [Supports, Contradicts, Insufficient, Withdrawn];
 
     internal static readonly (string Id, string Offense, string[] Elements)[] CandidateDefinitions =
     [
@@ -361,10 +366,11 @@ public static class FraudDebtAnalyzer
         {
             foreach ((string elementId, string direction) in item.ElementDirections)
             {
-                relations.Add(new EvidenceRelation(item.Id, elementId, direction, CallerAsserted));
-                if (direction == Supported)
+                relations.Add(new EvidenceRelation(item.Id, elementId, direction, CallerAsserted,
+                    AdmissibilityUnknown, ProbativeValueUndetermined));
+                if (direction == Supports)
                     support[elementId].Add(item.Id);
-                else if (direction == Opposed)
+                else if (direction == Contradicts)
                     oppose[elementId].Add(item.Id);
             }
         }

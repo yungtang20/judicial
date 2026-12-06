@@ -96,6 +96,35 @@ public sealed class OfflineLegalResearchFlowTests
     }
 
     [Fact]
+    public void OfflineResearchPersistsEvidenceDirectionAdmissibilityAndWeightSeparately()
+    {
+        string directory = NewDirectory("evidence-state-propagation");
+        var application = CaseHost.OpenOrCreate(directory);
+        CaseSummary summary = application.CreateCase(At, "虛構證據狀態分離研究");
+        SourceRecord source = application.AppendSource(summary.Id, 0, "虛構：物品被移動，證據能力與證明力均待查。", At);
+        Participant participant = application.AddParticipant(summary.Id, "虛構甲", ParticipantRole.Suspect, []);
+
+        OfflineLegalResearchResult result = application.RunOfflineResearch(
+            summary.Id, source.Revision, participant.Id, ["THEFT"], At,
+            factElementIds: ["THEFT_TAKING"], evidenceElementIds: ["THEFT_TAKING"]);
+
+        using var document = JsonDocument.Parse(result.Run.RawJson);
+        JsonElement relation = document.RootElement.GetProperty("draft").GetProperty("evidenceRelations")[0];
+        Assert.Equal("INSUFFICIENT", relation.GetProperty("direction").GetString());
+        Assert.Equal("CALLER_ASSERTED_UNVERIFIED", relation.GetProperty("directionStatus").GetString());
+        Assert.Equal("ADMISSIBILITY_UNKNOWN", relation.GetProperty("admissibilityStatus").GetString());
+        Assert.Equal("PROBATIVE_VALUE_UNDETERMINED", relation.GetProperty("probativeValueStatus").GetString());
+
+        AnalysisElementRecord element = Assert.Single(application.ListAnalysisRuns(summary.Id).Single().Elements,
+            item => item.Support.Contains("E1", StringComparison.Ordinal));
+        Assert.Contains("INSUFFICIENT", element.Support, StringComparison.Ordinal);
+        Assert.Contains("ADMISSIBILITY_UNKNOWN", element.Support, StringComparison.Ordinal);
+        Assert.Contains("PROBATIVE_VALUE_UNDETERMINED", element.Support, StringComparison.Ordinal);
+        Assert.Equal(ElementStatus.Unknown, element.Status);
+        Assert.Equal("WITHHELD", ReadLegalConclusion(result.Run.RawJson));
+    }
+
+    [Fact]
     public void EmptyCandidateSelectionFailsBeforeWritingAnalysis()
     {
         string directory = NewDirectory("candidate-required");

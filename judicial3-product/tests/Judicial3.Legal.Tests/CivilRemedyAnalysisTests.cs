@@ -16,7 +16,7 @@ public sealed class CivilRemedyAnalysisTests
             new SyntheticEvidence($"E{index}", $"合成證據：{element.Name}", [facts[index].Id],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    [element.Id] = FraudDebtAnalyzer.Supported
+                    [element.Id] = FraudDebtAnalyzer.Supports
                 })).ToArray();
         return new SyntheticFraudDebtCase("TEST-CIVIL-001", facts, evidence);
     }
@@ -88,7 +88,7 @@ public sealed class CivilRemedyAnalysisTests
             [new SyntheticEvidence("E1", "合成刑事判決摘要", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["TORT_JOINT"] = FraudDebtAnalyzer.Opposed
+                    ["TORT_JOINT"] = FraudDebtAnalyzer.Contradicts
                 })]);
         FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(input).Draft;
         ElementFinding joint = FraudDebtAnalyzer.FindElement(draft, "TORT_JOINT");
@@ -109,7 +109,7 @@ public sealed class CivilRemedyAnalysisTests
             [new SyntheticEvidence("E1", "合成現場與醫療資料", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["TORT_CONTRIBUTORY"] = FraudDebtAnalyzer.Opposed
+                    ["TORT_CONTRIBUTORY"] = FraudDebtAnalyzer.Contradicts
                 })]);
         FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(input).Draft;
         Assert.Equal("WITHHELD", draft.LegalConclusion);

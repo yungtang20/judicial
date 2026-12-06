@@ -33,7 +33,7 @@ public sealed class LegalSkillContractFlowTests
             caseKey,
             [new SyntheticFact("F1", personKey, "虛構甲已交付價金", ["FRAUD_DISPOSITION", "CIVIL_OBLIGATION"])],
             [new SyntheticEvidence("E1", "虛構轉帳紀錄", ["F1"],
-                new Dictionary<string, string>(StringComparer.Ordinal) { ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supported })]);
+                new Dictionary<string, string>(StringComparer.Ordinal) { ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supports })]);
 
         FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(input);
         Assert.Equal(FraudDebtAnalyzer.NotLegallyReviewed, analysis.Draft.Status);

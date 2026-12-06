@@ -21,8 +21,8 @@
         { "id": "F2", "personId": "P-A", "text": "虛構：甲否認收款時已有不法所有意圖。", "elementIds": ["FRAUD_INTENT"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：對話與交付紀錄。", "factIds": ["F1"], "elementDirections": { "FRAUD_DECEPTION": "SUPPORTED", "FRAUD_ERROR": "SUPPORTED", "FRAUD_DISPOSITION": "SUPPORTED", "FRAUD_DAMAGE": "SUPPORTED", "FRAUD_CAUSATION": "SUPPORTED" } },
-        { "id": "E2", "description": "虛構：甲提出交易初期履行計畫。", "factIds": ["F2"], "elementDirections": { "FRAUD_INTENT": "OPPOSED" } }
+        { "id": "E1", "description": "虛構：對話與交付紀錄。", "factIds": ["F1"], "elementDirections": { "FRAUD_DECEPTION": "SUPPORTS", "FRAUD_ERROR": "SUPPORTS", "FRAUD_DISPOSITION": "SUPPORTS", "FRAUD_DAMAGE": "SUPPORTS", "FRAUD_CAUSATION": "SUPPORTS" } },
+        { "id": "E2", "description": "虛構：甲提出交易初期履行計畫。", "factIds": ["F2"], "elementDirections": { "FRAUD_INTENT": "CONTRADICTS" } }
       ],
       "expected": {
         "candidates": ["FRAUD_TAKING"],
@@ -31,7 +31,7 @@
         "sources": ["C0000001:339"],
         "gaps": ["FRAUD_INTENT"],
         "questions": ["FRAUD_DECEPTION", "FRAUD_INTENT"],
-        "relations": [{ "evidenceId": "E1", "elementId": "FRAUD_DECEPTION", "direction": "SUPPORTED" }, { "evidenceId": "E2", "elementId": "FRAUD_INTENT", "direction": "OPPOSED" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "FRAUD_DECEPTION", "direction": "SUPPORTS" }, { "evidenceId": "E2", "elementId": "FRAUD_INTENT", "direction": "CONTRADICTS" }]
       }
     },
     {
@@ -41,7 +41,7 @@
         { "id": "F1", "personId": "P-A", "text": "虛構：甲在無人看管的座位拾得物品並帶走。", "elementIds": ["EMBEZZLEMENT_LOST_OBJECT", "EMBEZZLEMENT_LOST_TAKING", "POSSESSION_AT_ACT_TIME"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：監視器顯示座位長時間無人看管。", "factIds": ["F1"], "elementDirections": { "EMBEZZLEMENT_LOST_OBJECT": "SUPPORTED", "EMBEZZLEMENT_LOST_TAKING": "SUPPORTED", "POSSESSION_AT_ACT_TIME": "SUPPORTED", "THEFT_TAKING": "OPPOSED" } }
+        { "id": "E1", "description": "虛構：監視器顯示座位長時間無人看管。", "factIds": ["F1"], "elementDirections": { "EMBEZZLEMENT_LOST_OBJECT": "SUPPORTS", "EMBEZZLEMENT_LOST_TAKING": "SUPPORTS", "POSSESSION_AT_ACT_TIME": "SUPPORTS", "THEFT_TAKING": "CONTRADICTS" } }
       ],
       "expected": {
         "candidates": ["THEFT", "EMBEZZLEMENT_LOST_PROPERTY"],
@@ -50,7 +50,7 @@
         "sources": ["C0000001:320", "C0000001:337"],
         "gaps": ["EMBEZZLEMENT_LOST_INTENT"],
         "questions": ["EMBEZZLEMENT_LOST_OBJECT", "POSSESSION_AT_ACT_TIME"],
-        "relations": [{ "evidenceId": "E1", "elementId": "EMBEZZLEMENT_LOST_OBJECT", "direction": "SUPPORTED" }, { "evidenceId": "E1", "elementId": "THEFT_TAKING", "direction": "OPPOSED" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "EMBEZZLEMENT_LOST_OBJECT", "direction": "SUPPORTS" }, { "evidenceId": "E1", "elementId": "THEFT_TAKING", "direction": "CONTRADICTS" }]
       }
     },
     {
@@ -60,7 +60,7 @@
         { "id": "F1", "personId": "P-A", "text": "虛構：甲稱遭持續攻擊時反擊，對方受傷。", "elementIds": ["HARM_ACT", "HARM_INJURY", "JUSTIFICATION_PRESENT", "JUSTIFICATION_EXCESS"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：現場影像顯示對方先持續攻擊。", "factIds": ["F1"], "elementDirections": { "HARM_ACT": "SUPPORTED", "HARM_INJURY": "SUPPORTED", "JUSTIFICATION_PRESENT": "SUPPORTED", "JUSTIFICATION_EXCESS": "OPPOSED" } }
+        { "id": "E1", "description": "虛構：現場影像顯示對方先持續攻擊。", "factIds": ["F1"], "elementDirections": { "HARM_ACT": "SUPPORTS", "HARM_INJURY": "SUPPORTS", "JUSTIFICATION_PRESENT": "SUPPORTS", "JUSTIFICATION_EXCESS": "CONTRADICTS" } }
       ],
       "expected": {
         "candidates": ["BODILY_HARM"],
@@ -69,7 +69,7 @@
         "sources": ["C0000001:277", "C0000001:23"],
         "gaps": ["HARM_CAUSATION"],
         "questions": ["JUSTIFICATION_PRESENT", "JUSTIFICATION_EXCESS"],
-        "relations": [{ "evidenceId": "E1", "elementId": "JUSTIFICATION_PRESENT", "direction": "SUPPORTED" }, { "evidenceId": "E1", "elementId": "JUSTIFICATION_EXCESS", "direction": "OPPOSED" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "JUSTIFICATION_PRESENT", "direction": "SUPPORTS" }, { "evidenceId": "E1", "elementId": "JUSTIFICATION_EXCESS", "direction": "CONTRADICTS" }]
       }
     },
     {
@@ -79,7 +79,7 @@
         { "id": "F1", "personId": "P-A", "text": "虛構：甲在公開群組指稱乙侵占款項，乙否認。", "elementIds": ["DEFAMATION_INTENT", "DEFAMATION_STATEMENT", "DEFAMATION_REPUTATION", "DEFAMATION_TRUTH", "DEFAMATION_GOOD_FAITH"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：群組完整對話與甲的查證紀錄。", "factIds": ["F1"], "elementDirections": { "DEFAMATION_INTENT": "SUPPORTED", "DEFAMATION_STATEMENT": "SUPPORTED", "DEFAMATION_REPUTATION": "SUPPORTED", "DEFAMATION_TRUTH": "OPPOSED", "DEFAMATION_GOOD_FAITH": "OPPOSED" } }
+        { "id": "E1", "description": "虛構：群組完整對話與甲的查證紀錄。", "factIds": ["F1"], "elementDirections": { "DEFAMATION_INTENT": "SUPPORTS", "DEFAMATION_STATEMENT": "SUPPORTS", "DEFAMATION_REPUTATION": "SUPPORTS", "DEFAMATION_TRUTH": "CONTRADICTS", "DEFAMATION_GOOD_FAITH": "CONTRADICTS" } }
       ],
       "expected": {
         "candidates": ["PUBLIC_INSULT", "DEFAMATION"],
@@ -88,7 +88,7 @@
         "sources": ["C0000001:309", "C0000001:310", "C0000001:311"],
         "gaps": ["INSULT_PUBLIC"],
         "questions": ["DEFAMATION_TRUTH", "DEFAMATION_GOOD_FAITH"],
-        "relations": [{ "evidenceId": "E1", "elementId": "DEFAMATION_STATEMENT", "direction": "SUPPORTED" }, { "evidenceId": "E1", "elementId": "DEFAMATION_TRUTH", "direction": "OPPOSED" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "DEFAMATION_STATEMENT", "direction": "SUPPORTS" }, { "evidenceId": "E1", "elementId": "DEFAMATION_TRUTH", "direction": "CONTRADICTS" }]
       }
     },
     {
@@ -98,7 +98,7 @@
         { "id": "F1", "personId": "P-A", "text": "虛構：警方查獲疑似毒品，成分與純質淨重待鑑驗。", "elementIds": ["DRUG_OBJECT", "DRUG_CLASSIFICATION", "DRUG_POSSESSION", "DRUG_WEIGHT"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：扣押物照片，尚無鑑驗報告。", "factIds": ["F1"], "elementDirections": { "DRUG_OBJECT": "UNCERTAIN", "DRUG_CLASSIFICATION": "UNCERTAIN", "DRUG_POSSESSION": "SUPPORTED", "DRUG_WEIGHT": "UNCERTAIN" } }
+        { "id": "E1", "description": "虛構：扣押物照片，尚無鑑驗報告。", "factIds": ["F1"], "elementDirections": { "DRUG_OBJECT": "INSUFFICIENT", "DRUG_CLASSIFICATION": "INSUFFICIENT", "DRUG_POSSESSION": "SUPPORTS", "DRUG_WEIGHT": "INSUFFICIENT" } }
       ],
       "expected": {
         "candidates": ["DRUG_POSSESSION"],
@@ -107,7 +107,7 @@
         "sources": ["C0000008:2", "C0000008:11"],
         "gaps": ["DRUG_CLASSIFICATION", "DRUG_WEIGHT"],
         "questions": ["DRUG_CLASSIFICATION", "DRUG_WEIGHT"],
-        "relations": [{ "evidenceId": "E1", "elementId": "DRUG_POSSESSION", "direction": "SUPPORTED" }, { "evidenceId": "E1", "elementId": "DRUG_WEIGHT", "direction": "UNCERTAIN" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "DRUG_POSSESSION", "direction": "SUPPORTS" }, { "evidenceId": "E1", "elementId": "DRUG_WEIGHT", "direction": "INSUFFICIENT" }]
       }
     },
     {
@@ -117,7 +117,7 @@
         { "id": "F1", "personId": "P-A", "text": "虛構：員警稱獲同意後搜索並扣押，尚未提出筆錄與收據。", "elementIds": ["SEARCH_CONSENT", "SEIZURE_OBJECT", "SEIZURE_RECEIPT"] }
       ],
       "evidence": [
-        { "id": "E1", "description": "虛構：當事人稱未被告知可拒絕。", "factIds": ["F1"], "elementDirections": { "SEARCH_CONSENT": "OPPOSED", "SEIZURE_OBJECT": "SUPPORTED", "SEIZURE_RECEIPT": "UNCERTAIN" } }
+        { "id": "E1", "description": "虛構：當事人稱未被告知可拒絕。", "factIds": ["F1"], "elementDirections": { "SEARCH_CONSENT": "CONTRADICTS", "SEIZURE_OBJECT": "SUPPORTS", "SEIZURE_RECEIPT": "INSUFFICIENT" } }
       ],
       "expected": {
         "candidates": ["SEARCH_WITHOUT_WARRANT", "SEIZURE"],
@@ -126,7 +126,7 @@
         "sources": ["C0010001:131-1", "C0010001:133", "C0010001:139"],
         "gaps": ["SEARCH_CONSENT", "SEIZURE_RECEIPT"],
         "questions": ["SEARCH_CONSENT", "SEIZURE_RECEIPT"],
-        "relations": [{ "evidenceId": "E1", "elementId": "SEARCH_CONSENT", "direction": "OPPOSED" }, { "evidenceId": "E1", "elementId": "SEIZURE_RECEIPT", "direction": "UNCERTAIN" }]
+        "relations": [{ "evidenceId": "E1", "elementId": "SEARCH_CONSENT", "direction": "CONTRADICTS" }, { "evidenceId": "E1", "elementId": "SEIZURE_RECEIPT", "direction": "INSUFFICIENT" }]
       }
     }
   ]

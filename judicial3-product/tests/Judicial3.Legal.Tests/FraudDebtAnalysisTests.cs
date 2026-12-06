@@ -19,13 +19,13 @@ public sealed class FraudDebtAnalysisTests
             new SyntheticEvidence("E1", "合成對話紀錄", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["FRAUD_DECEPTION"] = FraudDebtAnalyzer.Supported
+                    ["FRAUD_DECEPTION"] = FraudDebtAnalyzer.Supports
                 }),
             new SyntheticEvidence("E2", "合成匯款與退款紀錄", ["F2"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supported,
-                    ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Opposed
+                    ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supports,
+                    ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Contradicts
                 })
         ]);
 
@@ -82,7 +82,7 @@ public sealed class FraudDebtAnalysisTests
             Assert.Equal(new[] { left, right }.ToHashSet(), new[] { edge.From, edge.To }.ToHashSet());
         }
         Assert.Contains(analysis.Trace.Edges, edge =>
-            edge.From == "evidence:E2" && edge.To == "element:FRAUD_DAMAGE" && edge.Relation == "OPPOSED");
+            edge.From == "evidence:E2" && edge.To == "element:FRAUD_DAMAGE" && edge.Relation == "CONTRADICTS");
         Assert.All(analysis.Trace.Edges, edge => Assert.False(string.IsNullOrWhiteSpace(edge.Status)));
     }
 
@@ -199,9 +199,9 @@ public sealed class FraudDebtAnalysisTests
             [new SyntheticFact("F1", "P-B", "合成：損害事實待查。", ["FRAUD_DAMAGE"])],
             [
                 new SyntheticEvidence("E1", "合成支持資料", ["F1"],
-                    new Dictionary<string, string> { ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Supported }),
+                    new Dictionary<string, string> { ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Supports }),
                 new SyntheticEvidence("E2", "合成反對資料", ["F1"],
-                    new Dictionary<string, string> { ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Opposed })
+                    new Dictionary<string, string> { ["FRAUD_DAMAGE"] = FraudDebtAnalyzer.Contradicts })
             ]);
         FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(input).Draft;
         QuestionPlan plan = QuestionPlanner.Plan(draft, [new QuestionTarget("P-B", QuestionPlanner.Victim)]);

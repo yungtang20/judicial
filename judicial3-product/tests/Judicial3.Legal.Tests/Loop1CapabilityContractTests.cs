@@ -37,13 +37,13 @@ public sealed class Loop1CapabilityContractTests
             new("E1", "虛構：社區監視器畫面顯示甲搬走物品。",
                 ["F1"], new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["THEFT_OBJECT"] = FraudDebtAnalyzer.Supported,
-                    ["THEFT_TAKING"] = FraudDebtAnalyzer.Supported
+                    ["THEFT_OBJECT"] = FraudDebtAnalyzer.Supports,
+                    ["THEFT_TAKING"] = FraudDebtAnalyzer.Supports
                 }),
             new("E2", "虛構：二手平台刊登與對話紀錄。",
                 ["F2"], new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["THEFT_INTENT"] = FraudDebtAnalyzer.Supported
+                    ["THEFT_INTENT"] = FraudDebtAnalyzer.Supports
                 })
         };
 
@@ -81,7 +81,7 @@ public sealed class Loop1CapabilityContractTests
             new("E1", "虛構：借據文件。", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["CIVIL_OBLIGATION"] = FraudDebtAnalyzer.Supported
+                    ["CIVIL_OBLIGATION"] = FraudDebtAnalyzer.Supports
                 })
         };
 
@@ -118,7 +118,7 @@ public sealed class Loop1CapabilityContractTests
             new("E1", "虛構：監視器畫面。", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["THEFT_OBJECT"] = FraudDebtAnalyzer.Supported
+                    ["THEFT_OBJECT"] = FraudDebtAnalyzer.Supports
                 })
         };
 
@@ -171,7 +171,7 @@ public sealed class Loop1CapabilityContractTests
             new("E1", "虛構：轉帳紀錄。", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supported
+                    ["FRAUD_DISPOSITION"] = FraudDebtAnalyzer.Supports
                 })
         };
 

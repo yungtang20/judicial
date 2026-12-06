@@ -68,7 +68,7 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             throw new InvalidOperationException("RESEARCH_FACT_ELEMENTS_REQUIRED");
         var fact = new SyntheticFact("F1", personKey, source.Text, inputFactElementIds);
         var evidence = new SyntheticEvidence("E1", "案件來源（呼叫端未驗證主張）", ["F1"],
-            inputEvidenceElementIds.ToDictionary(id => id, _ => FraudDebtAnalyzer.Uncertain, StringComparer.Ordinal));
+            inputEvidenceElementIds.ToDictionary(id => id, _ => FraudDebtAnalyzer.Insufficient, StringComparer.Ordinal));
         var temporal = TemporalContext.ForAnalysis(eventAt, procedureAt, recordedAt);
         var input = new SyntheticFraudDebtCase(caseKey, [fact], [evidence], requestedIds, temporal);
 
@@ -88,8 +88,8 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
         var candidates = draft.CandidateOffenses.Select(candidate => new CandidateOffenseInput(
             candidate.Offense,
             "unknown",
-            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Supported),
-            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Opposed),
+            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Supports),
+            EvidenceText(candidate.ElementIds, draft, FraudDebtAnalyzer.Contradicts),
             draft.Elements.Where(element => candidate.ElementIds.Contains(element.ElementId) && element.RelatedFactIds.Count > 0)
                 .Select(_ => quote).Distinct().ToArray())).ToArray();
 
@@ -139,8 +139,8 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
         return new AnalysisElementInput(
             offenses.Length == 0 ? "離線法律研究" : offenses,
             element.Name,
-            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Supported, includeUncertain: true),
-            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Opposed),
+            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Supports, includeInsufficient: true),
+            EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Contradicts),
             ElementStatus.Unknown,
             ElementInference.SourceMissing,
             element.RelatedFactIds.Count > 0 ? [quote] : [],
@@ -151,13 +151,13 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
     }
 
     private static string EvidenceText(
-        IEnumerable<string> elementIds, FraudDebtDraft draft, string direction, bool includeUncertain = false)
+        IEnumerable<string> elementIds, FraudDebtDraft draft, string direction, bool includeInsufficient = false)
     {
         var ids = elementIds.ToHashSet(StringComparer.Ordinal);
         var relations = draft.EvidenceRelations.Where(relation => ids.Contains(relation.ElementId) &&
-            (relation.Direction == direction || (includeUncertain && relation.Direction == FraudDebtAnalyzer.Uncertain)));
+            (relation.Direction == direction || (includeInsufficient && relation.Direction == FraudDebtAnalyzer.Insufficient)));
         return string.Join("；", relations.Select(relation =>
-            $"未驗證 {relation.Direction} {relation.EvidenceId}"));
+            $"未驗證 {relation.Direction} {relation.EvidenceId}；{relation.AdmissibilityStatus}；{relation.ProbativeValueStatus}"));
     }
 
     private static string[] ValidateInputElements(IReadOnlyList<string> elementIds, HashSet<string> allowedIds)

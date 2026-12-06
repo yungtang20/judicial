@@ -12,7 +12,7 @@ public sealed class CandidateSelectionTests
         var input = new SyntheticFraudDebtCase("TEST-SELECT-THEFT",
             [new SyntheticFact("F1", "P1", "虛構：有人移動他人物品。", ["THEFT_TAKING"])],
             [new SyntheticEvidence("E1", "虛構監視器紀錄", ["F1"],
-                new Dictionary<string, string> { ["THEFT_TAKING"] = FraudDebtAnalyzer.Uncertain })]);
+                new Dictionary<string, string> { ["THEFT_TAKING"] = FraudDebtAnalyzer.Insufficient })]);
 
         CandidateSelectionResult selection = CandidateSelection.Select(input, FraudDebtAnalyzer.Analyze(input).Draft);
         QuestionPlan plan = QuestionPlanner.Plan(selection.ScopedDraft,
@@ -49,7 +49,7 @@ public sealed class CandidateSelectionTests
             [new SyntheticFact("F1", "P1", "虛構：死亡與親屬關係待查。",
                 ["HOMICIDE_ACT", "HOMICIDE_RESULT", "HOMICIDE_ASCENDANT"])],
             [new SyntheticEvidence("E1", "虛構反證", ["F1"],
-                new Dictionary<string, string> { ["HOMICIDE_RESULT"] = FraudDebtAnalyzer.Opposed })]);
+                new Dictionary<string, string> { ["HOMICIDE_RESULT"] = FraudDebtAnalyzer.Contradicts })]);
 
         CandidateSelectionResult selection = CandidateSelection.Select(input, FraudDebtAnalyzer.Analyze(input).Draft);
 
@@ -58,7 +58,7 @@ public sealed class CandidateSelectionTests
         Assert.Equal(1, selection.Candidates[0].MatchRatio);
         Assert.All(selection.ScopedDraft.Elements, element => Assert.Equal(FraudDebtAnalyzer.NotDetermined, element.ElementStatus));
         Assert.All(selection.ScopedDraft.CandidateOffenses, candidate => Assert.Equal(FraudDebtAnalyzer.Withheld, candidate.Status));
-        Assert.Contains(selection.ScopedDraft.EvidenceRelations, relation => relation.Direction == FraudDebtAnalyzer.Opposed);
+        Assert.Contains(selection.ScopedDraft.EvidenceRelations, relation => relation.Direction == FraudDebtAnalyzer.Contradicts);
     }
 
     [Fact]

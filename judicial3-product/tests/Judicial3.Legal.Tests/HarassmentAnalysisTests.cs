@@ -16,7 +16,7 @@ public sealed class HarassmentAnalysisTests
             new SyntheticEvidence($"E{index}", $"合成證據：{element.Name}", [facts[index].Id],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    [element.Id] = FraudDebtAnalyzer.Supported
+                    [element.Id] = FraudDebtAnalyzer.Supports
                 })).ToArray();
         return new SyntheticFraudDebtCase("TEST-HARASSMENT-001", facts, evidence);
     }
@@ -163,7 +163,7 @@ public sealed class HarassmentAnalysisTests
             [new SyntheticEvidence("E1", "合成調解與對話紀錄", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["STALK_GENDER_LINK"] = FraudDebtAnalyzer.Opposed
+                    ["STALK_GENDER_LINK"] = FraudDebtAnalyzer.Contradicts
                 })]);
         FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(input).Draft;
         ElementFinding link = FraudDebtAnalyzer.FindElement(draft, "STALK_GENDER_LINK");

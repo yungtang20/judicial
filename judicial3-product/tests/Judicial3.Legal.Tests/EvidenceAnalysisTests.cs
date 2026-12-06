@@ -17,7 +17,7 @@ public sealed class EvidenceAnalysisTests
             new SyntheticEvidence($"E{index}", $"合成證據：{element.Name}", [facts[index].Id],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    [element.Id] = FraudDebtAnalyzer.Supported
+                    [element.Id] = FraudDebtAnalyzer.Supports
                 })).ToArray();
         var input = new SyntheticFraudDebtCase("TEST-EVIDENCE-001", facts, evidence);
 
@@ -56,7 +56,7 @@ public sealed class EvidenceAnalysisTests
         var input = new SyntheticFraudDebtCase("TEST-EVIDENCE-SUPPORT",
             [new SyntheticFact("F1", "P-V", "合成：付款經過待查。", ["FRAUD_DECEPTION"])],
             [new SyntheticEvidence("E1", "合成對話紀錄", ["F1"],
-                new Dictionary<string, string> { ["FRAUD_DECEPTION"] = FraudDebtAnalyzer.Supported })]);
+                new Dictionary<string, string> { ["FRAUD_DECEPTION"] = FraudDebtAnalyzer.Supports })]);
 
         FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(input);
         ElementFinding finding = FraudDebtAnalyzer.FindElement(analysis.Draft, "FRAUD_DECEPTION");
@@ -64,12 +64,52 @@ public sealed class EvidenceAnalysisTests
         Assert.Equal("NOT_DETERMINED", finding.ElementStatus);
         Assert.Contains(analysis.Draft.EvidenceRelations, relation =>
             relation.EvidenceId == "E1" && relation.ElementId == "FRAUD_DECEPTION" &&
-            relation.Direction == "SUPPORTED" && relation.DirectionStatus == "CALLER_ASSERTED_UNVERIFIED");
+            relation.Direction == "SUPPORTS" && relation.DirectionStatus == "CALLER_ASSERTED_UNVERIFIED");
         Assert.Contains(analysis.Trace.Edges, edge =>
             edge.From == "evidence:E1" && edge.To == "element:FRAUD_DECEPTION" &&
-            edge.Relation == "SUPPORTED" && edge.Status == "CALLER_ASSERTED_UNVERIFIED");
+            edge.Relation == "SUPPORTS" && edge.Status == "CALLER_ASSERTED_UNVERIFIED");
         Assert.Contains(analysis.Draft.Gaps, gap => gap.GapId == "GAP-EVIDENCE_ADMISSIBILITY");
         Assert.Contains(analysis.Draft.Gaps, gap => gap.GapId == "GAP-EVIDENCE_PROBATIVE_VALUE");
+        Assert.Equal("WITHHELD", analysis.Draft.LegalConclusion);
+        Assert.False(analysis.Draft.FieldUsePermitted);
+    }
+
+    [Fact]
+    public void Support_withdrawal_and_insufficiency_remain_distinct_and_do_not_establish_weight()
+    {
+        var input = new SyntheticFraudDebtCase("TEST-EVIDENCE-STATES",
+            [new SyntheticFact("F1", "P-V", "合成：各項證據狀態待查。", ["FRAUD_DECEPTION"])],
+            [
+                new SyntheticEvidence("E1", "合成支持資料", ["F1"],
+                    new Dictionary<string, string>
+                    {
+                        ["FRAUD_DECEPTION"] = "SUPPORTS",
+                        ["EVIDENCE_ADMISSIBILITY"] = "SUPPORTS"
+                    }),
+                new SyntheticEvidence("E2", "合成撤回資料", ["F1"],
+                    new Dictionary<string, string> { ["FRAUD_INTENT"] = "WITHDRAWN" }),
+                new SyntheticEvidence("E3", "合成不足資料", ["F1"],
+                    new Dictionary<string, string> { ["FRAUD_ERROR"] = "INSUFFICIENT" })
+            ]);
+
+        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(input);
+        EvidenceRelation support = Assert.Single(analysis.Draft.EvidenceRelations,
+            relation => relation.EvidenceId == "E1" && relation.ElementId == "FRAUD_DECEPTION");
+        Assert.Equal("SUPPORTS", support.Direction);
+        Assert.Equal("CALLER_ASSERTED_UNVERIFIED", support.DirectionStatus);
+        Assert.Equal("ADMISSIBILITY_UNKNOWN", support.AdmissibilityStatus);
+        Assert.Equal("PROBATIVE_VALUE_UNDETERMINED", support.ProbativeValueStatus);
+        Assert.Contains("E1", FraudDebtAnalyzer.FindElement(analysis.Draft, "FRAUD_DECEPTION").EvidenceSupportIds);
+
+        ElementFinding withdrawn = FraudDebtAnalyzer.FindElement(analysis.Draft, "FRAUD_INTENT");
+        ElementFinding insufficient = FraudDebtAnalyzer.FindElement(analysis.Draft, "FRAUD_ERROR");
+        Assert.Empty(withdrawn.EvidenceSupportIds);
+        Assert.Empty(withdrawn.EvidenceOpposeIds);
+        Assert.Empty(insufficient.EvidenceSupportIds);
+        Assert.Empty(insufficient.EvidenceOpposeIds);
+        Assert.Contains(analysis.Draft.Gaps, gap => gap.GapId == "GAP-FRAUD_INTENT");
+        Assert.Contains(analysis.Draft.Gaps, gap => gap.GapId == "GAP-FRAUD_ERROR");
+        Assert.All(analysis.Draft.Elements, element => Assert.Equal("NOT_DETERMINED", element.ElementStatus));
         Assert.Equal("WITHHELD", analysis.Draft.LegalConclusion);
         Assert.False(analysis.Draft.FieldUsePermitted);
     }
@@ -82,7 +122,7 @@ public sealed class EvidenceAnalysisTests
             [new SyntheticEvidence("E1", "合成陳述紀錄", ["F1"],
                 new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["EVIDENCE_CONFESSION"] = FraudDebtAnalyzer.Supported
+                    ["EVIDENCE_CONFESSION"] = FraudDebtAnalyzer.Supports
                 })]);
         FraudDebtDraft draft = FraudDebtAnalyzer.Analyze(input).Draft;
         Assert.Equal("WITHHELD", draft.LegalConclusion);
