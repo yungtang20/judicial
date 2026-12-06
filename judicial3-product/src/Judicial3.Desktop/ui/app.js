@@ -798,7 +798,7 @@ function renderEvidenceRunOptions() {
   for (const run of completeRuns) {
     const option = document.createElement('option');
     option.value = run.runId;
-    option.textContent = `來源版本 ${run.revision}｜${run.runId.slice(0, 8)}`;
+    option.textContent = `來源版本 ${run.revision}｜${run.runId.slice(0, 8)}${run.isStale ? '｜STALE' : ''}`;
     select.append(option);
   }
   if (previous && completeRuns.some(run => run.runId === previous)) select.value = previous;

@@ -31,7 +31,7 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 dotnet run --project tools/Judicial3.UiHarness -c Release -- --offline-research-e2e --exe .\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe --evidence "$env:TEMP\judicial3-offline-research-unique.json"
 ```
 
-目前全方案測試為 655 項，Node UI 測試為 17 項；另有離線評測與正式發布包 E2E。GATE-09 仍需非實作者獨立契約審查，法律、公司端與 Provider Gate 不因測試數增加而自動通過。
+目前全方案測試為 655 項，Node UI 測試為 18 項；另有離線評測與正式發布包 E2E。GATE-09 仍需非實作者獨立契約審查，法律、公司端與 Provider Gate 不因測試數增加而自動通過。
 
 ## 可重跑驗證
 

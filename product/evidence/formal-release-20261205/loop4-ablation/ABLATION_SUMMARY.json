@@ -1,0 +1,169 @@
+{
+  "schema": "judicial3-loop4-ablation-summary/v1",
+  "evaluationStatus": "ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW",
+  "methodology": "2x2：A 原始目錄/原始法源；B 原始目錄/擴充法源；C 擴充目錄/原始法源；H 擴充目錄/擴充法源。每組重跑 3 次。",
+  "baselineReconstruction": "A/B 使用暫存目錄重建變更前 4 個 catalog 與原候選；A/C 使用從目前 manifest 過濾出的 9 個原始 articleKey。重建規則保存於 run-ablation.mjs，非舊 commit 實測。",
+  "deterministic": true,
+  "statisticalSignificance": "NOT_CLAIMED",
+  "apiCost": 0,
+  "inputSha256": "8d2117ad9d0beacdb0b01e640566c233887477872dff3fa427cbc93fb4ce67d2",
+  "groups": {
+    "A": {
+      "meanTotal": 18.75,
+      "minTotal": 18.75,
+      "maxTotal": 18.75,
+      "stableAcrossThreeRuns": true,
+      "cases": [
+        {
+          "caseId": "TEST-EVAL-FRAUD",
+          "total": 85,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-LOST",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-HARM",
+          "total": 7.5,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-DEFAMATION",
+          "total": 5,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-DRUG",
+          "total": 0,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-SEARCH",
+          "total": 0,
+          "error": "UNKNOWN_ELEMENT_ID"
+        }
+      ]
+    },
+    "B": {
+      "meanTotal": 26.666700000000002,
+      "minTotal": 26.6667,
+      "maxTotal": 26.6667,
+      "stableAcrossThreeRuns": true,
+      "cases": [
+        {
+          "caseId": "TEST-EVAL-FRAUD",
+          "total": 85,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-LOST",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-HARM",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-DEFAMATION",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-DRUG",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        },
+        {
+          "caseId": "TEST-EVAL-SEARCH",
+          "total": 15,
+          "error": "UNKNOWN_ELEMENT_ID"
+        }
+      ]
+    },
+    "C": {
+      "meanTotal": 92.0833,
+      "minTotal": 92.0833,
+      "maxTotal": 92.0833,
+      "stableAcrossThreeRuns": true,
+      "cases": [
+        {
+          "caseId": "TEST-EVAL-FRAUD",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-LOST",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-HARM",
+          "total": 92.5,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-DEFAMATION",
+          "total": 90,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-DRUG",
+          "total": 85,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-SEARCH",
+          "total": 85,
+          "error": null
+        }
+      ]
+    },
+    "H": {
+      "meanTotal": 100,
+      "minTotal": 100,
+      "maxTotal": 100,
+      "stableAcrossThreeRuns": true,
+      "cases": [
+        {
+          "caseId": "TEST-EVAL-FRAUD",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-LOST",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-HARM",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-DEFAMATION",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-DRUG",
+          "total": 100,
+          "error": null
+        },
+        {
+          "caseId": "TEST-EVAL-SEARCH",
+          "total": 100,
+          "error": null
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "sourceEffectBMinusA": 7.916700000000002,
+    "catalogEffectCMinusA": 73.3333,
+    "combinedEffectHMinusA": 81.25
+  }
+}

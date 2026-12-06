@@ -77,3 +77,15 @@ test('legacy run without a legal source digest is labelled legacy', () => {
 
   assert.match(output, /法源摘要：legacy（舊 run 未記錄法源）｜已核驗 0 件／未核驗 1 件/);
 });
+
+test('evidence assessment labels stale offline runs', () => {
+  const select = { value: '', children: [], replaceChildren() { this.children = []; }, append(x) { this.children.push(x); } };
+  const context = vm.createContext({ console, setTimeout, clearTimeout, crypto: {},
+    document: { getElementById: id => id === 'evidence-run' ? select : null, addEventListener() {},
+      createElement: () => ({ textContent: '', value: '' }) },
+    window: { addEventListener() {}, chrome: { webview: { addEventListener() {} } } } });
+  vm.runInContext(app, context);
+  vm.runInContext(`currentAnalysisRuns=[{ runId:'12345678-1234-1234-1234-123456789abc', revision:2,
+    completionStatus:'Complete', ruleVersion:'offline-candidate-research-v3', isStale:true }]; renderEvidenceRunOptions()`, context);
+  assert.match(select.children[1].textContent, /STALE/);
+});

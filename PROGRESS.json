@@ -70,8 +70,11 @@
    "dotnet_sdk": "10.0.403",
    "dotnet_runtime": "10.0.14",
    "powershell": "7.6.9",
-   "worktree_head": "9f355977c589daed17f50bbc5125eea17f19d0e2",
-   "dirty_worktree": true
+   "worktree_head": "b5175b2c994c3f8181a140873c3d8654d91ffbab",
+   "worktree_head_note": "審查修正前最後提交；後續提交以 Git HEAD 為準",
+   "dirty_worktree": true,
+   "dirty_worktree_detail": "其他既有未提交資產保留；本次功能與證據已選擇性提交",
+   "clean_snapshot_verified": "6be191b1006d1eb23ef6f5ecc5a0f1ead14e7d16：655 項 .NET、17 項 Node 全過"
   },
   "build": {
    "command": "dotnet build Judicial3.sln -c Release --nologo",
@@ -85,7 +88,7 @@
   "tests": {
    "command": "dotnet test Judicial3.sln -c Release --nologo",
    "exit_code": 0,
-   "projects": 8,
+   "projects": 7,
    "tests": 655,
    "passed": 655,
    "failed": 0,
@@ -96,21 +99,23 @@
   "node_ui_tests": {
    "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs",
    "exit_code": 0,
-   "tests": 17,
-   "passed": 17,
+   "tests": 18,
+   "passed": 18,
    "failed": 0,
    "log": "product/evidence/formal-release-20261205/final-v21-ui-tests.log",
-   "log_sha256": "239681e875e754dad4ba42ba556be6a950e3214600623d827d4f754cbd9b3b97"
+   "log_sha256": "55a90620560c0605c3aabed85454a54cd241d51e59e5b8d722e4d0565e734970"
   },
   "desktop_e2e": {
    "phase3": {
-    "scenario": "ai-unavailable",
+    "scenario": "ai-available+ai-unavailable",
     "result": "PASS",
     "scope": "建案、來源、設定頁記憶體金鑰、AI 預覽取消、被害人、開放式第一題、確認、標記已提出、回答、受理條陳、重開讀回",
     "log": "product/evidence/formal-release-20261205/phase3-v21-agnes3.log",
     "log_sha256": "7f8cfb63a3dff0f531b39b49e510600dcbff6e9c442b550f58560542e00e20ac",
     "evidence": "product/evidence/formal-release-20261205/phase3-v21-agnes3/evidence-ai-available.json",
     "evidence_sha256": "40edf40837b6f56052211430670ab265599843cfdd9da0ad74eb19f08285904e",
+    "evidence_unavailable": "product/evidence/formal-release-20261205/phase3-v21-agnes3/evidence-ai-unavailable.json",
+    "evidence_unavailable_sha256": "b39cf4db0209b5e4e0ca2ce8c4688ce3586906caac59841597cc6c4a78b1a6a6",
     "ai_available": "PASS（Agnes／agnes-3.0-flash，虛構案例，phase3-v21-agnes3）"
    },
    "phase4": {
@@ -830,7 +835,8 @@
  ],
  "constraints": {
   "uncommitted_worktree": true,
-  "commits_created": false,
+  "uncommitted_worktree_detail": "僅保留其他既有資產與暫存證據；本次交付已推送 feature 分支",
+  "commits_created": true,
   "real_case_data_used": false,
   "private_cache_used": false,
   "legal_conclusions": "WITHHELD",

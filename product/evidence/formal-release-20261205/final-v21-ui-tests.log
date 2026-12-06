@@ -1,25 +1,26 @@
-✔ blocked preview shows actual prompt and cancellation never sends (7.4889ms)
-✔ explicit confirmation sends once and never resends on another click (1.6341ms)
-✔ case change before preview returns cancels instead of displaying or sending it (2.6108ms)
-✔ connection test shows actual request and sends only after confirmation (1.2884ms)
-✔ egress preview markup contains every element id used by showEgressPreview (0.9497ms)
-✔ candidate support, contrary reasons and uncertainty remain visible as unverified AI draft (4.8119ms)
-✔ missing candidate source is explicitly unavailable (1.0495ms)
-✔ verified and unverified element law binding counts stay separate (2.2743ms)
-✔ element without structured facts says source-only instead of inventing facts (1.0764ms)
-✔ legacy run without a legal source digest is labelled legacy (1.0708ms)
-✔ pending draft is shown as unapproved with withheld legal conclusion (67.2841ms)
-✔ answered draft shows unverified statement and no further answer box (1.0415ms)
-✔ no session and stale runs are labelled without actions (1.0015ms)
-✔ toSorted matches copy-then-sort and does not mutate source (fictitious cases) (0.9725ms)
-✔ Object.groupBy matches manual forEach grouping (fictitious answers) (1.9808ms)
-✔ index.html keeps all tab panels as siblings and balanced div tags (2.9482ms)
-✔ every UI call has a WebMessageTrustBoundary contract (2.1499ms)
-ℹ tests 17
+✔ blocked preview shows actual prompt and cancellation never sends (9.1451ms)
+✔ explicit confirmation sends once and never resends on another click (2.0759ms)
+✔ case change before preview returns cancels instead of displaying or sending it (2.6869ms)
+✔ connection test shows actual request and sends only after confirmation (1.3306ms)
+✔ egress preview markup contains every element id used by showEgressPreview (1.3128ms)
+✔ candidate support, contrary reasons and uncertainty remain visible as unverified AI draft (7.5076ms)
+✔ missing candidate source is explicitly unavailable (1.2385ms)
+✔ verified and unverified element law binding counts stay separate (1.9301ms)
+✔ element without structured facts says source-only instead of inventing facts (0.972ms)
+✔ legacy run without a legal source digest is labelled legacy (1.3477ms)
+✔ evidence assessment labels stale offline runs (1.707ms)
+✔ pending draft is shown as unapproved with withheld legal conclusion (71.3579ms)
+✔ answered draft shows unverified statement and no further answer box (1.3612ms)
+✔ no session and stale runs are labelled without actions (0.8807ms)
+✔ toSorted matches copy-then-sort and does not mutate source (fictitious cases) (1.9278ms)
+✔ Object.groupBy matches manual forEach grouping (fictitious answers) (1.3865ms)
+✔ index.html keeps all tab panels as siblings and balanced div tags (3.8421ms)
+✔ every UI call has a WebMessageTrustBoundary contract (2.5591ms)
+ℹ tests 18
 ℹ suites 0
-ℹ pass 17
+ℹ pass 18
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3138.799
+ℹ duration_ms 3129.4519
