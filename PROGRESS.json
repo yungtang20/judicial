@@ -168,6 +168,16 @@
    "log_sha256": "d70964a30687b92ddafab24508b17fa5d890b5f3e1f0350c7cd9c6a846a95a72",
    "residual": "LegalSourceCatalog.Empty fail-open 揭露、Desktop 分派層由 CDP 覆蓋、TEST- caseKey 維護事項"
   },
+  "gap044_security_review": {
+   "commit": "a3f5a678117829cfece7dfb13941f750289aabe8",
+   "result": "READY",
+   "scope": "非實作者安全審查；#19#99 經分析落庫到追問均不升格；Ai 166、法源權威 3、Storage 213 項全過",
+   "review": "product/evidence/formal-release-20261205/GAP044_SECURITY_REVIEW.md",
+   "log": "product/evidence/formal-release-20261205/gap044-security-tests.log",
+   "log_sha256": "6abd78915e8b01c7ed9425dd07676853ee435afdb40998ce5786be646fa20ea6",
+   "desktop_ui_legal_article_key_e2e": "法律核定前待辦，未以 Application 整合測試冒充",
+   "legal_review": "GAP-016 維持 BLOCKED_HUMAN_REVIEW"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

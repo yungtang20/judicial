@@ -30,6 +30,7 @@
 | 原工作樹完整 Phase4 | PASS；同版本另有一次 Provider 空 JSON FAIL | `phase4-v29-pro-r2.log`、`phase4-v29-pro.log` |
 | 乾淨 checkout 建置與 Phase4 | PASS | `clean-v29-build.log`、`phase4-clean-v29.log` |
 | GATE-09 獨立審查 | Architecture 39、Desktop 離線研究 14 項 PASS | `GATE09_INDEPENDENT_REVIEW.md`、`offline-research-gate09-final.json` |
+| GAP-044 安全審查 | Ai 166、法源權威 3、Storage 213 項 PASS；未核對項次不升格 | `GAP044_SECURITY_REVIEW.md`、`gap044-security-tests.log` |
 | R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |
 | 零安裝 | 9/9 PASS；ZI-08／09 由 Phase3 CDP 驗證 | `zero-install-v29/zero-install-evidence.json` |
 | 備份還原 | 16/16 PASS；schema v21、雜湊與完整性一致 | `restore-v29/restore-evidence.json` |
@@ -58,7 +59,7 @@
 ## 未驗證與接受狀態
 
 - `GAP-016`：法律、安全與正式勤務審查維持 `BLOCKED_HUMAN_REVIEW`。
-- `GAP-022`、`GAP-024`、`GAP-044`：P0 缺口尚未全部關閉，GATE-12 不得通過。
+- `GAP-022`、`GAP-024`：P0 缺口尚未全部關閉，GATE-12 不得通過。GAP-044 已完成工程安全審查，Desktop UI 與法律核定仍分開。
 - 公司機 AppLocker、SmartScreen、Word、USB 或內部共用搬入、指定資料夾權限與回滾均未驗證。
 - Provider 空 JSON、漏引文或改寫引文時，`AnalysisContract` 會拒收。一次 Phase4 PASS 不代表 Provider 每次都能產生可用輸出。
 - `LegalSourceCatalog.Empty` 在 manifest 缺失時不阻斷本機作業，所有引用只標未核驗。這是 fail-open 可用性選擇，不是法源核驗或 fail-closed 證明。

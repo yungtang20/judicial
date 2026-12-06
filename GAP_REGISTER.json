@@ -855,10 +855,13 @@
    "id": "GAP-044",
    "goal": "G11",
    "severity": "P0",
-   "status": "OPEN",
-   "title": "法源快照未核對項次時仍將指定項次標為已核驗",
-   "detail": "修正前 LegalSourceCatalog.Resolve 僅在快照 paragraph 有值且與請求項次不同時拒絕；快照 paragraph 為 null 時，任意格式合法的請求項次會被保留並標為 VERIFIED。以現有 manifest 和合成主張『洗錢防制法#19#99』直接呼叫先前建置的 C# Release 組件，回傳 IsVerified=true、ArticleKey 含 #99，但 Snapshot.Paragraph 為 null；同測已標項次快照的『中華民國刑法#339#99』則未核驗。針對 manifest 內 paragraph=null 的 4 筆 VERIFIED 快照逐筆附加 #99，4 筆均回傳 IsVerified=true；manifest 分別記載 paragraphCount 為 1、1、1、2，但載入器不讀取此欄。合成模型回應經 AnalysisContract.Parse 後保留主張並由 Resolve 判定 IsVerified=true。以隔離暫存資料庫手工將解析結果送入 CaseApplication，可寫入並讀回 Verified 狀態；接著啟動追問，合成追問草稿的 LegalBasis 保留該項次、BasisStatus=PROVIDED、LegalConclusion=WITHHELD、FieldUsePermitted=false。repo manifest 與本機 Release 輸出內 manifest 的 SHA-256 均為 0eb063cafac0c6c7190c09702d5178afb03cba24f6212439477785ea936340a3；其他發佈包未核對。暫存目錄已刪除，未操作桌面及既有資料；不以測試推定官方法規實際項次。",
+   "status": "CLOSED",
+   "title": "未核對項次在分析落庫與追問均維持未核驗",
+   "detail": "修正前 paragraph=null 可讓任意格式合法項次誤標 VERIFIED。現行 Resolve 要求快照項次與主張完全相等，#1、#99 等未核對項次均保留原字串並標未核驗。非實作者安全審查確認無第二解析器、無既有資料回填，Storage 對非法 Verified 綁定拒絕寫入，追問只在 Verified 且條號有效時提供法源。新增 #19#99 的 Application／Storage／追問整合測試，所有草稿 LegalBasis=null、BasisStatus=NOT_PROVIDED、WITHHELD。最終 Ai 166、LegalSourceAuthority 3、Storage 213 項全過，獨立安全判定 READY；桌面 UI 的 legalArticleKey 情境與法律核定仍分開保留。",
    "evidence": [
+    "product/evidence/formal-release-20261205/GAP044_SECURITY_REVIEW.md",
+    "product/evidence/formal-release-20261205/gap044-security-tests.log",
+    "judicial3-product/tests/Judicial3.Storage.Tests/FollowUpPersistenceTests.cs",
     "judicial3-product/src/Judicial3.Ai/LegalSourceCatalog.cs",
     "judicial3-product/tests/Judicial3.Ai.Tests/LegalSourceBindingTests.cs",
     "judicial3-product/evaluation/legal-sources/manifest.json",
@@ -867,11 +870,9 @@
     "judicial3-product/src/Judicial3.Application/FollowUp/FollowUpApplication.cs",
     "judicial3-product/src/Judicial3.Desktop/ui/app.js"
    ],
-   "impact": "修正前合成資料已證明未核驗項次可經 Application 寫入並傳至追問草稿；本次修正阻擋後續解析，尚未執行桌面端到端驗證。既有資料是否受影響未檢查，依使用者指示不回填。",
-   "next_action": "依使用者選擇完成後續解析的 fail-closed 修正；LegalSourceBindingTests 在隔離及主工作樹各 18 項通過（含 manifest 文字雜湊檢查），Legal 131 項通過。Desktop Release 建置成功，使用其組件及隔離虛構資料庫重新驗證：未核對項次標為 LegalSourceUnverified，追問依據為空、BasisStatus=NOT_PROVIDED，法律結論 WITHHELD 且不得勤務使用；未操作桌面 UI。隔離工作區修正已套用至主工作樹（僅行尾 CRLF 差異，內容逐字相同），暫存 worktree（judicial-gap044-tlzcX2sF）已由 `git worktree remove --force` 清理。GAP 維持 OPEN，等待獨立安全及法律審查；既有案件資料不檢查、不回填，正式勤務核准另行辦理。",
-   "blocked_by": [
-    "獨立安全及法律審查"
-   ],
+   "impact": "未核對項次不再經 Application 或追問升格為已核驗／已提供法源；既有資料不回填，Desktop UI 與法律核定不因工程安全關閉而自動通過。",
+   "next_action": "工程安全缺口關閉；法律核定前另跑含 legalArticleKey 主張的 Desktop UI 情境，法律與正式勤務審查依 GAP-016 辦理。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {
