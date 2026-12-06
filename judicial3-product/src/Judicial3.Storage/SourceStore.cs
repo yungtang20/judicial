@@ -9,7 +9,7 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore : ICaseStore
 {
     private const int ApplicationId = 1244877363;
-    private const int SchemaVersion = 19;
+    private const int SchemaVersion = 21;
 
     private const string ContentSchemaV1 = """
         CREATE TABLE IF NOT EXISTS case_record (
@@ -185,8 +185,8 @@ public sealed partial class SourceStore : ICaseStore
             command.Transaction = transaction;
             command.CommandText = """
                 PRAGMA application_id = 1244877363;
-                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + ContentSchemaV16 + ContentSchemaV17 + ContentSchemaV18 + ContentSchemaV19 + """
-                PRAGMA user_version = 19;
+                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + ContentSchemaV16 + ContentSchemaV17 + ContentSchemaV18 + ContentSchemaV19 + ContentSchemaV20 + ContentSchemaV21 + """
+                PRAGMA user_version = 21;
                 """;
             command.ExecuteNonQuery();
             transaction.Commit();
@@ -234,6 +234,8 @@ public sealed partial class SourceStore : ICaseStore
                 else if (version == 16) { store.Migrate16To17(); version = 17; }
                 else if (version == 17) { store.Migrate17To18(); version = 18; }
                 else if (version == 18) { store.Migrate18To19(); version = 19; }
+                else if (version == 19) { store.Migrate19To20(); version = 20; }
+                else if (version == 20) { store.Migrate20To21(); version = 21; }
                 else throw new InvalidDataException($"Unsupported schema version {version}.");
             }
             if (version != SchemaVersion) throw new InvalidDataException($"Unsupported schema version {version}.");
@@ -373,6 +375,10 @@ public sealed partial class SourceStore : ICaseStore
     /// 實作在 SourceStore.CoreIssue.cs（先備份、單一交易、可重入）。
     /// </summary>
     private partial void Migrate18To19();
+    /// <summary>v19 → v20：分析完成狀態與實際產物來源；只加欄位，不刪表或回填猜測。</summary>
+    private partial void Migrate19To20();
+    /// <summary>v20 → v21：append-only 證據異動事件表。</summary>
+    private partial void Migrate20To21();
 
     public void CreateCase(CaseId id, string initialName)
     {

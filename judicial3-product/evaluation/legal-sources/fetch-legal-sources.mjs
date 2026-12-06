@@ -139,9 +139,21 @@ const STATUTE_MAP = [
 // 額外存查（非黃金案例直接引用）：GC-01 的洗錢防制法條次自標待核定，
 // 現行條文之洗錢罪條次由同一法源沿革查得後一併快照，供引用核對比對。
 const RESEARCH_ARTICLE_MAP = [
-  ["中華民國刑法", ["10", "13", "23", "25", "278", "310", "311"]],
+  ["中華民國刑法", [
+    "10", "13", "23", "25", "135", "136", "138", "140", "164", "165", "168", "169",
+    "185-3", "210", "211", "216", "217", "221", "222", "225", "227", "228", "271", "272",
+    "278", "289", "290", "291", "292", "293", "294", "302", "304", "310", "311", "315-1",
+    "319-1", "319-2", "319-3", "319-4", "325", "328", "329", "349", "358", "359", "360",
+    "361", "362", "363",
+  ]],
   ["毒品危害防制條例", ["2", "4", "10", "11", "11-1"]],
   ["刑事訴訟法", ["122", "128", "130", "131", "131-1", "132", "133", "136", "137", "139", "140", "142", "152"]],
+  ["道路交通安全規則", ["114"]],
+  ["洗錢防制法", ["2", "3"]],
+  ["家庭暴力防治法", ["2", "3", "14", "50", "61"]],
+  ["兒童及少年性剝削防制條例", ["2", "31", "32", "33", "35", "36", "38", "39"]],
+  ["槍砲彈藥刀械管制條例", ["8", "9", "12"]],
+  ["組織犯罪防制條例", ["2", "3", "4", "6"]],
 ];
 
 const CROSS_CHECK_ARTICLES = [
@@ -497,7 +509,7 @@ function parseLawHeader(html) {
 function parseAllArticles(html) {
   const out = new Map();
   const re =
-    /<div class="row"><div class="col-no">\s*<a href="LawSingle\.aspx\?pcode=[A-Za-z0-9]+&(?:amp;)?flno=([0-9-]+)"[^>]*>([^<]*)<\/a><\/div><div class="col-data"><div class="law-article">([\s\S]*?)<\/div><\/div>/g;
+    /<div class="row"><div class="col-no">(?:\s*<(?:i|span)\b[^>]*>[\s\S]*?<\/(?:i|span)>)*\s*<a href="LawSingle\.aspx\?pcode=[A-Za-z0-9]+&(?:amp;)?flno=([0-9-]+)"[^>]*>([^<]*)<\/a><\/div><div class="col-data"><div class="law-article">([\s\S]*?)<\/div><\/div>/g;
   let m;
   while ((m = re.exec(html))) out.set(m[1], articleLines(m[3]));
   return out;
@@ -512,7 +524,7 @@ function parseHistoryRecords(html) {
   const records = [];
   let cur = null;
   for (const line of lines) {
-    const m = line.match(/^(\d+)\.\s*(.*)$/);
+    const m = line.match(/^(\d+)\.\s*(?=中華民國)(.*)$/);
     if (m) {
       if (cur) records.push(cur);
       cur = { recordNo: Number(m[1]), rocText: m[2].replace(/\s+/g, "") };

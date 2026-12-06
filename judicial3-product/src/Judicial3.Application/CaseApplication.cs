@@ -1,12 +1,47 @@
 using System.Globalization;
 using System.Security.Cryptography;
+using System.Text.Json;
 using Judicial3.Application.FollowUp;
 using Judicial3.Application.LegalResearch;
 using Judicial3.Domain;
+using Judicial3.Legal.Analysis;
+using Judicial3.Legal.Questions;
 
 namespace Judicial3.Application;
 
 public sealed record CaseSummary(CaseId Id, string InitialName, long Revision);
+
+public sealed record ResearchElementOption(
+    string ElementId,
+    string Name,
+    string Description,
+    string Statute);
+
+public sealed record ResearchCandidateOption(
+    string CandidateId,
+    string DisplayName,
+    IReadOnlyList<string> ElementIds,
+    IReadOnlyList<ResearchElementOption> Elements,
+    IReadOnlyList<string> QuestionRoles);
+
+public sealed record EvidenceAssessmentResult(
+    Guid RunId,
+    bool RequiresRecompute,
+    IReadOnlyList<string> AffectedElementIds,
+    IReadOnlyList<string> AffectedQuestionIds,
+    IReadOnlyList<string> AffectedCandidateIds,
+    IReadOnlyList<string> Reasons,
+    Guid EventId = default);
+
+public sealed record EvidenceEventRecord(
+    Guid EventId,
+    CaseId CaseId,
+    string? RunId,
+    string EvidenceId,
+    EvidenceChangeKind Kind,
+    IReadOnlyList<string> ElementIds,
+    EvidenceStaleness Impact,
+    DateTimeOffset RecordedAt);
 
 public interface ICaseStore
 {
@@ -27,7 +62,12 @@ public interface ICaseStore
         CaseId id, long sourceRevision, string ruleVersion, string modelVersion, string inputDigest,
         string? legalSourceDigest, string? operationId, bool requiresHumanReview, string rawJson,
         IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
-        IReadOnlyList<CandidateOffenseInput> candidates, DateTimeOffset recordedAt);
+        IReadOnlyList<CandidateOffenseInput> candidates, DateTimeOffset recordedAt,
+        string generationKind = "Ai", AnalysisCompletionStatus completionStatus = AnalysisCompletionStatus.Complete);
+    void MarkAnalysisRunComplete(CaseId id, Guid runId);
+    EvidenceEventRecord AddEvidenceEvent(CaseId id, Guid eventId, string? runId, string evidenceId,
+        EvidenceChangeKind kind, IReadOnlyList<string> elementIds, EvidenceStaleness impact, DateTimeOffset recordedAt);
+    IReadOnlyList<EvidenceEventRecord> ListEvidenceEvents(CaseId id);
     IReadOnlyList<AnalysisRunView> ListAnalysisRuns(CaseId id);
     string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length);
     Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases);
@@ -75,6 +115,7 @@ public interface ICaseStore
     QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null);
     IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id);
     IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest);
+    IReadOnlyList<QuestionRecord> AcceptOfflineResearchQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string inputDigest);
     void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
         string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
         bool elementVerified, DateTimeOffset recordedAt);
@@ -201,6 +242,28 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         IReadOnlyList<CandidateOffenseInput> candidates, DateTimeOffset recordedAt) =>
         store.AddAnalysisRun(id, sourceRevision, ruleVersion, modelVersion, inputDigest, legalSourceDigest, operationId, requiresHumanReview, rawJson, elements, gaps, candidates, recordedAt);
     public IReadOnlyList<AnalysisRunView> ListAnalysisRuns(CaseId id) => store.ListAnalysisRuns(id);
+
+    private AnalysisRunRecord RequireCompleteRun(CaseId id, Guid runId)
+    {
+        AnalysisRunRecord run = store.ListAnalysisRuns(id).Select(view => view.Run).SingleOrDefault(run => run.RunId == runId)
+            ?? throw new InvalidOperationException("RESEARCH_RUN_NOT_FOUND");
+        if (run.CompletionStatus != AnalysisCompletionStatus.Complete)
+            throw new InvalidOperationException("RESEARCH_RUN_INCOMPLETE");
+        return run;
+    }
+
+    private void RequireQuestionRunComplete(CaseId id, QuestionId questionId)
+    {
+        foreach (AnalysisRunView view in store.ListAnalysisRuns(id).Where(view => view.Run.CompletionStatus == AnalysisCompletionStatus.Incomplete))
+        {
+            using var document = JsonDocument.Parse(view.Run.RawJson);
+            if (!document.RootElement.TryGetProperty("questionIds", out JsonElement ids) || ids.ValueKind != JsonValueKind.Array)
+                continue;
+            if (ids.EnumerateArray().Any(id => id.ValueKind == JsonValueKind.String && id.GetString() == questionId.Value.ToString("D")))
+                throw new InvalidOperationException("RESEARCH_RUN_INCOMPLETE");
+        }
+    }
+
     public string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length) => store.VerifySourceQuote(id, sourceId, revision, start, length);
     public Participant AddParticipant(CaseId id, string name, ParticipantRole role, IReadOnlyList<string> aliases) => store.AddParticipant(id, name, role, aliases);
     public IReadOnlyList<Participant> ListParticipants(CaseId id) => store.ListParticipants(id);
@@ -213,9 +276,17 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public FactRecord AddFact(CaseId id, string text, FactConfidence confidence, FactKind kind, IReadOnlyList<SourceReference> sources) => store.AddFact(id, text, confidence, kind, sources);
     public IReadOnlyList<FactRecord> ListFacts(CaseId id) => store.ListFacts(id);
     public QuestionRecord AddQuestion(CaseId id, ParticipantId target, ParticipantId? createdBy, string text, string purpose, IReadOnlyList<SourceReference> sources) => store.AddQuestion(id, target, createdBy, text, purpose, sources);
-    public void ReviewQuestion(CaseId id, QuestionId questionId, bool approve) => store.ReviewQuestion(id, questionId, approve);
+    public void ReviewQuestion(CaseId id, QuestionId questionId, bool approve)
+    {
+        RequireQuestionRunComplete(id, questionId);
+        store.ReviewQuestion(id, questionId, approve);
+    }
     public IReadOnlyList<QuestionRecord> ListQuestions(CaseId id) => store.ListQuestions(id);
-    public AnswerRecord RecordAnswer(CaseId id, QuestionId questionId, string text, DateTimeOffset recordedAt, ParticipantId? respondentId = null) => store.RecordAnswer(id, questionId, text, recordedAt, respondentId);
+    public AnswerRecord RecordAnswer(CaseId id, QuestionId questionId, string text, DateTimeOffset recordedAt, ParticipantId? respondentId = null)
+    {
+        RequireQuestionRunComplete(id, questionId);
+        return store.RecordAnswer(id, questionId, text, recordedAt, respondentId);
+    }
     public IReadOnlyList<AnswerRecord> ListAnswers(CaseId id) => store.ListAnswers(id);
     public Brief AddBrief(CaseId id, DocumentSlot slot, long sourceRevision, IReadOnlyList<BriefSection> sections) => store.AddBrief(id, slot, sourceRevision, sections);
     public void ReviewBrief(CaseId id, BriefId briefId, DraftState state) => store.ReviewBrief(id, briefId, state);
@@ -231,8 +302,13 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt) =>
         store.AddCandidateOffense(id, runId, sourceRevision, inputDigest, offense, status, reasonsFor, reasonsAgainst, sources, recordedAt);
     public CandidateOffense DecideCandidateOffense(CaseId id, Guid candidateId, OffenseDisposition decision,
-        string decidedBy, string reason, DateTimeOffset decidedAt) =>
-        store.DecideCandidateOffense(id, candidateId, decision, decidedBy, reason, decidedAt);
+        string decidedBy, string reason, DateTimeOffset decidedAt)
+    {
+        CandidateOffense candidate = store.ListCandidateOffenses(id).SingleOrDefault(candidate => candidate.Id == candidateId)
+            ?? throw new InvalidOperationException("CANDIDATE_NOT_FOUND");
+        if (candidate.RunId is not null) RequireCompleteRun(id, Guid.Parse(candidate.RunId));
+        return store.DecideCandidateOffense(id, candidateId, decision, decidedBy, reason, decidedAt);
+    }
     public IReadOnlyList<CandidateOffense> ListCandidateOffenses(CaseId id) => store.ListCandidateOffenses(id);
     public IReadOnlyList<CandidateOffenseDecision> ListCandidateOffenseHistory(CaseId id) => store.ListCandidateOffenseHistory(id);
     public ReporterClaimedOffense AddReporterClaimedOffense(CaseId id, ParticipantId participantId, string offenseText,
@@ -247,7 +323,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public void DiscardAiOperation(string operationId, string reason, string status = "Discarded") => store.DiscardAiOperation(operationId, reason, status);
     public bool TryDiscardPendingAiOperation(string operationId, string reason, string status = "Discarded") => store.TryDiscardPendingAiOperation(operationId, reason, status);
     public QuestionRecord AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null) => store.AddOpeningQuestion(id, target, text, purpose, sources, recordedAt, createdBy);
-    public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null) => store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
+    public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null)
+    {
+        RequireQuestionRunComplete(id, questionId);
+        return store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
+    }
     public IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id) => store.ListQuestionTraces(id);
     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest) => store.AcceptAiQuestionBatch(id, revision, questions, operationId, inputDigest);
     public void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
@@ -258,9 +338,51 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId) =>
         store.ReadAllQuestionMeta(caseId);
 
+    public EvidenceAssessmentResult AssessEvidenceChange(
+        CaseId caseId, Guid runId, string evidenceId, EvidenceChangeKind kind, IReadOnlyList<string> elementIds)
+    {
+        AnalysisRunRecord run = RequireCompleteRun(caseId, runId);
+        using var document = JsonDocument.Parse(run.RawJson);
+        if (!document.RootElement.TryGetProperty("draft", out JsonElement draftElement))
+            throw new InvalidDataException("RESEARCH_DRAFT_INVALID");
+        var draft = draftElement.Deserialize<FraudDebtDraft>(
+            new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase })
+            ?? throw new InvalidDataException("RESEARCH_DRAFT_INVALID");
+        EvidenceStaleness assessment = EvidenceInvalidation.Assess(draft, null,
+            [new EvidenceChange(evidenceId, kind, elementIds)]);
+        var runQuestionIds = document.RootElement.TryGetProperty("questionIds", out JsonElement questionIds)
+            ? questionIds.EnumerateArray().Select(id => id.GetString() ?? "").ToHashSet(StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        string[] affectedQuestions = ReadAllQuestionMeta(caseId)
+            .Where(pair => runQuestionIds.Contains(pair.Key) && assessment.AffectedElementIds.Contains(pair.Value.Element))
+            .Select(pair => pair.Key).ToArray();
+        string[] reasons = runQuestionIds.Count == 0
+            ? [.. assessment.Reasons, "QUESTION_LINKS_NOT_RECORDED"]
+            : assessment.Reasons.ToArray();
+        Guid eventId = Guid.NewGuid();
+        store.AddEvidenceEvent(caseId, eventId, runId.ToString("D"), evidenceId, kind, elementIds,
+            new EvidenceStaleness(assessment.RequiresRecompute, assessment.AffectedElementIds,
+                affectedQuestions, assessment.AffectedCandidateIds, reasons), DateTimeOffset.Now);
+        return new EvidenceAssessmentResult(runId, assessment.RequiresRecompute, assessment.AffectedElementIds,
+            affectedQuestions, assessment.AffectedCandidateIds, reasons, eventId);
+    }
+
+    public IReadOnlyList<ResearchCandidateOption> ListResearchCandidates() => CandidateSelection.ResearchCandidates
+        .Select(candidate => new ResearchCandidateOption(candidate.CandidateId, candidate.Offense,
+            candidate.ElementIds,
+            candidate.ElementIds.Select(id =>
+            {
+                LegalElementDefinition element = OffenseCatalog.Find(id);
+                return new ResearchElementOption(id, element.Name, element.Description, element.Statute);
+            }).ToArray(),
+            QuestionPlanner.RolesForElements(candidate.ElementIds))).ToArray();
+
     public OfflineLegalResearchResult RunOfflineResearch(
-        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null) =>
-        offlineResearch.Run(caseId, revision, target, recordedAt, legalSkillRoot);
+        CaseId caseId, long revision, ParticipantId target, IReadOnlyList<string> candidateIds, DateTimeOffset recordedAt,
+        string? legalSkillRoot = null, DateTimeOffset? eventAt = null, DateTimeOffset? procedureAt = null,
+        IReadOnlyList<string>? factElementIds = null, IReadOnlyList<string>? evidenceElementIds = null) =>
+        offlineResearch.Run(caseId, revision, target, candidateIds, recordedAt, legalSkillRoot, eventAt, procedureAt,
+            factElementIds, evidenceElementIds);
 
     public FollowUpSessionView? ReadFollowUp(CaseId caseId) => followUps.Read(caseId);
 
@@ -280,8 +402,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public IssueRecord AddIssue(
         CaseId id, Guid? runId, Judicial3.Domain.IssueKind kind, string text, DateTimeOffset createdAt,
         IReadOnlyList<Guid> elementIds, IReadOnlyList<string> candidateOffenseIds,
-        IReadOnlyList<Judicial3.Domain.SourceReference> basisQuotes) =>
-        store.AddIssue(id, runId, kind, text, createdAt, elementIds, candidateOffenseIds, basisQuotes);
+        IReadOnlyList<Judicial3.Domain.SourceReference> basisQuotes)
+    {
+        if (runId is { } value) RequireCompleteRun(id, value);
+        return store.AddIssue(id, runId, kind, text, createdAt, elementIds, candidateOffenseIds, basisQuotes);
+    }
 
     public void UpdateIssueStatus(
         CaseId id, Judicial3.Domain.IssueId issueId, Judicial3.Domain.IssueStatus newStatus,
@@ -295,8 +420,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
 
     public GapRecord AddGap(
         CaseId id, Guid? runId, Judicial3.Domain.GapCategory category, string text, DateTimeOffset createdAt,
-        IReadOnlyList<Judicial3.Domain.IssueId> issueIds, IReadOnlyList<Guid> elementIds) =>
-        store.AddGap(id, runId, category, text, createdAt, issueIds, elementIds);
+        IReadOnlyList<Judicial3.Domain.IssueId> issueIds, IReadOnlyList<Guid> elementIds)
+    {
+        if (runId is { } value) RequireCompleteRun(id, value);
+        return store.AddGap(id, runId, category, text, createdAt, issueIds, elementIds);
+    }
 
     public void UpdateGapStatus(
         CaseId id, Judicial3.Domain.GapId gapId, Judicial3.Domain.GapStatus newStatus,

@@ -86,8 +86,12 @@ public sealed class LegalSkillContractFlowTests
     public void OnlyOnePublicSourceCatalogTreeExistsInsideTheProduct()
     {
         LegalSkillLayout layout = LegalSkillLayout.Resolve();
-        string repositoryRoot = Directory.GetParent(layout.SkillRoot)!.FullName;
-        string productRoot = Path.Combine(repositoryRoot, "judicial3-product");
+        DirectoryInfo? repositoryRoot = new(layout.SkillRoot);
+        while (repositoryRoot is not null && !Directory.Exists(Path.Combine(repositoryRoot.FullName, "judicial3-product")))
+            repositoryRoot = repositoryRoot.Parent;
+        string productRoot = Path.Combine(
+            repositoryRoot?.FullName ?? throw new DirectoryNotFoundException("Repository root not found."),
+            "judicial3-product");
 
         string[] copies = Directory
             .EnumerateFiles(productRoot, "*_public_sources.json", SearchOption.AllDirectories)

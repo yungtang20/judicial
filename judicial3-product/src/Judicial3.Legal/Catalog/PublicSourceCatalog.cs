@@ -12,7 +12,19 @@ public sealed record PublicSource(
     string Text,
     string Provenance,
     string TextSha256,
-    string EventDateApplicability);
+    string EventDateApplicability,
+    string? VerificationStatus = null,
+    string? OfficialPageCrosscheck = null,
+    string? RetrievedAt = null,
+    string? SourceType = null,
+    string? AuthorityLevel = null,
+    string? IssuingAuthority = null,
+    string? PublishedDate = null,
+    string? EffectiveDate = null,
+    string? ValidUntil = null,
+    JsonElement? RelatedWorkflows = null,
+    JsonElement? RelatedLegalElements = null,
+    JsonElement? Supersedes = null);
 
 /// <summary>
 /// Loads the public official-source snapshot. Integrity is fail-closed: any text whose
@@ -153,17 +165,38 @@ public sealed class PublicSourceCatalog
                 text,
                 RequiredString(element, "provenance", origin),
                 declaredHash,
-                OptionalString(element, "event_date_applicability", origin) ?? "NOT_VERIFIED");
+                OptionalString(element, "event_date_applicability", origin) ?? "NOT_VERIFIED",
+                OptionalString(element, "verification_status", origin),
+                OptionalString(element, "official_page_crosscheck", origin),
+                OptionalString(element, "retrieved_at", origin),
+                OptionalString(element, "source_type", origin),
+                OptionalString(element, "authority_level", origin),
+                OptionalString(element, "issuing_authority", origin),
+                OptionalString(element, "published_date", origin),
+                OptionalString(element, "effective_date", origin),
+                OptionalString(element, "valid_until", origin),
+                OptionalStringArray(element, "related_workflows", origin),
+                OptionalStringArray(element, "related_legal_elements", origin),
+                OptionalStringArray(element, "supersedes", origin));
         }
     }
 
     private static string? OptionalString(JsonElement element, string name, string origin)
     {
-        if (!element.TryGetProperty(name, out JsonElement value))
+        if (!element.TryGetProperty(name, out JsonElement value) || value.ValueKind == JsonValueKind.Null)
             return null;
         if (value.ValueKind != JsonValueKind.String)
             throw new InvalidDataException($"'{origin}' field '{name}' is not a string.");
         return string.IsNullOrWhiteSpace(value.GetString()) ? null : value.GetString();
+    }
+
+    private static JsonElement? OptionalStringArray(JsonElement element, string name, string origin)
+    {
+        if (!element.TryGetProperty(name, out JsonElement value) || value.ValueKind == JsonValueKind.Null)
+            return null;
+        if (value.ValueKind != JsonValueKind.Array)
+            throw new InvalidDataException($"'{origin}' field '{name}' is not an array.");
+        return value.Clone();
     }
 
     private static string RequiredString(JsonElement element, string name, string origin)

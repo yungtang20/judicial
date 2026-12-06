@@ -5,8 +5,8 @@ namespace Judicial3.Ai;
 
 /// <summary>
 /// 對外模型 Provider 的出站 seam（GLOSSARY：AI Gateway 的 provider adapter）。
-/// 現行兩支真 adapter：<see cref="GeminiClient"/>、<see cref="NvidiaClient"/>；
-/// 測試以 Fake 實作。兩 adapter ＝ 真 seam。
+/// 現行真 adapter：<see cref="GeminiClient"/>、<see cref="NvidiaClient"/>、<see cref="AgnesClient"/>、<see cref="LightVelaClient"/>；
+/// 測試以 Fake 實作；正式 adapter 走同一個出站 seam。
 /// <para>
 /// <see cref="ProviderName"/> 是核准與逐次確認比對供應商範圍的唯一識別（<see cref="EgressProviders"/>），
 /// 不得為空：無法識別供應商時一律視為不在授權範圍。

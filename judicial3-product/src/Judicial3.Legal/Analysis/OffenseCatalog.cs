@@ -8,7 +8,8 @@ public static class OffenseCatalog
 {
     private static readonly LegalElementDefinition[] Elements =
         [.. FraudDebtCatalog.All, .. HarassmentCatalog.All, .. EvidenceCatalog.All, .. CivilRemedyCatalog.All,
-         .. TheftCatalog.All, .. HarmCatalog.All, .. DefamationCatalog.All, .. DrugCatalog.All, .. SearchSeizureCatalog.All];
+         .. TheftCatalog.All, .. HarmCatalog.All, .. DefamationCatalog.All, .. DrugCatalog.All, .. SearchSeizureCatalog.All,
+         .. PublicDangerCatalog.All, .. LibertyCoercionCatalog.All, .. ForgeryCatalog.All, .. ViolenceCatalog.All, .. RobberyCatalog.All, .. PrivacyImageCatalog.All, .. WeaponsOrganizationCatalog.All, .. JusticeCatalog.All, .. CyberMoneyCatalog.All, .. SexualAutonomyCatalog.All];
 
     private static readonly IReadOnlyDictionary<string, LegalElementDefinition> Index =
         Elements.ToDictionary(element => element.Id, StringComparer.Ordinal);

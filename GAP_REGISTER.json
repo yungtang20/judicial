@@ -236,21 +236,17 @@
    "id": "GAP-013",
    "goal": "G09",
    "severity": "P0",
-   "status": "BLOCKED_AUTHORIZATION",
+   "status": "CLOSED",
    "title": "模型介接尚未以授權 Provider 實際驗證",
-   "detail": "Gemini／Nvidia 等 client 與 AiGateway 存在，但本輪沒有實際 API 金鑰授權、即時探針或真實外傳證據；C# 也沒有 provider_live_synthetic_probe 對應。",
+   "detail": "2026-12-06 以 Agnes／agnes-3.0-flash 完成合成 Provider 實測：固定 host、逐次外傳預覽、人工確認、AI 分析、元素級 run 與重開追溯均通過；NVIDIA key 的 403 另存，未混用為成功證據。",
    "evidence": [
     "judicial3-product/src/Judicial3.Ai/AiGateway.cs",
     "judicial3-product/src/Judicial3.Ai/GeminiClient.cs",
     "legal-skill/MIGRATION.json tools/provider_live_synthetic_probe.py"
    ],
-   "impact": "GATE-02 未通過；不得以 mock 或單元測試宣稱模型可用。",
-   "next_action": "取得授權後，以合成資料執行 Provider／Base URL／Key／Model 探針，保存請求與回應證據；失敗則 fail closed。",
-   "blocked_by": [
-    "Provider 授權",
-    "API 金鑰與額度",
-    "外傳範圍確認"
-   ],
+   "impact": "GATE-02 的合成 Provider 工程驗證已完成；只證明虛構資料可用，不證明真實案件核准或法律品質。",
+   "next_action": "真實案件上線前另取得 Provider 與資料外傳核准；模型輸出仍逐次做 JSON、引文與人工審查。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {
@@ -568,17 +564,17 @@
    "id": "GAP-030",
    "goal": "G07",
    "severity": "P1",
-   "status": "OPEN",
+   "status": "CLOSED",
    "title": "程序檢查與警權篩檢尚未接入 Application／Desktop",
-   "detail": "ProcedureReview 與 PolicePowersScreen 已有引擎與行為測試，但 Application 與 Desktop 無對應命令或頁面；使用者在主程式內無法執行程序檢查或看到檢查點狀態。模組輸出固定 RESEARCH_ONLY／NOT_PERMITTED／HUMAN_REVIEW_REQUIRED，尚未形成可操作流程。",
+   "detail": "Desktop 已有 procedure.review 與 police-powers.review 命令及 JSON 操作表單；2026-12-06 正式發布包 E2E 實際顯示檢查點、RESEARCH_ONLY 與 HUMAN_REVIEW_REQUIRED，程序與警權仍不輸出法律結論。",
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Police/ProcedureReview.cs",
     "judicial3-product/src/Judicial3.Legal/Police/PolicePowersScreen.cs",
     "judicial3-product/src/Judicial3.Application/",
     "judicial3-product/src/Judicial3.Desktop/Program.cs"
    ],
-   "impact": "GATE-07 工程層只有引擎測試，沒有主程式操作路徑與狀態呈現；不得以引擎測試宣稱程序檢查功能已可用。",
-   "next_action": "由程式 agent 設計唯讀程序檢查命令與 UI（含 RESEARCH_ONLY／NOT_PERMITTED／HUMAN_REVIEW_REQUIRED 三狀態），補負例；法律審查另列。",
+   "impact": "GATE-07 已有主程式操作路徑與狀態呈現；程序合法性、比例原則與個案處分仍須法律審查，不由 UI 通過推定。",
+   "next_action": "法律審查與公司端程序驗收另列；CASE_DIVERSION、SPECIAL_CASE_PROCEDURES 仍維持 PENDING。",
    "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
@@ -586,16 +582,18 @@
    "id": "GAP-031",
    "goal": "G06",
    "severity": "P1",
-   "status": "OPEN",
+   "status": "CLOSED",
    "title": "證據新增／撤回／修改的失效傳播只有引擎與測試，無主程式操作路徑",
-   "detail": "EvidenceInvalidation 可依證據變更列出受影響要件、問句與候選，並有正反例測試；但 Application／Desktop 沒有證據新增、撤回或修改的命令與 UI。2026-12-03 以隔離虛構資料庫與 Desktop Release 組件實測：建立分析 run 後追加新來源，ListAnalysisRuns 的 IsStale 由 false 轉為 true；此 STALE 呈現來自來源 revision 變更，不是證據事件。EvidenceInvalidation 與 EvidenceStaleness 只存在於 Judicial3.Legal 引擎及其測試，未在 Storage／Application／Desktop 出現。",
+   "detail": "CaseApplication.AssessEvidenceChange 與 Desktop evidence.assess 已接通；成功評估保存 append-only evidence_event，UI 顯示事件 ID。可選既有 run 並評估待重算要件、候選與關聯問句；不改寫原分析。不存在證據、AI 封套與 Incomplete run 均 fail closed。", 
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
+    "judicial3-product/src/Judicial3.Storage/SourceStore.EvidenceEvent.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/EvidenceEventTests.cs",
     "judicial3-product/src/Judicial3.Desktop/ui/app.js"
    ],
-   "impact": "GATE-06 的端到端證據失效傳播未完成；引擎測試通過與來源修訂 STALE 實測不等於證據事件驅動的使用者操作。",
-   "next_action": "由程式 agent 補證據事件命令、持久化與 UI 呈現（含撤回與矛盾），再補端到端測試；法律審查另列。",
+   "impact": "GATE-06 已有證據事件保存、指定 run 追溯與 append-only 防竄改；證據能力、證明力、重算核准與法律審查仍待完成。",
+   "next_action": "法律審查另列；後續重算必須建立新 run 並由人工採用，不得自動改寫原分析。",
    "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
@@ -782,9 +780,9 @@
    "id": "GAP-042",
    "goal": "G08",
    "severity": "P1",
-   "status": "OPEN",
+   "status": "CLOSED",
    "title": "桌面法源綁定仍使用另一套 manifest 載入器",
-   "detail": "Judicial3.Legal.Catalog.PublicSourceCatalog 載入 legal-skill 公開來源目錄；Desktop 的 CurrentLegalSourceCatalog 另透過 Judicial3.Ai.LegalSourceCatalog 讀取 evaluation/legal-sources/manifest.json，並以 manifest 的 VERIFIED 快照綁定 AI 分析。按 PCode 與條號靜態比對 manifest 9 筆 VERIFIED 條文：5 筆在公開目錄有對應，4 筆未找到；5 筆對應共涉及 6 筆目錄列，去除空白後文字相同，但原始 text 雜湊不同。快照帶項次及版本，部分公開目錄未明示版本，不能僅依此認定法律內容衝突或版本等價。修正前 LegalSourceCatalog.Parse 對 textSha256 僅檢查長度，未重算條文或快照雜湊；以合成 manifest 實測文字與全零雜湊不符時仍解析為 VERIFIED。另以 repo 內 manifest 外部重算 9 筆 VERIFIED 的文字及原始快照雜湊均相符；此檢查不代表部署檔或後續變更相符。Desktop 專案明示複製 manifest，現有 Release 建置輸出之 evaluation/legal-sources 目錄僅見 manifest.json，未見 raw 快照；尚未驗證其他發佈包。現有 OnlyOnePublicSourceCatalogTreeExistsInsideTheProduct 只搜尋 *_public_sources.json 檔案副本，不能證明不存在另一個載入器。",
+   "detail": "LegalSourceAuthority 已是 manifest 唯一解析器，Ai 只做配接；公開核對欄位保留，raw 分為 VERIFIED／ABSENT／MISMATCH。Desktop 發布包含 manifest、raw 與公開目錄，外部目錄 E2E 已重算 100 筆條文與 128 個快照雜湊；原始文字與去空白比較精度、行為時適用和法律審查仍分開保留。",
    "evidence": [
     "docs/architecture/02-FOLDER-STRUCTURE.md §5",
     "judicial3-product/src/Judicial3.Legal/Catalog/PublicSourceCatalog.cs",
@@ -797,11 +795,9 @@
     "judicial3-product/src/Judicial3.Application/LegalResearch/OfflineLegalResearchApplication.cs",
     "product/evidence/loop4-20261204/offline-research-e2e.json"
    ],
-   "impact": "不同資料權威的涵蓋範圍與原始雜湊確有差異，整合時不得直接以雜湊或缺少條目推定法律衝突。修正前載入器未重算 manifest 文字雜湊；本次新增文字雜湊檢查，原始快照檔仍未在產品載入時核驗。桌面顯示『已核對』不能單獨證明行為時適用或完整法律審查。",
-   "next_action": "Loop 5 離線研究流程已限定只使用 PublicSourceCatalog，既有 AI manifest 與 AI 流程未改；缺法源、版本或項次均維持未核驗。全域單一載入器、原始快照部署核驗及既有資料相容處置仍須整合負責人決定，法律及行為時適用性維持未審查。",
-   "blocked_by": [
-    "整合負責人確認跨層契約"
-   ],
+   "impact": "單一載入器與部署核驗已完成；缺 raw、雜湊不符、版本或項次不足均 fail closed，不能以『已核對』推定行為時適用或法律審查完成。",
+   "next_action": "法律與行為時適用性另由具資格人員審查；原文字元與去空白比對精度依 GAP-041 保留，不把不同雜湊推定為法律衝突。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {
@@ -849,6 +845,28 @@
    "next_action": "依使用者選擇完成後續解析的 fail-closed 修正；LegalSourceBindingTests 在隔離及主工作樹各 18 項通過（含 manifest 文字雜湊檢查），Legal 131 項通過。Desktop Release 建置成功，使用其組件及隔離虛構資料庫重新驗證：未核對項次標為 LegalSourceUnverified，追問依據為空、BasisStatus=NOT_PROVIDED，法律結論 WITHHELD 且不得勤務使用；未操作桌面 UI。隔離工作區修正已套用至主工作樹（僅行尾 CRLF 差異，內容逐字相同），暫存 worktree（judicial-gap044-tlzcX2sF）已由 `git worktree remove --force` 清理。GAP 維持 OPEN，等待獨立安全及法律審查；既有案件資料不檢查、不回填，正式勤務核准另行辦理。",
    "blocked_by": [
     "獨立安全及法律審查"
+   ],
+   "owner_role": "PROGRAM_AGENT"
+  },
+  {
+   "id": "GAP-045",
+   "goal": "G01",
+   "severity": "P1",
+   "status": "OPEN",
+   "title": "Agnes revision 2 分析反覆產生非逐字 basisQuote，Phase4 R-12 未通過",
+   "detail": "最終 v21 Phase4 的 revision 1 AI 分析保存成功；追加來源後 revision 2 因 element basisQuote 不是 sanitized input 的逐字字串而遭 AnalysisContract 拒收，operation 維持 Discarded，R-12 失敗。相同問題在 v19、v20 重現。不得放寬引文驗證，也不得用舊版 PASS 取代本次結果。",
+   "evidence": [
+    "product/evidence/formal-release-20261205/phase4-v21-agnes3.log",
+    "product/evidence/formal-release-20261205/phase4-v21-agnes3/evidence-phase4-exit.json",
+    "judicial3-product/src/Judicial3.Ai/AiContracts.cs",
+    "judicial3-product/src/Judicial3.Ai/AnalysisRuleSet.cs",
+    "judicial3-product/tests/Judicial3.Ai.Tests/AnalysisRetryTests.cs"
+   ],
+   "impact": "Phase3 與一般 AI 可用路徑通過，但來源修訂後的 AI 重新生成鏈未完成；正式發布仍不可用。",
+   "next_action": "以固定合成案例做 Provider 輸出品質評測與人工法源審查；每次重新送出必須另行預覽確認，不自動重試、不降低逐字引文驗證。",
+   "blocked_by": [
+    "Provider 結構化輸出穩定性",
+    "Phase4 R-12"
    ],
    "owner_role": "PROGRAM_AGENT"
   }

@@ -36,6 +36,7 @@ internal sealed class Workbench : Form
     private readonly string dataDirectory = Environment.GetEnvironmentVariable("JUDICIAL3_DEV_DATA_DIRECTORY") is { Length: > 0 } path
         ? Path.GetFullPath(path)
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Judicial3-Development");
+    private readonly bool syntheticDataDirectory = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("JUDICIAL3_DEV_DATA_DIRECTORY"));
     private string webviewFolder = string.Empty;
     private CaseApplication? cases;
     private readonly EgressPreviewStore egressPreviews = new();
@@ -193,7 +194,9 @@ internal sealed class Workbench : Form
                 "ai.send" => Task.Run(() => SendPreparedEgress(root)).GetAwaiter().GetResult(),
                 "ai.cancel" => CancelEgress(root),
                 "analysis.runs" => AnalysisRuns(root),
+                "research.candidates" => ListResearchCandidates(),
                 "research.run" => RunOfflineResearch(root),
+                "evidence.assess" => AssessEvidenceChange(root),
                 "legal-source.list" => ListLegalSources(root),
                 "legal-source.register" => RegisterLegalSource(root),
                 // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
@@ -1092,9 +1095,20 @@ internal sealed class Workbench : Form
         return result;
     }
 
+    private static Guid[] ReadQuestionIds(string rawJson)
+    {
+        using var document = JsonDocument.Parse(rawJson);
+        if (!document.RootElement.TryGetProperty("questionIds", out JsonElement ids) || ids.ValueKind != JsonValueKind.Array)
+            return [];
+        return ids.EnumerateArray().Select(id => Guid.Parse(id.GetString()!)).ToArray();
+    }
+
     private object ListQuestions(JsonElement root)
     {
         CaseId id = ReadCaseId(root);
+        var incompleteQuestionIds = cases!.ListAnalysisRuns(id)
+            .Where(view => view.Run.CompletionStatus == AnalysisCompletionStatus.Incomplete)
+            .SelectMany(view => ReadQuestionIds(view.Run.RawJson)).ToHashSet();
         var metadata = cases!.ReadAllQuestionMeta(id);
         return cases.ListQuestionTraces(id).Select(q => new
         {
@@ -1103,6 +1117,7 @@ internal sealed class Workbench : Form
             text = q.Text,
             purpose = q.Purpose,
             review = q.Review.ToString(),
+            incompleteRun = incompleteQuestionIds.Contains(q.Id.Value),
             origin = q.Origin.ToString(),
             isOpening = q.IsOpening,
             openingState = q.OpeningState.ToString(),
@@ -1600,7 +1615,7 @@ internal sealed class Workbench : Form
             SystemSetting? s;
             try { s = cases!.GetSystemSetting("ai_provider"); }
             catch (KeyNotFoundException) { return "Gemini"; } // 尚未設定（06-02：缺失鍵不得遮蔽為通用錯誤）
-            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA" || v == "LightVela") ? v : "Gemini";
+            return s?.Value is string v && (v == "Gemini" || v == "NVIDIA" || v == "Agnes" || v == "LightVela") ? v : "Gemini";
         }
     }
     private string AiModel
@@ -1609,13 +1624,20 @@ internal sealed class Workbench : Form
         {
             SystemSetting? s;
             try { s = cases!.GetSystemSetting("ai_model"); }
-            catch (KeyNotFoundException) { return AiProvider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash"; }
-            return s?.Value is string m && !string.IsNullOrWhiteSpace(m) ? m : (AiProvider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
+            catch (KeyNotFoundException) { return DefaultAiModel(AiProvider); }
+            return s?.Value is string m && !string.IsNullOrWhiteSpace(m) ? m : DefaultAiModel(AiProvider);
         }
     }
 
+    private static string DefaultAiModel(string provider) => provider switch
+    {
+        "NVIDIA" => "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "Agnes" => "agnes-3.0-flash",
+        _ => "gemini-2.5-flash"
+    };
+
     // --- AI 多組設定（各組含名稱／提供者／BaseURL／Model／InvokeUrl／是否預設） ---
-    // API Key 不存於 SQLite（明文風險），僅透過 IAiKeyProvider（DPAPI）以設定名稱作 key 儲存。
+    // API Key 不存於 SQLite（明文風險），僅由目前行程的 IAiKeyProvider 保存。
 
     private object GetAiSettings() => new
     {
@@ -1692,7 +1714,7 @@ internal sealed class Workbench : Form
         string? apiKey = keyElement.GetString();
         bool isDefault = isDefaultElement.GetBoolean();
         if (string.IsNullOrWhiteSpace(name) || name.Length > 100) throw new ArgumentException("Config name required.");
-        if (provider is not ("Gemini" or "NVIDIA" or "LightVela")) throw new ArgumentException("provider must be Gemini, NVIDIA or LightVela.");
+        if (provider is not ("Gemini" or "NVIDIA" or "Agnes" or "LightVela")) throw new ArgumentException("provider must be Gemini, NVIDIA, Agnes or LightVela.");
         if (string.IsNullOrWhiteSpace(model) || model.Length > 200) throw new ArgumentException();
         if (!string.IsNullOrWhiteSpace(baseUrl) && baseUrl.Length > 500) throw new ArgumentException();
         string configJson = System.Text.Json.JsonSerializer.Serialize(new
@@ -1866,7 +1888,7 @@ internal sealed class Workbench : Form
         string kind = ReadKind(root);
         string dataClass = kind == "analysis" ? EgressDataClasses.Analysis : EgressDataClasses.Questions;
 
-        SourceRecord source = ResolveLatestSource(id, revision);
+        string analysisText = ResolveAnalysisText(id, revision);
         Participant[] participants = cases!.ListParticipants(id).ToArray();
         if (kind == "questions" && participants.Length == 0)
             throw new InvalidOperationException("案件尚無參與者；請先建立參與者再產生問句。");
@@ -1874,14 +1896,14 @@ internal sealed class Workbench : Form
         string provider = AiProvider;
         string model = AiModel;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) }; // reasoning 模型長延遲（票 03）
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: false);
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: syntheticDataDirectory);
 
         ParticipantHint[] hints = ToHints(participants);
         PreparedQuestionPrompt? questionPrompt = kind == "questions" ? QuestionPrompt.Prepare(gateway.Privacy, hints) : null;
         string systemPrompt = questionPrompt?.Text ?? AnalysisRuleSet.AnalysisSystemPrompt;
         PreparedEgress prepared = kind == "analysis"
-            ? gateway.PrepareAnalysis(model, source.Text, hints, systemPrompt)
-            : gateway.PrepareQuestions(model, source.Text, hints, systemPrompt);
+            ? gateway.PrepareAnalysis(model, analysisText, hints, systemPrompt)
+            : gateway.PrepareQuestions(model, analysisText, hints, systemPrompt);
 
         Guid previewId = egressPreviews.Register(id.Value.ToString("D"), revision, prepared, dataClass, provider, ParticipantDigest(participants),
             questionPrompt?.Targets ?? new Dictionary<string, Guid>());
@@ -1933,7 +1955,7 @@ internal sealed class Workbench : Form
             DataClass = dataClass,
             Provider = provider,
             Model = model,
-            Stance = EgressStance.Real,
+            Stance = syntheticDataDirectory ? EgressStance.Synthetic : EgressStance.Real,
             SystemPromptSha256 = PrivacyGateway.ComputePayloadSha256(prepared.SystemPrompt),
             ScopeSha256 = EgressTicket.ComputeScopeSha256(prepared.Preview.Scope),
             PayloadSha256 = payloadSha256,
@@ -1942,10 +1964,11 @@ internal sealed class Workbench : Form
         };
 
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(300) };
-        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: false);
+        AiGateway gateway = CaseHost.BuildAiGateway(id.Value, provider, AiKeys, http, syntheticOnly: syntheticDataDirectory);
 
         string opKind = kind == "analysis" ? "AnalysisGenerate" : "QuestionsGenerate";
-        string auditSnapshot = JsonSerializer.Serialize(EgressAuditSummary.From(prepared, id.Value.ToString("D"), EgressStance.Real));
+        string auditSnapshot = JsonSerializer.Serialize(EgressAuditSummary.From(prepared, id.Value.ToString("D"),
+            syntheticDataDirectory ? EgressStance.Synthetic : EgressStance.Real));
         var (operationId, inputDigest) = cases!.BeginAiOperation(id, revision, opKind, auditSnapshot, null, null, null, AnalysisRuleSet.RuleVersion, model, DateTimeOffset.Now);
 
         try
@@ -2188,6 +2211,71 @@ internal sealed class Workbench : Form
         catch (Exception ex) { throw new ArgumentException("法源 manifest 無效：" + ex.Message); }
     }
 
+    private static DateTimeOffset? ReadOptionalTemporal(JsonElement root, string name)
+    {
+        if (!root.TryGetProperty(name, out JsonElement value) || value.ValueKind == JsonValueKind.Null)
+            return null;
+        if (value.ValueKind != JsonValueKind.String)
+            throw new ArgumentException("INVALID_TEMPORAL_DATE");
+        string? text = value.GetString();
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        if (DateTimeOffset.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out DateTimeOffset parsed)) return parsed;
+        throw new ArgumentException("INVALID_TEMPORAL_DATE");
+    }
+
+    private static string[] ReadOptionalStringArray(JsonElement root, string name)
+    {
+        if (!root.TryGetProperty(name, out JsonElement value) || value.ValueKind == JsonValueKind.Null)
+            return [];
+        if (value.ValueKind != JsonValueKind.Array)
+            throw new ArgumentException("INVALID_ELEMENT_ID_LIST");
+        return value.EnumerateArray().Select(item => item.ValueKind == JsonValueKind.String
+            ? item.GetString() ?? throw new ArgumentException("INVALID_ELEMENT_ID_LIST")
+            : throw new ArgumentException("INVALID_ELEMENT_ID_LIST")).ToArray();
+    }
+
+    private object AssessEvidenceChange(JsonElement root)
+    {
+        CaseId id = ReadCaseId(root);
+        Guid runId = ReadRequiredGuid(root, "runId");
+        string evidenceId = root.GetProperty("evidenceId").GetString() ?? throw new ArgumentException();
+        if (!Enum.TryParse(root.GetProperty("kind").GetString(), out Judicial3.Legal.Analysis.EvidenceChangeKind kind))
+            throw new ArgumentException();
+        string[] elementIds = root.TryGetProperty("elementIds", out JsonElement values)
+            ? values.EnumerateArray().Select(value => value.GetString() ?? throw new ArgumentException()).ToArray() : [];
+        EvidenceAssessmentResult result = cases!.AssessEvidenceChange(id, runId, evidenceId, kind, elementIds);
+        return new
+        {
+            runId = result.RunId,
+            requiresRecompute = result.RequiresRecompute,
+            affectedElementIds = result.AffectedElementIds,
+            affectedQuestionIds = result.AffectedQuestionIds,
+            affectedCandidateIds = result.AffectedCandidateIds,
+            reasons = result.Reasons,
+            eventId = result.EventId,
+            legalConclusion = "WITHHELD"
+        };
+    }
+
+    private object ListResearchCandidates() => new
+    {
+        candidates = cases!.ListResearchCandidates().Select(candidate => new
+        {
+            candidateId = candidate.CandidateId,
+            displayName = candidate.DisplayName,
+            elementIds = candidate.ElementIds,
+            elements = candidate.Elements.Select(element => new
+            {
+                elementId = element.ElementId,
+                name = element.Name,
+                description = element.Description,
+                statute = element.Statute
+            }).ToArray(),
+            questionRoles = candidate.QuestionRoles
+        }).ToArray()
+    };
+
     /// <summary>讀回本案元素級分析 runs（含 IsStale）；UI 用於呈現結構化要件表並標示過期 run。</summary>
     private object RunOfflineResearch(JsonElement root)
     {
@@ -2195,7 +2283,16 @@ internal sealed class Workbench : Form
         if (!root.GetProperty("revision").TryGetInt64(out long revision) || revision <= 0)
             throw new ArgumentException();
         ParticipantId target = new(ReadRequiredGuid(root, "targetId"));
-        var result = cases!.RunOfflineResearch(id, revision, target, DateTimeOffset.Now);
+        string[] candidateIds = root.GetProperty("candidateIds").EnumerateArray()
+            .Select(value => value.GetString() ?? throw new ArgumentException()).ToArray();
+        if (candidateIds.Any(string.IsNullOrWhiteSpace)) throw new ArgumentException();
+        DateTimeOffset? eventAt = ReadOptionalTemporal(root, "eventDate");
+        DateTimeOffset? procedureAt = ReadOptionalTemporal(root, "procedureDate");
+        string[] factElementIds = ReadOptionalStringArray(root, "factElementIds");
+        string[] evidenceElementIds = ReadOptionalStringArray(root, "evidenceElementIds");
+        var result = cases!.RunOfflineResearch(id, revision, target, candidateIds, DateTimeOffset.Now,
+            eventAt: eventAt, procedureAt: procedureAt,
+            factElementIds: factElementIds, evidenceElementIds: evidenceElementIds);
         return new
         {
             runId = result.Run.RunId.ToString("D"),
@@ -2238,6 +2335,7 @@ internal sealed class Workbench : Form
             legalSourceLegacy = r.Run.IsLegalSourceLegacy,
             researchSources = ReadOfflineResearchSources(r.Run.RawJson),
             createdAt = r.Run.CreatedAt,
+            completionStatus = r.Run.CompletionStatus.ToString(),
             isStale = r.IsStale,
             candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
             candidates = candidatesByRun[r.Run.RunId.ToString("D")].Select(c => new
@@ -2372,6 +2470,15 @@ internal sealed class Workbench : Form
         if (requestedRevision != latest)
             throw new AiUnavailableException($"來源已推進至版本 {latest}；請以最新版本重新預覽並確認。");
         return sources.First(s => s.Revision == requestedRevision);
+    }
+
+    private string ResolveAnalysisText(CaseId id, long requestedRevision)
+    {
+        _ = ResolveLatestSource(id, requestedRevision);
+        return string.Join("\n\n", cases!.ReadSources(id)
+            .Where(source => source.Revision <= requestedRevision)
+            .OrderBy(source => source.Revision)
+            .Select(source => $"【來源版本 {source.Revision}】\n{source.Text}"));
     }
 
 

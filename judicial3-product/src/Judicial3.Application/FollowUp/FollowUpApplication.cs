@@ -100,6 +100,8 @@ public sealed class FollowUpApplication(ICaseStore store)
 
         AnalysisRunView run = store.ListAnalysisRuns(caseId).FirstOrDefault(r => r.Run.RunId == runId)
             ?? throw new FollowUpException("RUN_NOT_FOUND", "找不到指定的分析 run。");
+        if (run.Run.CompletionStatus != AnalysisCompletionStatus.Complete)
+            throw new FollowUpException("RUN_INCOMPLETE", "分析 run 未完成，不得據以追問。");
         if (run.IsStale)
             throw new FollowUpException("RUN_STALE", "分析 run 已因來源修訂過期，不得據以追問。");
         if (run.Elements.Count == 0)

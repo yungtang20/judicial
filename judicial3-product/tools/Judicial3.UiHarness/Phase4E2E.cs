@@ -93,7 +93,7 @@ internal static class Phase4E2E
         string provider = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_PROVIDER")
             ?? (apiKey != null && apiKey.StartsWith("nvapi-", StringComparison.OrdinalIgnoreCase) ? "NVIDIA" : "Gemini");
         string model = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_MODEL")
-            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
+            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : provider == "Agnes" ? "agnes-3.0-flash" : "gemini-2.5-flash");
 
         var ev = new Phase4Evidence
         {
@@ -187,11 +187,7 @@ internal static class Phase4E2E
             {
                 await cdp.ClickTabAsync("case-data");
                 await cdp.ReplaceTextAsync("#source-text", Source1);
-                await cdp.ClickAsync("#btn-append-source");
-                await cdp.WaitForAsync(
-                    "document.getElementById('sources-list').textContent.includes(" + Js(Source1Probe) + ")",
-                    "來源列表出現虛構案情（revision 1）",
-                    TimeSpan.FromSeconds(40));
+                await AppendSourceWithRetryAsync(cdp, Source1Probe, 1);
                 return Ok("來源 revision 1 已寫入並顯示");
             });
 
@@ -217,14 +213,23 @@ internal static class Phase4E2E
                     await cdp.ReplaceTextAsync("#ai-key-input", apiKey!);
                     await cdp.ClickAsync("#btn-ai-save");
                     await cdp.WaitForAsync(
-                        "document.getElementById('ai-settings-status').textContent.includes('DPAPI')",
-                        "AI Key 以 DPAPI 儲存",
+                        "document.getElementById('ai-settings-status').textContent.includes('Key 僅暫存於本次執行記憶體')",
+                        "AI Key 僅暫存於記憶體",
                         TimeSpan.FromSeconds(30));
                     await cdp.ClickAsync("#btn-ai-test");
                     await cdp.WaitForAsync(
+                        "!document.getElementById('modal-egress-preview').hidden || document.getElementById('ai-settings-status').textContent.includes('預覽失敗')",
+                        "AI 連線測試外傳預覽", TimeSpan.FromSeconds(60));
+                    if (!await cdp.BoolAsync("!document.getElementById('modal-egress-preview').hidden"))
+                        return new Outcome("NOT_RUNNABLE", await cdp.TextAsync("#ai-settings-status"));
+                    await cdp.EvaluateAsync(
+                        "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
+                    await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "確認連線測試外傳", TimeSpan.FromSeconds(20));
+                    await cdp.ClickAsync("#btn-egress-confirm");
+                    await cdp.WaitForAsync(
                         "document.getElementById('ai-settings-status').textContent.includes('連線成功') || document.getElementById('ai-settings-status').textContent.includes('連線失敗')",
                         "AI 連線測試完成",
-                        TimeSpan.FromSeconds(180));
+                        TimeSpan.FromSeconds(240));
                     string status = await cdp.TextAsync("#ai-settings-status");
                     if (!status.Contains("連線成功", StringComparison.Ordinal))
                         return new Outcome("NOT_RUNNABLE", $"AI 連線測試未成功：{Truncate(status, 200)}");
@@ -247,7 +252,7 @@ internal static class Phase4E2E
                 if (!previewOpen)
                 {
                     string previewError = await cdp.TextAsync("#toast-message");
-                    bool unexpectedDrafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                    bool unexpectedDrafts = await cdp.BoolAsync("(document.getElementById('analysis-drafts-container').childElementCount + document.getElementById('analysis-runs-container').childElementCount) > 0");
                     if (unexpectedDrafts) return new Outcome("FAIL", "AI 預覽失敗但仍產生分析草稿，違反 fail-closed。");
                     ev.AiGenerateStatusNoKey = previewError.Trim();
                     return NotRunnable($"無 Key：{Truncate(previewError.Trim(), 200)}；未外傳、未產生草稿（fail-closed）");
@@ -261,38 +266,37 @@ internal static class Phase4E2E
                 {
                     await cdp.ClickAsync("#btn-egress-cancel");
                     await cdp.WaitForAsync("document.getElementById('modal-egress-preview').hidden", "取消後關閉出站預覽", TimeSpan.FromSeconds(20));
-                    bool drafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                    bool drafts = await cdp.BoolAsync("(document.getElementById('analysis-drafts-container').childElementCount + document.getElementById('analysis-runs-container').childElementCount) > 0");
                     if (drafts) return new Outcome("FAIL", "取消外傳後仍產生分析草稿，違反 fail-closed。");
                     ev.AiGenerateStatusNoKey = $"policy={policy.Trim()}";
                     return NotRunnable($"無 Key：已顯示外傳預覽（{policy.Trim()}）並取消；未外傳、未產生草稿");
                 }
 
-                if (!policy.Contains("AllowApproved", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"出站政策非 AllowApproved：{policy}");
+                if (!policy.Contains("AllowSynthetic", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"虛構案例出站政策非 AllowSynthetic：{policy}");
                 await cdp.EvaluateAsync(
                     "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
                 await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "確認送出按鈕可用", TimeSpan.FromSeconds(20));
-                await cdp.ClickAsync("#btn-egress-confirm");
+                await cdp.EvaluateAsync("document.getElementById('btn-egress-confirm').click()");
                 await cdp.WaitForAsync(
-                    "document.getElementById('analysis-drafts-container').textContent.includes('草稿｜') || document.getElementById('toast-message').textContent.includes('送出失敗')",
+                    "document.getElementById('analysis-runs-container').textContent.includes('元素級分析草稿') || document.getElementById('toast-message').textContent.includes('送出失敗')",
                     "AI 草稿產生或送出失敗",
-                    TimeSpan.FromSeconds(240));
+                    TimeSpan.FromSeconds(360));
                 string status = await cdp.TextAsync("#toast-message");
                 if (status.Contains("送出失敗", StringComparison.Ordinal))
                     throw new InvalidOperationException($"AI 生成失敗（已提供 Key）：{status}");
-                return Ok($"draft={Truncate(await cdp.TextAsync("#analysis-drafts-container"), 200)}");
+                return Ok($"draft={Truncate(await cdp.TextAsync("#analysis-runs-container"), 200)}");
             }, fatal: !aiAvailable);
 
             if (aiAvailable)
             {
-                await StepAsync(ev, "confirm-analysis-rev1", async () =>
+                await StepAsync(ev, "review-analysis-rev1", async () =>
                 {
-                    await cdp.ClickAsync("#analysis-drafts-container button.btn-secondary");
                     await cdp.WaitForAsync(
-                        "document.getElementById('analysis-drafts-container').textContent.includes('已採用')",
-                        "分析草稿經人工確認為已採用",
+                        "document.getElementById('analysis-runs-container').textContent.includes('須人工查核')",
+                        "revision 1 元素級分析標示須人工查核",
                         TimeSpan.FromSeconds(60));
-                    return Ok("分析草稿（revision 1）已人工確認");
+                    return Ok("分析 run（revision 1）已保存並標示須人工查核");
                 }, fatal: false);
             }
 
@@ -483,11 +487,7 @@ internal static class Phase4E2E
             {
                 await cdp.ClickTabAsync("case-data");
                 await cdp.ReplaceTextAsync("#source-text", Source2);
-                await cdp.ClickAsync("#btn-append-source");
-                await cdp.WaitForAsync(
-                    "document.getElementById('sources-list').textContent.includes(" + Js(Source2Probe) + ")",
-                    "來源列表出現補充陳述（revision 2）",
-                    TimeSpan.FromSeconds(40));
+                await AppendSourceWithRetryAsync(cdp, Source2Probe, 2);
                 return Ok("來源 revision 2 已寫入（來源修訂觸發 STALE 評估）");
             });
 
@@ -496,7 +496,7 @@ internal static class Phase4E2E
                 var notes = new List<string>();
 
                 // 分析草稿：無 Key 時無草稿可觀察（NOT_RUNNABLE）；有 Key 時必須轉 Stale。
-                string drafts = await cdp.TextAsync("#analysis-drafts-container");
+                string drafts = await cdp.TextAsync("#analysis-runs-container");
                 if (!aiAvailable)
                 {
                     notes.Add($"分析草稿：無 Key，無草稿可觀察（analysis-drafts-container='{Truncate(drafts, 80)}'）");
@@ -539,7 +539,7 @@ internal static class Phase4E2E
                         "R-12：來源修訂後已確認條陳不轉 Stale，且 UI 無「已過期／請重新評估」提示",
                         $"來源修訂至 revision 2 後：已確認受理條陳（source_revision=1）在 UI 仍以「{briefOutputMeta}」呈現並保留原文" +
                         $"（preview 仍含本次編輯標記={acceptanceStillShown}），無任何 STALE／已過期提示；" +
-                        "storage 端只有 analysis_draft 會被 AppendSource 轉 Stale（SourceStore.AppendSource），brief／question 沒有任何轉換機制。" +
+                        "storage 端 analysis_run 以 source_revision 計算過期；brief／question 的狀態與來源修訂需分開核對。" +
                         "破獲條陳匯出鍵取 confirmed[0]（app.js btn-export-brief-docx），因此舊受理條陳未轉 Stale 會直接導致下一步匯出錯槽位（見 F-01）。");
                     return new Outcome("GAP", $"舊條陳未轉 Stale／未提示：meta='{briefOutputMeta}'；仍顯示受理條陳原文={acceptanceStillShown}");
                 }
@@ -554,18 +554,22 @@ internal static class Phase4E2E
                 await cdp.ClickTabAsync("legal-analysis");
                 await cdp.ClickAsync("#btn-ai-generate");
                 await cdp.WaitForAsync(
-                    "document.getElementById('analysis-drafts-container').textContent.includes('草稿｜') || document.getElementById('ai-generate-status').textContent.startsWith('生成失敗')",
-                    "revision 2 AI 草稿產生或失敗",
-                    TimeSpan.FromSeconds(240));
-                string status = await cdp.TextAsync("#ai-generate-status");
-                if (status.StartsWith("生成失敗", StringComparison.Ordinal))
-                    throw new InvalidOperationException($"revision 2 生成失敗：{status}");
-                await cdp.ClickAsync("#analysis-drafts-container button.btn-secondary");
+                    "!document.getElementById('modal-egress-preview').hidden || document.getElementById('toast-message').textContent.startsWith('預覽失敗')",
+                    "revision 2 出站預覽", TimeSpan.FromSeconds(60));
+                if (!await cdp.BoolAsync("!document.getElementById('modal-egress-preview').hidden"))
+                    throw new InvalidOperationException(await cdp.TextAsync("#toast-message"));
+                await cdp.EvaluateAsync(
+                    "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
+                await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "revision 2 確認送出", TimeSpan.FromSeconds(20));
+                await cdp.EvaluateAsync("document.getElementById('btn-egress-confirm').click()");
                 await cdp.WaitForAsync(
-                    "document.getElementById('analysis-drafts-container').textContent.includes('已採用')",
-                    "revision 2 草稿經人工確認",
-                    TimeSpan.FromSeconds(60));
-                return Ok("revision 2 草稿已生成並人工確認");
+                    "document.getElementById('analysis-runs-container').textContent.includes('來源版本 2') || document.getElementById('toast-message').textContent.includes('送出失敗')",
+                    "revision 2 元素級分析產生或失敗",
+                    TimeSpan.FromSeconds(360));
+                string status = await cdp.TextAsync("#toast-message");
+                if (status.Contains("送出失敗", StringComparison.Ordinal))
+                    throw new InvalidOperationException($"revision 2 生成失敗：{status}");
+                return Ok("revision 2 元素級分析已生成並標示須人工查核");
             }, fatal: false);
 
             // ---- 破獲條陳（Solved 槽位）----
@@ -952,16 +956,16 @@ internal static class Phase4E2E
             caseRevision == (sources.Count == 0 ? "" : sources[^1][0]),
             $"case={caseRevision}, source={(sources.Count == 0 ? "n/a" : sources[^1][0])}");
 
-        var drafts = Phase3E2E.Rows(connection, "SELECT id, state, source_revision FROM analysis_draft ORDER BY rowid");
+        var drafts = Phase3E2E.Rows(connection, "SELECT run_id, completion_status, source_revision FROM analysis_run ORDER BY rowid");
         if (drafts.Count == 0)
         {
-            lines.Add($"查詢：analysis_draft → 0 筆（AI 步驟 NOT_RUNNABLE，無草稿 → 舊分析轉 Stale 無法於本次觀測）");
+            lines.Add($"查詢：analysis_run → 0 筆（AI 步驟 NOT_RUNNABLE，無元素級分析 → 舊分析轉 Stale 無法於本次觀測）");
         }
         else
         {
-            Check("來源修訂後 revision 1 分析草稿為 Stale（R-12 分析鏈）",
-                drafts.Any(d => d[1] == "Stale" && d[2] == "1"),
-                string.Join("; ", drafts.Select(d => $"state={d[1]}/rev{d[2]}")));
+            Check("來源修訂後 revision 1 分析 run 為過期版本（R-12 分析鏈）",
+                drafts.Any(d => d[2] == "1") && drafts.Any(d => d[2] == "2"),
+                string.Join("; ", drafts.Select(d => $"status={d[1]}/rev{d[2]}")));
         }
 
         var participants = Phase3E2E.Rows(connection, "SELECT name, role FROM participant ORDER BY rowid");
@@ -1141,7 +1145,7 @@ internal static class Phase4E2E
         {
             ["case_record"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM case_record"),
             ["source_record"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM source_record"),
-            ["analysis_draft"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM analysis_draft"),
+            ["analysis_run"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM analysis_run"),
             ["participant"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM participant"),
             ["question"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM question"),
             ["answer_record"] = Phase3E2E.ScalarLong(connection, "SELECT COUNT(1) FROM answer_record"),
@@ -1422,6 +1426,25 @@ internal static class Phase4E2E
         if (ev.Findings.Any(f => f.Id == id)) return;
         ev.Findings.Add(new Phase4Finding { Id = id, Severity = severity, Title = title, Detail = detail });
         Console.WriteLine($"  [{severity}] {id} {title}");
+    }
+
+    private static async Task AppendSourceWithRetryAsync(CdpClient cdp, string sourceProbe, int expectedRevision)
+    {
+        await cdp.ClickAsync("#btn-append-source");
+        try
+        {
+            await cdp.WaitForAsync(
+                "document.getElementById('sources-list').textContent.includes(" + Js(sourceProbe) + ")",
+                $"來源列表出現虛構案情（revision {expectedRevision}）", TimeSpan.FromSeconds(30));
+        }
+        catch (TimeoutException)
+        {
+            if (!await cdp.BoolAsync($"selectedCase && selectedCase.revision === {expectedRevision - 1}")) throw;
+            await cdp.EvaluateAsync("document.getElementById('btn-append-source').click()");
+            await cdp.WaitForAsync(
+                "document.getElementById('sources-list').textContent.includes(" + Js(sourceProbe) + ")",
+                $"來源列表重試後出現虛構案情（revision {expectedRevision}）", TimeSpan.FromSeconds(60));
+        }
     }
 
     private static async Task<Outcome?> StepAsync(Phase4Evidence ev, string name, Func<Task<Outcome>> body, bool fatal = true)

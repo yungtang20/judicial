@@ -21,10 +21,34 @@ public sealed record SyntheticEvidence(
     IReadOnlyList<string> FactIds,
     IReadOnlyDictionary<string, string> ElementDirections);
 
+public sealed record TemporalContext(
+    string EventDateStatus,
+    DateTimeOffset? EventAt,
+    string ProcedureDateStatus,
+    DateTimeOffset? ProcedureAt,
+    string AnalysisDateStatus,
+    DateTimeOffset? AnalysisAt,
+    string TemporalRuleStatus)
+{
+    public const string Provided = "PROVIDED";
+    public const string Unknown = "UNKNOWN";
+    public const string NotVerified = "NOT_VERIFIED";
+
+    public static TemporalContext ForAnalysis(
+        DateTimeOffset? eventAt, DateTimeOffset? procedureAt, DateTimeOffset? analysisAt) =>
+        new(eventAt.HasValue ? Provided : Unknown, eventAt,
+            procedureAt.HasValue ? Provided : Unknown, procedureAt,
+            analysisAt.HasValue ? Provided : Unknown, analysisAt, NotVerified);
+
+    public static TemporalContext Unspecified() => ForAnalysis(null, null, null);
+}
+
 public sealed record SyntheticFraudDebtCase(
     string CaseId,
     IReadOnlyList<SyntheticFact> Facts,
-    IReadOnlyList<SyntheticEvidence> Evidence);
+    IReadOnlyList<SyntheticEvidence> Evidence,
+    IReadOnlyList<string>? CandidateIds = null,
+    TemporalContext? Temporal = null);
 
 public sealed record ElementFinding(
     string ElementId,
@@ -68,7 +92,8 @@ public sealed record FraudDebtDraft(
     IReadOnlyList<ElementFinding> Elements,
     IReadOnlyList<EvidenceRelation> EvidenceRelations,
     IReadOnlyList<EvidenceGap> Gaps,
-    IReadOnlyList<CandidateOffenseDraft> CandidateOffenses);
+    IReadOnlyList<CandidateOffenseDraft> CandidateOffenses,
+    TemporalContext? Temporal = null);
 
 public sealed record FraudDebtAnalysis(FraudDebtDraft Draft, TraceGraphResult Trace);
 
@@ -90,7 +115,7 @@ public static class FraudDebtAnalyzer
 
     private static readonly string[] Directions = [Supported, Opposed, Uncertain];
 
-    private static readonly (string Id, string Offense, string[] Elements)[] CandidateDefinitions =
+    internal static readonly (string Id, string Offense, string[] Elements)[] CandidateDefinitions =
     [
         ("FRAUD_TAKING", "詐欺取財（研究候選）", 
             ["FRAUD_INTENT", "FRAUD_DECEPTION", "FRAUD_ERROR", "FRAUD_DISPOSITION", "FRAUD_DAMAGE", "FRAUD_CAUSATION"]),
@@ -168,7 +193,113 @@ public static class FraudDebtAnalyzer
         ("SEARCH_WITHOUT_WARRANT", "無票搜索法定事由（研究候選）",
             ["SEARCH_INCIDENT_ARREST", "SEARCH_EMERGENCY", "SEARCH_CONSENT"]),
         ("SEIZURE", "扣押程序（研究候選）",
-            ["SEIZURE_OBJECT", "SEIZURE_AUTHORITY", "SEIZURE_RECEIPT", "SEIZURE_CUSTODY", "SEIZURE_RETURN"])
+            ["SEIZURE_OBJECT", "SEIZURE_AUTHORITY", "SEIZURE_RECEIPT", "SEIZURE_CUSTODY", "SEIZURE_RETURN"]),
+        ("HOMICIDE", "殺人（研究候選）",
+            ["HOMICIDE_ACT", "HOMICIDE_RESULT"]),
+        ("HOMICIDE_ASCENDANT", "殺直系血親尊親屬（研究候選）",
+            ["HOMICIDE_ACT", "HOMICIDE_RESULT", "HOMICIDE_ASCENDANT"]),
+        ("ABANDONMENT", "遺棄無自救力之人（研究候選）",
+            ["ABANDONED_PERSON_HELPLESS", "ABANDONMENT_ACT"]),
+        ("DUTY_ABANDONMENT", "違反義務遺棄（研究候選）",
+            ["ABANDONED_PERSON_HELPLESS", "DUTY_TO_SUPPORT", "DUTY_ABANDONMENT_ACT"]),
+        ("ASSISTED_ABORTION", "受囑託或承諾墮胎（研究候選）",
+            ["ABORTION_CONSENT", "ABORTION_ACT"]),
+        ("PROFIT_ABORTION", "營利墮胎（研究候選）",
+            ["ABORTION_CONSENT", "ABORTION_ACT", "ABORTION_PROFIT"]),
+        ("NONCONSENSUAL_ABORTION", "未受囑託或未得承諾墮胎（研究候選）",
+            ["ABORTION_NO_CONSENT", "ABORTION_ACT"]),
+        ("ABORTION_ADVERTISEMENT", "公開介紹墮胎（研究候選）",
+            ["ABORTION_PUBLICITY"]),
+        ("DOMESTIC_VIOLENCE_REVIEW", "家庭暴力構成檢查（研究候選）",
+            ["DOMESTIC_RELATION", "DOMESTIC_ABUSE"]),
+        ("DOMESTIC_ORDER_VIOLATION", "違反保護令罪（研究候選）",
+            ["DOMESTIC_ORDER_VALID", "DOMESTIC_ORDER_KNOWN", "DOMESTIC_ORDER_VIOLATION"]),
+        ("DOMESTIC_NOTIFICATION_CHECK", "家暴通報程序（研究檢查）",
+            ["DOMESTIC_SUSPICION", "DOMESTIC_NOTIFICATION_DUTY"]),
+        ("ROBBERY", "強盜（研究候選）",
+            ["ROBBERY_METHOD", "ROBBERY_RESISTANCE", "ROBBERY_PROPERTY", "ROBBERY_INTENT"]),
+        ("SNATCHING", "搶奪（研究候選）",
+            ["SNATCHING_OBJECT", "SNATCHING_ACT", "SNATCHING_INTENT"]),
+        ("CONSTRUCTIVE_ROBBERY", "準強盜（研究候選）",
+            ["PRECEDING_THEFT_OR_SNATCHING", "IMMEDIATE_COERCION", "COERCION_PURPOSE"]),
+        ("VOYEURISM", "妨害秘密窺視竊聽竊錄（研究候選）",
+            ["PRIVATE_ACTIVITY", "VOYEURISM_TOOL", "VOYEURISM_NO_CAUSE"]),
+        ("SEX_IMAGE_RECORD", "未經同意攝錄性影像（研究候選）",
+            ["SEX_IMAGE", "IMAGE_RECORD_NO_CONSENT", "IMAGE_NO_CAUSE"]),
+        ("FORCED_SEX_IMAGE_RECORD", "強制攝錄性影像（研究候選）",
+            ["SEX_IMAGE", "FORCED_IMAGE_RECORD", "IMAGE_COERCION_METHOD"]),
+        ("SEX_IMAGE_DISTRIBUTION", "未經同意散布性影像（研究候選）",
+            ["SEX_IMAGE", "IMAGE_DISTRIBUTION_NO_CONSENT", "IMAGE_DISTRIBUTION_ACT", "IMAGE_NO_CAUSE"]),
+        ("SYNTHETIC_SEX_IMAGE", "科技合成性影像（研究候選）",
+            ["SYNTHETIC_IMAGE", "SYNTHETIC_IMAGE_ACT", "IMAGE_DAMAGE_RISK"]),
+        ("FIREARM_SUPPLY", "槍砲製造販賣運輸等（研究候選）",
+            ["FIREARM_OBJECT", "FIREARM_SUPPLY_ACT", "FIREARM_NO_PERMISSION"]),
+        ("FIREARM_POSSESSION", "槍砲持有寄藏陳列（研究候選）",
+            ["FIREARM_OBJECT", "FIREARM_POSSESSION", "FIREARM_NO_PERMISSION"]),
+        ("FISH_GUN_OFFENSE", "魚槍供應或持有（研究候選）",
+            ["FISH_GUN_OBJECT", "FISH_GUN_ACT", "FISH_GUN_NO_PERMISSION"]),
+        ("AMMUNITION_SUPPLY", "子彈製造販賣運輸等（研究候選）",
+            ["AMMUNITION_OBJECT", "AMMUNITION_SUPPLY_ACT", "AMMUNITION_NO_PERMISSION"]),
+        ("AMMUNITION_POSSESSION", "子彈持有寄藏陳列（研究候選）",
+            ["AMMUNITION_OBJECT", "AMMUNITION_POSSESSION", "AMMUNITION_NO_PERMISSION"]),
+        ("ORGANIZATION_LEAD", "發起主持操縱指揮犯罪組織（研究候選）",
+            ["CRIMINAL_ORGANIZATION", "ORGANIZATION_LEAD_ACT"]),
+        ("ORGANIZATION_PARTICIPATION", "參與犯罪組織（研究候選）",
+            ["CRIMINAL_ORGANIZATION", "ORGANIZATION_PARTICIPATION_ACT"]),
+        ("ORGANIZATION_RECRUIT", "招募犯罪組織成員（研究候選）",
+            ["CRIMINAL_ORGANIZATION", "ORGANIZATION_RECRUIT_ACT"]),
+        ("ORGANIZATION_FINANCING", "非成員資助犯罪組織（研究候選）",
+            ["CRIMINAL_ORGANIZATION", "ORGANIZATION_FINANCING_ACT", "ORGANIZATION_NON_MEMBER"]),
+        ("OBSTRUCT_OFFICIAL", "妨害公務強暴脅迫（研究候選）",
+            ["OFFICIAL_DUTY", "OFFICIAL_COERCION"]),
+        ("OBSTRUCT_OFFICIAL_GROUP", "聚眾妨害公務（研究候選）",
+            ["OFFICIAL_DUTY", "PUBLIC_PLACE", "GROUP_THREE", "OFFICIAL_GROUP_ROLE"]),
+        ("OFFICIAL_PROPERTY_DAMAGE", "毀損隱匿公務掌管物品（研究候選）",
+            ["OFFICIAL_PROPERTY", "OFFICIAL_PROPERTY_ACT"]),
+        ("INSULT_OFFICIAL", "侮辱公務員或公務職務（研究候選）",
+            ["OFFICIAL_DUTY", "OFFICIAL_INSULT"]),
+        ("HARBOR_CRIMINAL", "藏匿犯人或脫逃人（研究候選）",
+            ["HARBOR_PERSON", "HARBOR_ACT"]),
+        ("EVIDENCE_TAMPERING", "偽變造湮滅隱匿刑事證據（研究候選）",
+            ["CRIMINAL_CASE_EVIDENCE", "EVIDENCE_TAMPERING_ACT"]),
+        ("PERJURY", "偽證（研究候選）",
+            ["PROCEEDING_CONTEXT", "SWORN_STATEMENT", "FALSE_STATEMENT", "MATERIAL_FACT"]),
+        ("FALSE_ACCUSATION", "誣告（研究候選）",
+            ["FALSE_ACCUSATION_INTENT", "ACCUSATION_TO_AUTHORITY"]),
+        ("COMPUTER_INTRUSION", "入侵他人電腦（研究候選）",
+            ["COMPUTER_SYSTEM", "COMPUTER_INTRUSION_METHOD", "COMPUTER_NO_CAUSE"]),
+        ("DATA_TAMPERING", "取得刪除變更電磁紀錄（研究候選）",
+            ["EM_RECORD", "EM_TAMPERING_ACT", "COMPUTER_NO_CAUSE", "EM_DAMAGE"]),
+        ("COMPUTER_INTERFERENCE", "干擾他人電腦（研究候選）",
+            ["COMPUTER_SYSTEM", "COMPUTER_INTERFERENCE_ACT", "COMPUTER_NO_CAUSE", "EM_DAMAGE"]),
+        ("PUBLIC_COMPUTER_AGGRAVATION", "公務機關電腦加重檢查（研究候選）",
+            ["PUBLIC_COMPUTER_SYSTEM", "COMPUTER_BASE_OFFENSE"]),
+        ("MALWARE_CREATION", "製作專供犯罪電腦程式（研究候選）",
+            ["MALWARE_PROGRAM", "MALWARE_USE", "EM_DAMAGE"]),
+        ("MONEY_LAUNDERING", "洗錢（研究候選）",
+            ["SPECIFIC_CRIME_PROCEEDS", "MONEY_LAUNDERING_ACT", "MONEY_LAUNDERING_VALUE"]),
+        ("FORCED_SEXUAL_INTERCOURSE", "強制性交（研究候選）",
+            ["SEXUAL_INTERCOURSE", "SEXUAL_COERCION_METHOD"]),
+        ("OPPORTUNISTIC_SEXUAL_CONTACT", "乘機性交或猥褻（研究候選）",
+            ["SEXUAL_CONTACT_TYPE", "SEXUAL_INCAPACITY"]),
+        ("UNDERAGE_SEXUAL_CONTACT", "對未滿16歲者性交或猥褻（研究候選）",
+            ["UNDERAGE_AGE", "UNDERAGE_ACT_TYPE"]),
+        ("AUTHORITY_SEXUAL_CONTACT", "利用權勢性交或猥褻（研究候選）",
+            ["AUTHORITY_RELATION", "AUTHORITY_EXPLOITATION", "AUTHORITY_CONTACT_TYPE"]),
+        ("CHILD_PAID_SEXUAL_CONTACT", "與16歲以上未滿18歲者有對價性行為（研究候選）",
+            ["PAID_SEXUAL_CONTACT", "CHILD_PAID_AGE_TIER", "CHILD_PAID_ADULT_ACTOR"]),
+        ("CHILD_SEXUAL_PROCUREMENT", "使兒少為有對價性行為（研究候選）",
+            ["CHILD_AGE", "PAID_SEXUAL_CONTACT", "CHILD_PROCUREMENT_ACT"]),
+        ("CHILD_FORCED_PAID_SEXUAL_CONTACT", "強制兒少為有對價性行為（研究候選）",
+            ["CHILD_AGE", "PAID_SEXUAL_CONTACT", "CHILD_COERCION_METHOD"]),
+        ("CHILD_SEXUAL_PERFORMANCE", "使兒少性行為供人觀覽（研究候選）",
+            ["CHILD_AGE", "CHILD_SEXUAL_PERFORMANCE_ACT", "CHILD_AUDIENCE"]),
+        ("CHILD_IMAGE_PRODUCTION", "拍攝製造重製兒少性影像（研究候選）",
+            ["CHILD_AGE", "CHILD_SEXUAL_IMAGE", "CHILD_IMAGE_PRODUCTION_ACT"]),
+        ("CHILD_IMAGE_DISTRIBUTION", "散布交付販賣兒少性影像（研究候選）",
+            ["CHILD_AGE", "CHILD_SEXUAL_IMAGE", "CHILD_IMAGE_DISTRIBUTION_ACT"]),
+        ("CHILD_IMAGE_POSSESSION", "持有兒少性影像（研究候選）",
+            ["CHILD_AGE", "CHILD_SEXUAL_IMAGE", "CHILD_IMAGE_POSSESSION_ACT", "CHILD_NO_JUSTIFICATION"])
     ];
 
     public static FraudDebtAnalysis Analyze(SyntheticFraudDebtCase input)
@@ -177,6 +308,8 @@ public static class FraudDebtAnalyzer
         if (string.IsNullOrWhiteSpace(input.CaseId) || !input.CaseId.StartsWith("TEST-", StringComparison.Ordinal))
             throw new LegalAnalysisException("SYNTHETIC_CASE_ID_REQUIRED");
 
+        TemporalContext temporal = input.Temporal ?? TemporalContext.Unspecified();
+        ValidateTemporal(temporal);
         Dictionary<string, SyntheticFact> facts = ValidateFacts(input.Facts);
         Dictionary<string, SyntheticEvidence> evidence = ValidateEvidence(input.Evidence, facts);
 
@@ -236,13 +369,26 @@ public static class FraudDebtAnalyzer
 
         var draft = new FraudDebtDraft(
             input.CaseId, NotLegallyReviewed, Withheld, false, false, false, true, NotVerified,
-            findings.AsReadOnly(), relations.AsReadOnly(), gaps.AsReadOnly(), candidates.AsReadOnly());
+            findings.AsReadOnly(), relations.AsReadOnly(), gaps.AsReadOnly(), candidates.AsReadOnly(), temporal);
         return new FraudDebtAnalysis(draft, TraceGraph.Build(input, draft));
     }
 
     public static ElementFinding FindElement(FraudDebtDraft draft, string elementId) =>
         draft.Elements.FirstOrDefault(element => element.ElementId == elementId)
         ?? throw new LegalAnalysisException("UNKNOWN_ELEMENT_ID");
+
+    private static void ValidateTemporal(TemporalContext temporal)
+    {
+        bool valid = ValidTemporalPart(temporal.EventDateStatus, temporal.EventAt) &&
+            ValidTemporalPart(temporal.ProcedureDateStatus, temporal.ProcedureAt) &&
+            ValidTemporalPart(temporal.AnalysisDateStatus, temporal.AnalysisAt) &&
+            temporal.TemporalRuleStatus == TemporalContext.NotVerified;
+        if (!valid) throw new LegalAnalysisException("INVALID_TEMPORAL_CONTEXT");
+    }
+
+    private static bool ValidTemporalPart(string status, DateTimeOffset? value) =>
+        status == TemporalContext.Provided ? value.HasValue :
+        status == TemporalContext.Unknown ? !value.HasValue : false;
 
     private static Dictionary<string, SyntheticFact> ValidateFacts(IReadOnlyList<SyntheticFact> facts)
     {

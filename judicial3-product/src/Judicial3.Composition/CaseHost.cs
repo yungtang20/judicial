@@ -25,7 +25,7 @@ public static class CaseHost
     public static ApprovalBaseline EgressApprovalBaseline =>
         ApprovalBaseline.AgencyApprovedSkeleton(ApprovalExpiry);
 
-    /// <summary>建立指定案件的 AI 出站 gateway（取密走 DPAPI，provider 依 <paramref name="providerName"/> 選 adapter）。</summary>
+    /// <summary>建立指定案件的 AI 出站 gateway（取密走 IAiKeyProvider，provider 依 <paramref name="providerName"/> 選 adapter）。</summary>
     public static AiGateway BuildAiGateway(Guid caseId, string providerName, IAiKeyProvider keys, HttpClient http,
         bool syntheticOnly = false)
     {
@@ -34,6 +34,7 @@ public static class CaseHost
         IAiClient client = providerName switch
         {
             "NVIDIA" => new NvidiaClient(http, keySupplier),
+            "Agnes" => new AgnesClient(http, keySupplier),
             "Gemini" => new GeminiClient(http, keySupplier),
             "LightVela" => new LightVelaClient(http, keySupplier),
             _ => throw new ArgumentException("未知 AI 供應商。", nameof(providerName))

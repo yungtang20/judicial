@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Judicial3.Legal.Catalog;
 
 namespace Judicial3.Ai;
 
@@ -16,7 +17,9 @@ public sealed record LegalArticleSnapshot(
     string? CitedAs,
     string VersionDateIso,
     string TextSha256,
-    string SnapshotId);
+    string SnapshotId,
+    int? ParagraphCount = null,
+    string? RawSnapshotStatus = null);
 
 /// <summary>
 /// 單一要件引用法源的解析結果。<see cref="Snapshot"/> 非 null 才代表已對上凍結快照；
@@ -60,40 +63,24 @@ public sealed class LegalSourceCatalog
     public static LegalSourceCatalog LoadFromFile(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        return Parse(File.ReadAllText(path));
+        return FromAuthority(LegalSourceAuthority.LoadFromFile(path));
     }
 
-    public static LegalSourceCatalog Parse(string json)
+    public static LegalSourceCatalog Parse(string json, string? manifestDirectory = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(json);
-        using var document = JsonDocument.Parse(json);
-        if (!document.RootElement.TryGetProperty("articles", out var articles) ||
-            articles.ValueKind != JsonValueKind.Array)
-            throw new InvalidDataException("Legal source manifest has no articles array.");
+        return FromAuthority(LegalSourceAuthority.Parse(json, manifestDirectory));
+    }
 
-        var catalog = new Dictionary<string, LegalArticleSnapshot>(StringComparer.Ordinal);
-        foreach (var article in articles.EnumerateArray())
-        {
-            if (article.ValueKind != JsonValueKind.Object) continue;
-            if (!article.TryGetProperty("status", out var status) || status.GetString() != "VERIFIED") continue;
-            string articleKey = RequiredString(article, "articleKey");
-            string lawName = RequiredString(article, "lawName");
-            string articleNumber = RequiredString(article, "articleNumber");
-            string? citedAs = OptionalString(article, "citedAs");
-            string version = RequiredString(article, "lawVersionDateISO");
-            string textSha256 = RequiredString(article, "textSha256");
-            string snapshotId = RequiredString(article, "snapshotId");
-            string text = RequiredString(article, "text");
-            string computedHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-            if (!string.Equals(computedHash, textSha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException($"Legal article '{articleKey}' has an invalid textSha256.");
-            int? paragraph = article.TryGetProperty("paragraph", out var p) && p.ValueKind == JsonValueKind.Number && p.TryGetInt32(out int value)
-                ? value
-                : null;
-            if (!catalog.TryAdd(articleKey, new LegalArticleSnapshot(
-                articleKey, lawName, articleNumber, paragraph, citedAs, version, textSha256, snapshotId)))
-                throw new InvalidDataException($"Duplicate legal article key '{articleKey}'.");
-        }
+    private static LegalSourceCatalog FromAuthority(LegalSourceAuthority authority)
+    {
+        var catalog = authority.Articles.ToDictionary(
+            pair => pair.Key,
+            pair => new LegalArticleSnapshot(
+                pair.Value.ArticleKey, pair.Value.LawName, pair.Value.ArticleNumber, pair.Value.Paragraph,
+                pair.Value.CitedAs, pair.Value.VersionDateIso, pair.Value.TextSha256, pair.Value.SnapshotId,
+                pair.Value.ParagraphCount, pair.Value.RawSnapshotStatus),
+            StringComparer.Ordinal);
         return new LegalSourceCatalog(catalog, true);
     }
 

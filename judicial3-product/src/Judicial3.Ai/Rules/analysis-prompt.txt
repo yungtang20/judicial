@@ -27,5 +27,5 @@ evidenceGaps 分類規則（重要，至少各一條，除非輸入已載明）�
 17. 每要件 inference（推論標記）：判斷直接引自輸入文字 → ConfirmedFact（且 status 非 Unknown 時 basisQuotes 至少 1 條逐字引文）；由 AI 從輸入合理推得 → AiInference（basisQuotes 可為 0 至 3）；輸入欠缺、無從判定 → SourceMissing（basisQuotes 必須為空陣列）。
 18. 每要件 support／against 各以一句寫明依據；無支持寫「（無）」，無反證寫「（無）」，不得留空字串以外之空白。
 證據缺口結構規則（重要）：
-19. evidenceGaps 以物件陣列回傳，category 限三值：SubjectiveEvidence（主觀證據）、ObjectiveTrace（客觀跡證）、ProcedureCheck（程序查核）；text 具體到「查什麼、怎麼查」。最多 8 條；未載明時至少各類型一條，除非輸入已直接載明。
+19. evidenceGaps 永遠必須存在且為 JSON 陣列，不得省略、null、字串或單一物件；無缺口時回 []。category 限三值：SubjectiveEvidence（主觀證據）、ObjectiveTrace（客觀跡證）、ProcedureCheck（程序查核）；text 具體到「查什麼、怎麼查」。最多 8 條；未載明時至少各類型一條，除非輸入已直接載明。
 20. 每個 element 可另加 legalArticleKey（選填）：只有當該要件的條號已可確定時，才用「法規全名#條號」格式（例：「中華民國刑法#339」；有項次時「中華民國刑法#339#1」）。不確定就不要填；不得杜撰、不得以「條號待查」或空格填入。

@@ -1,6 +1,6 @@
 {
   "schema": "lsk-public-knowledge-provenance/v1",
-  "snapshot_date": "2026-11-30",
+  "snapshot_date": "2026-12-06",
   "scope": "PUBLIC_OFFICIAL_TEXTS_ONLY",
   "authority": "legal-skill/knowledge/public is the working authority from 2026-11-28; the datasys snapshot is a frozen read-only reference (no sync back)",
   "source_root": "D:/工作用/_refs/datasys/legal-skills-taiwan/knowledge",
@@ -10,8 +10,8 @@
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "dac07917885d59df8044aed66424eae2dd3de4e86b0a46d30b347f4127d3fc4c",
-      "sources": 57
+      "sha256": "c52e868f7359dbf1d7eda09d671a866246036434b065216329acd6633baaacdd",
+      "sources": 112
     },
     "sexual_harassment_public_sources.json": {
       "sha256": "37254b1e2381a799599f2e0503f37a8363199f918dec362c3e4c1ea7070e5af4",
@@ -30,7 +30,7 @@
       "sources": 6
     },
     "police_coverage_map.json": {
-      "sha256": "5a49cd664f215fce947e1ccd746f6398937a8b50478eb50eae17bb56b4cdc424",
+      "sha256": "e47a3d232915d095c64f830ef51546be7fef504901864258c4a98c5a97586dfd",
       "items": 12,
       "provided": 10,
       "pending": 2
@@ -40,8 +40,8 @@
       "sources": 3
     },
     "police_procedure_public_sources.json": {
-      "sha256": "e199eca222b662a9147acdd4eaf28366f1745ec6cff6eed85266a58bdd1ebfd7",
-      "sources": 45
+      "sha256": "0e4aa26ba00459827e32f076978f16fef10db441f29d63e0d9f3241a8c23199f",
+      "sources": 47
     }
   },
   "references": {
@@ -90,6 +90,9 @@
     "STATUTE-UPDATE-CIVIL-20261130: 新增 civil_public_sources.json 共19筆，涵蓋侵權、共同侵權、人格法益、與有過失、不可歸責、違約金、不當得利、代理與連帶債務；MCP 與 LawSingle 核對一致。",
     "STATUTE-UPDATE-CIVIL-20261203: 民事目錄新增民法第226、227、227-1條；taiwan-legal-db 與官方單條頁文字一致，行為時適用性仍為 NOT_VERIFIED。",
     "STATUTE-UPDATE-AGENCY-20261203: 民事目錄新增民法第169條；taiwan-legal-db 與官方單條頁文字一致，連結代理研究問句，行為時適用性仍為 NOT_VERIFIED。",
-    "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。"
+    "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。",
+    "COMMON-OFFENSES-BATCH2-20261204: criminal 新增刑法第185-3、210、211、216、217、302、335、349條；police_procedure 新增道路交通安全規則第114條。文字取自官方 LawSingle，並由 LawAll 逐字交叉核對一致；刑事與道路行政酒精門檻分列。毒駕行政院公告品項濃度仍須按行為時版本查證；所有來源行為時適用性維持 NOT_VERIFIED。",
+    "COMMON-OFFENSES-COMPLETE-20261204: criminal 擴充至112筆，新增本批人身暴力、強盜搶奪、性影像、槍砲組織、妨害司法、電腦洗錢及性自主兒少條文。本批新增47筆均由官方 LawSingle 取得並與 LawAll 核對一致；完整 manifest 的100筆中99筆 LawAll 一致，毒品危害防制條例第2條未取得解析比對。兒少性剝削條例沿革版本未能由現有解析器辨識，僅記現行法規版本與原文核對結果。行為時適用性全部維持 NOT_VERIFIED，獨立法律審查仍未完成。",
+    "INVESTIGATION-CONFIDENTIALITY-20261206: 新增《偵查不公開作業辦法》全文15條（C0010028:1-15），由 taiwan-legal-db 官方 LawAll API 取得並保存原始回應與 text_sha256；police_coverage_map 新增 INVESTIGATION_CONFIDENTIALITY=PROVIDED。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING，行為時適用性及個案公開適法性不因此核定。"
   ]
 }

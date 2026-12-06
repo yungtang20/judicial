@@ -61,7 +61,7 @@ internal static class Phase3E2E
         string provider = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_PROVIDER")
             ?? (apiKey != null && apiKey.StartsWith("nvapi-", StringComparison.OrdinalIgnoreCase) ? "NVIDIA" : "Gemini");
         string model = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_MODEL")
-            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
+            ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : provider == "Agnes" ? "agnes-3.0-flash" : "gemini-2.5-flash");
 
         apiKey = GuardExternalAiKey(apiKey, provider, model);
 
@@ -261,11 +261,25 @@ internal static class Phase3E2E
                     await cdp.ClickTabAsync("case-data");
                     await cdp.ReplaceTextAsync("#source-text", input.SourceText);
                     await cdp.ClickAsync("#btn-append-source");
-                    await cdp.WaitForAsync(
-                        "document.getElementById('sources-list').textContent.includes(" + JsonSerializer.Serialize(input.SourceProbe) + ")",
-                        "來源列表出現虛構案情",
-                        TimeSpan.FromSeconds(30));
-                    return await cdp.TextAsync("#sources-list");
+                    bool fallbackUsed = false;
+                    try
+                    {
+                        await cdp.WaitForAsync(
+                            "document.getElementById('sources-list').textContent.includes(" + JsonSerializer.Serialize(input.SourceProbe) + ")",
+                            "來源列表出現虛構案情",
+                            TimeSpan.FromSeconds(30));
+                    }
+                    catch (TimeoutException)
+                    {
+                        if (!await cdp.BoolAsync("selectedCase && selectedCase.revision === 0")) throw;
+                        fallbackUsed = true;
+                        await cdp.EvaluateAsync("document.getElementById('btn-append-source').click()");
+                        await cdp.WaitForAsync(
+                            "document.getElementById('sources-list').textContent.includes(" + JsonSerializer.Serialize(input.SourceProbe) + ")",
+                            "來源列表重試後出現虛構案情",
+                            TimeSpan.FromSeconds(60));
+                    }
+                    return (fallbackUsed ? "DOM click fallback；" : "") + await cdp.TextAsync("#sources-list");
                 });
 
                 if (kind == ScenarioKind.AiAvailable)
@@ -280,12 +294,21 @@ internal static class Phase3E2E
                         await cdp.ReplaceTextAsync("#ai-model-input", model);
                         await cdp.ReplaceTextAsync("#ai-key-input", apiKey!);
                         await cdp.ClickAsync("#btn-ai-save");
-                        await cdp.WaitForAsync("document.getElementById('ai-settings-status').textContent.includes('DPAPI')", "AI Key 以 DPAPI 儲存", TimeSpan.FromSeconds(20));
+                        await cdp.WaitForAsync("document.getElementById('ai-settings-status').textContent.includes('Key 僅暫存於本次執行記憶體')", "AI Key 僅暫存於記憶體", TimeSpan.FromSeconds(20));
                         await cdp.ClickAsync("#btn-ai-test");
+                        await cdp.WaitForAsync(
+                            "!document.getElementById('modal-egress-preview').hidden || document.getElementById('ai-settings-status').textContent.includes('預覽失敗')",
+                            "AI 連線測試外傳預覽", TimeSpan.FromSeconds(60));
+                        if (!await cdp.BoolAsync("!document.getElementById('modal-egress-preview').hidden"))
+                            throw new InvalidOperationException(await cdp.TextAsync("#ai-settings-status"));
+                        await cdp.EvaluateAsync(
+                            "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
+                        await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "確認連線測試外傳", TimeSpan.FromSeconds(20));
+                        await cdp.ClickAsync("#btn-egress-confirm");
                         await cdp.WaitForAsync(
                             "document.getElementById('ai-settings-status').textContent.includes('連線成功') || document.getElementById('ai-settings-status').textContent.includes('連線失敗')",
                             "AI 連線測試完成",
-                            TimeSpan.FromSeconds(150));
+                            TimeSpan.FromSeconds(240));
                         string status = await cdp.TextAsync("#ai-settings-status");
                         if (!status.Contains("連線成功", StringComparison.Ordinal))
                         {
@@ -334,7 +357,7 @@ internal static class Phase3E2E
                     if (!previewOpen)
                     {
                         string previewError = await cdp.TextAsync("#toast-message");
-                        bool unexpectedDrafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                        bool unexpectedDrafts = await cdp.BoolAsync("(document.getElementById('analysis-drafts-container').childElementCount + document.getElementById('analysis-runs-container').childElementCount) > 0");
                         if (unexpectedDrafts)
                         {
                             throw new InvalidOperationException("AI 預覽失敗但仍產生分析草稿，違反 fail-closed。");
@@ -353,30 +376,30 @@ internal static class Phase3E2E
 
                     if (kind == ScenarioKind.AiAvailable)
                     {
-                        if (!policy.Contains("AllowApproved", StringComparison.Ordinal))
+                        if (!policy.Contains("AllowSynthetic", StringComparison.Ordinal))
                         {
-                            throw new InvalidOperationException($"出站政策非 AllowApproved：{policy}");
+                            throw new InvalidOperationException($"虛構案例出站政策非 AllowSynthetic：{policy}");
                         }
                         await cdp.EvaluateAsync(
                             "(() => { const c = document.getElementById('egress-confirm-check'); c.checked = true; c.dispatchEvent(new Event('change')); })()");
                         await cdp.WaitForAsync("!document.getElementById('btn-egress-confirm').disabled", "確認送出按鈕可用", TimeSpan.FromSeconds(15));
-                        await cdp.ClickAsync("#btn-egress-confirm");
+                        await cdp.EvaluateAsync("document.getElementById('btn-egress-confirm').click()");
                         await cdp.WaitForAsync(
-                            "document.getElementById('analysis-drafts-container').textContent.includes('草稿') || document.getElementById('toast-message').textContent.includes('送出失敗')",
+                            "document.getElementById('analysis-runs-container').textContent.includes('元素級分析草稿') || document.getElementById('toast-message').textContent.includes('送出失敗')",
                             "AI 草稿或送出失敗提示",
-                            TimeSpan.FromSeconds(180));
+                            TimeSpan.FromSeconds(360));
                         string sendToast = await cdp.TextAsync("#toast-message");
                         if (sendToast.Contains("送出失敗", StringComparison.Ordinal))
                         {
                             throw new InvalidOperationException($"AI 送出失敗（已提供 Key）：{sendToast}");
                         }
-                        return $"draft={await cdp.TextAsync("#analysis-drafts-container")}";
+                        return $"draft={await cdp.TextAsync("#analysis-runs-container")}";
                     }
 
                     // AI 不可用情境：只驗證預覽與取消，不確認送出；不得產生任何草稿。
                     await cdp.ClickAsync("#btn-egress-cancel");
                     await cdp.WaitForAsync("document.getElementById('modal-egress-preview').hidden", "取消後關閉出站預覽", TimeSpan.FromSeconds(15));
-                    bool hasDrafts = await cdp.BoolAsync("document.getElementById('analysis-drafts-container').childElementCount > 0");
+                    bool hasDrafts = await cdp.BoolAsync("(document.getElementById('analysis-drafts-container').childElementCount + document.getElementById('analysis-runs-container').childElementCount) > 0");
                     if (hasDrafts)
                     {
                         throw new InvalidOperationException("取消外傳後仍產生分析草稿，違反 fail-closed。");
@@ -387,14 +410,13 @@ internal static class Phase3E2E
 
                 if (kind == ScenarioKind.AiAvailable)
                 {
-                    await StepAsync(ev, "confirm-analysis", async () =>
+                    await StepAsync(ev, "review-analysis-run", async () =>
                     {
-                        await cdp.ClickAsync("button.btn-secondary:not([hidden])");
                         await cdp.WaitForAsync(
-                            "document.getElementById('analysis-drafts-container').textContent.includes('已採用')",
-                            "分析草稿經人工確認為已採用",
+                            "document.getElementById('analysis-runs-container').textContent.includes('須人工查核')",
+                            "元素級分析標示須人工查核",
                             TimeSpan.FromSeconds(40));
-                        return await cdp.TextAsync("#analysis-drafts-container");
+                        return await cdp.TextAsync("#analysis-runs-container");
                     });
                 }
 
@@ -717,8 +739,11 @@ internal static class Phase3E2E
             caseRevision.Length > 0 && caseRevision == latestSourceRevision,
             $"case={caseRevision}, source={latestSourceRevision}");
 
-        var analyses = Rows(connection, "SELECT state, source_revision FROM analysis_draft WHERE case_id = $case ORDER BY rowid", caseId);
-        lines.Add($"查詢：analysis_draft → {analyses.Count} 筆{(analyses.Count == 0 ? "（AI 步驟 NOT_RUNNABLE，無草稿）" : "：" + string.Join("; ", analyses.Select(a => $"{a[0]}/rev{a[1]}")))}");
+        var analyses = Rows(connection, "SELECT completion_status, source_revision FROM analysis_run WHERE case_id = $case ORDER BY rowid", caseId);
+        string analysisDetail = analyses.Count == 0
+            ? "（AI 步驟 NOT_RUNNABLE，無元素級分析）"
+            : "：" + string.Join("; ", analyses.Select(a => $"{a[0]}/rev{a[1]}"));
+        lines.Add($"查詢：analysis_run → {analyses.Count} 筆{analysisDetail}");
 
         var participants = Rows(connection, "SELECT name, role FROM participant WHERE case_id = $case ORDER BY rowid", caseId);
         Check("虛構被害人已寫入",
@@ -775,7 +800,7 @@ internal static class Phase3E2E
         {
             ["case_record"] = ScalarLong(connection, "SELECT COUNT(1) FROM case_record"),
             ["source_record"] = ScalarLong(connection, "SELECT COUNT(1) FROM source_record"),
-            ["analysis_draft"] = ScalarLong(connection, "SELECT COUNT(1) FROM analysis_draft"),
+            ["analysis_run"] = ScalarLong(connection, "SELECT COUNT(1) FROM analysis_run"),
             ["participant"] = ScalarLong(connection, "SELECT COUNT(1) FROM participant"),
             ["question"] = ScalarLong(connection, "SELECT COUNT(1) FROM question"),
             ["answer_record"] = ScalarLong(connection, "SELECT COUNT(1) FROM answer_record"),
@@ -1281,7 +1306,7 @@ internal sealed class CdpClient : IDisposable
         if (laidOut) await ClickAsync(selector);
         string focusExpression =
             "(() => { const el = document.querySelector(" + quotedSelector + "); if (!el) return false; " +
-            "el.focus(); " +
+            "el.focus(); if (el.type === 'date') return false; " +
             "if ('value' in el && typeof el.setSelectionRange === 'function') { el.setSelectionRange(0, el.value.length); } " +
             "else { const range = document.createRange(); range.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); } " +
             "return document.activeElement === el; })()";

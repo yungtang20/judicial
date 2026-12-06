@@ -19,7 +19,7 @@ public sealed class LegalSourceBindingTests
         var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
 
         Assert.True(catalog.IsAvailable);
-        Assert.Equal(34, catalog.VerifiedArticleCount);
+        Assert.Equal(100, catalog.VerifiedArticleCount);
 
         var citation = catalog.Resolve("中華民國刑法#339");
         Assert.True(citation.IsVerified);
@@ -45,6 +45,12 @@ public sealed class LegalSourceBindingTests
     [InlineData("刑事訴訟法#131-1")]
     [InlineData("刑事訴訟法#139")]
     [InlineData("刑事訴訟法#152")]
+    [InlineData("中華民國刑法#271")]
+    [InlineData("家庭暴力防治法#61")]
+    [InlineData("兒童及少年性剝削防制條例#31")]
+    [InlineData("槍砲彈藥刀械管制條例#8")]
+    [InlineData("組織犯罪防制條例#3")]
+    [InlineData("洗錢防制法#2")]
     public void ManifestResolvesLoop4ResearchSources(string articleKey)
     {
         var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());

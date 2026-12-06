@@ -51,6 +51,7 @@
       "judicial3.ai": {
         "type": "Project",
         "dependencies": {
+          "Judicial3.Legal": "[1.0.0, )",
           "Judicial3.Privacy": "[1.0.0, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.14, )"
         }

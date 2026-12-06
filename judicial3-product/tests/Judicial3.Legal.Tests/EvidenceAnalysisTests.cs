@@ -24,7 +24,7 @@ public sealed class EvidenceAnalysisTests
         FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(input);
         Assert.All(analysis.Draft.Elements, element => Assert.Equal("NOT_DETERMINED", element.ElementStatus));
         Assert.DoesNotContain(analysis.Draft.CandidateOffenses,
-            candidate => candidate.ElementIds.Any(id => id.StartsWith("EVIDENCE_", StringComparison.Ordinal)));
+            candidate => candidate.ElementIds.Any(id => EvidenceCatalog.All.Any(element => element.Id == id)));
 
         PublicSourceCatalog sources = PublicSourceCatalog.LoadDirectory(
             LegalSkillLayout.Resolve().PublicKnowledgeRoot);

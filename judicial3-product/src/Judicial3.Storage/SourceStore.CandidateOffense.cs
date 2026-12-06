@@ -277,7 +277,7 @@ public sealed partial class SourceStore
         using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT id, case_id, run_id, source_revision, input_digest, offense, status, reasons_for, reasons_against,
-                   origin, created_at
+                   COALESCE(generation_kind, origin), created_at
             FROM candidate_offense WHERE case_id = $case ORDER BY created_at, rowid
             """;
         command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
@@ -392,7 +392,7 @@ public sealed partial class SourceStore
         using (var command = connection.CreateCommand())
         {
             command.CommandText = """
-                SELECT case_id, run_id, source_revision, input_digest, offense, status, reasons_for, reasons_against, origin, created_at
+                SELECT case_id, run_id, source_revision, input_digest, offense, status, reasons_for, reasons_against, COALESCE(generation_kind, origin), created_at
                 FROM candidate_offense WHERE id = $id
                 """;
             command.Parameters.AddWithValue("$id", id.ToString("D"));

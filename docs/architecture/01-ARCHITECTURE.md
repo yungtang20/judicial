@@ -88,16 +88,20 @@ Application → Privacy（分類、假名化、預覽、政策）→ 使用者�
 
 | 契約 | 位置 | 規則 |
 |:--|:--|:--|
-| 公開法源 | `Judicial3.Legal.Catalog.PublicSourceCatalog` | schema `lst-public-research-sources/v1`；SHA256 fail closed |
+| 公開法源 | `Judicial3.Legal.Catalog.PublicSourceCatalog` | schema `lst-public-research-sources/v1`；SHA256 fail closed；保留核對方式、版本與關聯欄位 |
+| manifest 與部署快照 | `Judicial3.Legal.Catalog.LegalSourceAuthority` | 唯一 manifest 解析器；重算部署 raw SHA256，區分 VERIFIED、ABSENT、MISMATCH；Ai 只做配接 |
+| 個案候選選取 | `Judicial3.Legal.Analysis.CandidateSelection` | 明確候選與結構化要件驅動；輸出匹配數、比例、範圍與 ScopedDraft；不從自由文字猜罪名 |
+| 研究時間 | `Judicial3.Legal.Analysis.TemporalContext` | 行為、程序、分析時間各自 PROVIDED／UNKNOWN；規則固定 NOT_VERIFIED，不代選行為時法 |
 | 法源目錄完整性 | `Judicial3.Legal.Catalog.CatalogIntegrity` | Python `verify_catalog` 對照；scope、kind、URL host、pcode、hash、事件日適用性 |
 | 快照 provenance | `Judicial3.Legal.Catalog.ProvenanceIntegrity` | 檔案 SHA256、來源計數、涵蓋圖統計與 basis 解析 |
 | 警察涵蓋圖 | `Judicial3.Legal.Coverage.PoliceCoverageMap` | schema `lst-police-coverage-map/v1`；items 與 additional_areas；PROVIDED 必須有 legal_basis；每個 basis 必須存在 |
 | 動態追問 | `Judicial3.Legal.Interview.FollowUpEngine` | 回答分類驅動；停止條件、輪次上限、重複偵測與歷史保留；草稿固定 WITHHELD，回答僅為未驗證陳述 |
 | 追問持久化 | `Judicial3.Application.FollowUp.FollowUpApplication`、`SourceStore.FollowUp`（schema v18） | 初輪由要件缺口提案；草稿／回答／事件同交易落庫；只追加，草稿僅能由 PendingReview 經人工審查更新；還原不一致 fail closed |
-| 要件分析 | `Judicial3.Legal.Analysis.FraudDebtAnalyzer` | 16 個詐欺／民事要件目錄；呼叫端自稱事實不改寫要件；全部 `NOT_DETERMINED`、候選 `WITHHELD`、缺口分類，輸入限 `TEST-` 案件 |
+| 要件分析 | `Judicial3.Legal.Analysis.FraudDebtAnalyzer` | 全目錄要件與候選；呼叫端自稱事實不改寫要件；全部 `NOT_DETERMINED`、候選 `WITHHELD`、缺口分類，輸入限 `TEST-` 案件 |
+| 證據失效評估 | `Judicial3.Application.CaseApplication.AssessEvidenceChange` | 從實際 run 封套重算受影響要件、候選與問句；只標待重算，不改寫原分析 |
 | 證據失效 | `Judicial3.Legal.Analysis.EvidenceInvalidation` | 證據新增／撤回／修改 → 受影響要件、問句與候選；只要求重算，不自動改結論 |
 | 追溯 | `Judicial3.Legal.Trace.TraceGraph` | 事實／證據／要件／問句／法源雙向邊；邊狀態一律標未核驗，缺節點回 `TRACE_REFERENCE_NOT_FOUND` |
-| 問句規劃 | `Judicial3.Legal.Questions.QuestionPlanner` | 角色與要件優先序；未覆蓋要件列缺口；草稿 `UNAPPROVED_RESEARCH_DRAFT`、欄位使用 `NOT_PERMITTED` |
+| 問句規劃 | `Judicial3.Legal.Questions.QuestionPlanner` | 角色與要件優先序；可傳入候選選取範圍，空範圍不產題；未覆蓋要件列缺口；草稿 `UNAPPROVED_RESEARCH_DRAFT`、欄位使用 `NOT_PERMITTED` |
 | 警政程序 | `Judicial3.Legal.Police.ProcedureReview` | 受理／告訴／暫停詢問／權利告知檢查點；僅 `HUMAN_REVIEW_REQUIRED`，不判定程序合法 |
 | 警權界線 | `Judicial3.Legal.Police.PolicePowersScreen` | 13 項檢查、條文 SHA256 與引註鎖定、嚴格版本 `2011-04-27`；`RESEARCH_ONLY`／`NOT_PERMITTED` |
 | 法規沿革 | `Judicial3.Legal.Sources.LawHistory` | 呼叫端提供官方回應；來源身分、版本排序、最新文字差異；公布日不得當成施行日 |

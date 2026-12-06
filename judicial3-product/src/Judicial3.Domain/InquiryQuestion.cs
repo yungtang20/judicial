@@ -4,7 +4,7 @@ namespace Judicial3.Domain;
 /// 問句建立來源（schema v11 的 question.origin）。<see cref="Legacy"/> 只代表「升級前既有問句」，
 /// 不得用來推測該問句是人工或 AI 產生，也不得回填成其他值以外的猜測結果。
 /// </summary>
-public enum QuestionOrigin { Legacy, Manual, Ai }
+public enum QuestionOrigin { Legacy, Manual, Ai, OfflineResearch }
 
 /// <summary>
 /// 正式詢問的開放式第一題文字（票 Core 03）。文字不預設任何犯罪罪名，

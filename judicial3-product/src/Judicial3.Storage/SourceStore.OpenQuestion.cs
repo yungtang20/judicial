@@ -230,7 +230,7 @@ public sealed partial class SourceStore
         using var connection = Connect();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT q.id, q.participant_id, q.content, q.purpose, q.review, q.origin, q.created_at, q.asked_at, q.is_opening,
+            SELECT q.id, q.participant_id, q.content, q.purpose, q.review, COALESCE(q.generation_kind, q.origin), q.created_at, q.asked_at, q.is_opening,
                    s.source_id, s.revision, s.start, s.length
             FROM question q LEFT JOIN question_source s ON s.question_id = q.id
             WHERE q.case_id = $case ORDER BY q.rowid, s.rowid

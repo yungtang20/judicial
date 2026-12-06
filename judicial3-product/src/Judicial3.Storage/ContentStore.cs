@@ -291,11 +291,20 @@ public sealed partial class SourceStore
 
     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(operationId);
+        return AcceptGeneratedQuestionBatch(id, revision, questions, inputDigest, "Ai", operationId);
+    }
+
+    public IReadOnlyList<QuestionRecord> AcceptOfflineResearchQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string inputDigest) =>
+        AcceptGeneratedQuestionBatch(id, revision, questions, inputDigest, "OfflineResearch", null);
+
+    private IReadOnlyList<QuestionRecord> AcceptGeneratedQuestionBatch(
+        CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string inputDigest, string generationKind, string? operationId)
+    {
         if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
         if (revision <= 0) throw new ArgumentException("Case and revision are required.", nameof(id));
         ArgumentNullException.ThrowIfNull(questions);
         if (questions.Count is < 1 or > 12) throw new ArgumentException("A batch must contain 1 to 12 questions.");
-        ArgumentException.ThrowIfNullOrWhiteSpace(operationId);
         ArgumentException.ThrowIfNullOrWhiteSpace(inputDigest);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
@@ -325,8 +334,8 @@ public sealed partial class SourceStore
             using var insert = connection.CreateCommand();
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision, created_by)
-                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai', $createdAt, $sourceRevision, $createdBy)
+                INSERT INTO question(id, case_id, participant_id, content, purpose, review, origin, created_at, source_revision, created_by, generation_kind)
+                VALUES ($id, $case, $participant, $content, $purpose, 'Draft', 'Ai', $createdAt, $sourceRevision, $createdBy, $generationKind)
                 """;
             insert.Parameters.AddWithValue("$id", question.Id.Value.ToString("D"));
             insert.Parameters.AddWithValue("$case", id.Value.ToString("D"));
@@ -336,6 +345,7 @@ public sealed partial class SourceStore
             insert.Parameters.AddWithValue("$content", question.Text);
             insert.Parameters.AddWithValue("$purpose", question.Purpose);
             insert.Parameters.AddWithValue("$createdBy", question.CreatedBy is { } cb ? cb.Value.ToString("D") : DBNull.Value);
+            insert.Parameters.AddWithValue("$generationKind", generationKind);
             insert.ExecuteNonQuery();
             foreach (var reference in question.Sources)
             {
@@ -350,22 +360,25 @@ public sealed partial class SourceStore
                 link.ExecuteNonQuery();
             }
         }
-        using var complete = connection.CreateCommand();
-        complete.Transaction = transaction;
-        complete.CommandText = """
-            UPDATE ai_operation SET status = 'Completed', completed_at = $at,
-                accepted_artifact_kind = 'question_batch', accepted_artifact_id = $artifact
-            WHERE operation_id = $op AND case_id = $case AND source_revision = $revision
-              AND input_digest = $digest AND kind = 'QuestionsGenerate' AND status = 'Pending'
-              AND source_revision = (SELECT revision FROM case_record WHERE id = $case)
-            """;
-        complete.Parameters.AddWithValue("$at", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
-        complete.Parameters.AddWithValue("$artifact", JsonSerializer.Serialize(questions.Select(q => q.Id.Value.ToString("D"))));
-        complete.Parameters.AddWithValue("$op", operationId);
-        complete.Parameters.AddWithValue("$case", id.Value.ToString("D"));
-        complete.Parameters.AddWithValue("$revision", revision);
-        complete.Parameters.AddWithValue("$digest", inputDigest);
-        if (complete.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is no longer valid.");
+        if (generationKind == "Ai")
+        {
+            using var complete = connection.CreateCommand();
+            complete.Transaction = transaction;
+            complete.CommandText = """
+                UPDATE ai_operation SET status = 'Completed', completed_at = $at,
+                    accepted_artifact_kind = 'question_batch', accepted_artifact_id = $artifact
+                WHERE operation_id = $op AND case_id = $case AND source_revision = $revision
+                  AND input_digest = $digest AND kind = 'QuestionsGenerate' AND status = 'Pending'
+                  AND source_revision = (SELECT revision FROM case_record WHERE id = $case)
+                """;
+            complete.Parameters.AddWithValue("$at", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+            complete.Parameters.AddWithValue("$artifact", JsonSerializer.Serialize(questions.Select(q => q.Id.Value.ToString("D"))));
+            complete.Parameters.AddWithValue("$op", operationId);
+            complete.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+            complete.Parameters.AddWithValue("$revision", revision);
+            complete.Parameters.AddWithValue("$digest", inputDigest);
+            if (complete.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is no longer valid.");
+        }
         transaction.Commit();
         return questions;
     }

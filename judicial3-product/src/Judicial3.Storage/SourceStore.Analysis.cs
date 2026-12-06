@@ -198,7 +198,9 @@ public sealed partial class SourceStore
         bool requiresHumanReview, string rawJson,
         IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
         IReadOnlyList<CandidateOffenseInput> candidates,
-        DateTimeOffset recordedAt)
+        DateTimeOffset recordedAt,
+        string generationKind = "Ai",
+        AnalysisCompletionStatus completionStatus = AnalysisCompletionStatus.Complete)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         if (sourceRevision <= 0) throw new ArgumentOutOfRangeException(nameof(sourceRevision));
@@ -206,7 +208,8 @@ public sealed partial class SourceStore
         ArgumentException.ThrowIfNullOrWhiteSpace(modelVersion);
         if (string.IsNullOrWhiteSpace(inputDigest) || inputDigest.Length != 64)
             throw new ArgumentException("input digest must be 64 hex characters.", nameof(inputDigest));
-        ArgumentException.ThrowIfNullOrWhiteSpace(rawJson);
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(rawJson);
+        if (generationKind is not ("Ai" or "OfflineResearch")) throw new ArgumentException("Unknown generation kind.");
         if (elements is null || elements.Count == 0)
             throw new ArgumentException("An analysis run requires at least one element.", nameof(elements));
         gaps ??= [];
@@ -214,7 +217,7 @@ public sealed partial class SourceStore
 
         var run = new AnalysisRunRecord(
             Guid.NewGuid(), caseId, sourceRevision, ruleVersion, modelVersion, inputDigest,
-            legalSourceDigest, operationId, requiresHumanReview, rawJson, recordedAt);
+            legalSourceDigest, operationId, requiresHumanReview, rawJson, recordedAt, completionStatus);
 
         var elementIds = new Dictionary<int, Guid>();
         using var connection = Connect();
@@ -226,8 +229,8 @@ public sealed partial class SourceStore
                 runCommand.Transaction = transaction;
                 runCommand.CommandText = """
                     INSERT INTO analysis_run(run_id, case_id, source_revision, rule_version, model_version,
-                        input_digest, legal_source_digest, operation_id, requires_human_review, raw_json, created_at)
-                    VALUES ($run, $case, $rev, $rule, $model, $inD, $legalD, $op, $hr, $json, $at)
+                        input_digest, legal_source_digest, operation_id, requires_human_review, raw_json, created_at, completion_status)
+                    VALUES ($run, $case, $rev, $rule, $model, $inD, $legalD, $op, $hr, $json, $at, $completion)
                     """;
                 runCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
                 runCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
@@ -240,6 +243,7 @@ public sealed partial class SourceStore
                 runCommand.Parameters.AddWithValue("$hr", requiresHumanReview ? 1 : 0);
                 runCommand.Parameters.AddWithValue("$json", rawJson);
                 runCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
+                runCommand.Parameters.AddWithValue("$completion", completionStatus.ToString());
                 runCommand.ExecuteNonQuery();
             }
 
@@ -340,8 +344,8 @@ public sealed partial class SourceStore
                 candidateCommand.Transaction = transaction;
                 candidateCommand.CommandText = """
                     INSERT INTO candidate_offense(id, case_id, run_id, source_revision, input_digest, offense, status,
-                        reasons_for, reasons_against, origin, created_at)
-                    VALUES ($id, $case, $run, $rev, $digest, $offense, $status, $reasonsFor, $reasonsAgainst, 'Ai', $at)
+                        reasons_for, reasons_against, origin, created_at, generation_kind)
+                    VALUES ($id, $case, $run, $rev, $digest, $offense, $status, $reasonsFor, $reasonsAgainst, 'Ai', $at, $generationKind)
                     """;
                 candidateCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
                 candidateCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
@@ -353,6 +357,7 @@ public sealed partial class SourceStore
                 candidateCommand.Parameters.AddWithValue("$reasonsFor", (object?)candidate.ReasonsFor ?? DBNull.Value);
                 candidateCommand.Parameters.AddWithValue("$reasonsAgainst", (object?)candidate.ReasonsAgainst ?? DBNull.Value);
                 candidateCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
+                candidateCommand.Parameters.AddWithValue("$generationKind", generationKind);
                 candidateCommand.ExecuteNonQuery();
 
                 foreach (var source in candidate.Sources)
@@ -438,7 +443,7 @@ public sealed partial class SourceStore
         {
             runReader.CommandText = """
                 SELECT run_id, case_id, source_revision, rule_version, model_version, input_digest,
-                       legal_source_digest, operation_id, requires_human_review, raw_json, created_at
+                       legal_source_digest, operation_id, requires_human_review, raw_json, created_at, completion_status
                 FROM analysis_run WHERE case_id = $case ORDER BY rowid
                 """;
             runReader.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
@@ -450,7 +455,8 @@ public sealed partial class SourceStore
                     reader.GetString(3), reader.GetString(4), reader.GetString(5),
                     reader.IsDBNull(6) ? null : reader.GetString(6),
                     reader.IsDBNull(7) ? null : reader.GetString(7),
-                    reader.GetInt64(8) == 1, reader.GetString(9), ParseO(reader.GetString(10)));
+                    reader.GetInt64(8) == 1, reader.GetString(9), ParseO(reader.GetString(10)),
+                    Enum.Parse<AnalysisCompletionStatus>(reader.GetString(11)));
                 runs.Add(new AnalysisRunView(run, [], [], run.SourceRevision < currentRevision));
             }
         }

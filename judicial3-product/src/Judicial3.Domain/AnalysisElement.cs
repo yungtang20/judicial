@@ -86,6 +86,8 @@ public sealed record AnalysisElementInput(
 /// <summary>待落庫的證據缺口輸入：查什麼、怎麼查。</summary>
 public sealed record AnalysisGapInput(GapCategory Category, string Text);
 
+public enum AnalysisCompletionStatus { Complete, Incomplete }
+
 /// <summary>一次元素級分析 run 的來源修訂綁定與產出摘要（raw JSON 原文保留供追溯）。</summary>
 public sealed record AnalysisRunRecord(
     Guid RunId,
@@ -98,7 +100,8 @@ public sealed record AnalysisRunRecord(
     string? OperationId,
     bool RequiresHumanReview,
     string RawJson,
-    DateTimeOffset CreatedAt)
+    DateTimeOffset CreatedAt,
+    AnalysisCompletionStatus CompletionStatus = AnalysisCompletionStatus.Complete)
 {
     /// <summary>v15 以前建立的 run 沒有法源摘要；保留 null 並在 UI 標為 legacy，不補算。</summary>
     public bool IsLegalSourceLegacy => LegalSourceDigest is null;

@@ -32,8 +32,11 @@ public sealed class CoreIssuePersistenceTests : IDisposable
         CaseApplication app = Open();
         CaseSummary summary = app.CreateCase(At, "虛構爭點案");
         SourceRecord source = app.AppendSource(summary.Id, 0, "虛構：甲稱乙拿走其物品。", At);
-        Guid runId = Guid.NewGuid();
-        Guid elementId = Guid.NewGuid();
+        Participant participant = app.AddParticipant(summary.Id, "虛構甲", ParticipantRole.Suspect, []);
+        var research = app.RunOfflineResearch(summary.Id, source.Revision, participant.Id,
+            ["THEFT"], At, factElementIds: ["THEFT_TAKING"]);
+        Guid runId = research.Run.RunId;
+        Guid elementId = app.ListAnalysisRuns(summary.Id).Single().Elements[0].ElementId;
         SourceReference quote = new(source.Id, source.Revision, 0, 3);
 
         IssueRecord issue = app.AddIssue(summary.Id, runId, IssueKind.Fact,

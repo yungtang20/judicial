@@ -201,24 +201,70 @@
             <span id="ai-generate-status" class="hint-text m-0">AI 生成前會嘗試替換已登錄的參與者姓名；仍須檢查其他個資。結果僅為草稿，必須人工確認。</span>
           </div>
           <form id="offline-research-form" action="" method="post" class="mt-0-6" aria-labelledby="offline-research-title">
-            <h5 id="offline-research-title">離線詐欺／債務研究（不呼叫 AI Provider）</h5>
+            <h5 id="offline-research-title">離線候選法律研究（不呼叫 AI Provider）</h5>
             <div class="input-row">
-              <label for="offline-research-target">問句對象</label>
+              <label for="offline-research-candidate">研究候選（必選）</label>
+              <select id="offline-research-candidate" name="candidateIds" class="form-control" required aria-describedby="offline-research-candidate-hint"></select>
+              <label for="offline-research-target">問句對象（必選）</label>
               <select id="offline-research-target" name="targetId" class="form-control" required></select>
               <button type="submit" id="btn-offline-research" class="btn-secondary">產生離線研究草稿</button>
             </div>
+            <p id="offline-research-candidate-hint" class="hint-text">先選擇研究方向；系統不從案情文字猜罪名，只列出共享要件的相關候選。</p>
+            <fieldset id="research-element-fieldset" disabled>
+              <legend>來源明確涉及的要件（未驗證，可複選）</legend>
+              <p class="hint-text">只勾選來源實際涉及的項目；未勾選保持未知，系統不會由候選反推全部事實。</p>
+              <div id="research-element-scope"></div>
+            </fieldset>
             <p id="offline-research-status" class="hint-text" role="status" aria-live="polite">候選與法律結論維持 WITHHELD；法源版本或項次不足時標為未核驗。</p>
           </form>
+          <form id="evidence-assess-form" action="" method="post" class="mt-0-6" aria-labelledby="evidence-assess-title">
+            <h5 id="evidence-assess-title">證據變更失效評估（追加事件，不改寫舊分析）</h5>
+            <div class="input-row">
+              <label for="evidence-run">分析 run（必選）</label>
+              <select id="evidence-run" name="runId" class="form-control" required></select>
+              <label for="evidence-id">證據 ID（必填）</label>
+              <input id="evidence-id" name="evidenceId" class="form-control" value="E1" required>
+              <label for="evidence-kind">變更類型</label>
+              <select id="evidence-kind" name="kind" class="form-control">
+                <option value="Added">新增</option>
+                <option value="Withdrawn">撤回</option>
+                <option value="Modified" selected>修改</option>
+              </select>
+              <label for="evidence-elements">要件 ID（空白表示沿用原關聯）</label>
+              <input id="evidence-elements" name="elementIds" class="form-control" placeholder="例如 THEFT_TAKING">
+              <button type="submit" id="btn-evidence-assess" class="btn-secondary">評估待重算範圍</button>
+            </div>
+            <p id="evidence-assessment-status" class="hint-text" role="status" aria-live="polite">成功評估保存事件 ID；只標示待重算範圍，不將陳述自動轉為已證實事實。</p>
+          </form>
+          <div class="section-divider">
+            <h4 class="section-title">程序與警權篩檢（唯讀研究）</h4>
+            <form id="procedure-review-form" action="" method="post" aria-labelledby="procedure-review-title">
+              <h5 id="procedure-review-title">受理與訊問程序檢查</h5>
+              <label for="procedure-state-json">程序狀態 JSON</label>
+              <textarea id="procedure-state-json" class="form-control" rows="3" required>{"intake":"REPORT","role":"SUSPECT"}</textarea>
+              <button type="submit" id="btn-procedure-review" class="btn-secondary">執行程序檢查</button>
+              <pre id="procedure-review-result" class="hint-text" role="status" aria-live="polite">僅列檢查點，不判定程序合法。</pre>
+            </form>
+            <form id="police-powers-review-form" action="" method="post" aria-labelledby="police-powers-review-title">
+              <h5 id="police-powers-review-title">警察職權篩檢</h5>
+              <label for="police-checks-json">檢查項目 JSON</label>
+              <textarea id="police-checks-json" class="form-control" rows="3" required>{}</textarea>
+              <button type="submit" id="btn-police-powers-review" class="btn-secondary">執行警權篩檢</button>
+              <pre id="police-powers-review-result" class="hint-text" role="status" aria-live="polite">僅列研究檢查，不授權任何處分。</pre>
+            </form>
+          </div>
         </div>
 
         <div class="section-divider">
-          <h4 class="section-title">⚖ 行為時法律 vs 現行法律</h4>
+          <h4 class="section-title">🕒 行為時法律 vs 現行法律</h4>
           <p class="hint-text">法律分析須區分「行為時法律」（案發時已生效）與「現行法律」（當下生效）。法律修正後，舊案件的分析可能過期，需人工重新查核。</p>
           <div class="input-row">
             <label class="form-label w-110">案發日期：</label>
-            <input type="date" id="behavior-date-input" class="form-control w-140" placeholder="案發日期" aria-label="案發日期">
+            <input type="date" id="behavior-date-input" name="eventDate" class="form-control w-140" placeholder="案發日期" aria-label="案發日期">
             <label class="form-label w-110">法條版本日期：</label>
             <input type="date" id="law-version-date-input" class="form-control w-140" placeholder="法條版本日期" aria-label="法條版本日期">
+            <label class="form-label w-110">程序日期：</label>
+            <input type="date" id="procedure-date-input" name="procedureDate" class="form-control w-140" placeholder="程序日期" aria-label="程序日期">
           </div>
           <div id="law-version-comparison" class="hint-text mt-0-3">尚未設定日期；請輸入案發日期與法條版本日期以比較適用法。</div>
 
@@ -505,7 +551,7 @@
       <!-- AI 設定卡片 -->
       <div class="card card-mt-1-5">
         <div class="card-header">
-          <h3 class="card-title"><span>🤖</span> AI 設定（Gemini / NVIDIA）</h3>
+          <h3 class="card-title"><span>🤖</span> AI 設定（Gemini / NVIDIA / Agnes）</h3>
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -514,6 +560,7 @@
               <option value="Gemini">Google Gemini（generativelanguage.googleapis.com）</option>
               <option value="LightVela">LightVela（token.lightvela.ai/v1）</option>
               <option value="NVIDIA">NVIDIA NIM（integrate.api.nvidia.com）</option>
+              <option value="Agnes">Agnes（apihub.agnes-ai.com）</option>
             </select>
           </div>
           <div class="form-group">

@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
+    <ProjectReference Include="../Judicial3.Legal/Judicial3.Legal.csproj" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" />
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,6 @@
 {
  "schema": "legal-skill-goal-progress/v1",
- "updated_on": "2026-12-04",
+ "updated_on": "2026-12-06",
  "authority": "GOAL.md",
  "acceptance_criteria": "ACCEPTANCE_CRITERIA.json",
  "gap_register": "GAP_REGISTER.json",
@@ -19,8 +19,8 @@
  ],
  "baseline": {
   "repository": "D:/工作用/judicial",
-  "branch": "main",
-  "head": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+  "branch": "feat/common-offenses-complete",
+  "head": "9f355977c589daed17f50bbc5125eea17f19d0e2",
   "dirty_worktree": true,
   "recorded_at_utc": "2026-11-27T18:55:09Z",
   "environment": {
@@ -47,7 +47,7 @@
    "coverage_items": 12,
    "provided": 10,
    "pending": 2,
-   "additional_areas": 1,
+   "additional_areas": 2,
    "missing_basis": 0
   }
  },
@@ -70,28 +70,28 @@
    "dotnet_sdk": "10.0.403",
    "dotnet_runtime": "10.0.14",
    "powershell": "7.6.9",
-   "worktree_head": "37a544cf17e61362bbdb7b05ca8a4b7e4699775d",
+   "worktree_head": "9f355977c589daed17f50bbc5125eea17f19d0e2",
    "dirty_worktree": true
   },
   "build": {
    "command": "dotnet build Judicial3.sln -c Release --nologo",
    "exit_code": 0,
    "errors": 0,
-   "warnings": 1,
-   "warning_detail": "MSB3277 WindowsBase 版本衝突（測試專案參考），既有已知警告",
-   "log": "product/evidence/engineering-acceptance-20261128/build-final.log",
-   "log_sha256": "73eab0816b6ba5083f97b54e916923264f5bde7936569814b7c7ce2a65a04da4"
+   "warnings": 2,
+   "warning_detail": "最終增量建置為同一 CS8602 測試警告重複列示；完整重建另有既有 MSB3277 WindowsBase 與 Desktop nullable 警告，未宣稱零警告",
+   "log": "product/evidence/formal-release-20261205/final-v21-solution-tests.log",
+   "log_sha256": "2cf4e52babeb7eed4840d5a2f8b707dd80e038e5c423ccb4166144be510a4bfe"
   },
   "tests": {
    "command": "dotnet test Judicial3.sln -c Release --nologo",
    "exit_code": 0,
    "projects": 8,
-   "tests": 529,
-   "passed": 529,
+   "tests": 655,
+   "passed": 655,
    "failed": 0,
    "skipped": 0,
-   "log": "product/evidence/engineering-acceptance-20261128/full-test-final.log",
-   "log_sha256": "f4d54867011a2bafc4ad5a684f3c3249189a26d736343887079801b98a8e3496"
+   "log": "product/evidence/formal-release-20261205/final-v21-solution-tests.log",
+   "log_sha256": "2cf4e52babeb7eed4840d5a2f8b707dd80e038e5c423ccb4166144be510a4bfe"
   },
   "node_ui_tests": {
    "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs",
@@ -99,27 +99,27 @@
    "tests": 17,
    "passed": 17,
    "failed": 0,
-   "log": "product/evidence/engineering-acceptance-20261128/node-ui-tests-final3.log",
-   "log_sha256": "2bddebc1e21d12f67e96b3ac2b691cf91c3bf092c5506fef2664c63ceec5a600"
+   "log": "product/evidence/formal-release-20261205/final-v21-ui-tests.log",
+   "log_sha256": "239681e875e754dad4ba42ba556be6a950e3214600623d827d4f754cbd9b3b97"
   },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-unavailable",
     "result": "PASS",
     "scope": "建案、來源、設定頁記憶體金鑰、AI 預覽取消、被害人、開放式第一題、確認、標記已提出、回答、受理條陳、重開讀回",
-    "log": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3.log",
-    "log_sha256": "9860ba13e55febb86f9095c57add129a012bf4ff1c5f6cce7e87e43d468aa9e9",
-    "evidence": "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3/evidence-ai-unavailable.json",
-    "evidence_sha256": "b36e05df74856ebfc517456226e584a36372f1b51ce2b942a092f6d6226a6b1a",
-    "ai_available": "NOT_RUNNABLE（未提供授權 Key）"
+    "log": "product/evidence/formal-release-20261205/phase3-v21-agnes3.log",
+    "log_sha256": "7f8cfb63a3dff0f531b39b49e510600dcbff6e9c442b550f58560542e00e20ac",
+    "evidence": "product/evidence/formal-release-20261205/phase3-v21-agnes3/evidence-ai-available.json",
+    "evidence_sha256": "40edf40837b6f56052211430670ab265599843cfdd9da0ad74eb19f08285904e",
+    "ai_available": "PASS（Agnes／agnes-3.0-flash，虛構案例，phase3-v21-agnes3）"
    },
    "phase4": {
-    "result": "PASS",
-    "scope": "破獲全鏈路、涉嫌人問句中立性、來源修訂 STALE、破獲條陳、更名格式、移送書登記、重開讀回",
-    "log": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final.log",
-    "log_sha256": "3684986d20b6cd0ec48bb42093539f00c8d36424baee6b82461f7e0fbd2e7c4a",
-    "evidence": "product/evidence/engineering-acceptance-20261128/phase4-e2e-final/evidence-phase4-exit.json",
-    "evidence_sha256": "46a70a06b78ff8eabb51de6086d74f98c745bee25a9b0faacc68e041c7246b36"
+    "result": "FAIL",
+    "scope": "破獲全鏈路、涉嫌人問句中立性、來源修訂 STALE、破獲條陳、更名格式、移送書登記、重開讀回；revision 2 AI 分析因 basisQuote 非逐字引文被拒，R-12 未通過",
+    "log": "product/evidence/formal-release-20261205/phase4-v21-agnes3.log",
+    "log_sha256": "8b5a40cbd4c0d8ab1ad7ea44719e52d048d2ea4accdae8dfd2091d8093f14c30",
+    "evidence": "product/evidence/formal-release-20261205/phase4-v21-agnes3/evidence-phase4-exit.json",
+    "evidence_sha256": "148c08caea428d9bede5b65bd9520d1582ec37921b04bf8337de5da3a8df2232"
    }
   },
   "backup_restore": {
@@ -166,11 +166,11 @@
    "product/evidence/engineering-acceptance-20261128/screenshots/zero-install-live.png"
   ],
   "limitations": [
-   "AI-available、live Provider、法律分析草稿生成與重新分析未執行（GAP-013 授權）。",
-   "程序檢查與證據事件無主程式 UI（GAP-030、GAP-031）。",
-   "動態追問僅引擎／儲存／Node UI 測試，無桌面 E2E（缺分析 run 與 Provider）。",
-   "非乾淨 Windows 機器、非目標機關環境；GATE-10／GATE-11 不得據此 PASS。",
-   "法律審查、獨立安全審查、正式勤務核准均未完成。"
+   "AI-available 已由 Agnes 虛構案例通過 Phase3／4；NVIDIA key 為 403，真實案件 Provider 核准未因此取得。",
+   "程序檢查與證據失效已有主程式操作路徑；證據能力、證明力、temporal_rule 與法律適切性仍未核定。",
+   "動態追問有引擎／儲存／Node UI 測試，法律適切性與正式勤務驗收未完成。",
+   "非目標機關乾淨 Windows 環境；GATE-10／GATE-11 不得據本機結果直接 PASS。",
+   "法律審查、獨立安全簽認、正式勤務核准與 CASE_DIVERSION／SPECIAL_CASE_PROCEDURES 法源補件仍未完成。"
   ],
   "function_status": "見 product/SYSTEM_READINESS_REPORT_20261128.md"
  },
@@ -253,13 +253,16 @@
   },
   "G06": {
    "status": "PARTIAL",
-   "summary": "證據新增／撤回／修改會產生 EvidenceStaleness，列出受影響要件、問句與候選；Storage 分析 run 以來源修訂判定 IsStale 並已由整合測試驗證。矛盾與撤回只在引擎層驗證，Desktop 端到端與法律審查未完成。2026-11-28 工程驗收確認：EvidenceInvalidation 尚無 Application／Desktop 操作路徑（GAP-031），來源 revision 造成的 STALE 呈現則已實測。",
+   "summary": "證據新增／撤回／修改會產生 EvidenceStaleness，列出受影響要件、問句與候選；Application/Desktop 已接通，成功評估保存 append-only evidence_event，UI 顯示事件 ID。2026-12-06 離線研究 CDP E2E 實測事件 ID、run、E1 與 SQLite 一致；v20→v21 備份遷移及 UPDATE／DELETE 拒絕測試通過。法律審查仍未完成。", 
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
-    "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs"
+    "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs",
+    "judicial3-product/src/Judicial3.Storage/SourceStore.EvidenceEvent.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/EvidenceEventTests.cs",
+    "product/evidence/formal-release-20261205/offline-research-events-v21.json"
    ],
-   "next": "以 Desktop 命令層補證據撤回／矛盾的操作路徑與 GATE-08 證據。"
+   "next": "由法律審查者核定證據能力、證明力與後續重算採用流程；工程事件保存不再阻塞 GAP-031。"
   },
   "G07": {
    "status": "PARTIAL",
@@ -326,7 +329,7 @@
  },
  "gates": {
   "GATE-01": "PARTIAL",
-  "GATE-02": "BLOCKED",
+  "GATE-02": "PASS",
   "GATE-03": "PARTIAL",
   "GATE-04": "PARTIAL",
   "GATE-05": "PARTIAL",

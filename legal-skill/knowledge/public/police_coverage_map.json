@@ -1,7 +1,7 @@
 {
   "schema": "lst-police-coverage-map/v1",
   "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-12-06",
   "items": {
     "CASE_INTAKE": {
       "status": "PROVIDED",
@@ -193,6 +193,17 @@
       "open_questions": [
         "指定公共場所、路段及管制站之公告與內部核定程序，未取得公開資料，維持 UNKNOWN。",
         "帶往勤務處所之報告與通知親友、律師之實務流程，待具資格人員確認。"
+      ]
+    },
+    "INVESTIGATION_CONFIDENTIALITY": {
+      "status": "PROVIDED",
+      "legal_basis": [
+        "C0010028:1-15"
+      ],
+      "basis_note": "《偵查不公開作業辦法》全文 15 條：規範偵查不公開原則、遵循主體、得適度公開或揭露之條件、禁止公開事項、發言人與檢討機制；官方 LawAll 原文已保存並核對 SHA-256。行為時適用與個案是否得公開仍須人工判斷。",
+      "open_questions": [
+        "個案公開、揭露或去識別化處理是否合法，須由具權人員依事實與《偵查不公開作業辦法》第8、9、10條判斷。",
+        "2019-03-15 修正全文自發布後三個月施行；其他行為時版本之適用性維持 NOT_VERIFIED。"
       ]
     }
   }

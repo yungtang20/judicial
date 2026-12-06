@@ -25,19 +25,18 @@ public sealed record OfflineLegalResearchResult(
     IReadOnlyList<OfflineLegalResearchSource> Sources,
     string LegalSourceDigest);
 
-/// <summary>正式產品的離線詐欺／債務研究用例；不接觸 AI Provider 或網路。</summary>
+/// <summary>正式產品的離線候選法律研究用例；不接觸 AI Provider 或網路。</summary>
 public sealed class OfflineLegalResearchApplication(ICaseStore store)
 {
-    public const string RuleVersion = "offline-legal-research-v1";
+    public const string CandidateRuleVersion = "offline-candidate-research-v3";
     public const string ModelVersion = "none-deterministic";
 
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    private static readonly string[] CandidateIds = ["FRAUD_TAKING", "FRAUD_BENEFIT", "CIVIL_DELAY"];
-    private static readonly string[] InputElementIds =
-        ["FRAUD_DECEPTION", "FRAUD_DISPOSITION", "CIVIL_OBLIGATION", "CIVIL_NON_PERFORMANCE"];
 
     public OfflineLegalResearchResult Run(
-        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null)
+        CaseId caseId, long revision, ParticipantId target, IReadOnlyList<string> candidateIds, DateTimeOffset recordedAt,
+        string? legalSkillRoot = null, DateTimeOffset? eventAt = null, DateTimeOffset? procedureAt = null,
+        IReadOnlyList<string>? factElementIds = null, IReadOnlyList<string>? evidenceElementIds = null)
     {
         SourceRecord source = store.ReadSources(caseId).SingleOrDefault(item => item.Revision == revision)
             ?? throw new InvalidOperationException("RESEARCH_SOURCE_NOT_FOUND");
@@ -52,17 +51,35 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
         };
         string caseKey = "TEST-" + caseId.Value.ToString("N");
         string personKey = participant.Id.Value.ToString("D");
-        var fact = new SyntheticFact("F1", personKey, source.Text, InputElementIds);
+        string[] requestedIds = candidateIds.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+        if (requestedIds.Length == 0)
+            throw new InvalidOperationException("RESEARCH_CANDIDATE_REQUIRED");
+        ResearchCandidateDefinition[] requestedDefinitions = CandidateSelection.ResearchCandidates
+            .Where(candidate => requestedIds.Contains(candidate.CandidateId, StringComparer.Ordinal)).ToArray();
+        if (requestedDefinitions.Length != requestedIds.Length)
+            throw new InvalidOperationException("UNKNOWN_CANDIDATE_ID");
+        if (requestedDefinitions.Any(candidate => !QuestionPlanner.RolesForElements(candidate.ElementIds).Contains(role)))
+            throw new InvalidOperationException("RESEARCH_QUESTIONS_EMPTY_FOR_ROLE");
+        var allowedInputIds = requestedDefinitions.SelectMany(candidate => candidate.ElementIds)
+            .ToHashSet(StringComparer.Ordinal);
+        string[] inputFactElementIds = ValidateInputElements(factElementIds ?? [], allowedInputIds);
+        string[] inputEvidenceElementIds = ValidateInputElements(evidenceElementIds ?? [], allowedInputIds);
+        if (inputFactElementIds.Length == 0 && inputEvidenceElementIds.Length == 0)
+            throw new InvalidOperationException("RESEARCH_FACT_ELEMENTS_REQUIRED");
+        var fact = new SyntheticFact("F1", personKey, source.Text, inputFactElementIds);
         var evidence = new SyntheticEvidence("E1", "案件來源（呼叫端未驗證主張）", ["F1"],
-            InputElementIds.ToDictionary(id => id, _ => FraudDebtAnalyzer.Uncertain, StringComparer.Ordinal));
+            inputEvidenceElementIds.ToDictionary(id => id, _ => FraudDebtAnalyzer.Uncertain, StringComparer.Ordinal));
+        var temporal = TemporalContext.ForAnalysis(eventAt, procedureAt, recordedAt);
+        var input = new SyntheticFraudDebtCase(caseKey, [fact], [evidence], requestedIds, temporal);
 
-        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(
-            new SyntheticFraudDebtCase(caseKey, [fact], [evidence]));
-        FraudDebtDraft draft = Narrow(analysis.Draft);
-        QuestionPlan fullPlan = QuestionPlanner.Plan(analysis.Draft, [new QuestionTarget(personKey, role)]);
-        var allowedElementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
-        PlannedQuestion[] selected = fullPlan.Questions
-            .Where(question => allowedElementIds.Contains(question.ElementId)).Take(12).ToArray();
+        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(input);
+        CandidateSelectionResult selection = CandidateSelection.Select(input, analysis.Draft);
+        FraudDebtDraft draft = selection.ScopedDraft;
+        QuestionPlan fullPlan = QuestionPlanner.Plan(draft, [new QuestionTarget(personKey, role)],
+            elementScope: selection.ScopedElementIds);
+        PlannedQuestion[] selected = fullPlan.Questions.Take(12).ToArray();
+        if (selected.Length == 0)
+            throw new InvalidOperationException("RESEARCH_QUESTIONS_EMPTY_FOR_ROLE");
         PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(
             LegalSkillLayout.Resolve(legalSkillRoot).PublicKnowledgeRoot);
         var quote = new SourceReference(source.Id, revision, 0, source.Text.Length);
@@ -77,33 +94,29 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
                 .Select(_ => quote).Distinct().ToArray())).ToArray();
 
         var sources = ResolveSources(draft, catalog);
-        string inputDigest = Digest(source.Text);
-        string legalSourceDigest = ComputeSourceDigest(sources);
-        string rawJson = JsonSerializer.Serialize(new { draft, sources }, JsonOptions);
-        AnalysisRunRecord run = store.AddAnalysisRun(caseId, revision, RuleVersion, ModelVersion,
-            inputDigest, legalSourceDigest, operationId: null, requiresHumanReview: true, rawJson,
-            elements, gaps, candidates, recordedAt);
-
-        (string operationId, string operationDigest) = store.BeginAiOperation(caseId, revision,
-            "QuestionsGenerate", source.Text, answerStateDigest: null, evidenceDigest: null,
-            legalSourceDigest, RuleVersion, ModelVersion, recordedAt);
         var batch = selected.Select(question => new QuestionRecord(
             QuestionId.New(), caseId, target, null, question.Text,
             question.Purpose + "；依據：" + question.Basis, [quote], DraftState.Draft)).ToArray();
-        IReadOnlyList<QuestionRecord> saved;
-        try
+        string[] questionIds = batch.Select(question => question.Id.Value.ToString("D")).ToArray();
+        string inputSnapshot = JsonSerializer.Serialize(new
         {
-            saved = store.AcceptAiQuestionBatch(caseId, revision, batch, operationId, operationDigest);
-        }
-        catch (Exception error)
-        {
-            try { store.TryDiscardPendingAiOperation(operationId, "OFFLINE_RESEARCH_QUESTIONS_FAILED"); }
-            catch (Exception discardError)
-            {
-                throw new AggregateException("離線問句保存失敗，且操作狀態無法確認。", error, discardError);
-            }
-            throw;
-        }
+            sourceRevision = revision,
+            sourceText = source.Text,
+            targetId = personKey,
+            role,
+            candidateIds = requestedIds,
+            factElementIds = inputFactElementIds,
+            evidenceElementIds = inputEvidenceElementIds
+        }, JsonOptions);
+        string inputDigest = Digest(inputSnapshot);
+        string legalSourceDigest = ComputeSourceDigest(sources, temporal);
+        string rawJson = JsonSerializer.Serialize(new { draft, sources, selection, questionIds }, JsonOptions);
+        AnalysisRunRecord run = store.AddAnalysisRun(caseId, revision, CandidateRuleVersion, ModelVersion,
+            inputDigest, legalSourceDigest, operationId: null, requiresHumanReview: true, rawJson,
+            elements, gaps, candidates, recordedAt, generationKind: "OfflineResearch",
+            completionStatus: AnalysisCompletionStatus.Incomplete);
+
+        IReadOnlyList<QuestionRecord> saved = store.AcceptOfflineResearchQuestionBatch(caseId, revision, batch, inputDigest);
         for (int index = 0; index < saved.Count; index++)
         {
             PlannedQuestion question = selected[index];
@@ -112,20 +125,9 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
                 ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
                 AnalysisElementInput.UnresolvedLawVersionId, elementVerified: false, recordedAt);
         }
-
+        store.MarkAnalysisRunComplete(caseId, run.RunId);
+        run = run with { CompletionStatus = AnalysisCompletionStatus.Complete };
         return new OfflineLegalResearchResult(run, saved, sources, legalSourceDigest);
-    }
-
-    private static FraudDebtDraft Narrow(FraudDebtDraft draft)
-    {
-        var elementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
-        return draft with
-        {
-            Elements = draft.Elements.Where(element => elementIds.Contains(element.ElementId)).ToArray(),
-            EvidenceRelations = draft.EvidenceRelations.Where(relation => elementIds.Contains(relation.ElementId)).ToArray(),
-            Gaps = draft.Gaps.Where(gap => gap.ElementIds.Any(elementIds.Contains)).ToArray(),
-            CandidateOffenses = draft.CandidateOffenses.Where(candidate => CandidateIds.Contains(candidate.CandidateId)).ToArray()
-        };
     }
 
     private static AnalysisElementInput ToStorageElement(
@@ -135,7 +137,7 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             .Where(candidate => candidate.ElementIds.Contains(element.ElementId))
             .Select(candidate => candidate.Offense));
         return new AnalysisElementInput(
-            offenses.Length == 0 ? "詐欺／債務研究" : offenses,
+            offenses.Length == 0 ? "離線法律研究" : offenses,
             element.Name,
             EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Supported, includeUncertain: true),
             EvidenceText([element.ElementId], draft, FraudDebtAnalyzer.Opposed),
@@ -156,6 +158,14 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             (relation.Direction == direction || (includeUncertain && relation.Direction == FraudDebtAnalyzer.Uncertain)));
         return string.Join("；", relations.Select(relation =>
             $"未驗證 {relation.Direction} {relation.EvidenceId}"));
+    }
+
+    private static string[] ValidateInputElements(IReadOnlyList<string> elementIds, HashSet<string> allowedIds)
+    {
+        string[] distinct = elementIds.Distinct(StringComparer.Ordinal).ToArray();
+        if (distinct.Any(id => !allowedIds.Contains(id)))
+            throw new InvalidOperationException("RESEARCH_FACT_ELEMENT_OUT_OF_SCOPE");
+        return distinct;
     }
 
     private static IReadOnlyList<OfflineLegalResearchSource> ResolveSources(
@@ -183,11 +193,12 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
         return match.Groups["paragraph"].Success ? $"{key}#{match.Groups["paragraph"].Value}" : key;
     }
 
-    private static string ComputeSourceDigest(IEnumerable<OfflineLegalResearchSource> sources)
+    private static string ComputeSourceDigest(IEnumerable<OfflineLegalResearchSource> sources, TemporalContext temporal)
     {
         string canonical = string.Join("\n", sources.Select(source =>
             $"{source.Id}|{source.TextSha256 ?? "MISSING"}|{source.EventDateApplicability}|{source.IsVerified}"));
-        return Digest(canonical);
+        string temporalKey = $"{temporal.EventAt?.ToString("O") ?? "UNKNOWN"}|{temporal.ProcedureAt?.ToString("O") ?? "UNKNOWN"}|{temporal.TemporalRuleStatus}";
+        return Digest($"{canonical}\n{temporalKey}");
     }
 
     private static string Digest(string text) =>

@@ -18,6 +18,7 @@ let briefDirty = false;
 let busy = false;
 let currentAnalysisRuns = [];
 let currentFollowUp = { exists: false };
+let researchCandidates = [];
 let currentIssues = [];
 let currentGaps = [];
 let pendingEgress = null;
@@ -264,7 +265,7 @@ async function runRestore(command, parameters) {
   }
 }
 
-// AI 設定（Gemini / NVIDIA）：Key 僅在目前行程記憶體中，不回傳明文。
+// AI 設定（Gemini / NVIDIA / Agnes）：Key 僅在目前行程記憶體中，不回傳明文。
 async function loadAiSettings() {
   try {
     const s = await call('ai.get_settings', {});
@@ -575,7 +576,7 @@ function renderCandidates() {
     block.style.padding = '0.4rem 0';
     block.style.borderBottom = '1px solid var(--gray-100)';
     const text = document.createElement('p');
-    const origin = candidate.origin === 'Ai' ? 'AI 候選' : '人工候選';
+    const origin = candidate.origin === 'Ai' ? 'AI 候選' : candidate.origin === 'OfflineResearch' ? '離線研究候選' : '人工候選';
     const disposition = DISPOSITION_LABEL[candidate.disposition] ?? candidate.disposition;
     const sources = (candidate.sources ?? []).map(s => excerptAt(s.id, s.revision, s.start, s.length)).join('；');
     text.textContent = `${origin}：${candidate.offense}｜${disposition}\n支持理由：${candidate.reasonsFor || '未提供'}\n反向理由：${candidate.reasonsAgainst || '未提供'}\n來源：${sources || '無'}\n法源與適用版本待人工核對。`;
@@ -705,6 +706,104 @@ function showEgressPreview(preview, context) {
   document.getElementById('modal-egress-preview').hidden = false;
 }
 
+async function loadResearchCandidates() {
+  const select = document.getElementById('offline-research-candidate');
+  if (!select) return;
+  try {
+    const response = await call('research.candidates');
+    researchCandidates = response.candidates ?? [];
+    select.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '選擇研究候選';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    select.append(placeholder);
+    for (const candidate of researchCandidates) {
+      const option = document.createElement('option');
+      option.value = candidate.candidateId;
+      option.textContent = `${candidate.displayName}｜${candidate.candidateId}`;
+      select.append(option);
+    }
+  } catch {
+    researchCandidates = [];
+    select.replaceChildren(new Option('候選目錄載入失敗', ''));
+  }
+  select.onchange = renderResearchElementScope;
+  renderResearchCandidateAvailability();
+  renderResearchElementScope();
+}
+
+function renderResearchElementScope() {
+  const candidateId = document.getElementById('offline-research-candidate')?.value ?? '';
+  const candidate = researchCandidates.find(item => item.candidateId === candidateId);
+  const fieldset = document.getElementById('research-element-fieldset');
+  const container = document.getElementById('research-element-scope');
+  if (!fieldset || !container) return;
+  fieldset.disabled = !candidate;
+  container.replaceChildren();
+  for (const element of candidate?.elements ?? []) {
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.name = 'factElementIds';
+    checkbox.value = element.elementId;
+    label.append(checkbox, document.createTextNode(` ${element.name}：${element.description}（${element.statute}）`));
+    const evidenceLabel = document.createElement('label');
+    const evidenceCheckbox = document.createElement('input');
+    evidenceCheckbox.type = 'checkbox';
+    evidenceCheckbox.name = 'evidenceElementIds';
+    evidenceCheckbox.value = element.elementId;
+    evidenceLabel.append(evidenceCheckbox, document.createTextNode(' 有證據關聯（仍未驗證）'));
+    const row = document.createElement('div');
+    row.append(label, evidenceLabel);
+    container.append(row);
+  }
+}
+
+function renderResearchCandidateAvailability() {
+  const targetId = document.getElementById('offline-research-target')?.value ?? '';
+  const participant = currentParticipants.find(item => item.id === targetId);
+  const role = participant?.role === 'Victim' || participant?.role === 'Complainant' ? 'Victim'
+    : participant?.role === 'Suspect' ? 'Suspect'
+      : participant?.role === 'Witness' ? 'Witness' : participant ? 'Other' : '';
+  const select = document.getElementById('offline-research-candidate');
+  const hint = document.getElementById('offline-research-candidate-hint');
+  if (!select) return;
+  let compatibleCount = 0;
+  for (const option of select.options) {
+    const candidate = researchCandidates.find(item => item.candidateId === option.value);
+    if (!candidate) continue;
+    const compatible = !role || candidate.questionRoles.includes(role);
+    option.disabled = !compatible;
+    option.textContent = `${candidate.displayName}｜${candidate.candidateId}${compatible ? '' : '（此角色無對應問句）'}`;
+    if (compatible) compatibleCount += 1;
+  }
+  if (select.selectedOptions[0]?.disabled) select.value = '';
+  if (hint) hint.textContent = role
+    ? `此對象有 ${compatibleCount} 個候選可產生問句；無對應問句的候選已停用。`
+    : '先選擇研究方向與問句對象；系統不從案情文字猜罪名，只列出共享要件的相關候選。';
+}
+
+function renderEvidenceRunOptions() {
+  const select = document.getElementById('evidence-run');
+  if (!select) return;
+  const previous = select.value;
+  const completeRuns = currentAnalysisRuns.filter(run => run.completionStatus !== 'Incomplete' && run.ruleVersion?.startsWith('offline-'));
+  select.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = completeRuns.length ? '選擇分析 run' : '請先完成離線研究';
+  select.append(placeholder);
+  for (const run of completeRuns) {
+    const option = document.createElement('option');
+    option.value = run.runId;
+    option.textContent = `來源版本 ${run.revision}｜${run.runId.slice(0, 8)}`;
+    select.append(option);
+  }
+  if (previous && completeRuns.some(run => run.runId === previous)) select.value = previous;
+}
+
 function renderOfflineResearchControls() {
   const select = document.getElementById('offline-research-target');
   if (!select) return;
@@ -721,6 +820,9 @@ function renderOfflineResearchControls() {
     select.append(option);
   }
   if (previous && currentParticipants.some(participant => participant.id === previous)) select.value = previous;
+  select.onchange = renderResearchCandidateAvailability;
+  renderResearchCandidateAvailability();
+  renderEvidenceRunOptions();
 }
 
 function renderAnalysisRuns() {
@@ -730,7 +832,7 @@ function renderAnalysisRuns() {
   for (const run of currentAnalysisRuns) {
     const section = document.createElement('section');
     const heading = document.createElement('h4');
-    heading.textContent = `元素級分析草稿｜來源版本 ${run.revision}${run.isStale ? '｜STALE' : ''}｜須人工查核`;
+    heading.textContent = `元素級分析草稿｜來源版本 ${run.revision}${run.completionStatus === 'Incomplete' ? '｜INCOMPLETE（不可當正常研究）' : ''}${run.isStale ? '｜STALE' : ''}｜須人工查核`;
     section.append(heading);
     const verifiedCount = run.elements.filter(e => e.verificationStatus === 'VERIFIED').length;
     const unverifiedCount = run.elements.length - verifiedCount;
@@ -832,7 +934,7 @@ function renderCoreElementOptions() {
 }
 
 function renderCoreIssues() {
-  fillSelect(document.getElementById('issue-run-select'), currentAnalysisRuns.map(run => ({
+  fillSelect(document.getElementById('issue-run-select'), currentAnalysisRuns.filter(run => run.completionStatus !== 'Incomplete').map(run => ({
     value: run.runId,
     text: `來源版本 ${run.revision}${run.isStale ? '｜STALE' : ''}`
   })), '不連結分析紀錄');
@@ -1062,14 +1164,14 @@ function renderFollowUp() {
   if (runSelect) {
     const previous = runSelect.value;
     runSelect.replaceChildren();
-    currentAnalysisRuns.forEach(run => {
+    currentAnalysisRuns.filter(run => run.completionStatus !== 'Incomplete').forEach(run => {
       const option = document.createElement('option');
       option.value = run.runId;
       option.textContent = `來源版本 ${run.revision}｜${run.ruleVersion}${run.isStale ? '｜STALE' : ''}`;
       option.disabled = Boolean(run.isStale);
       runSelect.append(option);
     });
-    if (previous && currentAnalysisRuns.some(r => r.runId === previous && !r.isStale)) runSelect.value = previous;
+    if (previous && currentAnalysisRuns.some(r => r.runId === previous && r.completionStatus !== 'Incomplete' && !r.isStale)) runSelect.value = previous;
   }
 
   draftContainer.replaceChildren();
@@ -1507,7 +1609,7 @@ function renderQuestionsAndAnswers() {
       `<div style="margin-top: 0.35rem; padding: 0.35rem 0.5rem; background: var(--gray-100); border-radius: 4px;"><strong>回答：</strong>${escapeHtml(a.text)}<br><small style="color:var(--gray-500)">${new Date(a.recordedAt).toLocaleString()}</small></div>`
     ).join('');
     // 升級前既有資料保留未知狀態，不由回答或確認狀態回填。
-    const originLabel = q.origin === 'Ai' ? 'AI 草稿' : q.origin === 'Manual' ? '人工建立' : '升級前既有';
+    const originLabel = q.origin === 'Ai' ? 'AI 草稿' : q.origin === 'OfflineResearch' ? '離線研究' : q.origin === 'Manual' ? '人工建立' : '升級前既有';
     const openingMark = q.openingState === 'Opening' ? '<span class="badge">開放式第一題</span>' : '';
     // 升級前既有問句的 is_opening=0 只是相容預設，順序角色是未知，不可顯示成「非第一題」。
     const roleNote = q.openingState === 'Unknown' ? '｜順序角色未記錄' : '';
@@ -1519,7 +1621,10 @@ function renderQuestionsAndAnswers() {
     const metaLine = q.meta
       ? `<small style="color:var(--gray-500)">要件：${escapeHtml(q.meta.element || '未提供')}｜依據：${escapeHtml(q.meta.legalBasis || '未提供')}<br>法源：${escapeHtml(q.meta.articleKey || '未提供')}｜版本：${escapeHtml(q.meta.lawVersionId || 'UNRESOLVED')}｜要件成立核驗：${q.meta.elementVerified ? '是' : '否'}</small><br>`
       : '';
-    const markAskedButton = q.review === 'Confirmed' && !q.askedAt
+    const incompleteNotice = q.incompleteRun
+      ? '<small style="color:var(--danger)">INCOMPLETE：此 run 未完成，問句不得確認、提出或回答。</small><br>'
+      : '';
+    const markAskedButton = q.review === 'Confirmed' && !q.askedAt && !q.incompleteRun
       ? '<button type="button" class="btn-secondary btn-qa-asked" data-qid="' + q.id + '" style="font-size: 0.8rem;">標記已提出</button>'
       : '';
     box.innerHTML = `
@@ -1532,8 +1637,9 @@ function renderQuestionsAndAnswers() {
       ${traceLine}
       ${staleNotice}
       ${answerItems}
-      ${q.review === 'Draft' ? '<button type="button" class="btn-secondary btn-qa-confirm" data-qid="' + q.id + '" style="margin-top: 0.4rem; font-size: 0.8rem;">人工確認問句</button>' : ''}
-      ${q.review === 'Confirmed' ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem; align-items: center;"><input type="text" class="form-control qa-answer-input" data-qid="' + q.id + '" placeholder="實際回答" aria-label="實際回答" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '><button type="button" class="btn-secondary btn-qa-answer" data-qid="' + q.id + '" style="font-size: 0.8rem;" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '>記錄回答</button>' + markAskedButton + '</div>' : ''}
+      ${incompleteNotice}
+      ${q.review === 'Draft' && !q.incompleteRun ? '<button type="button" class="btn-secondary btn-qa-confirm" data-qid="' + q.id + '" style="margin-top: 0.4rem; font-size: 0.8rem;">人工確認問句</button>' : ''}
+      ${q.review === 'Confirmed' && !q.incompleteRun ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem; align-items: center;"><input type="text" class="form-control qa-answer-input" data-qid="' + q.id + '" placeholder="實際回答" aria-label="實際回答" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '><button type="button" class="btn-secondary btn-qa-answer" data-qid="' + q.id + '" style="font-size: 0.8rem;" ' + (q.askedAt ? '' : 'disabled title="請先標記已提出"') + '>記錄回答</button>' + markAskedButton + '</div>' : ''}
       ${q.review === 'Draft' ? '<div style="display: flex; gap: 0.5rem; margin-top: 0.4rem; align-items: center;"><input type="text" class="form-control qa-answer-pending-input" data-qid="' + q.id + '" placeholder="問句需先人工確認" aria-label="實際回答（待確認）" title="問句需先人工確認" disabled><button type="button" class="btn-secondary qa-answer-pending" data-qid="' + q.id + '" style="font-size: 0.8rem;" title="問句需先人工確認" disabled>待確認</button></div>' : ''}
     `;
     container.append(box);
@@ -2042,6 +2148,59 @@ function initEventListeners() {
 
 
 
+  function bindJsonReviewForm(formId, inputId, resultId, action, makePayload) {
+    const form = document.getElementById(formId);
+    form?.addEventListener('submit', async event => {
+      event.preventDefault();
+      const input = document.getElementById(inputId);
+      const output = document.getElementById(resultId);
+      const button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const value = JSON.parse(input.value);
+        if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error('請輸入 JSON 物件');
+        const result = await call(action, makePayload(value));
+        if (output) output.textContent = JSON.stringify(result, null, 2);
+      } catch (err) {
+        if (output) output.textContent = `篩檢失敗：${err.message}`;
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+
+  bindJsonReviewForm('procedure-review-form', 'procedure-state-json', 'procedure-review-result', 'procedure.review', state => ({ state }));
+  bindJsonReviewForm('police-powers-review-form', 'police-checks-json', 'police-powers-review-result', 'police-powers.review', checks => ({ published_version: '2011-04-27', checks }));
+
+  document.getElementById('evidence-assess-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!selectedCase) return;
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const runId = document.getElementById('evidence-run')?.value ?? '';
+    const evidenceId = document.getElementById('evidence-id')?.value.trim() ?? '';
+    const kind = document.getElementById('evidence-kind')?.value ?? 'Modified';
+    const rawElements = document.getElementById('evidence-elements')?.value.trim() ?? '';
+    const elementIds = rawElements ? rawElements.split(/[\s,]+/).filter(Boolean) : [];
+    const status = document.getElementById('evidence-assessment-status');
+    if (!runId || !evidenceId) {
+      if (status) status.textContent = '請選擇分析 run 並輸入證據 ID。';
+      return;
+    }
+    const button = document.getElementById('btn-evidence-assess');
+    if (button) button.disabled = true;
+    try {
+      const result = await call('evidence.assess', { caseId: selectedCase.caseId, runId, evidenceId, kind, elementIds });
+      const linksUnknown = result.reasons.includes('QUESTION_LINKS_NOT_RECORDED');
+      const questionResult = linksUnknown ? '關聯未記錄，影響題數未知' : `${result.affectedQuestionIds.length} 題`;
+      if (status) status.textContent = `待重算：要件 ${result.affectedElementIds.length} 項｜候選 ${result.affectedCandidateIds.join('、') || '無'}｜問句 ${questionResult}｜法律結論 ${result.legalConclusion}｜理由 ${result.reasons.join('、')}｜事件 ${result.eventId} 已保存`;
+    } catch (err) {
+      if (status) status.textContent = `失效評估失敗：${err.message}`;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
   document.getElementById('offline-research-form')?.addEventListener('submit', async event => {
     event.preventDefault();
     if (!selectedCase) return;
@@ -2049,21 +2208,40 @@ function initEventListeners() {
     if (!form.reportValidity()) return;
     const revision = currentSources.at(-1)?.revision;
     const targetId = document.getElementById('offline-research-target')?.value ?? '';
+    const candidateId = document.getElementById('offline-research-candidate')?.value ?? '';
+    const eventDate = document.getElementById('behavior-date-input')?.value || null;
+    const procedureDate = document.getElementById('procedure-date-input')?.value || null;
+    const factElementIds = [...document.querySelectorAll('#research-element-scope input[name="factElementIds"]:checked')]
+      .map(input => input.value);
+    const evidenceElementIds = [...document.querySelectorAll('#research-element-scope input[name="evidenceElementIds"]:checked')]
+      .map(input => input.value);
     const status = document.getElementById('offline-research-status');
-    if (!revision || !targetId) {
-      if (status) status.textContent = '請先保存案情並選擇問句對象。';
+    if (!revision || !targetId || !candidateId) {
+      if (status) status.textContent = '請先保存案情、選擇研究候選與問句對象。';
+      return;
+    }
+    if (factElementIds.length === 0 && evidenceElementIds.length === 0) {
+      if (status) status.textContent = '請至少勾選一項來源實際涉及的事實或證據要件；系統不會由候選反推事實。';
       return;
     }
     const button = document.getElementById('btn-offline-research');
     if (button) button.disabled = true;
+    let result;
     try {
-      const result = await call('research.run', { caseId: selectedCase.caseId, revision, targetId });
-      if (status) status.textContent = `離線研究已保存：${result.runId}｜法律結論 ${result.legalConclusion}｜問句 ${result.questionIds.length} 題（人工 Draft）`;
-      await reloadCaseDetails(selectedCase.caseId);
+      result = await call('research.run', {
+        caseId: selectedCase.caseId, revision, targetId, candidateIds: [candidateId], eventDate, procedureDate, factElementIds, evidenceElementIds
+      });
     } catch (err) {
       if (status) status.textContent = `離線研究失敗：${err.message}`;
+      return;
     } finally {
       if (button) button.disabled = false;
+    }
+    if (status) status.textContent = `離線研究已保存：${result.runId}｜法律結論 ${result.legalConclusion}｜問句 ${result.questionIds.length} 題（人工 Draft）`;
+    try {
+      await reloadCaseDetails(selectedCase.caseId);
+    } catch (err) {
+      if (status) status.textContent = `離線研究已保存：${result.runId}｜畫面刷新失敗：${err.message}｜請重開案件讀回，勿重複送出。`;
     }
   });
 
@@ -2108,14 +2286,13 @@ function initEventListeners() {
   for (const id of ['btn-egress-cancel', 'btn-close-egress-modal'])
     document.getElementById(id)?.addEventListener('click', () => { void cancelEgress(); });
   document.getElementById('egress-confirm-check')?.addEventListener('change', event => {
-    const allowed = pendingEgress?.decision === 'AllowApproved' ||
-      (pendingEgress?.kind === 'connection' && pendingEgress?.decision === 'AllowSynthetic');
+    const allowed = pendingEgress?.decision === 'AllowApproved' || pendingEgress?.decision === 'AllowSynthetic';
     document.getElementById('btn-egress-confirm').disabled = !event.target.checked || !allowed;
   });
   document.getElementById('btn-egress-confirm')?.addEventListener('click', async () => {
     const preview = pendingEgress;
     const connection = preview?.kind === 'connection';
-    if (!preview || !(preview.decision === 'AllowApproved' || (connection && preview.decision === 'AllowSynthetic')) ||
+    if (!preview || !(preview.decision === 'AllowApproved' || preview.decision === 'AllowSynthetic') ||
         !document.getElementById('egress-confirm-check').checked) return;
     if (!connection && (selectedCase?.caseId !== preview.caseId ||
         currentSources[currentSources.length - 1]?.revision !== preview.revision)) {
@@ -2126,21 +2303,35 @@ function initEventListeners() {
     pendingEgress = null;
     egressGeneration++;
     document.getElementById('modal-egress-preview').hidden = true;
+    let result;
     try {
-      const result = await call(connection ? 'ai.test_connection' : 'ai.send', {
+      result = await call(connection ? 'ai.test_connection' : 'ai.send', {
         caseId: preview.caseId, revision: preview.revision, previewId: preview.previewId,
         payloadSha256: preview.payloadSha256, mappingSha256: preview.mappingSha256,
         dataClass: preview.dataClass, confirmed: true,
       });
+    } catch (err) {
       if (connection) {
         const status = document.getElementById('ai-settings-status');
-        if (status) status.textContent = `連線成功：${result.provider}｜${result.model}`;
-        showToast('AI 連線測試成功');
-      } else {
-        showToast('AI 草稿已產生，請人工查核');
-        if (selectedCase?.caseId === preview.caseId) await reloadCaseDetails(preview.caseId);
+        if (status) status.textContent = `連線失敗：${err.message}`;
       }
-    } catch (err) { showToast(`送出失敗：${err.message}`); }
+      showToast(`送出失敗：${err.message}`);
+      return;
+    }
+    if (connection) {
+      const status = document.getElementById('ai-settings-status');
+      if (status) status.textContent = `連線成功：${result.provider}｜${result.model}`;
+      showToast('AI 連線測試成功');
+      return;
+    }
+    showToast('AI 草稿已產生，請人工查核');
+    if (selectedCase?.caseId === preview.caseId) {
+      try {
+        await reloadCaseDetails(preview.caseId);
+      } catch (err) {
+        showToast(`AI 草稿已產生，但畫面刷新失敗：${err.message}`);
+      }
+    }
   });
 
   // 複製條陳輸出到剪貼簿
@@ -2203,7 +2394,7 @@ function initEventListeners() {
     await runRestore('backup.restore_from_file', {});
   });
 
-  // AI 設定（Gemini / NVIDIA）：載入在頂層 loadAiSettings；此處註冊儲存／測試／清除
+  // AI 設定（Gemini / NVIDIA / Agnes）：載入在頂層 loadAiSettings；此處註冊儲存／測試／清除
   document.getElementById('btn-ai-save')?.addEventListener('click', async () => {
     const status = document.getElementById('ai-settings-status');
     try {
@@ -2384,6 +2575,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initEventListeners();
 
   await loadBriefTemplates();
+  await loadResearchCandidates();
   switchView('case');
   await loadOverviewCases();
 });

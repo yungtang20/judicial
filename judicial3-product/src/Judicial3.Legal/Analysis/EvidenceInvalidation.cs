@@ -52,7 +52,7 @@ public static class EvidenceInvalidation
                 .Select(relation => relation.ElementId)
                 .Distinct(StringComparer.Ordinal)
                 .ToArray();
-            if (related.Length == 0 && change.ElementIds.Count == 0)
+            if (related.Length == 0 && (change.Kind != EvidenceChangeKind.Added || change.ElementIds.Count == 0))
                 throw new LegalAnalysisException("EVIDENCE_NOT_FOUND");
 
             foreach (string elementId in related.Concat(change.ElementIds).Distinct(StringComparer.Ordinal))

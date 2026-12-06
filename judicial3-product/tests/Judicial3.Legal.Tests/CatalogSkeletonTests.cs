@@ -30,11 +30,11 @@ public sealed class CatalogSkeletonTests
 
         CoverageSummary summary = map.Summarize();
 
-        Assert.Equal(13, summary.Total);
-        Assert.Equal(13, summary.Provided + summary.Pending);
-        Assert.Equal(11, summary.Provided);
+        Assert.Equal(14, summary.Total);
+        Assert.Equal(14, summary.Provided + summary.Pending);
+        Assert.Equal(12, summary.Provided);
         Assert.Equal(2, summary.Pending);
-        Assert.Equal(1, summary.AdditionalAreas);
+        Assert.Equal(2, summary.AdditionalAreas);
         Assert.Equal(summary.Pending, summary.PendingIds.Count);
         Assert.True(map.AdditionalAreas.ContainsKey("POLICE_POWERS"));
         map.Validate(catalog);
@@ -54,6 +54,10 @@ public sealed class CatalogSkeletonTests
         Assert.Equal(PoliceCoverageMap.ProvidedStatus, powers.Status);
         Assert.NotEmpty(powers.LegalBasis);
         Assert.All(powers.LegalBasis, basis => Assert.True(catalog.TryGet(basis, out _), basis));
+        CoverageItem confidentiality = map.AdditionalAreas["INVESTIGATION_CONFIDENTIALITY"];
+        Assert.Equal(PoliceCoverageMap.ProvidedStatus, confidentiality.Status);
+        Assert.Equal("C0010028:1-15", Assert.Single(confidentiality.LegalBasis));
+        Assert.True(catalog.TryGet("C0010028:1-15", out _));
     }
 
     [Fact]

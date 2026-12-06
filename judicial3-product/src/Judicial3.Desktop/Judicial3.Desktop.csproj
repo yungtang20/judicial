@@ -23,5 +23,11 @@
     <!-- T02：凍結法源 manifest 隨程式部署；解析器只讀 articles[]，不連網、不代填條文。 -->
     <Content Include="..\..\evaluation\legal-sources\manifest.json" Link="evaluation\legal-sources\manifest.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\evaluation\legal-sources\raw\**\*"
+             Link="evaluation\legal-sources\raw\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\legal-skill\knowledge\public\*.json"
+             Link="legal-skill\knowledge\public\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

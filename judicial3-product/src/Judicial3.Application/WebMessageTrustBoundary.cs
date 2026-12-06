@@ -128,7 +128,10 @@ public static class WebMessageTrustBoundary
         ["ai.send"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
         ["ai.cancel"] = new([.. BaseKeys, "caseId", "previewId"], []),
         ["analysis.runs"] = new([.. BaseKeys, "caseId"], []),
-        ["research.run"] = new([.. BaseKeys, "caseId", "revision", "targetId"], []),
+        ["research.candidates"] = new(BaseKeys, []),
+        ["research.run"] = new([.. BaseKeys, "caseId", "revision", "targetId", "candidateIds"],
+            ["eventDate", "procedureDate", "factElementIds", "evidenceElementIds"]),
+        ["evidence.assess"] = new([.. BaseKeys, "caseId", "runId", "evidenceId", "kind"], ["elementIds"]),
         // GAP-030：程序檢查／警權篩檢唯讀研究命令；不落庫、不外傳，輸入形狀由引擎在派送後 fail closed 驗證。
         ["procedure.review"] = new(BaseKeys, ["state"]),
         ["police-powers.review"] = new([.. BaseKeys], ["checks", "published_version"]),

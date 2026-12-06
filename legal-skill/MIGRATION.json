@@ -1,6 +1,6 @@
 {
  "schema": "lsk-csharp-migration/v1",
- "updated_on": "2026-11-30",
+ "updated_on": "2026-12-04",
  "target_solution": "judicial3-product/Judicial3.sln",
  "target_project": "judicial3-product/src/Judicial3.Legal/Judicial3.Legal.csproj",
  "principle": "契約先行、fail closed、以 Python 測試輸出作為對照 fixture；未移植功能不得回傳推測結果。",
@@ -58,10 +58,22 @@
    ]
   },
   "P3": {
-   "status": "PENDING",
+   "status": "IN_PROGRESS",
    "title": "其他案類、DOCX 研究草稿與互動重播",
    "depends_on": [
     "P2"
+   ],
+   "delivered": [
+    "Analysis.PublicDangerCatalog（酒駕／毒駕與道路行政酒精門檻）",
+    "Analysis.LibertyCoercionCatalog（剝奪行動自由／強制）",
+    "Analysis.TheftCatalog（一般侵占／贓物）",
+    "Analysis.ForgeryCatalog（私文書／公文書／行使／印章印文署押）",
+    "QuestionPlanner 上述案類角色問句與 OffenseCoverageTests"
+   ],
+   "remaining": [
+    "其他常用罪名家族",
+    "DOCX 研究草稿與互動重播",
+    "新增案類獨立法律審查、行為時法與黃金案例"
    ]
   },
   "P4": {

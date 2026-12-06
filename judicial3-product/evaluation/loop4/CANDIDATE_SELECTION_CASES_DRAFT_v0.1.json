@@ -1,0 +1,72 @@
+{
+  "schema": "judicial3-candidate-selection-eval/v1",
+  "status": "DRAFT_NOT_HUMAN_REVIEWED",
+  "notice": "虛構工程評測。只量測候選選取與問句範圍，不證明法律涵攝、罪名正確率或正式勤務適用性。",
+  "cases": [
+    {
+      "caseId": "TEST-SELECT-THEFT",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：有人移動他人物品。", "elementIds": ["THEFT_TAKING"] }],
+      "evidence": [{ "id": "E1", "description": "虛構監視器紀錄", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "UNCERTAIN" } }],
+      "targets": [{ "participantId": "P1", "role": "Suspect" }],
+      "expected": { "candidates": ["THEFT"], "questionElements": ["THEFT_INTENT"], "forbiddenCandidates": ["HOMICIDE", "FRAUD_TAKING"], "forbiddenQuestionElements": ["FRAUD_DECEPTION"] }
+    },
+    {
+      "caseId": "TEST-SELECT-HOMICIDE",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：死亡與親屬關係待查。", "elementIds": ["HOMICIDE_ACT", "HOMICIDE_RESULT", "HOMICIDE_ASCENDANT"] }],
+      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "HOMICIDE_RESULT": "OPPOSED" } }],
+      "targets": [{ "participantId": "P1", "role": "Witness" }],
+      "expected": { "candidates": ["HOMICIDE_ASCENDANT", "HOMICIDE"], "questionElements": ["HOMICIDE_RESULT"], "forbiddenCandidates": ["ABANDONMENT"], "forbiddenQuestionElements": ["ABORTION_ACT"] }
+    },
+    {
+      "caseId": "TEST-SELECT-EXPLICIT",
+      "candidateIds": ["PUBLIC_INSULT"],
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：有人陳述一項事實。", "elementIds": ["DEFAMATION_STATEMENT"] }],
+      "evidence": [],
+      "targets": [{ "participantId": "P1", "role": "Suspect" }],
+      "expected": { "candidates": ["DEFAMATION", "PUBLIC_INSULT"], "questionElements": ["INSULT_DEGRADING"], "forbiddenCandidates": ["THEFT"], "forbiddenQuestionElements": ["THEFT_INTENT"] }
+    },
+    {
+      "caseId": "TEST-SELECT-EMPTY",
+      "facts": [],
+      "evidence": [],
+      "targets": [{ "participantId": "P1", "role": "Suspect" }],
+      "expected": { "selectionStatus": "SELECTION_EMPTY_INPUT", "candidates": [], "questionElements": [], "forbiddenCandidates": ["THEFT"], "forbiddenQuestionElements": ["THEFT_INTENT"] }
+    },
+    {
+      "caseId": "TEST-SELECT-EVIDENCE-ONLY",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：證據能力待查。", "elementIds": ["EVIDENCE_ADMISSIBILITY"] }],
+      "evidence": [],
+      "targets": [{ "participantId": "P1", "role": "Witness" }],
+      "expected": { "selectionStatus": "SELECTION_NO_MATCH", "candidates": [], "questionElements": ["EVIDENCE_ADMISSIBILITY"], "forbiddenCandidates": ["THEFT"], "forbiddenQuestionElements": ["THEFT_INTENT"] }
+    },
+    {
+      "caseId": "TEST-SELECT-DRUG",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：持有物品與重量待驗。", "elementIds": ["DRUG_OBJECT", "DRUG_CLASSIFICATION", "DRUG_POSSESSION", "DRUG_WEIGHT"] }],
+      "evidence": [],
+      "targets": [{ "participantId": "P1", "role": "Other" }],
+      "expected": { "candidates": ["DRUG_POSSESSION", "DRUG_USE", "DRUG_MANUFACTURE", "DRUG_TRANSPORT", "DRUG_SALE"], "questionElements": ["DRUG_WEIGHT"], "forbiddenCandidates": ["HOMICIDE"], "forbiddenQuestionElements": ["HOMICIDE_ACT"] }
+    },
+    {
+      "caseId": "TEST-SELECT-ROBBERY",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：暴力與取物方式待查。", "elementIds": ["ROBBERY_METHOD", "ROBBERY_RESISTANCE", "SNATCHING_ACT"] }],
+      "evidence": [],
+      "targets": [{ "participantId": "P1", "role": "Victim" }],
+      "expected": { "candidates": ["ROBBERY", "SNATCHING"], "questionElements": ["ROBBERY_RESISTANCE"], "forbiddenCandidates": ["CONSTRUCTIVE_ROBBERY"], "forbiddenQuestionElements": ["COERCION_PURPOSE"] }
+    },
+    {
+      "caseId": "TEST-SELECT-OPPOSED",
+      "facts": [{ "id": "F1", "personId": "P1", "text": "虛構：移置行為有反證。", "elementIds": ["THEFT_TAKING"] }],
+      "evidence": [{ "id": "E1", "description": "虛構反證", "factIds": ["F1"], "elementDirections": { "THEFT_TAKING": "OPPOSED" } }],
+      "targets": [{ "participantId": "P1", "role": "Suspect" }],
+      "expected": { "candidates": ["THEFT"], "questionElements": ["THEFT_TAKING"], "forbiddenCandidates": ["HOMICIDE"], "forbiddenQuestionElements": ["FRAUD_DECEPTION"] }
+    },
+    {
+      "caseId": "TEST-SELECT-UNKNOWN",
+      "candidateIds": ["NOT_A_CANDIDATE"],
+      "facts": [],
+      "evidence": [],
+      "targets": [],
+      "expected": { "error": "UNKNOWN_CANDIDATE_ID" }
+    }
+  ]
+}

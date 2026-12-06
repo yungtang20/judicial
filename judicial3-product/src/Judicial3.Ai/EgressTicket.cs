@@ -27,6 +27,7 @@ public static class EgressProviders
 {
     public const string Gemini = "Gemini";
     public const string Nvidia = "NVIDIA";
+    public const string Agnes = "Agnes";
     public const string LightVela = "LightVela";
 
     /// <summary>
@@ -36,7 +37,7 @@ public static class EgressProviders
     /// 新增 adapter 時必須在此與核准基線分別明示，不得預設繼承。
     /// </summary>
     public static readonly IReadOnlySet<string> SyntheticTestAllowlist =
-        new[] { Gemini, Nvidia, LightVela }.ToFrozenSet(StringComparer.Ordinal);
+        new[] { Gemini, Nvidia, Agnes, LightVela }.ToFrozenSet(StringComparer.Ordinal);
 }
 
 /// <summary>
