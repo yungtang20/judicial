@@ -115,6 +115,24 @@
    "log": "product/evidence/formal-release-20261205/final-v29-ui-tests.log",
    "log_sha256": "93c82acd40e37b95907ba24bfef006f6e444c1cb855a0bdb751173b442ff0711"
   },
+  "generation_blocking_evaluation": {
+   "command": "dotnet run --project tools/Judicial3.UiHarness -c Release -- --candidate-selection-eval --input evaluation/loop4/CANDIDATE_SELECTION_CASES_DRAFT_v0.1.json --output-dir <evidence-directory> --repetition 3",
+   "result": "PASS",
+   "generation_candidate_selection": "6/6，exactCaseMatchRate=1",
+   "blocking_candidate_selection": "3/3，exactCaseMatchRate=1",
+   "generation_full_analysis_ablation": "H 三次平均 100，原始輸出雜湊一致",
+   "scope": "工程生成與阻止能力分開評分；不是法律正確率",
+   "log": "product/evidence/formal-release-20261205/candidate-selection-two-axis/evaluation.json",
+   "log_sha256": "89fb5222771e092dbe1ae2a3554468f5ba931fdb1f92d0eb2bea7a4a600e1a5a",
+   "summary": "product/evidence/formal-release-20261205/candidate-selection-two-axis/ANALYSIS_GENERATION_BLOCKING_SCORES.json",
+   "summary_sha256": "294d5b326fcb9136b67d1899f2b162d8aac9ff2c2bc224684fda3c829cedd37c",
+   "missing_blocking_group_check": {
+    "result": "PASS",
+    "observed_evaluation_status": "FAIL",
+    "evidence": "product/evidence/formal-release-20261205/candidate-selection-generation-only-check/evaluation.json",
+    "assertion": "只有生成案例時即使 generationExactCaseMatchRate=1，仍因 blockingCaseCount=0 回 FAIL 與 exit 2"
+   }
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

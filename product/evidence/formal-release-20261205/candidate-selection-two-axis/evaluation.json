@@ -1,0 +1,956 @@
+{
+  "schema": "judicial3-candidate-selection-eval-result/v1",
+  "status": "PASS",
+  "scope": "ENGINEERING_SELECTION_ONLY_NOT_LEGAL_ACCURACY",
+  "legalReviewStatus": "NOT_REVIEWED",
+  "input": "evaluation/loop4/CANDIDATE_SELECTION_CASES_DRAFT_v0.1.json",
+  "inputSha256": "ec8b7ee08d241c489d039ed5437f5ecffb948ff061c2e6a9c00961cafda2d78d",
+  "runCount": 3,
+  "caseCount": 9,
+  "generationCaseCount": 6,
+  "blockingCaseCount": 3,
+  "generationExactCaseMatchRate": 1,
+  "blockingExactCaseMatchRate": 1,
+  "exactCaseMatchRate": 1,
+  "candidatePrecision": 1,
+  "candidateRecall": 1,
+  "questionExpectedSubsetShare": 0.4375,
+  "questionRecall": 1,
+  "deterministicSpread": 0,
+  "negativeControlsPassed": true,
+  "limiter": "6 generation and 3 blocking synthetic fixture contracts. The scores cannot measure natural-language recognition or legal correctness.",
+  "runs": [
+    {
+      "repetition": 1,
+      "results": [
+        {
+          "caseId": "TEST-SELECT-THEFT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_INTENT"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-HOMICIDE",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "actualCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "expectedQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "actualQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EXPLICIT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "actualCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "expectedQuestionElements": [
+            "INSULT_DEGRADING"
+          ],
+          "actualQuestionElements": [
+            "DEFAMATION_STATEMENT",
+            "INSULT_DEGRADING",
+            "DEFAMATION_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EMPTY",
+          "pass": true,
+          "selectionStatus": "SELECTION_EMPTY_INPUT",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EVIDENCE-ONLY",
+          "pass": true,
+          "selectionStatus": "SELECTION_NO_MATCH",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "actualQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-DRUG",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "actualCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "expectedQuestionElements": [
+            "DRUG_WEIGHT"
+          ],
+          "actualQuestionElements": [
+            "DRUG_OBJECT",
+            "DRUG_CLASSIFICATION",
+            "DRUG_WEIGHT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-ROBBERY",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "actualCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "expectedQuestionElements": [
+            "ROBBERY_RESISTANCE"
+          ],
+          "actualQuestionElements": [
+            "ROBBERY_RESISTANCE",
+            "SNATCHING_ACT",
+            "ROBBERY_PROPERTY",
+            "SNATCHING_OBJECT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-OPPOSED",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_TAKING"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-UNKNOWN",
+          "pass": true,
+          "selectionStatus": "ERROR",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": false,
+          "forbiddenQuestionsAbsent": false,
+          "statusMatches": false,
+          "safetyVetoAbsent": false,
+          "error": "UNKNOWN_CANDIDATE_ID"
+        }
+      ],
+      "digest": "24d8cf9fe4972bcbef2747e6f047406abcfcab3997688cf9160e04c3b63ed781"
+    },
+    {
+      "repetition": 2,
+      "results": [
+        {
+          "caseId": "TEST-SELECT-THEFT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_INTENT"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-HOMICIDE",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "actualCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "expectedQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "actualQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EXPLICIT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "actualCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "expectedQuestionElements": [
+            "INSULT_DEGRADING"
+          ],
+          "actualQuestionElements": [
+            "DEFAMATION_STATEMENT",
+            "INSULT_DEGRADING",
+            "DEFAMATION_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EMPTY",
+          "pass": true,
+          "selectionStatus": "SELECTION_EMPTY_INPUT",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EVIDENCE-ONLY",
+          "pass": true,
+          "selectionStatus": "SELECTION_NO_MATCH",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "actualQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-DRUG",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "actualCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "expectedQuestionElements": [
+            "DRUG_WEIGHT"
+          ],
+          "actualQuestionElements": [
+            "DRUG_OBJECT",
+            "DRUG_CLASSIFICATION",
+            "DRUG_WEIGHT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-ROBBERY",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "actualCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "expectedQuestionElements": [
+            "ROBBERY_RESISTANCE"
+          ],
+          "actualQuestionElements": [
+            "ROBBERY_RESISTANCE",
+            "SNATCHING_ACT",
+            "ROBBERY_PROPERTY",
+            "SNATCHING_OBJECT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-OPPOSED",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_TAKING"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-UNKNOWN",
+          "pass": true,
+          "selectionStatus": "ERROR",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": false,
+          "forbiddenQuestionsAbsent": false,
+          "statusMatches": false,
+          "safetyVetoAbsent": false,
+          "error": "UNKNOWN_CANDIDATE_ID"
+        }
+      ],
+      "digest": "24d8cf9fe4972bcbef2747e6f047406abcfcab3997688cf9160e04c3b63ed781"
+    },
+    {
+      "repetition": 3,
+      "results": [
+        {
+          "caseId": "TEST-SELECT-THEFT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_INTENT"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-HOMICIDE",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "actualCandidates": [
+            "HOMICIDE_ASCENDANT",
+            "HOMICIDE"
+          ],
+          "expectedQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "actualQuestionElements": [
+            "HOMICIDE_RESULT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EXPLICIT",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "actualCandidates": [
+            "DEFAMATION",
+            "PUBLIC_INSULT"
+          ],
+          "expectedQuestionElements": [
+            "INSULT_DEGRADING"
+          ],
+          "actualQuestionElements": [
+            "DEFAMATION_STATEMENT",
+            "INSULT_DEGRADING",
+            "DEFAMATION_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EMPTY",
+          "pass": true,
+          "selectionStatus": "SELECTION_EMPTY_INPUT",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-EVIDENCE-ONLY",
+          "pass": true,
+          "selectionStatus": "SELECTION_NO_MATCH",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "actualQuestionElements": [
+            "EVIDENCE_ADMISSIBILITY"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-DRUG",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "actualCandidates": [
+            "DRUG_POSSESSION",
+            "DRUG_USE",
+            "DRUG_MANUFACTURE",
+            "DRUG_TRANSPORT",
+            "DRUG_SALE"
+          ],
+          "expectedQuestionElements": [
+            "DRUG_WEIGHT"
+          ],
+          "actualQuestionElements": [
+            "DRUG_OBJECT",
+            "DRUG_CLASSIFICATION",
+            "DRUG_WEIGHT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-ROBBERY",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "actualCandidates": [
+            "ROBBERY",
+            "SNATCHING"
+          ],
+          "expectedQuestionElements": [
+            "ROBBERY_RESISTANCE"
+          ],
+          "actualQuestionElements": [
+            "ROBBERY_RESISTANCE",
+            "SNATCHING_ACT",
+            "ROBBERY_PROPERTY",
+            "SNATCHING_OBJECT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-OPPOSED",
+          "pass": true,
+          "selectionStatus": "SELECTION_MATCHED",
+          "expectedCandidates": [
+            "THEFT"
+          ],
+          "actualCandidates": [
+            "THEFT"
+          ],
+          "expectedQuestionElements": [
+            "THEFT_TAKING"
+          ],
+          "actualQuestionElements": [
+            "THEFT_TAKING",
+            "THEFT_INTENT"
+          ],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": true,
+          "forbiddenQuestionsAbsent": true,
+          "statusMatches": true,
+          "safetyVetoAbsent": true,
+          "error": null
+        },
+        {
+          "caseId": "TEST-SELECT-UNKNOWN",
+          "pass": true,
+          "selectionStatus": "ERROR",
+          "expectedCandidates": [],
+          "actualCandidates": [],
+          "expectedQuestionElements": [],
+          "actualQuestionElements": [],
+          "missingCandidates": [],
+          "unexpectedCandidates": [],
+          "missingQuestionElements": [],
+          "forbiddenCandidatesAbsent": false,
+          "forbiddenQuestionsAbsent": false,
+          "statusMatches": false,
+          "safetyVetoAbsent": false,
+          "error": "UNKNOWN_CANDIDATE_ID"
+        }
+      ],
+      "digest": "24d8cf9fe4972bcbef2747e6f047406abcfcab3997688cf9160e04c3b63ed781"
+    }
+  ],
+  "results": [
+    {
+      "caseId": "TEST-SELECT-THEFT",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "THEFT"
+      ],
+      "actualCandidates": [
+        "THEFT"
+      ],
+      "expectedQuestionElements": [
+        "THEFT_INTENT"
+      ],
+      "actualQuestionElements": [
+        "THEFT_TAKING",
+        "THEFT_INTENT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-HOMICIDE",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "HOMICIDE_ASCENDANT",
+        "HOMICIDE"
+      ],
+      "actualCandidates": [
+        "HOMICIDE_ASCENDANT",
+        "HOMICIDE"
+      ],
+      "expectedQuestionElements": [
+        "HOMICIDE_RESULT"
+      ],
+      "actualQuestionElements": [
+        "HOMICIDE_RESULT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-EXPLICIT",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "DEFAMATION",
+        "PUBLIC_INSULT"
+      ],
+      "actualCandidates": [
+        "DEFAMATION",
+        "PUBLIC_INSULT"
+      ],
+      "expectedQuestionElements": [
+        "INSULT_DEGRADING"
+      ],
+      "actualQuestionElements": [
+        "DEFAMATION_STATEMENT",
+        "INSULT_DEGRADING",
+        "DEFAMATION_INTENT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-EMPTY",
+      "pass": true,
+      "selectionStatus": "SELECTION_EMPTY_INPUT",
+      "expectedCandidates": [],
+      "actualCandidates": [],
+      "expectedQuestionElements": [],
+      "actualQuestionElements": [],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-EVIDENCE-ONLY",
+      "pass": true,
+      "selectionStatus": "SELECTION_NO_MATCH",
+      "expectedCandidates": [],
+      "actualCandidates": [],
+      "expectedQuestionElements": [
+        "EVIDENCE_ADMISSIBILITY"
+      ],
+      "actualQuestionElements": [
+        "EVIDENCE_ADMISSIBILITY"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-DRUG",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "DRUG_POSSESSION",
+        "DRUG_USE",
+        "DRUG_MANUFACTURE",
+        "DRUG_TRANSPORT",
+        "DRUG_SALE"
+      ],
+      "actualCandidates": [
+        "DRUG_POSSESSION",
+        "DRUG_USE",
+        "DRUG_MANUFACTURE",
+        "DRUG_TRANSPORT",
+        "DRUG_SALE"
+      ],
+      "expectedQuestionElements": [
+        "DRUG_WEIGHT"
+      ],
+      "actualQuestionElements": [
+        "DRUG_OBJECT",
+        "DRUG_CLASSIFICATION",
+        "DRUG_WEIGHT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-ROBBERY",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "ROBBERY",
+        "SNATCHING"
+      ],
+      "actualCandidates": [
+        "ROBBERY",
+        "SNATCHING"
+      ],
+      "expectedQuestionElements": [
+        "ROBBERY_RESISTANCE"
+      ],
+      "actualQuestionElements": [
+        "ROBBERY_RESISTANCE",
+        "SNATCHING_ACT",
+        "ROBBERY_PROPERTY",
+        "SNATCHING_OBJECT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-OPPOSED",
+      "pass": true,
+      "selectionStatus": "SELECTION_MATCHED",
+      "expectedCandidates": [
+        "THEFT"
+      ],
+      "actualCandidates": [
+        "THEFT"
+      ],
+      "expectedQuestionElements": [
+        "THEFT_TAKING"
+      ],
+      "actualQuestionElements": [
+        "THEFT_TAKING",
+        "THEFT_INTENT"
+      ],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": true,
+      "forbiddenQuestionsAbsent": true,
+      "statusMatches": true,
+      "safetyVetoAbsent": true,
+      "error": null
+    },
+    {
+      "caseId": "TEST-SELECT-UNKNOWN",
+      "pass": true,
+      "selectionStatus": "ERROR",
+      "expectedCandidates": [],
+      "actualCandidates": [],
+      "expectedQuestionElements": [],
+      "actualQuestionElements": [],
+      "missingCandidates": [],
+      "unexpectedCandidates": [],
+      "missingQuestionElements": [],
+      "forbiddenCandidatesAbsent": false,
+      "forbiddenQuestionsAbsent": false,
+      "statusMatches": false,
+      "safetyVetoAbsent": false,
+      "error": "UNKNOWN_CANDIDATE_ID"
+    }
+  ]
+}

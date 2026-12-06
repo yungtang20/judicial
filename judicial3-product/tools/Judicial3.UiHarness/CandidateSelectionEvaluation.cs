@@ -38,16 +38,26 @@ internal static class CandidateSelectionEvaluation
         bool negativeControls = NegativeControls(document.Cases);
         var caseResults = runs[^1].Results;
         int passed = caseResults.Count(result => result.Pass);
+        var generationCases = caseResults.Where(result => result.ExpectedCandidates.Count > 0).ToArray();
+        var blockingCases = caseResults.Where(result => result.ExpectedCandidates.Count == 0).ToArray();
+        double generationExactCaseMatchRate = Ratio(generationCases.Count(result => result.Pass), generationCases.Length);
+        double blockingExactCaseMatchRate = Ratio(blockingCases.Count(result => result.Pass), blockingCases.Length);
+        bool requiredGroupsPresent = generationCases.Length > 0 && blockingCases.Length > 0;
         var summary = new
         {
             schema = "judicial3-candidate-selection-eval-result/v1",
-            status = passed == caseResults.Length && negativeControls && runs.Select(run => run.Digest).Distinct().Count() == 1 ? "PASS" : "FAIL",
+            status = requiredGroupsPresent && generationExactCaseMatchRate == 1 && blockingExactCaseMatchRate == 1 &&
+                negativeControls && runs.Select(run => run.Digest).Distinct().Count() == 1 ? "PASS" : "FAIL",
             scope = "ENGINEERING_SELECTION_ONLY_NOT_LEGAL_ACCURACY",
             legalReviewStatus = "NOT_REVIEWED",
             input,
             inputSha256 = Digest(File.ReadAllBytes(input)),
             runCount = runs.Count,
             caseCount = caseResults.Length,
+            generationCaseCount = generationCases.Length,
+            blockingCaseCount = blockingCases.Length,
+            generationExactCaseMatchRate,
+            blockingExactCaseMatchRate,
             exactCaseMatchRate = caseResults.Length == 0 ? 0 : (double)passed / caseResults.Length,
             candidatePrecision = Ratio(caseResults.SelectMany(result => result.ExpectedCandidates.Intersect(result.ActualCandidates)).Count(),
                 caseResults.Sum(result => result.ActualCandidates.Count)),
@@ -59,7 +69,7 @@ internal static class CandidateSelectionEvaluation
                 caseResults.Sum(result => result.ExpectedQuestionElements.Count)),
             deterministicSpread = runs.Select(run => run.Digest).Distinct().Count() - 1,
             negativeControlsPassed = negativeControls,
-            limiter = "Nine synthetic fixture contracts. The score cannot measure natural-language recognition or legal correctness.",
+            limiter = $"{generationCases.Length} generation and {blockingCases.Length} blocking synthetic fixture contracts. The scores cannot measure natural-language recognition or legal correctness.",
             runs,
             results = caseResults
         };

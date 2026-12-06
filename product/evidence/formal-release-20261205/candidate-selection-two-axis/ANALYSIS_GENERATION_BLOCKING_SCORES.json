@@ -1,0 +1,27 @@
+{
+  "schema": "judicial3-generation-blocking-scores/v1",
+  "evaluationStatus": "ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW",
+  "generation": {
+    "candidateSelectionExactCaseMatchRate": 1,
+    "candidateSelectionPassedCases": "6/6",
+    "fullAnalysisAblationMeanTotal": 100,
+    "fullAnalysisStableAcrossThreeRuns": true
+  },
+  "blocking": {
+    "candidateSelectionExactCaseMatchRate": 1,
+    "candidateSelectionPassedCases": "3/3",
+    "negativeControlsPassed": true
+  },
+  "deterministicSpread": 0,
+  "sources": {
+    "candidateSelection": {
+      "path": "candidate-selection-two-axis/evaluation.json",
+      "sha256": "89fb5222771e092dbe1ae2a3554468f5ba931fdb1f92d0eb2bea7a4a600e1a5a"
+    },
+    "fullAnalysisAblation": {
+      "path": "loop4-ablation/ABLATION_SUMMARY.json",
+      "sha256": "4233ad63eba6f809068a66b9978c795b67d6450de6356c3e89ab3e2961cdcac9"
+    }
+  },
+  "limit": "分數分別證明有依據時產生工程草稿，以及空輸入、無匹配或未知候選時正確阻止；不證明自然語言辨識、法律正確率或正式勤務適用性。"
+}
