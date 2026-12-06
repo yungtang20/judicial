@@ -1,0 +1,91 @@
+  正在判斷要還原的專案...
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Privacy\Judicial3.Privacy.csproj (3.27 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj (3.27 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Legal\Judicial3.Legal.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Application\Judicial3.Application.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.TemplateCheck\Judicial3.TemplateCheck.csproj (3.42 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Ai\Judicial3.Ai.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.SourceCheck\Judicial3.SourceCheck.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Legal.Tests\Judicial3.Legal.Tests.csproj (3.49 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Privacy.Tests\Judicial3.Privacy.Tests.csproj (3.47 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Composition\Judicial3.Composition.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Domain.Tests\Judicial3.Domain.Tests.csproj (3.49 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Storage\Judicial3.Storage.csproj (3.44 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj (3.48 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.TemplateCheck.Tests\Judicial3.TemplateCheck.Tests.csproj (112 毫秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Storage.Tests\Judicial3.Storage.Tests.csproj (3.5 秒 內)。
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Architecture.Tests\Judicial3.Architecture.Tests.csproj (3.5 秒 內)。
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(15,25): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(64,148): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+  Judicial3.Ai.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:   166，略過:     0，總計:   166，持續時間: 18 s - Judicial3.Ai.Tests.dll (net10.0)
+✔ blocked preview shows actual prompt and cancellation never sends (24.1205ms)
+✔ explicit confirmation sends once and never resends on another click (4.6998ms)
+✔ case change before preview returns cancels instead of displaying or sending it (7.8645ms)
+✔ connection test shows actual request and sends only after confirmation (3.9013ms)
+✔ egress preview markup contains every element id used by showEgressPreview (8.124ms)
+✔ candidate support, contrary reasons and uncertainty remain visible as unverified AI draft (12.9834ms)
+✔ missing candidate source is explicitly unavailable (2.3085ms)
+✔ verified and unverified element law binding counts stay separate (6.6075ms)
+✔ element without structured facts says source-only instead of inventing facts (2.1364ms)
+✔ legacy run without a legal source digest is labelled legacy (3.1693ms)
+✔ evidence assessment labels stale offline runs (3.6281ms)
+✔ brief save reports success only after draft list refresh completes (17.7307ms)
+✔ brief confirmation reports success only after refresh and output rendering (4.0668ms)
+✔ pending draft is shown as unapproved with withheld legal conclusion (127.8258ms)
+✔ answered draft shows unverified statement and no further answer box (2.7456ms)
+✔ no session and stale runs are labelled without actions (2.375ms)
+✔ toSorted matches copy-then-sort and does not mutate source (fictitious cases) (4.8245ms)
+✔ Object.groupBy matches manual forEach grouping (fictitious answers) (2.6001ms)
+✔ index.html keeps all tab panels as siblings and balanced div tags (9.0171ms)
+✔ every UI call has a WebMessageTrustBoundary contract (9.9422ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3291.8463
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Domain\CaseContent.cs(67,47): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj]
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\win-x64\Judicial3.Privacy.dll
+  Judicial3.Domain -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\win-x64\Judicial3.Domain.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\win-x64\Judicial3.Legal.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\win-x64\Judicial3.Ai.dll
+  Judicial3.Application -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\win-x64\Judicial3.Application.dll
+  Judicial3.Storage -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\win-x64\Judicial3.Storage.dll
+  Judicial3.Composition -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\win-x64\Judicial3.Composition.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Program.cs(669,30): warning CS8600: 正在將 Null 常值或可能的 Null 值轉換為不可為 Null 的型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Program.cs(1200,97): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'text' 可能有 Null 參考引數。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Program.cs(1200,106): warning CS8604: 'QuestionRecord CaseApplication.AddOpeningQuestion(CaseId id, ParticipantId target, string text, string purpose, IReadOnlyList<SourceReference> sources, DateTimeOffset recordedAt, ParticipantId? createdBy = null)' 中的參數 'purpose' 可能有 Null 參考引數。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\Judicial3.Desktop.csproj]
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\win-x64\Judicial3.Desktop.dll
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial3-release-clean-v29\
+C:\Program Files\dotnet\sdk\10.0.403\Sdks\Microsoft.NET.Sdk\targets\Microsoft.PackageDependencyResolution.targets(266,5): error NETSDK1004: 找不到資產檔案 'C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\obj\project.assets.json'。請執行 NuGet 套件還原，以產生此檔案。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\Judicial3.UiHarness.csproj]
+
+建置失敗。
+
+C:\Program Files\dotnet\sdk\10.0.403\Sdks\Microsoft.NET.Sdk\targets\Microsoft.PackageDependencyResolution.targets(266,5): error NETSDK1004: 找不到資產檔案 'C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\obj\project.assets.json'。請執行 NuGet 套件還原，以產生此檔案。 [C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\Judicial3.UiHarness.csproj]
+    0 個警告
+    1 個錯誤
+
+經過時間 00:00:01.12
+  正在判斷要還原的專案...
+  已還原 C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\Judicial3.UiHarness.csproj (774 毫秒 內)。
+  4 項專案中有 3 項在最新狀態，可進行還原。
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+  Judicial3.UiHarness -> C:\Users\yungtang\AppData\Local\Temp\judicial-v29-clean-5c54795\judicial3-product\tools\Judicial3.UiHarness\bin\Release\net10.0-windows\Judicial3.UiHarness.dll
+
+建置成功。
+    0 個警告
+    0 個錯誤
+
+經過時間 00:00:05.14

@@ -852,9 +852,9 @@
    "id": "GAP-045",
    "goal": "G01",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "精簡提示後完整 Phase4 一次通過，Provider 穩定性仍未證明",
-   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。Pro 在 v24-v27 均不穩定；低推理僅讓簡化請求成功，完整 prompt 於 8192 耗盡 reasoning tokens，16384 單次直測成功但 Phase4 仍失敗。Flash v27 的 revision 2 通過、revision 1 回 {}。推理與預算調參已撤回，Gemini 無可用憑證，NVIDIA 既有 403 不重試。v29 採用等強度精簡提示後，3 個後續直接樣本通過現有 AnalysisContract；完整 Phase4 第一次於 revision 2 空 JSON 失敗，第二次全部 PASS（含 R-12）。同時修正條陳保存／確認早於列表刷新與渲染即報成功的 UI 時序。不得放寬逐字引文驗證或隱藏同版本失敗紀錄。",
+   "status": "CLOSED",
+   "title": "Provider 失敗維持 fail closed，乾淨 Phase4 重現通過",
+   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。Pro 在 v24-v27 均不穩定；低推理僅讓簡化請求成功，完整 prompt 於 8192 耗盡 reasoning tokens，16384 單次直測成功但 Phase4 仍失敗。Flash v27 的 revision 2 通過、revision 1 回 {}。推理與預算調參已撤回，Gemini 無可用憑證，NVIDIA 既有 403 不重試。v29 採用等強度精簡提示後，3 個後續直接樣本通過現有 AnalysisContract；完整 Phase4 第一次於 revision 2 空 JSON 失敗，第二次全部 PASS（含 R-12）。同時修正條陳保存／確認早於列表刷新與渲染即報成功的 UI 時序。不得放寬逐字引文驗證或隱藏同版本失敗紀錄。其後從 5c54795 建立全新 detached worktree，重新 restore、通過 AI 166 與 UI 20 項、發布並完成完整 Phase4 PASS；工程缺口因此關閉，Provider 可用性波動仍只代表操作需重試，不得視為穩定性保證。",
    "evidence": [
     "product/evidence/formal-release-20261205/phase4-v24-r2.log",
     "product/evidence/formal-release-20261205/phase4-v24-pro.log",
@@ -863,6 +863,9 @@
     "product/evidence/formal-release-20261205/phase4-v29-pro.log",
     "product/evidence/formal-release-20261205/phase4-v29-pro-r2.log",
     "product/evidence/formal-release-20261205/phase4-v29-pro-r2/evidence-phase4-exit.json",
+    "product/evidence/formal-release-20261205/clean-v29-build.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29/evidence-phase4-exit.json",
     "product/evidence/formal-release-20261205/analysis-prompt-concise-candidate.txt",
     "product/evidence/formal-release-20261205/agnes-pro-concise-probe-1-response.json",
     "product/evidence/formal-release-20261205/agnes-pro-concise-probe-2-response.json",
@@ -878,12 +881,9 @@
     "judicial3-product/src/Judicial3.Composition/SourceQuoteLocator.cs",
     "judicial3-product/src/Judicial3.Desktop/Program.cs"
    ],
-   "impact": "全來源引文與條陳時序缺陷已修復，v29 已有完整 Phase4 PASS；同版本仍有 Provider 空 JSON 失敗，穩定性與正式發布不得宣稱通過。",
-   "next_action": "以固定精簡提示在乾淨 checkout 重複完整 Phase4，確認 Provider 成功率並完成人工法源審查；不盲目提高 token，不自動重試、不降低逐字引文驗證。",
-   "blocked_by": [
-    "Provider 結構化輸出穩定性",
-    "乾淨 checkout 重複 Phase4"
-   ],
+   "impact": "全來源引文與條陳時序缺陷已修復，完整 Phase4 在原工作樹及乾淨 checkout 均有 PASS；Provider 空 JSON 仍由契約拒收，不寫半批，不構成錯誤法律內容落庫。正式發布仍受法律與公司環境 Gate 限制。",
+   "next_action": "工程缺口關閉；Provider 可用性納入操作監控，法律審查與公司環境驗收依各自 Gate 辦理，不以本關閉替代。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   }
  ]

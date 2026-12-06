@@ -160,6 +160,17 @@
      "diagnostic_tests": "product/evidence/formal-release-20261205/final-provider-diagnostics-tests.log",
      "diagnostic_tests_sha256": "e16b5c4d774c069b170fbafb9818dc38f8267ed92b52426fb1962d0e92457029"
     }
+   },
+   "clean_checkout": {
+    "commit": "5c54795b40fd2f4a98494f0a4d3dc533b2935438",
+    "result": "PASS",
+    "scope": "全新 detached worktree、dotnet restore、AI 166 項、Node UI 20 項、Desktop self-contained publish、UiHarness restore/build 與完整 Phase4；未沿用原工作樹產物",
+    "build_log": "product/evidence/formal-release-20261205/clean-v29-build.log",
+    "build_log_sha256": "a969b16e301b687993a378f26ecc232c020f4691c63003e38d9d71e9e573099a",
+    "phase4_log": "product/evidence/formal-release-20261205/phase4-clean-v29.log",
+    "phase4_log_sha256": "d81759ba1cd2f6fd29617425257b31d010e0b45a2ccb1e7a0f433958fc9352a4",
+    "phase4_evidence": "product/evidence/formal-release-20261205/phase4-clean-v29/evidence-phase4-exit.json",
+    "phase4_evidence_sha256": "8ceec6ebcc439ef6f3789824f202ee935bdfc3ab7268af1ec3f3a8b801ecefc5"
    }
   },
   "backup_restore": {
