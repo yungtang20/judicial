@@ -25,7 +25,7 @@
 | AI 單元與提示契約 | 166/166 PASS | `product/evidence/formal-release-20261205/final-v29-ai-tests.log` |
 | Node UI 行為 | 20/20 PASS | `product/evidence/formal-release-20261205/final-v29-ui-tests.log` |
 | 生成／阻止兩類評分 | 生成 6/6、阻止 3/3；完整分析消融 H=100 | `candidate-selection-two-axis/ANALYSIS_GENERATION_BLOCKING_SCORES.json` |
-| Python golden 對照 | 16 要件、7 問句、揭露追溯；Legal 212 項 PASS | `final-python-golden-legal-tests.log`、`../../../judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/fraud_debt/analysis_questions_trace.json` |
+| Python golden 對照 | 16 要件、7 問句、揭露追溯；程序 3＋5、警權 8＋7；Legal 214 項 PASS | `final-police-python-golden-legal-tests.log`、`../../../judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/` |
 | 原工作樹完整 Phase4 | PASS；同版本另有一次 Provider 空 JSON FAIL | `phase4-v29-pro-r2.log`、`phase4-v29-pro.log` |
 | 乾淨 checkout 建置與 Phase4 | PASS | `clean-v29-build.log`、`phase4-clean-v29.log` |
 | R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |

@@ -1,0 +1,1605 @@
+{
+  "schema": "judicial3-python-police-powers-golden/v1",
+  "valid": [
+    {
+      "caseId": "BASELINE",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": false
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": null
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": null
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": null
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": null
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": false,
+          "input_status": "NOT_APPLICABLE",
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": []
+      }
+    },
+    {
+      "caseId": "VERSION_REQUIRED",
+      "input": {
+        "published_version": null,
+        "checks": {}
+      },
+      "expected": {
+        "status": "VERSION_SELECTION_REQUIRED",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ]
+      }
+    },
+    {
+      "caseId": "EMPTY_GROUNDS",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": []
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": false
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": null
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": null
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": null
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": null
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "NOT_SUPPORTED_BY_INPUT",
+          "grounds": [],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "NOT_SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": false,
+          "input_status": "NOT_APPLICABLE",
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "VERIFY_ARTICLE_6_GROUND",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:6"
+            ]
+          },
+          {
+            "id": "VERIFY_ARTICLE_7_MEASURE",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "OBJECTION",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": true
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": false
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": null
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": null
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": null
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": null
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": null
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": true
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": false,
+          "input_status": "NOT_APPLICABLE",
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "REVIEW_OBJECTION_HANDLING",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:29"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ELAPSED_0",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": true,
+          "objection_raised": false,
+          "identity_unverifiable_by_questioning_or_document": true,
+          "resisted": true,
+          "used_coercion": true,
+          "command_center_notified": true,
+          "designated_person_notified": true,
+          "elapsed_minutes_from_stop": 0
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": true
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": true
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": 0
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": true
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": true
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": true,
+          "input_status": "WITHIN_LISTED_LIMITS",
+          "elapsed_minutes_from_stop": 0,
+          "max_minutes": 180,
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "VERIFY_DUTY_POST_DETENTION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ELAPSED_180",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": true,
+          "objection_raised": false,
+          "identity_unverifiable_by_questioning_or_document": true,
+          "resisted": true,
+          "used_coercion": true,
+          "command_center_notified": true,
+          "designated_person_notified": true,
+          "elapsed_minutes_from_stop": 180
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": true
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": true
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": 180
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": true
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": true
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": true,
+          "input_status": "WITHIN_LISTED_LIMITS",
+          "elapsed_minutes_from_stop": 180,
+          "max_minutes": 180,
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "VERIFY_DUTY_POST_DETENTION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ELAPSED_181",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": true,
+          "objection_raised": false,
+          "identity_unverifiable_by_questioning_or_document": true,
+          "resisted": true,
+          "used_coercion": true,
+          "command_center_notified": true,
+          "designated_person_notified": true,
+          "elapsed_minutes_from_stop": 181
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": true
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": true
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": 181
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": true
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": true
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": true,
+          "input_status": "OUTSIDE_LISTED_LIMITS",
+          "elapsed_minutes_from_stop": 181,
+          "max_minutes": 180,
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "VERIFY_DUTY_POST_DETENTION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ELAPSED_9223372036854775807",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": true,
+          "objection_raised": false,
+          "identity_unverifiable_by_questioning_or_document": true,
+          "resisted": true,
+          "used_coercion": true,
+          "command_center_notified": true,
+          "designated_person_notified": true,
+          "elapsed_minutes_from_stop": 9223372036854775807
+        }
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "required_review_source_ids": [
+          "D0080145:6",
+          "D0080145:7",
+          "D0080145:29"
+        ],
+        "published_version": "2011-04-27",
+        "publication_ref": "中華民國一百年四月二十七日總統華總一義字第 10000079361 號令修正公布第 15 條條文",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080145&flno=6",
+        "article_text_sha256": {
+          "D0080145:6": "5a0860d8eeea925beb7b091106540095c2cd102273f5fdc7c0a47395922e99d6",
+          "D0080145:7": "dfd0a3a2fdef1925d2c80a168260a43c41a3ca80e10774657a36d3bf3d9a5fb9",
+          "D0080145:29": "a5775a74a5076e22c649a12ab8926a0336ecc1ebde6a3227c36548b556c487e5"
+        },
+        "checks": [
+          {
+            "id": "location_is_public_or_lawfully_entered",
+            "source_id": "D0080145:6",
+            "quote": "警察於公共場所或合法進入之場所",
+            "reported_value": true
+          },
+          {
+            "id": "article_6_grounds",
+            "source_id": "D0080145:6",
+            "quote": "得對於下列各款之人查證其身分",
+            "reported_value": [
+              "reasonable_suspicion_of_crime"
+            ]
+          },
+          {
+            "id": "designated_site_by_competent_supervisor",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "reported_value": null
+          },
+          {
+            "id": "article_7_measures",
+            "source_id": "D0080145:7",
+            "quote": "為查證人民身分，得採取下列之必要措施",
+            "reported_value": [
+              "ask_identity_data"
+            ]
+          },
+          {
+            "id": "obvious_fact_of_carrying_harmful_object",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者",
+            "reported_value": null
+          },
+          {
+            "id": "brought_to_duty_post",
+            "source_id": "D0080145:7",
+            "quote": "警察得將該人民帶往勤務處所查證",
+            "reported_value": true
+          },
+          {
+            "id": "identity_unverifiable_by_questioning_or_document",
+            "source_id": "D0080145:7",
+            "quote": "顯然無法查證身分時",
+            "reported_value": true
+          },
+          {
+            "id": "resisted",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "used_coercion",
+            "source_id": "D0080145:7",
+            "quote": "帶往時非遇抗拒不得使用強制力",
+            "reported_value": true
+          },
+          {
+            "id": "elapsed_minutes_from_stop",
+            "source_id": "D0080145:7",
+            "quote": "其時間自攔停起，不得逾三小時",
+            "reported_value": 9223372036854775807
+          },
+          {
+            "id": "command_center_notified",
+            "source_id": "D0080145:7",
+            "quote": "應即向該管警察勤務指揮中心報告",
+            "reported_value": true
+          },
+          {
+            "id": "designated_person_notified",
+            "source_id": "D0080145:7",
+            "quote": "通知其指定之親友或律師",
+            "reported_value": true
+          },
+          {
+            "id": "objection_raised",
+            "source_id": "D0080145:29",
+            "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議",
+            "reported_value": false
+          }
+        ],
+        "ground_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "grounds": [
+            {
+              "id": "reasonable_suspicion_of_crime",
+              "source_id": "D0080145:6",
+              "quote": "合理懷疑其有犯罪之嫌疑或有犯罪之虞者"
+            }
+          ],
+          "designation_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "其指定應由警察機關主管長官為之",
+            "scope_quote": "以防止犯罪，或處理重大公共安全或社會秩序事件而有必要者為限"
+          },
+          "premises_timing_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:6",
+            "quote": "警察進入公眾得出入之場所，應於營業時間為之，並不得任意妨礙其營業"
+          }
+        },
+        "measure_screen": {
+          "input_status": "SUPPORTED_BY_INPUT",
+          "measures": [
+            {
+              "id": "ask_identity_data",
+              "source_id": "D0080145:7",
+              "quote": "詢問姓名、出生年月日、出生地、國籍、住居所及身分證統一編號等"
+            }
+          ],
+          "inspection_review": {
+            "status": "STATUTORY_TEXT_REVIEW_REQUIRED",
+            "source_id": "D0080145:7",
+            "quote": "若有明顯事實足認其有攜帶足以自殺、自傷或傷害他人生命或身體之物者"
+          }
+        },
+        "detention_screen": {
+          "applicable": true,
+          "input_status": "OUTSIDE_LISTED_LIMITS",
+          "elapsed_minutes_from_stop": 9223372036854775807,
+          "max_minutes": 180,
+          "limits": [
+            {
+              "source_id": "D0080145:7",
+              "quote": "帶往時非遇抗拒不得使用強制力"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "其時間自攔停起，不得逾三小時"
+            },
+            {
+              "source_id": "D0080145:7",
+              "quote": "並應即向該管警察勤務指揮中心報告及通知其指定之親友或律師"
+            }
+          ]
+        },
+        "objection_screen": {
+          "input_status": "NOT_RAISED",
+          "quotes": [
+            {
+              "source_id": "D0080145:29",
+              "quote": "對警察依本法行使職權之方法、應遵守之程序或其他侵害利益之情事，得於警察行使職權時，當場陳述理由，表示異議"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "經義務人或利害關係人請求時，應將異議之理由製作紀錄交付之"
+            },
+            {
+              "source_id": "D0080145:29",
+              "quote": "因警察行使職權有違法或不當情事，致損害其權益者，得依法提起訴願及行政訴訟"
+            }
+          ]
+        },
+        "checkpoints": [
+          {
+            "id": "VERIFY_DUTY_POST_DETENTION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "D0080145:7"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "caseId": "EXTRA_KEY",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        },
+        "private_note": "合成"
+      },
+      "expectedError": "EXPECTED_SYNTHETIC_POLICE_POWERS_FIELDS"
+    },
+    {
+      "caseId": "NULL_VERSION",
+      "input": {
+        "published_version": null,
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expectedError": "UNSUPPORTED_PUBLICATION_VERSION"
+    },
+    {
+      "caseId": "UNKNOWN_GROUND",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "unlisted_reason"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expectedError": "INVALID_POLICE_POWERS_CHECKS"
+    },
+    {
+      "caseId": "DUPLICATE_GROUND",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime",
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expectedError": "INVALID_POLICE_POWERS_CHECKS"
+    },
+    {
+      "caseId": "BOOLEAN_TYPE",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": 1,
+          "objection_raised": false
+        }
+      },
+      "expectedError": "INVALID_POLICE_POWERS_CHECKS"
+    },
+    {
+      "caseId": "NEGATIVE_ELAPSED",
+      "input": {
+        "published_version": "2011-04-27",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": true,
+          "objection_raised": false,
+          "identity_unverifiable_by_questioning_or_document": true,
+          "resisted": true,
+          "used_coercion": true,
+          "command_center_notified": true,
+          "designated_person_notified": true,
+          "elapsed_minutes_from_stop": -1
+        }
+      },
+      "expectedError": "INVALID_ELAPSED_MINUTES"
+    },
+    {
+      "caseId": "OLD_VERSION",
+      "input": {
+        "published_version": "2016-12-28",
+        "checks": {
+          "location_is_public_or_lawfully_entered": true,
+          "article_6_grounds": [
+            "reasonable_suspicion_of_crime"
+          ],
+          "article_7_measures": [
+            "ask_identity_data"
+          ],
+          "brought_to_duty_post": false,
+          "objection_raised": false
+        }
+      },
+      "expectedError": "UNSUPPORTED_PUBLICATION_VERSION"
+    }
+  ],
+  "int64Overflow": {
+    "caseId": "ELAPSED_INT64_OVERFLOW",
+    "input": {
+      "published_version": "2011-04-27",
+      "checks": {
+        "location_is_public_or_lawfully_entered": true,
+        "article_6_grounds": [
+          "reasonable_suspicion_of_crime"
+        ],
+        "article_7_measures": [
+          "ask_identity_data"
+        ],
+        "brought_to_duty_post": true,
+        "objection_raised": false,
+        "identity_unverifiable_by_questioning_or_document": true,
+        "resisted": true,
+        "used_coercion": true,
+        "command_center_notified": true,
+        "designated_person_notified": true,
+        "elapsed_minutes_from_stop": 9223372036854775808
+      }
+    },
+    "pythonAccepted": true,
+    "csharpExpectedError": "INVALID_ELAPSED_MINUTES"
+  }
+}

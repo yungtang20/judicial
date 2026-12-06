@@ -1,0 +1,217 @@
+{
+  "schema": "judicial3-python-police-review-golden/v1",
+  "valid": [
+    {
+      "caseId": "REPORT",
+      "input": {
+        "intake": "REPORT",
+        "intake_form": "ORAL",
+        "role": "VICTIM",
+        "role_change_pending": "NO",
+        "rights_expression": "NO",
+        "voluntary_material_received": "YES"
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "checkpoints": [
+          {
+            "id": "CLASSIFY_INTAKE",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:242"
+            ]
+          },
+          {
+            "id": "VERIFY_COMPLAINT_REQUIREMENT",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:242"
+            ]
+          },
+          {
+            "id": "VERIFY_CRIMINAL_SUSPICION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:230",
+              "C0010001:231"
+            ]
+          },
+          {
+            "id": "VERIFY_VICTIM_PROTECTION_NOTICE",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "I0050005:3",
+              "I0050005:12"
+            ]
+          },
+          {
+            "id": "REVIEW_VOLUNTARY_MATERIAL_INVENTORY",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "COMPLAINT",
+      "input": {
+        "intake": "COMPLAINT",
+        "intake_form": "ORAL",
+        "criminal_suspicion": "YES",
+        "role": "WITNESS",
+        "role_change_pending": "YES",
+        "rights_expression": "NO"
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "checkpoints": [
+          {
+            "id": "REVIEW_ORAL_RECORD",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:242"
+            ]
+          },
+          {
+            "id": "VERIFY_COMPLAINT_REQUIREMENT",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:242"
+            ]
+          },
+          {
+            "id": "VERIFY_COMPLAINT_STANDING",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:232",
+              "C0010001:233",
+              "C0010001:234",
+              "C0010001:235",
+              "C0010001:236",
+              "C0010001:236-1"
+            ]
+          },
+          {
+            "id": "VERIFY_REPORTING_CHANNEL",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:230",
+              "C0010001:231"
+            ]
+          },
+          {
+            "id": "PAUSE_INTERVIEW",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:95",
+              "C0010001:100-2",
+              "C0010001:196-1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "DENUNCIATION",
+      "input": {
+        "intake": "DENUNCIATION",
+        "intake_form": "WRITTEN",
+        "complaint_required": "YES"
+      },
+      "expected": {
+        "status": "RESEARCH_ONLY",
+        "field_use": "NOT_PERMITTED",
+        "internal_sop": "UNKNOWN",
+        "event_date_applicability": "NOT_VERIFIED",
+        "checkpoints": [
+          {
+            "id": "VERIFY_COMPLAINT_REQUIREMENT",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:242"
+            ]
+          },
+          {
+            "id": "VERIFY_COMPLAINT_STANDING",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:232",
+              "C0010001:233",
+              "C0010001:234",
+              "C0010001:235",
+              "C0010001:236",
+              "C0010001:236-1"
+            ]
+          },
+          {
+            "id": "VERIFY_COMPLAINT_PERIOD",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:237"
+            ]
+          },
+          {
+            "id": "VERIFY_CRIMINAL_SUSPICION",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:230",
+              "C0010001:231"
+            ]
+          },
+          {
+            "id": "PAUSE_INTERVIEW",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "source_ids": [
+              "C0010001:95",
+              "C0010001:100-2",
+              "C0010001:196-1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "caseId": "UNKNOWN_KEY",
+      "input": {
+        "private_note": "合成"
+      },
+      "expectedError": "INVALID_PROCEDURE_STATE"
+    },
+    {
+      "caseId": "UNKNOWN_INTAKE",
+      "input": {
+        "intake": "PHONE"
+      },
+      "expectedError": "INVALID_PROCEDURE_STATE"
+    },
+    {
+      "caseId": "NULL_ROLE",
+      "input": {
+        "role": null
+      },
+      "expectedError": "INVALID_PROCEDURE_STATE"
+    },
+    {
+      "caseId": "UNKNOWN_FORM",
+      "input": {
+        "intake_form": "VIDEO"
+      },
+      "expectedError": "INVALID_PROCEDURE_STATE"
+    },
+    {
+      "caseId": "UNKNOWN_ROLE_CHANGE",
+      "input": {
+        "role_change_pending": "MAYBE"
+      },
+      "expectedError": "INVALID_PROCEDURE_STATE"
+    }
+  ]
+}

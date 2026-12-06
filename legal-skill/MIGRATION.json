@@ -205,25 +205,27 @@
    "python": "integration/police_review.py",
    "csharp": "Judicial3.Legal.Police.ProcedureReview",
    "phase": "P1",
-   "status": "PARTIAL",
+   "status": "DONE",
    "parity_tests": [
     "test_police_review.py",
     "PoliceReviewTests",
-    "PoliceCatalogCrossCheckTests"
+    "PoliceCatalogCrossCheckTests",
+    "PolicePythonGoldenFixtureTests"
    ],
-   "notes": "程序檢查點與狀態用語已移植並以行為測試覆蓋；刑訴 232–242 已於 2026-11-29 收錄公開目錄，交叉測試不再保留未目錄化例外（GAP-019 已關閉）；Python golden fixture 未建立。"
+   "notes": "程序審查 3 組有效輸入與 5 組無效輸入已由 Python golden fixture 完整比對；field_use 與 product_field_use 採顯式名稱正規化，C# 額外 legal_assessment 不混入比較。Legal 214 項測試通過。"
   },
   {
    "python": "integration/police_powers_screen.py",
    "csharp": "Judicial3.Legal.Police.PolicePowersScreen",
    "phase": "P2",
-   "status": "PARTIAL",
+   "status": "DONE",
    "parity_tests": [
     "test_police_powers_screen.py",
     "PoliceReviewTests",
-    "PoliceCatalogCrossCheckTests"
+    "PoliceCatalogCrossCheckTests",
+    "PolicePythonGoldenFixtureTests"
    ],
-   "notes": "13 項檢查、條文引註 SHA256、嚴格版本選擇與 fail-closed 契約已移植；引註逐字回指公開目錄；Python golden fixture 未建立。"
+   "notes": "警權 8 組有效輸入與 7 組無效輸入已由 Python golden fixture 完整比對，含 0／180／181 分鐘與 Int64.MaxValue。Int64.MaxValue+1 明列為 Python 接受、C# INVALID_ELAPSED_MINUTES 的數值範圍差異，未放寬 C# 驗證。"
   },
   {
    "python": "knowledge/law_snapshot.py",
