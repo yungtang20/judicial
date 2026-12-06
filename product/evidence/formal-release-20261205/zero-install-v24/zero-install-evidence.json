@@ -1,0 +1,103 @@
+{
+  "generatedUtc": "2026-12-06T09:35:15.1054674+00:00",
+  "ticket": "07-backup-restore-zero-install",
+  "requirement": "R-27 DPAPI 本機往返（本機範圍）；PLAN_v8.1 §7 零安裝驗收",
+  "note": "本清單在公司機部署約束下驗證發行包可攜性；不構成公司機實機驗收或業務核准。",
+  "desktopFolder": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v24",
+  "publishedByThisRun": null,
+  "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v24\\Judicial3.Desktop.exe",
+  "manifest": {
+    "manifestFile": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\zero-install-v24\\release-sha256.txt",
+    "fileCount": 435,
+    "totalBytes": 145868721,
+    "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v24\\Judicial3.Desktop.exe",
+    "desktopExeSha256": "cd9d1e1137b9668bd5071681818a910bfe8627393661d339ea6e2c549c603026"
+  },
+  "webView2": {
+    "registryVersion": "158.0.4370.61",
+    "installRootExists": true,
+    "versionedFolder": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61",
+    "versionedFolderExists": true
+  },
+  "listeners": {
+    "netstatMatchingLines": null,
+    "tcpListeningCount": 0
+  },
+  "dpapi": {
+    "baselineRoundtrip": true,
+    "baselineCipherBytes": 262,
+    "scope": "CurrentUser"
+  },
+  "runtime": {
+    "sourcePath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-zero-install-data-174d7d3034d14565a68a5e009d559ed8\\development.sqlite3",
+    "evidenceCopy": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\zero-install-v24\\runtime\\development.sqlite3",
+    "sha256": "d9df11d0a5cbdfc8349b6daef0dec5ed96fc63d40fc1cf07198a4a981b8c5e5a",
+    "bytes": 491520,
+    "dotnetRootCleared": true
+  },
+  "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-zero-install-data-174d7d3034d14565a68a5e009d559ed8",
+  "startRetries": [],
+  "checks": [
+    {
+      "id": "ZI-01",
+      "description": "發行包為 self-contained 資料夾版（自帶 .NET 執行階段，無需系統安裝）",
+      "pass": true,
+      "detail": "includedFrameworks：Microsoft.NETCore.App 10.0.14、Microsoft.WindowsDesktop.App 10.0.14"
+    },
+    {
+      "id": "ZI-02",
+      "description": "發行包 SHA-256 清單（不含 .pdb）與檔案統計",
+      "pass": true,
+      "detail": "435 個檔案、145868721 bytes；Judicial3.Desktop.exe SHA-256 cd9d1e1137b9668b…"
+    },
+    {
+      "id": "ZI-03",
+      "description": "WebView2 Runtime 為機器既有元件（Win11 內建；不得要求安裝）",
+      "pass": true,
+      "detail": "WebView2 Runtime 版本 158.0.4370.61；資料夾存在=True"
+    },
+    {
+      "id": "ZI-04",
+      "description": "資料夾版可直接執行：本機 HTML 經 WebView2 虛擬主機載入並渲染",
+      "pass": true,
+      "detail": "程式 8916 由 C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v24 直接執行；畫面元素「建立案件」、「案件管理系統」"
+    },
+    {
+      "id": "ZI-05",
+      "description": "執行期間主程序無入站 TCP 監聽（UDP 與子程序另列未驗證）",
+      "pass": true,
+      "detail": "主程序 TCP LISTENING 0 條；netstat 相符列 0 條已存證"
+    },
+    {
+      "id": "ZI-06",
+      "description": "DPAPI CurrentUser 本機基準往返（PowerShell；T8 公司機項目的本機對照）",
+      "pass": true,
+      "detail": "Protect/Unprotect 往返一致（密文 262 bytes）"
+    },
+    {
+      "id": "ZI-07",
+      "description": "發行包不自動載入磁碟上的 DPAPI 密文（API Key 維持記憶體）",
+      "pass": true,
+      "detail": "磁碟存在 DPAPI 密文，但發行包未自動載入，顯示「目前提供者：Gemini｜模型：gemini-2.5-flash｜API Key：未設定」"
+    },
+    {
+      "id": "ZI-10",
+      "description": "關閉後無殘留程序（單一實例鎖已釋放）",
+      "pass": true,
+      "detail": "同一發行包的執行個體已全部結束"
+    },
+    {
+      "id": "ZI-11",
+      "description": "資料夾版在臨時資料夾實際產出可用的 judicial3 資料庫（零安裝、未使用系統 .NET）",
+      "pass": true,
+      "detail": "資料庫 491520 bytes、SHA-256 d9df11d0a5cbdfc8…（複本存於證據目錄）"
+    }
+  ],
+  "notVerified": [
+    "ZI-08/ZI-09：UIA 無法可靠寫入 WebView2 密碼欄位；API Key 記憶體暫存與清除由 Phase3 CDP E2E 驗證，零安裝腳本不重複判定。",
+    "公司機實機：未簽章 EXE 政策（AppLocker／SmartScreen／白名單）、Word 開檔、USB 或內部共用搬入、預定程式資料夾可寫",
+    "子程序與 UDP 監聽、冷啟動時間與記憶體等其餘 L0 檢查項",
+    "WebView2 在無 Runtime 機器的降級行為（本機有 Runtime）",
+    "WebView2 虛擬主機 URL 本身不經 UIA 讀取；本檢查以本機 HTML 元素確實渲染為證"
+  ]
+}

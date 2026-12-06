@@ -140,20 +140,28 @@
      "scope": "revision 2 run 完成落庫；5 段 revision 1 引文的 source_id、revision、start、length 均可反切原文字串",
      "evidence": "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
      "evidence_sha256": "a533ad00a93950d3d3c0b61c78f0d98de8f74707c2ff63f3a60756e7e713d901"
+    },
+    "provider_comparison": {
+     "provider": "Agnes",
+     "model": "agnes-3.0-pro",
+     "result": "FAIL",
+     "scope": "revision 1 與 revision 2 均回傳非 JSON，依契約拒收；Gemini 無可用憑證，NVIDIA 既有 403 不重試",
+     "log": "product/evidence/formal-release-20261205/phase4-v24-pro.log",
+     "log_sha256": "c196917959ed1924014068c56f734783fc27561d2f37d3373e4aa31c4ffa2251"
     }
    }
   },
   "backup_restore": {
-   "command": "pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory product/evidence/formal-release-20261205/restore-v21",
+   "command": "pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory product/evidence/formal-release-20261205/restore-v24",
    "exit_code": 0,
    "checks": 16,
    "passed": 16,
    "failed": 0,
-   "log": "product/evidence/formal-release-20261205/restore-v21/restore-evidence.json",
-   "log_sha256": "103826c14968c67cd59953501a08d98ea18cff802cb6753e7a5fc442e239a15e"
+   "log": "product/evidence/formal-release-20261205/restore-v24/restore-evidence.json",
+   "log_sha256": "6456154008f48d06a83d91f7f3ad2076532e7fc41c1da154bd7bdfb605af7c37"
   },
   "zero_install": {
-   "command": "pwsh tools/verify-zero-install.ps1 -DesktopFolder <v21-publish-folder> -EvidenceDirectory product/evidence/formal-release-20261205/zero-install-v21",
+   "command": "pwsh tools/verify-zero-install.ps1 -DesktopFolder <v24-publish-folder> -EvidenceDirectory product/evidence/formal-release-20261205/zero-install-v24",
    "exit_code": 0,
    "checks": 9,
    "passed": 9,
@@ -164,9 +172,9 @@
     "WebView2 無 Runtime 機器的降級行為",
     "WebView2 虛擬主機 URL 未以 UIA 讀取"
    ],
-   "package": "self-contained win-x64，435 檔、145,866,613 bytes，Desktop.exe SHA-256 a208fca0f0e4f5a0a4b0698953a3448bc4bba671c78c274960bd21580be0ddd6",
-   "log": "product/evidence/formal-release-20261205/zero-install-v21/zero-install-evidence.json",
-   "log_sha256": "eb5c9d235d86d9f2baa08523cac9c239fda280ed43341a84cd542112bc82b2a5"
+   "package": "self-contained win-x64，435 檔、145,868,721 bytes，Desktop.exe SHA-256 cd9d1e1137b9668bd5071681818a910bfe8627393661d339ea6e2c549c603026",
+   "log": "product/evidence/formal-release-20261205/zero-install-v24/zero-install-evidence.json",
+   "log_sha256": "947107aeac60c45ddb00de4e4c46661ea359e087bd3f19a5b25eb057a072bbdd"
   },
   "fixed_defects": [
    "GAP-032",

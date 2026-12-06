@@ -1,0 +1,169 @@
+{
+  "scenario": "phase4-exit",
+  "status": "FAIL",
+  "detail": "InvalidOperationException: UI 未回報破獲條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。",
+  "startedAtUtc": "2026-12-06T09:36:36.9500061+00:00",
+  "finishedAtUtc": "2026-12-06T09:39:12.6527734+00:00",
+  "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v24\\Judicial3.Desktop.exe",
+  "evidenceDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\phase4-v24-pro",
+  "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-3e2297b4c9e842b890eea126f1ddc7aa",
+  "databasePath": "",
+  "caseId": "299a6e44-ab0f-4c42-9836-c7a09a3ec5a6",
+  "initialName": "【虛構】1151112P4破獲退出E2E詐欺案（299a6e44-ab0f-4c42-9836-c7a09a3ec5a6）",
+  "sourceOrigin": "內建虛構案情（票 07 自建，全程虛構）",
+  "aiState": "key-available:Agnes/agnes-3.0-pro",
+  "questionGenerateUiEntry": false,
+  "questionGeneratePromptSource": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\judicial3-product\\src\\Judicial3.Desktop\\Program.cs",
+  "uiJsPath": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\judicial3-product\\src\\Judicial3.Desktop\\ui\\app.js",
+  "suspectPromptClauses": [],
+  "slotsFirstRun": {},
+  "slotsSecondRun": {},
+  "consoleErrorsFirstRun": [],
+  "consoleErrorsSecondRun": [],
+  "steps": [
+    {
+      "step": "attach-first-run",
+      "status": "PASS",
+      "detail": "https://judicial3-dev.local/index.html",
+      "ms": 5076
+    },
+    {
+      "step": "create-case",
+      "status": "PASS",
+      "detail": "caseId=299a6e44-ab0f-4c42-9836-c7a09a3ec5a6；名稱=【虛構】1151112P4破獲退出E2E詐欺案（299a6e44-ab0f-4c42-9836-c7a09a3ec5a6）",
+      "ms": 614
+    },
+    {
+      "step": "append-source-rev1",
+      "status": "PASS",
+      "detail": "來源 revision 1 已寫入並顯示",
+      "ms": 617
+    },
+    {
+      "step": "set-case-fields",
+      "status": "PASS",
+      "detail": "toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）",
+      "ms": 456
+    },
+    {
+      "step": "ai-settings-save-key",
+      "status": "PASS",
+      "detail": "連線成功：Agnes｜agnes-3.0-pro",
+      "ms": 4370
+    },
+    {
+      "step": "ai-generate-analysis-rev1",
+      "status": "FAIL",
+      "detail": "InvalidOperationException: AI 生成失敗（已提供 Key）：送出失敗：Output is not valid JSON.",
+      "ms": 39933
+    },
+    {
+      "step": "review-analysis-rev1",
+      "status": "FAIL",
+      "detail": "TimeoutException: 等待逾時：revision 1 元素級分析標示須人工查核",
+      "ms": 60011
+    },
+    {
+      "step": "add-participant-victim",
+      "status": "PASS",
+      "detail": "被害人 林小美 已加入",
+      "ms": 519
+    },
+    {
+      "step": "add-victim-question",
+      "status": "PASS",
+      "detail": "被害人問句（Draft）已建立",
+      "ms": 435
+    },
+    {
+      "step": "confirm-victim-question",
+      "status": "PASS",
+      "detail": "被害人問句已確認",
+      "ms": 354
+    },
+    {
+      "step": "record-victim-answer",
+      "status": "PASS",
+      "detail": "被害人實際回答已記錄",
+      "ms": 707
+    },
+    {
+      "step": "save-acceptance-brief",
+      "status": "PASS",
+      "detail": "toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認（Acceptance／revision 1）",
+      "ms": 499
+    },
+    {
+      "step": "word-cta-removed-acceptance",
+      "status": "PASS",
+      "detail": "btn-export-brief-docx 不存在；btn-copy-brief-output 存在（受理槽位）",
+      "ms": 376
+    },
+    {
+      "step": "add-participant-suspect",
+      "status": "PASS",
+      "detail": "涉嫌人 陳小華 已加入（角色選項含 Suspect）",
+      "ms": 432
+    },
+    {
+      "step": "add-suspect-question-neutral",
+      "status": "PASS",
+      "detail": "問句逐字寫入且無預設有罪字面；中立性提示語已收錄（prompt 條款 0 條）",
+      "ms": 462
+    },
+    {
+      "step": "answer-gate-before-confirm",
+      "status": "PASS",
+      "detail": "未確認問句的回答輸入停用且顯示「待確認」（票 05 閘門生效）",
+      "ms": 4
+    },
+    {
+      "step": "confirm-suspect-question",
+      "status": "PASS",
+      "detail": "涉嫌人問句已人工確認",
+      "ms": 347
+    },
+    {
+      "step": "record-suspect-answer",
+      "status": "PASS",
+      "detail": "涉嫌人實際回答已記錄",
+      "ms": 718
+    },
+    {
+      "step": "append-source-rev2",
+      "status": "PASS",
+      "detail": "來源 revision 2 已寫入（來源修訂觸發 STALE 評估）",
+      "ms": 423
+    },
+    {
+      "step": "stale-chain-after-revision",
+      "status": "FAIL",
+      "detail": "來源修訂後舊分析草稿未標示 STALE：",
+      "ms": 5
+    },
+    {
+      "step": "ai-regenerate-after-revision",
+      "status": "FAIL",
+      "detail": "InvalidOperationException: revision 2 生成失敗：送出失敗：Output is not valid JSON.",
+      "ms": 37923
+    },
+    {
+      "step": "save-solved-brief",
+      "status": "FAIL",
+      "detail": "InvalidOperationException: UI 未回報破獲條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。",
+      "ms": 367
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-06",
+      "severity": "observation",
+      "title": "questions.generate 無 UI 入口（dispatcher 已接線）",
+      "detail": "app.js 未出現 questions.generate，UI 無法觸發 AI 問句生成；涉嫌人問句只能人工輸入，故本票之 AI 問句生成步驟為 NOT_RUNNABLE（無 Key 亦同）。"
+    }
+  ],
+  "acceptance": [],
+  "sqlChain": [],
+  "documents": [],
+  "caseFolderListing": []
+}

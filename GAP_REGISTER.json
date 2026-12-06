@@ -854,9 +854,10 @@
    "severity": "P1",
    "status": "OPEN",
    "title": "Agnes 結構化分析輸出不穩定，完整 Phase4 尚未通過",
-   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。不得放寬逐字引文驗證或以單項 PASS 取代完整結果。",
+   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。agnes-3.0-pro 對照的 revision 1、2 均回傳非 JSON；Gemini 無可用憑證，NVIDIA 既有 403 不重試。不得放寬逐字引文驗證或以單項 PASS 取代完整結果。",
    "evidence": [
     "product/evidence/formal-release-20261205/phase4-v24-r2.log",
+    "product/evidence/formal-release-20261205/phase4-v24-pro.log",
     "product/evidence/formal-release-20261205/phase4-v24-r2/evidence-phase4-exit.json",
     "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
     "product/evidence/formal-release-20261205/final-r12-source-tests.log",
