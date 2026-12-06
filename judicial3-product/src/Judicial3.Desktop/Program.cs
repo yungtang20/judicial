@@ -2290,13 +2290,14 @@ internal sealed class Workbench : Form
         var result = cases!.RunOfflineResearch(id, revision, target, candidateIds, DateTimeOffset.Now,
             eventAt: eventAt, procedureAt: procedureAt,
             factElementIds: factElementIds, evidenceElementIds: evidenceElementIds);
+        using var raw = JsonDocument.Parse(result.Run.RawJson);
         return new
         {
             runId = result.Run.RunId.ToString("D"),
             questionIds = result.Questions.Select(question => question.Id.Value.ToString("D")).ToArray(),
             legalSourceDigest = result.LegalSourceDigest,
-            legalConclusion = "WITHHELD",
-            requiresHumanReview = true,
+            legalConclusion = raw.RootElement.GetProperty("draft").GetProperty("legalConclusion").GetString(),
+            requiresHumanReview = result.Run.RequiresHumanReview,
             sources = result.Sources.Select(source => new
             {
                 id = source.Id,
