@@ -1,0 +1,80 @@
+{
+  "requiresHumanReview": true,
+  "candidates": [
+    {
+      "offense": "詐欺取財罪（中華民國刑法第339條第1項）",
+      "status": "unknown",
+      "reasonsFor": "涉嫌人客觀上施用詐術，導致被害人陷於錯誤並交付財物。",
+      "reasonsAgainst": "輸入未明載涉嫌人主觀上是否有不法所有意圖。",
+      "elements": [
+        {
+          "element": "施用詐術",
+          "status": "Satisfied",
+          "inference": "ConfirmedFact",
+          "support": "涉嫌人佯稱網購訂單重複扣款並要求操作ATM退款。",
+          "against": "（無）",
+          "legalArticleKey": "中華民國刑法#339#1",
+          "basisQuotes": [
+            "佯稱網購訂單重複扣款、要求依指示操作自動櫃員機辦理退款"
+          ]
+        },
+        {
+          "element": "相對人陷於錯誤",
+          "status": "Satisfied",
+          "inference": "AiInference",
+          "support": "被害人因相信退款說詞而交付款項。",
+          "against": "（無）",
+          "legalArticleKey": "中華民國刑法#339#1",
+          "basisQuotes": [
+            "因而交付新臺幣一萬元"
+          ]
+        },
+        {
+          "element": "因錯誤處分財產",
+          "status": "Satisfied",
+          "inference": "ConfirmedFact",
+          "support": "被害人交付新臺幣一萬元。",
+          "against": "（無）",
+          "legalArticleKey": "中華民國刑法#339#1",
+          "basisQuotes": [
+            "交付新臺幣一萬元"
+          ]
+        },
+        {
+          "element": "行為人或第三人取得財產",
+          "status": "Satisfied",
+          "inference": "AiInference",
+          "support": "被害人交付之款項由涉嫌人取得。",
+          "against": "（無）",
+          "legalArticleKey": "中華民國刑法#339#1",
+          "basisQuotes": [
+            "交付新臺幣一萬元"
+          ]
+        },
+        {
+          "element": "意圖為自己或第三人不法之所有",
+          "status": "Unknown",
+          "inference": "SourceMissing",
+          "support": "（無）",
+          "against": "（無）",
+          "legalArticleKey": "中華民國刑法#339#1",
+          "basisQuotes": []
+        }
+      ]
+    }
+  ],
+  "evidenceGaps": [
+    {
+      "category": "SubjectiveEvidence",
+      "text": "查涉嫌人主觀上是否有不法所有意圖，例如確認其是否明知無退款義務仍故意收取款項。"
+    },
+    {
+      "category": "ObjectiveTrace",
+      "text": "查手機訊息聯繫紀錄、虛構帳號 000-0000000000000 之實際資金流向，以及ATM 操作紀錄與監視器畫面。"
+    },
+    {
+      "category": "ProcedureCheck",
+      "text": "查被害人報案筆錄，並向網購平台調取訂單紀錄，確認是否有重複扣款之事實。"
+    }
+  ]
+}

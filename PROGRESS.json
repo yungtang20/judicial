@@ -107,13 +107,13 @@
    "log_sha256": "7938918062d8bf5e4728b61f2f3bb17c302653fac3c96fb4c0b8da712366a4c8"
   },
   "node_ui_tests": {
-   "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs",
+   "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs tests/brief-ui.test.cjs",
    "exit_code": 0,
-   "tests": 18,
-   "passed": 18,
+   "tests": 20,
+   "passed": 20,
    "failed": 0,
-   "log": "product/evidence/formal-release-20261205/final-v21-ui-tests.log",
-   "log_sha256": "55a90620560c0605c3aabed85454a54cd241d51e59e5b8d722e4d0565e734970"
+   "log": "product/evidence/formal-release-20261205/final-v29-ui-tests.log",
+   "log_sha256": "93c82acd40e37b95907ba24bfef006f6e444c1cb855a0bdb751173b442ff0711"
   },
   "desktop_e2e": {
    "phase3": {
@@ -129,22 +129,24 @@
     "ai_available": "PASS（Agnes／agnes-3.0-flash，虛構案例，phase3-v21-agnes3）"
    },
    "phase4": {
-    "result": "FAIL",
-    "scope": "最新 v24-r2 的 R-12 revision 2 AI 分析通過，5 段引文均正確綁定 revision 1；同次 revision 1 因模型漏附必要 basisQuote 被正確拒收，因此整體 Phase4 仍 FAIL。不得以 R-12 單項 PASS 取代完整 Phase4。",
-    "log": "product/evidence/formal-release-20261205/phase4-v24-r2.log",
-    "log_sha256": "570a8441ff438b7ce3a6f96f65864c25998e600f0d480cac6f6bb5a42a73d2fb",
-    "evidence": "product/evidence/formal-release-20261205/phase4-v24-r2/evidence-phase4-exit.json",
-    "evidence_sha256": "3a86594bcfac8489ae799224eb2fe6093b4dc45d0217200e95d86efdecde45f6",
+    "result": "PASS",
+    "scope": "v29-pro-r2 以精簡提示及預設 8192 token 完成完整 Phase4，含 R-12、兩次 AI 分析、條陳與重開追溯。相同 v29 第一次執行於 revision 2 遇空 JSON 而 FAIL，故通過不代表 Provider 已穩定。",
+    "log": "product/evidence/formal-release-20261205/phase4-v29-pro-r2.log",
+    "log_sha256": "f940c1d96c473958a851fa0375f3cab9f8a856c2098a7e07ed83829ccca83fd7",
+    "evidence": "product/evidence/formal-release-20261205/phase4-v29-pro-r2/evidence-phase4-exit.json",
+    "evidence_sha256": "8d5bcf1c611217a4c7f32c1809baa02b49ccd00cb209850d51852f7a1aa758ca",
+    "first_attempt_log": "product/evidence/formal-release-20261205/phase4-v29-pro.log",
+    "first_attempt_log_sha256": "000bf44653da34048dba62ef2d660082049ccb8b2f29bb46d672bd910b2f58e0",
     "r12_regression": {
      "result": "PASS",
-     "scope": "revision 2 run 完成落庫；5 段 revision 1 引文的 source_id、revision、start、length 均可反切原文字串",
-     "evidence": "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
-     "evidence_sha256": "a533ad00a93950d3d3c0b61c78f0d98de8f74707c2ff63f3a60756e7e713d901"
+     "scope": "v29-pro-r2 的 revision 2 run 完成落庫；4 段 revision 1 引文的 source_id、revision、start、length 均可反切原文字串",
+     "evidence": "product/evidence/formal-release-20261205/r12-v29-source-binding-validation.json",
+     "evidence_sha256": "923446592bbd9b9ae774c7db0e9025ddc9360eadf4a6caeeb25fb56bb9ea232a"
     },
     "provider_comparison": {
      "provider": "Agnes",
-     "result": "FAIL",
-     "scope": "Pro 於 v24-v27 均無法穩定完成；簡化請求在 reasoning_effort=low 下成功，完整 prompt 於 8192 耗盡 reasoning tokens，16384 單次直測成功但 Phase4 仍失敗。Flash v27 的 revision 2 通過、revision 1 回 {}。推理與預算調參已撤回，不納入產品；Gemini 無憑證，NVIDIA 既有 403 不重試。",
+     "result": "PARTIAL",
+     "scope": "v24-v27 調參無效且已撤回。v29 改用等強度精簡提示後，3 個後續直接樣本通過現有 AnalysisContract，完整 Phase4 兩次執行 1 次 PASS、1 次空 JSON FAIL；精簡提示已採用，Provider 穩定性仍未證明。Gemini 無憑證，NVIDIA 既有 403 不重試。",
      "pro_log": "product/evidence/formal-release-20261205/phase4-v27-pro.log",
      "pro_log_sha256": "452587e255a829bcf1660006f5f6cb74820748cb0b345bb3d3abdc319c49ee23",
      "flash_log": "product/evidence/formal-release-20261205/phase4-v27-flash.log",
@@ -161,16 +163,16 @@
    }
   },
   "backup_restore": {
-   "command": "pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory product/evidence/formal-release-20261205/restore-v24",
+   "command": "pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory product/evidence/formal-release-20261205/restore-v29",
    "exit_code": 0,
    "checks": 16,
    "passed": 16,
    "failed": 0,
-   "log": "product/evidence/formal-release-20261205/restore-v24/restore-evidence.json",
-   "log_sha256": "6456154008f48d06a83d91f7f3ad2076532e7fc41c1da154bd7bdfb605af7c37"
+   "log": "product/evidence/formal-release-20261205/restore-v29/restore-evidence.json",
+   "log_sha256": "94e770ca898740402c9fa24fc6534dd57452e7ef2866a426698f3d26ef6175e1"
   },
   "zero_install": {
-   "command": "pwsh tools/verify-zero-install.ps1 -DesktopFolder <v24-publish-folder> -EvidenceDirectory product/evidence/formal-release-20261205/zero-install-v24",
+   "command": "pwsh tools/verify-zero-install.ps1 -DesktopFolder <v29-publish-folder> -EvidenceDirectory product/evidence/formal-release-20261205/zero-install-v29",
    "exit_code": 0,
    "checks": 9,
    "passed": 9,
@@ -181,9 +183,9 @@
     "WebView2 無 Runtime 機器的降級行為",
     "WebView2 虛擬主機 URL 未以 UIA 讀取"
    ],
-   "package": "self-contained win-x64，435 檔、145,868,721 bytes，Desktop.exe SHA-256 cd9d1e1137b9668bd5071681818a910bfe8627393661d339ea6e2c549c603026",
-   "log": "product/evidence/formal-release-20261205/zero-install-v24/zero-install-evidence.json",
-   "log_sha256": "947107aeac60c45ddb00de4e4c46661ea359e087bd3f19a5b25eb057a072bbdd"
+   "package": "self-contained win-x64，435 檔、145,866,181 bytes，Desktop.exe SHA-256 0546436fd5e35e3ff91c74fb48ff331f0a42665e10fc8e57188ff2e686dd61c8",
+   "log": "product/evidence/formal-release-20261205/zero-install-v29/zero-install-evidence.json",
+   "log_sha256": "b1a481640662ae812a705c0e67032ffa8a2ce7f06b6450e961b544a0945d936b"
   },
   "fixed_defects": [
    "GAP-032",

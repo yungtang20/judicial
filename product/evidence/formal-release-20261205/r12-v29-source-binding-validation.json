@@ -1,0 +1,57 @@
+{
+  "schema": "judicial3-r12-source-binding/v1",
+  "result": "PASS",
+  "database": "phase4-v29-pro-r2/artifacts-phase4-exit/development-readonly-copy.sqlite3",
+  "assertions": {
+    "complete_revision_2_run": true,
+    "contains_revision_1_quote": true,
+    "all_coordinates_round_trip": true
+  },
+  "quote_count": 4,
+  "quotes": [
+    {
+      "run_id": "aa6a8b95-49ad-4ff8-9fd0-f3f8422fb2b9",
+      "run_revision": 2,
+      "element": "因錯誤處分財產",
+      "quote_revision": 1,
+      "quote_text": "交付新臺幣一萬元",
+      "start": 94,
+      "length": 8,
+      "source_id": "37b13d19-0e00-4285-bb7c-9d392e3de18b",
+      "extracted": "交付新臺幣一萬元"
+    },
+    {
+      "run_id": "aa6a8b95-49ad-4ff8-9fd0-f3f8422fb2b9",
+      "run_revision": 2,
+      "element": "施用詐術",
+      "quote_revision": 1,
+      "quote_text": "佯稱網購訂單重複扣款、要求依指示操作自動櫃員機辦理退款",
+      "start": 64,
+      "length": 27,
+      "source_id": "37b13d19-0e00-4285-bb7c-9d392e3de18b",
+      "extracted": "佯稱網購訂單重複扣款、要求依指示操作自動櫃員機辦理退款"
+    },
+    {
+      "run_id": "aa6a8b95-49ad-4ff8-9fd0-f3f8422fb2b9",
+      "run_revision": 2,
+      "element": "相對人陷於錯誤",
+      "quote_revision": 1,
+      "quote_text": "佯稱網購訂單重複扣款、要求依指示操作自動櫃員機辦理退款，因而交付新臺幣一萬元",
+      "start": 64,
+      "length": 38,
+      "source_id": "37b13d19-0e00-4285-bb7c-9d392e3de18b",
+      "extracted": "佯稱網購訂單重複扣款、要求依指示操作自動櫃員機辦理退款，因而交付新臺幣一萬元"
+    },
+    {
+      "run_id": "aa6a8b95-49ad-4ff8-9fd0-f3f8422fb2b9",
+      "run_revision": 2,
+      "element": "行為人或第三人取得財產",
+      "quote_revision": 1,
+      "quote_text": "遭虛構涉嫌人「陳小華」佯稱網購訂單重複扣款",
+      "start": 53,
+      "length": 21,
+      "source_id": "37b13d19-0e00-4285-bb7c-9d392e3de18b",
+      "extracted": "遭虛構涉嫌人「陳小華」佯稱網購訂單重複扣款"
+    }
+  ]
+}

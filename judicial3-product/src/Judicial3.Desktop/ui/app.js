@@ -2077,8 +2077,8 @@ function initEventListeners() {
         });
         briefDirty = false;
         saveBriefBtn.hidden = true;
-        showToast('條陳已建立草稿版本（未確認）');
         await reloadCaseDetails(selectedCase.caseId);
+        showToast('條陳已建立草稿版本（未確認）');
       } catch (err) {
         showToast(err.message);
       }
@@ -2093,9 +2093,9 @@ function initEventListeners() {
     const target = drafts[drafts.length - 1];
     try {
       await call('brief.review', { caseId: selectedCase.caseId, briefId: target.id, approve: true });
-      showToast('條陳已確認');
       await reloadCaseDetails(selectedCase.caseId);
       renderBriefOutput();
+      showToast('條陳已確認');
     } catch (err) {
       showToast(err.message);
     }

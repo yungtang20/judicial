@@ -10,7 +10,7 @@ namespace Judicial3.Ai.Tests;
 /// </summary>
 public sealed class AnalysisRuleSetTests
 {
-    private const string RuleTextMarker = "basisQuotes 複製規則";
+    private const string RuleTextMarker = "硬性規則：";
 
     [Fact]
     public void ProductPromptRendersSharedTemplateWithPseudonymNote()
@@ -19,13 +19,13 @@ public sealed class AnalysisRuleSetTests
 
         Assert.Contains(AnalysisRuleSet.PseudonymizedInputNote, prompt);
         Assert.DoesNotContain(AnalysisRuleSet.InputNotePlaceholder, prompt);
-        // D 組三項規則：候選罪名正向列表、條號強制、證據缺口分類。
-        Assert.Contains("14. 不確定是否成立時仍可列出候選（status 標 unknown）。", prompt);
-        Assert.Contains("13. offense 欄必須為「罪名（刑法第N條第M項）」格式", prompt);
-        Assert.Contains("evidenceGaps 分類規則（重要，至少各一條，除非輸入已載明）：", prompt);
-        Assert.Contains("9. 「主觀證據」", prompt);
-        Assert.Contains("10. 「客觀跡證」", prompt);
-        Assert.Contains("11. 「程序查核」", prompt);
+        Assert.Contains("requiresHumanReview 必須是 JSON 布林值 true", prompt);
+        Assert.Contains("offense 不確定條號時用「罪名（條號待查）」", prompt);
+        Assert.Contains("中華民國刑法#339#1", prompt);
+        Assert.Contains("evidenceGaps 必為陣列", prompt);
+        Assert.Contains("SubjectiveEvidence（認知、意圖、動機）", prompt);
+        Assert.Contains("ObjectiveTrace（監視器、物證、鑑定、紀錄）", prompt);
+        Assert.Contains("ProcedureCheck（登記、流程、通報、筆錄）", prompt);
         // 負面指令「不得列無涉罪名」已由正向列表取代（PLAN v8.1 §4）。
         Assert.DoesNotContain("不得列出與案情類型完全無涉的罪名", prompt);
     }
@@ -35,10 +35,10 @@ public sealed class AnalysisRuleSetTests
     {
         string prompt = AnalysisRuleSet.Render(AnalysisRuleSet.PlainInputNote);
 
-        Assert.Contains("輸入是案件來源文字。\n只根據輸入文字做構成要件分析", prompt);
+        Assert.Contains("輸入是案件來源文字。\n只使用輸入明載的事實", prompt);
         Assert.DoesNotContain(AnalysisRuleSet.PseudonymizedInputNote, prompt);
         Assert.DoesNotContain(AnalysisRuleSet.InputNotePlaceholder, prompt);
-        Assert.Contains("14. 不確定是否成立時仍可列出候選（status 標 unknown）。", prompt);
+        Assert.Contains("offense 不確定條號時用「罪名（條號待查）」", prompt);
     }
 
     [Fact]
