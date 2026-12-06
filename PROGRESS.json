@@ -96,6 +96,16 @@
    "log": "product/evidence/formal-release-20261205/final-v21-solution-tests.log",
    "log_sha256": "2cf4e52babeb7eed4840d5a2f8b707dd80e038e5c423ccb4166144be510a4bfe"
   },
+  "focused_r12_regression": {
+   "command": "dotnet test tests/Judicial3.Ai.Tests/Judicial3.Ai.Tests.csproj -c Release --nologo && dotnet test tests/Judicial3.Architecture.Tests/Judicial3.Architecture.Tests.csproj -c Release --nologo",
+   "exit_code": 0,
+   "ai_tests": 166,
+   "architecture_desktop_tests": 39,
+   "failed": 0,
+   "scope": "空選填法源鍵正規化、多來源逐字引文綁定、Desktop 整合；不取代 655 項全量基線",
+   "log": "product/evidence/formal-release-20261205/final-r12-source-tests.log",
+   "log_sha256": "7938918062d8bf5e4728b61f2f3bb17c302653fac3c96fb4c0b8da712366a4c8"
+  },
   "node_ui_tests": {
    "command": "node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs",
    "exit_code": 0,
@@ -120,11 +130,17 @@
    },
    "phase4": {
     "result": "FAIL",
-    "scope": "破獲全鏈路、涉嫌人問句中立性、來源修訂 STALE、破獲條陳、更名格式、移送書登記、重開讀回；revision 2 AI 分析因 basisQuote 非逐字引文被拒，R-12 未通過",
-    "log": "product/evidence/formal-release-20261205/phase4-v21-agnes3.log",
-    "log_sha256": "8b5a40cbd4c0d8ab1ad7ea44719e52d048d2ea4accdae8dfd2091d8093f14c30",
-    "evidence": "product/evidence/formal-release-20261205/phase4-v21-agnes3/evidence-phase4-exit.json",
-    "evidence_sha256": "148c08caea428d9bede5b65bd9520d1582ec37921b04bf8337de5da3a8df2232"
+    "scope": "最新 v24-r2 的 R-12 revision 2 AI 分析通過，5 段引文均正確綁定 revision 1；同次 revision 1 因模型漏附必要 basisQuote 被正確拒收，因此整體 Phase4 仍 FAIL。不得以 R-12 單項 PASS 取代完整 Phase4。",
+    "log": "product/evidence/formal-release-20261205/phase4-v24-r2.log",
+    "log_sha256": "570a8441ff438b7ce3a6f96f65864c25998e600f0d480cac6f6bb5a42a73d2fb",
+    "evidence": "product/evidence/formal-release-20261205/phase4-v24-r2/evidence-phase4-exit.json",
+    "evidence_sha256": "3a86594bcfac8489ae799224eb2fe6093b4dc45d0217200e95d86efdecde45f6",
+    "r12_regression": {
+     "result": "PASS",
+     "scope": "revision 2 run 完成落庫；5 段 revision 1 引文的 source_id、revision、start、length 均可反切原文字串",
+     "evidence": "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
+     "evidence_sha256": "a533ad00a93950d3d3c0b61c78f0d98de8f74707c2ff63f3a60756e7e713d901"
+    }
    }
   },
   "backup_restore": {

@@ -1,0 +1,68 @@
+{
+  "schema": "judicial3-r12-source-binding/v1",
+  "result": "PASS",
+  "database": "phase4-v24-r2/artifacts-phase4-exit/development-readonly-copy.sqlite3",
+  "assertions": {
+    "complete_revision_2_run": true,
+    "contains_revision_1_quote": true,
+    "all_coordinates_round_trip": true
+  },
+  "quote_count": 5,
+  "quotes": [
+    {
+      "run_id": "0e91331d-1e32-4da2-bea4-bfdcd19ad4df",
+      "run_revision": 2,
+      "element": "因錯誤處分財產",
+      "quote_revision": 1,
+      "quote_text": "要求依指示操作自動櫃員機辦理退款",
+      "start": 75,
+      "length": 16,
+      "source_id": "eb30e140-cc22-4f24-a90d-43c2d66e1f64",
+      "extracted": "要求依指示操作自動櫃員機辦理退款"
+    },
+    {
+      "run_id": "0e91331d-1e32-4da2-bea4-bfdcd19ad4df",
+      "run_revision": 2,
+      "element": "因錯誤處分財產",
+      "quote_revision": 1,
+      "quote_text": "因而交付新臺幣一萬元",
+      "start": 92,
+      "length": 10,
+      "source_id": "eb30e140-cc22-4f24-a90d-43c2d66e1f64",
+      "extracted": "因而交付新臺幣一萬元"
+    },
+    {
+      "run_id": "0e91331d-1e32-4da2-bea4-bfdcd19ad4df",
+      "run_revision": 2,
+      "element": "施用詐術",
+      "quote_revision": 1,
+      "quote_text": "佯稱網購訂單重複扣款",
+      "start": 64,
+      "length": 10,
+      "source_id": "eb30e140-cc22-4f24-a90d-43c2d66e1f64",
+      "extracted": "佯稱網購訂單重複扣款"
+    },
+    {
+      "run_id": "0e91331d-1e32-4da2-bea4-bfdcd19ad4df",
+      "run_revision": 2,
+      "element": "相對人陷於錯誤",
+      "quote_revision": 1,
+      "quote_text": "林小美事後發覺受騙",
+      "start": 103,
+      "length": 9,
+      "source_id": "eb30e140-cc22-4f24-a90d-43c2d66e1f64",
+      "extracted": "林小美事後發覺受騙"
+    },
+    {
+      "run_id": "0e91331d-1e32-4da2-bea4-bfdcd19ad4df",
+      "run_revision": 2,
+      "element": "行為人或第三人取得財產",
+      "quote_revision": 1,
+      "quote_text": "因而交付新臺幣一萬元",
+      "start": 92,
+      "length": 10,
+      "source_id": "eb30e140-cc22-4f24-a90d-43c2d66e1f64",
+      "extracted": "因而交付新臺幣一萬元"
+    }
+  ]
+}

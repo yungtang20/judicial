@@ -79,4 +79,28 @@ public sealed class FictionalAnalysisFlowTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => gateway.SendAnalysisAsync(prepared, ticket));
         Assert.Equal(1, client.Calls);
     }
+
+    [Fact]
+    public void MultiSourceQuoteBindsToItsActualSourceAndRevision()
+    {
+        var older = new SourceRecord(SourceId.New(), "第一段：佯稱退款。", 1, DateTimeOffset.UtcNow);
+        var newer = new SourceRecord(SourceId.New(), "第二段：操作自動櫃員機。", 2, DateTimeOffset.UtcNow);
+
+        SourceReference? reference = SourceQuoteLocator.Locate([older, newer], "佯稱退款");
+
+        Assert.NotNull(reference);
+        Assert.Equal(older.Id, reference.SourceId);
+        Assert.Equal(1, reference.Revision);
+        Assert.Equal("佯稱退款", reference.ExtractFrom(older));
+    }
+
+    [Fact]
+    public void MultiSourceDuplicateBindsToFirstSourceAndMissingReturnsNull()
+    {
+        var older = new SourceRecord(SourceId.New(), "相同陳述", 1, DateTimeOffset.UtcNow);
+        var newer = new SourceRecord(SourceId.New(), "相同陳述", 2, DateTimeOffset.UtcNow);
+
+        Assert.Equal(older.Id, SourceQuoteLocator.Locate([older, newer], "相同陳述")?.SourceId);
+        Assert.Null(SourceQuoteLocator.Locate([older, newer], "不存在的引文"));
+    }
 }

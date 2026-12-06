@@ -853,20 +853,22 @@
    "goal": "G01",
    "severity": "P1",
    "status": "OPEN",
-   "title": "Agnes revision 2 分析反覆產生非逐字 basisQuote，Phase4 R-12 未通過",
-   "detail": "最終 v21 Phase4 的 revision 1 AI 分析保存成功；追加來源後 revision 2 因 element basisQuote 不是 sanitized input 的逐字字串而遭 AnalysisContract 拒收，operation 維持 Discarded，R-12 失敗。相同問題在 v19、v20 重現。不得放寬引文驗證，也不得用舊版 PASS 取代本次結果。",
+   "title": "Agnes 結構化分析輸出不穩定，完整 Phase4 尚未通過",
+   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。不得放寬逐字引文驗證或以單項 PASS 取代完整結果。",
    "evidence": [
-    "product/evidence/formal-release-20261205/phase4-v21-agnes3.log",
-    "product/evidence/formal-release-20261205/phase4-v21-agnes3/evidence-phase4-exit.json",
+    "product/evidence/formal-release-20261205/phase4-v24-r2.log",
+    "product/evidence/formal-release-20261205/phase4-v24-r2/evidence-phase4-exit.json",
+    "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
+    "product/evidence/formal-release-20261205/final-r12-source-tests.log",
     "judicial3-product/src/Judicial3.Ai/AiContracts.cs",
-    "judicial3-product/src/Judicial3.Ai/AnalysisRuleSet.cs",
-    "judicial3-product/tests/Judicial3.Ai.Tests/AnalysisRetryTests.cs"
+    "judicial3-product/src/Judicial3.Composition/SourceQuoteLocator.cs",
+    "judicial3-product/src/Judicial3.Desktop/Program.cs"
    ],
-   "impact": "Phase3 與一般 AI 可用路徑通過，但來源修訂後的 AI 重新生成鏈未完成；正式發布仍不可用。",
+   "impact": "全來源引文誤拒已修復，R-12 已有實際成功證據；Provider 契約遵守不穩定，完整 Phase4 與正式發布仍不可宣稱通過。",
    "next_action": "以固定合成案例做 Provider 輸出品質評測與人工法源審查；每次重新送出必須另行預覽確認，不自動重試、不降低逐字引文驗證。",
    "blocked_by": [
     "Provider 結構化輸出穩定性",
-    "Phase4 R-12"
+    "完整 Phase4"
    ],
    "owner_role": "PROGRAM_AGENT"
   }

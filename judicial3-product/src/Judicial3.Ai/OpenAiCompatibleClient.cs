@@ -87,7 +87,7 @@ public abstract class OpenAiCompatibleClient : IAiClient
             if (operation == "analysis")
             {
                 draft = NormalizeAnalysisDraft(draft);
-                LogInvalidDraftForSyntheticDiagnostics(draft);
+                LogInvalidDraftForSyntheticDiagnostics(draft, payload.Text);
                 AnalysisContract.Validate(draft, payload.Text);
             }
             return new AiResult(draft, model, inputHash,
@@ -95,7 +95,7 @@ public abstract class OpenAiCompatibleClient : IAiClient
         }
     }
 
-    private static void LogInvalidDraftForSyntheticDiagnostics(string draft)
+    private static void LogInvalidDraftForSyntheticDiagnostics(string draft, string sanitizedInput)
     {
         string? path = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_INVALID_DRAFT_PATH");
         if (string.IsNullOrWhiteSpace(path)) return;
@@ -104,6 +104,13 @@ public abstract class OpenAiCompatibleClient : IAiClient
             string? directory = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             File.WriteAllText(path, draft);
+            string? inputPath = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_INVALID_INPUT_PATH");
+            if (!string.IsNullOrWhiteSpace(inputPath))
+            {
+                string? inputDirectory = Path.GetDirectoryName(inputPath);
+                if (!string.IsNullOrEmpty(inputDirectory)) Directory.CreateDirectory(inputDirectory);
+                File.WriteAllText(inputPath, sanitizedInput);
+            }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -124,6 +131,9 @@ public abstract class OpenAiCompatibleClient : IAiClient
             {
                 if (element?["basisQuotes"] is JsonValue value && value.TryGetValue(out string? quote))
                     element["basisQuotes"] = new JsonArray(quote);
+                if (element?["legalArticleKey"] is JsonValue articleValue &&
+                    articleValue.TryGetValue(out string? articleKey) && string.IsNullOrWhiteSpace(articleKey))
+                    element.AsObject().Remove("legalArticleKey");
             }
         }
         return root.ToJsonString();

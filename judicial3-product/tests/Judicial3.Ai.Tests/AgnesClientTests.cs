@@ -50,6 +50,23 @@ public sealed class AgnesClientTests
     }
 
     [Fact]
+    public async Task AgnesNormalizesEmptyOptionalLegalArticleKeyAsOmitted()
+    {
+        const string draft = """
+            {"requiresHumanReview":true,"candidates":[{"offense":"test","status":"unknown","reasonsFor":"","reasonsAgainst":"","elements":[{"element":"test","status":"Unknown","inference":"SourceMissing","support":"","against":"","basisQuotes":[],"legalArticleKey":""}]}],"evidenceGaps":[]}
+            """;
+        string body = JsonSerializer.Serialize(new { choices = new[] { new { message = new { content = draft } } } });
+        var client = new AgnesClient(new HttpClient(new StubHandler(body)), () => "test-key");
+        var payload = new Pseudonymizer(Guid.NewGuid()).Sanitize("虛構案情", []);
+
+        AiResult result = await client.GenerateAnalysisAsync("agnes-3.0-flash", payload, "指令", CancellationToken.None);
+
+        using var document = JsonDocument.Parse(result.DraftJson);
+        JsonElement element = document.RootElement.GetProperty("candidates")[0].GetProperty("elements")[0];
+        Assert.False(element.TryGetProperty("legalArticleKey", out _));
+    }
+
+    [Fact]
     public void AgnesRejectsANonAllowlistedHost()
     {
         Assert.Throws<AiUnavailableException>(() => new AgnesClient(

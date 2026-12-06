@@ -39,6 +39,9 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/offline-research-events-v21.log
 !product/evidence/formal-release-20261205/phase3-v21-agnes3.log
 !product/evidence/formal-release-20261205/phase4-v21-agnes3.log
+!product/evidence/formal-release-20261205/final-r12-source-tests.log
+!product/evidence/formal-release-20261205/phase4-v24.log
+!product/evidence/formal-release-20261205/phase4-v24-r2.log
 temp/
 tmp/
 /)

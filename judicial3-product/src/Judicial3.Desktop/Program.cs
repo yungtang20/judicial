@@ -1946,7 +1946,7 @@ internal sealed class Workbench : Form
         EgressPreparedEntry entry = egressPreviews.Claim(id.Value.ToString("D"), revision, previewId, payloadSha256, mappingSha256, dataClass,
             provider, model, ParticipantDigest(cases!.ListParticipants(id)));
         // 案件版本核對：送出時來源必須仍在預覽綁定的版本；來源已推進即拒送、要求重新預覽。
-        SourceRecord source = ResolveLatestSource(id, revision);
+        _ = ResolveLatestSource(id, revision);
         PreparedEgress prepared = entry.Prepared;
 
         EgressTicket ticket = new()
@@ -1984,8 +1984,8 @@ internal sealed class Workbench : Form
             // 後續出站前由 UI 檢查該設定，首次始須人工確認。
             cases!.SetSystemSetting($"case:{id.Value.ToString("D")}:egress-auth:{dataClass}", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
             return kind == "analysis"
-                ? SaveAnalysisResult(id, revision, source, draft, operationId, inputDigest, model)
-                : SaveQuestionsResult(id, revision, source, draft, operationId, inputDigest, entry.Targets);
+                ? SaveAnalysisResult(id, revision, draft, operationId, inputDigest, model)
+                : SaveQuestionsResult(id, revision, draft, operationId, inputDigest, entry.Targets);
         }
         catch (Exception error)
         {
@@ -1999,9 +1999,10 @@ internal sealed class Workbench : Form
     }
 
     /// <summary>落庫一次元素級分析 run：還原後引文在原文空間，對來源原文做結構解析＋逐字定位，任一引文未定位即整批拒收＋稽核記 Discarded。</summary>
-    private object SaveAnalysisResult(CaseId id, long revision, SourceRecord source, EgressDraft draft, string operationId, string inputDigest, string model)
+    private object SaveAnalysisResult(CaseId id, long revision, EgressDraft draft, string operationId, string inputDigest, string model)
     {
-        StructuredAnalysis structured = AnalysisContract.Parse(draft.RestoredDraft, source.Text);
+        SourceRecord[] sources = ResolveAnalysisSources(id, revision);
+        StructuredAnalysis structured = AnalysisContract.Parse(draft.RestoredDraft, CombineAnalysisSources(sources));
         LegalSourceCatalog legalSources = CurrentLegalSourceCatalog();
 
         var elements = new List<AnalysisElementInput>();
@@ -2015,12 +2016,8 @@ internal sealed class Workbench : Form
                 var quotes = new List<SourceReference>(element.BasisQuotes.Count);
                 foreach (var quote in element.BasisQuotes)
                 {
-                    var (found, start, length) = QuoteLocator.Locate(source.Text, quote);
-                    if (!found)
-                    {
-                        throw new AiResponseInvalidException("分析引文在來源原文定位失敗，整批拒收（不寫半批）。");
-                    }
-                    var reference = new SourceReference(source.Id, revision, start, length);
+                    SourceReference reference = SourceQuoteLocator.Locate(sources, quote)
+                        ?? throw new AiResponseInvalidException("分析引文在來源原文定位失敗，整批拒收（不寫半批）。");
                     quotes.Add(reference);
                     candidateQuotes.Add(reference);
                 }
@@ -2086,10 +2083,11 @@ internal sealed class Workbench : Form
     }
 
     /// <summary>落庫 AI 問句批次：還原後引文在原文空間，逐字定位來源座標；任一失敗即整批中止＋稽核記 Discarded。</summary>
-    private object SaveQuestionsResult(CaseId id, long revision, SourceRecord source, EgressDraft draft, string operationId, string inputDigest, IReadOnlyDictionary<string, Guid> targets)
+    private object SaveQuestionsResult(CaseId id, long revision, EgressDraft draft, string operationId, string inputDigest, IReadOnlyDictionary<string, Guid> targets)
     {
         CaseApplication currentCases = cases ?? throw new InvalidOperationException("Case store is not available.");
-        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, source.Text, targets);
+        SourceRecord[] sources = ResolveAnalysisSources(id, revision);
+        var (questions, contractErrors) = ParseQuestionDraft(draft.RestoredDraft, CombineAnalysisSources(sources), targets);
         if (contractErrors.Count > 0)
         {
             throw new AiResponseInvalidException("問句輸出未通過契約驗證：" + string.Join("; ", contractErrors));
@@ -2098,13 +2096,12 @@ internal sealed class Workbench : Form
         var batch = new List<QuestionRecord>();
         foreach (var q in questions)
         {
-            var (located, _) = QuestionReferencePolicy.LocateQuotes(source.Text, q.BasisQuotes);
-            if (located is null)
+            var refs = new List<SourceReference>();
+            foreach (string quote in q.BasisQuotes)
             {
-                throw new AiResponseInvalidException("basisQuote 定位失敗，問句批次中止。");
+                refs.Add(SourceQuoteLocator.Locate(sources, quote)
+                    ?? throw new AiResponseInvalidException("basisQuote 定位失敗，問句批次中止。"));
             }
-            IReadOnlyList<SourceReference> refs = located
-                .Select(r => new SourceReference(source.Id, revision, r.Start, r.Length)).ToArray();
             batch.Add(new QuestionRecord(QuestionId.New(), id, new ParticipantId(Guid.ParseExact(q.TargetId, "D")), null,
                 q.Text, q.Purpose, refs, DraftState.Draft));
         }
@@ -2337,7 +2334,10 @@ internal sealed class Workbench : Form
             createdAt = r.Run.CreatedAt,
             completionStatus = r.Run.CompletionStatus.ToString(),
             isStale = r.IsStale,
-            candidateSummary = ReadCandidateSummary(r.Run.RawJson, sources.GetValueOrDefault(r.Run.SourceRevision)),
+            candidateSummary = ReadCandidateSummary(r.Run.RawJson,
+                sources.GetValueOrDefault(r.Run.SourceRevision) is null ? null : CombineAnalysisSources(sources.Values
+                    .Where(source => source.Revision <= r.Run.SourceRevision)
+                    .OrderBy(source => source.Revision))),
             candidates = candidatesByRun[r.Run.RunId.ToString("D")].Select(c => new
             {
                 id = c.Id,
@@ -2402,12 +2402,12 @@ internal sealed class Workbench : Form
         }).ToArray();
     }
 
-    private static object ReadCandidateSummary(string rawJson, SourceRecord? source)
+    private static object ReadCandidateSummary(string rawJson, string? sourceText)
     {
-        if (source is null) return new { available = false, candidates = Array.Empty<object>() };
+        if (sourceText is null) return new { available = false, candidates = Array.Empty<object>() };
         try
         {
-            StructuredAnalysis analysis = AnalysisContract.Parse(rawJson, source.Text);
+            StructuredAnalysis analysis = AnalysisContract.Parse(rawJson, sourceText);
             return new
             {
                 available = true,
@@ -2472,14 +2472,20 @@ internal sealed class Workbench : Form
         return sources.First(s => s.Revision == requestedRevision);
     }
 
-    private string ResolveAnalysisText(CaseId id, long requestedRevision)
+    private SourceRecord[] ResolveAnalysisSources(CaseId id, long requestedRevision)
     {
         _ = ResolveLatestSource(id, requestedRevision);
-        return string.Join("\n\n", cases!.ReadSources(id)
+        return cases!.ReadSources(id)
             .Where(source => source.Revision <= requestedRevision)
             .OrderBy(source => source.Revision)
-            .Select(source => $"【來源版本 {source.Revision}】\n{source.Text}"));
+            .ToArray();
     }
+
+    private string ResolveAnalysisText(CaseId id, long requestedRevision) =>
+        CombineAnalysisSources(ResolveAnalysisSources(id, requestedRevision));
+
+    private static string CombineAnalysisSources(IEnumerable<SourceRecord> sources) =>
+        string.Join("\n\n", sources.Select(source => $"【來源版本 {source.Revision}】\n{source.Text}"));
 
 
     /// <summary>
