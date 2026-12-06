@@ -1,0 +1,20 @@
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.Legal.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:   218，略過:     0，總計:   218，持續時間: 1 s - Judicial3.Legal.Tests.dll (net10.0)
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Domain\CaseContent.cs(67,47): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Domain\Judicial3.Domain.csproj]
+  Judicial3.Domain -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\Judicial3.Domain.dll
+  Judicial3.Application -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\Judicial3.Application.dll
+  Judicial3.Storage -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\Judicial3.Storage.dll
+  Judicial3.Storage.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:   212，略過:     0，總計:   212，持續時間: 31 s - Judicial3.Storage.Tests.dll (net10.0)

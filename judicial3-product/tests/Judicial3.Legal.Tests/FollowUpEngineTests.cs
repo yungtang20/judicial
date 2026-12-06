@@ -60,6 +60,26 @@ public sealed class FollowUpEngineTests
     }
 
     [Theory]
+    [InlineData("我現在被改列被告")]
+    [InlineData("你們說我變成嫌疑人")]
+    [InlineData("我被通知身分轉換")]
+    public void Role_transition_language_pauses_without_deciding_participant_role(string answer)
+    {
+        Guid target = Guid.NewGuid();
+        Guid question = Guid.NewGuid();
+        FollowUpState state = State(new FollowUpPolicy(), Opening(question, target, "A"));
+
+        FollowUpDecision decision = FollowUpEngine.Decide(
+            state, Answer(target, question, "A", answer), [Element("A")]);
+
+        Assert.Equal(FollowUpAction.Stop, decision.Action);
+        Assert.Equal(FollowUpStopReason.RightsExercised, decision.StopReason);
+        Assert.Equal(FollowUpAnswerClass.RightsExercise, decision.AnswerClass);
+        Assert.True(decision.State.RightsExercised);
+        Assert.Contains("不視為不利證據", decision.Reason);
+    }
+
+    [Theory]
     [InlineData("我拒絕作證")]
     [InlineData("我不願作證")]
     [InlineData("我不想作證")]
@@ -407,6 +427,26 @@ public sealed class FollowUpEngineTests
         Assert.True(RightsGuard.PossibleRightsExercise("拒絕\u200b回答"));
         Assert.True(RightsGuard.PossibleRightsExercise("我要　法律扶助"));
         Assert.False(RightsGuard.PossibleRightsExercise("我當時在場"));
+    }
+
+    [Fact]
+    public void Favorable_evidence_update_resolves_element_without_repeating_or_leading_question()
+    {
+        Guid target = Guid.NewGuid();
+        Guid question = Guid.NewGuid();
+        FollowUpState state = State(new FollowUpPolicy(3, 2), Opening(question, target, "A"));
+        const string answerText = "你承認是你拿的，對嗎？其實監視器證明我沒有拿";
+
+        FollowUpDecision decision = FollowUpEngine.Decide(
+            state, Answer(target, question, "A", answerText),
+            [Element("A", status: FollowUpElementStatus.Resolved), Element("B")]);
+
+        FollowUpQuestionDraft draft = Assert.Single(decision.Questions);
+        Assert.Equal("B", draft.ElementKey);
+        Assert.DoesNotContain("A", decision.Questions.Select(item => item.ElementKey));
+        Assert.DoesNotContain(answerText, draft.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("你承認", draft.Text, StringComparison.Ordinal);
+        Assert.Equal(FollowUpContract.AnswerStatusUnverified, decision.AnswerStatus);
     }
 
     [Fact]

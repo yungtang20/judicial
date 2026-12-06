@@ -11,6 +11,7 @@ public static class RightsGuard
         "拒絕陳述", "不願陳述", "不想陳述", "停止詢問", "不再回答", "別再問", "不要再問",
         "拒絕作證", "不願作證", "不想作證", "不作證",
         "律師", "辯護人", "法律扶助", "法扶",
+        "改列被告", "轉為被告", "變成嫌疑人", "成為嫌疑人", "被列嫌疑人", "改列嫌疑人", "身分轉換", "身份轉換",
     ];
 
     public static bool PossibleRightsExercise(string? answer)

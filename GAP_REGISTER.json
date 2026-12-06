@@ -144,10 +144,15 @@
    "id": "GAP-008",
    "goal": "G05",
    "severity": "P1",
-   "status": "IN_PROGRESS",
-   "title": "沒有動態追問產生引擎",
-   "detail": "C# FollowUpEngine 已實作回答分類（權利／空／不確定／否認／明確陳述）、停止條件（權利、空回答、無待查要件、輪次上限、重複）、重複偵測、完整歷史與人工接受／修改／拒絕／結束；草稿固定 UNAPPROVED_RESEARCH_DRAFT／WITHHELD，回答僅為 UNVERIFIED_STATEMENT。Desktop／Application 介接與法律審查尚未完成。",
+   "status": "CLOSED",
+   "title": "動態追問引擎已接通 Application／Desktop 與持久化",
+   "detail": "FollowUpEngine 已實作回答分類、停止條件、重複偵測、完整歷史與人工接受／修改／拒絕／結束，並補身分轉換語句與有利證據更新反例。Application 已接通 Start／Answer／Review／End，Desktop 註冊 followup.list/start/answer/review/end 與 question_meta，schema v18 可重開還原；Storage 測試涵蓋下一輪草稿、權利停止、陳舊 run、未知對象與 v17→v18 備份遷移。Legal 218 項、Storage 212 項全過，草稿固定 UNAPPROVED_RESEARCH_DRAFT／WITHHELD，回答僅為 UNVERIFIED_STATEMENT。",
    "evidence": [
+    "judicial3-product/src/Judicial3.Application/FollowUp/FollowUpApplication.cs",
+    "judicial3-product/src/Judicial3.Desktop/Program.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/FollowUpPersistenceTests.cs",
+    "judicial3-product/tests/followup-ui.test.cjs",
+    "product/evidence/formal-release-20261205/final-followup-rights-tests.log",
     "judicial3-product/src/Judicial3.Legal/Interview/FollowUpContract.cs",
     "judicial3-product/src/Judicial3.Legal/Interview/FollowUpEngine.cs",
     "judicial3-product/src/Judicial3.Legal/Interview/RightsGuard.cs",
@@ -155,8 +160,8 @@
     "product/evidence/20261128-followup-001.json",
     "product/evidence/20261128-followup-001.engine-tests.log"
    ],
-   "impact": "GATE-05 工程層已有引擎與正反例；UI 介接與法律審查完成前不得宣稱 GATE-05 通過。",
-   "next_action": "執行 FOLLOWUP-UI-001 介接 Application／Desktop 與 question_meta；執行 FOLLOWUP-REVIEW-001 完成法律審查與 ACC-G5-* 證據。",
+   "impact": "GATE-05 工程層已有引擎、Desktop 介接、持久化與正反例；法律語意與程序審查仍使 GATE-05 維持 PARTIAL。",
+   "next_action": "工程整合缺口關閉；依 FOLLOWUP-REVIEW-001 完成法律審查與 ACC-G5-* 證據，不將工程 PASS 視為法律通過。",
    "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
@@ -525,18 +530,19 @@
    "id": "GAP-027",
    "goal": "G05",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "NEW-08：智慧問句未充分處理身分轉換及權利變化",
-   "detail": "GATE-05 法律層尚缺反例：緘默權、要求律師到場、拒絕證言權、詢問中身分轉換、誘導問句、有利證據更新、無法律意義時停止追問。已補拒絕作證常見語句的保守暫停與工作階段鎖定、空白及零寬字元回答停止、含空白或零寬字元的未知與否認表達分類之工程測試；字詞觸發不等於法律權利或語意認定，身分轉換及其他語意仍須獨立法律審查。",
+   "status": "CLOSED",
+   "title": "NEW-08：身分轉換語句與有利證據更新已有保守停止反例",
+   "detail": "已補齊緘默、律師、拒絕作證、空白、輪次上限、重複與無待查要件停止反例。RightsGuard 新增改列被告、變成嫌疑人、身分轉換等語句的保守暫停，僅作語彙訊號，不認定參與者角色或權利狀態。新增有利證據更新測試：要件變成 Resolved 後不再追問該要件，只選其他開放要件；新問句不得重用回答或含『你承認』等誘導語。回答仍為 UNVERIFIED_STATEMENT。Legal 218 項、Storage 212 項測試全過；法律語意審查仍由 GATE-05 獨立進行。",
    "evidence": [
+    "judicial3-product/src/Judicial3.Legal/Interview/RightsGuard.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/FollowUpEngineTests.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/FollowUpPersistenceTests.cs",
+    "product/evidence/formal-release-20261205/final-followup-rights-tests.log",
     "product/evidence/legal-review-20261128-advisory.md"
    ],
-   "impact": "追問引擎可能對已行使權利者持續施壓，或未更新有利證據。",
-   "next_action": "由程式 agent 補反例測試與停止條件；法律審查者依 ACC-G5-* 判定。",
-   "blocked_by": [
-    "法律審查者"
-   ],
+   "impact": "權利或身分轉換語句會保守停止，有利證據更新不會重問已解決要件；語彙觸發不被當成法律認定，GATE-05 仍需法律審查。",
+   "next_action": "工程反例缺口關閉；法律審查者依 ACC-G5-* 判定角色轉換與權利語意，新增語句時維持保守停止與零外推。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {

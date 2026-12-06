@@ -172,8 +172,8 @@
    "python": "integration/fraud_debt_questions.py::process_answer_and_followup",
    "csharp": "Judicial3.Legal.Interview.FollowUpEngine",
    "phase": "P1",
-   "status": "PARTIAL",
-   "notes": "回答分類、停止條件、輪次上限、重複偵測、完整歷史與人工接受／修改／拒絕／結束已移植；Application／Desktop 介接與 schema v18 落庫已完成，未接 AI 初始問句。",
+   "status": "DONE",
+   "notes": "回答分類、停止條件、輪次上限、重複偵測、完整歷史與人工處置已移植；Application／Desktop 與 schema v18 已接通。RightsGuard 補身分轉換語句保守暫停，有利證據更新與誘導問句反例通過；Legal 218、Storage 212 項測試全過，法律語意審查獨立。",
    "parity_tests": [
     "FollowUpEngineTests",
     "FollowUpPersistenceTests"

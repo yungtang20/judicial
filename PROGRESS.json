@@ -148,6 +148,15 @@
    "log": "product/evidence/formal-release-20261205/final-police-python-golden-legal-tests.log",
    "log_sha256": "8e837d9a1879be0e5a36072bc57521d211c7c5ce917d378f1fcae222525fc6ff"
   },
+  "followup_rights": {
+   "result": "PASS",
+   "scope": "緘默、律師、拒絕作證、身分轉換語句保守暫停；有利證據更新、誘導問句、空回答、重複與無待查要件反例；Application／Desktop 與 schema v18 落庫",
+   "legal_tests": 218,
+   "storage_tests": 212,
+   "log": "product/evidence/formal-release-20261205/final-followup-rights-tests.log",
+   "log_sha256": "ae00f2917c4ea686fd4eb7b93dd05c4182ffe1896f3b786336cec5806534a6a5",
+   "legal_review": "NOT_VERIFIED"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",
