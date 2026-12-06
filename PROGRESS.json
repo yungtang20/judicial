@@ -123,13 +123,13 @@
    }
   },
   "backup_restore": {
-   "command": "pwsh tools/verify-backup-restore.ps1",
+   "command": "pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory product/evidence/formal-release-20261205/restore-v21",
    "exit_code": 0,
    "checks": 16,
    "passed": 16,
    "failed": 0,
-   "log": "product/evidence/engineering-acceptance-20261128/backup-restore-rerun3.log",
-   "log_sha256": "d150d96d9a684be097a3c4dc23e34ddf987761a13c28a9bf10c31f0ae599c675"
+   "log": "product/evidence/formal-release-20261205/restore-v21/restore-evidence.json",
+   "log_sha256": "103826c14968c67cd59953501a08d98ea18cff802cb6753e7a5fc442e239a15e"
   },
   "zero_install": {
    "command": "pwsh tools/verify-zero-install.ps1",
