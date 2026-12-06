@@ -133,6 +133,16 @@
     "assertion": "只有生成案例時即使 generationExactCaseMatchRate=1，仍因 blockingCaseCount=0 回 FAIL 與 exit 2"
    }
   },
+  "python_golden_fixture": {
+   "generator": "evaluation/golden/generate_python_fixtures.py",
+   "fixture": "judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/fraud_debt/analysis_questions_trace.json",
+   "fixture_sha256": "6ec8f4254a1e7f0ec77e1900aa51879960d6d5989e1530e9565331064732743f",
+   "result": "PASS",
+   "scope": "16 共同要件、3 組候選映射、7 共同角色問句、揭露追溯與未揭露錯誤；差異欄位明列，不含法律正確率",
+   "legal_tests": 212,
+   "log": "product/evidence/formal-release-20261205/final-python-golden-legal-tests.log",
+   "log_sha256": "88e4ab3bddb01821867507b18ce99531dad41fa7fb41d314be6c242cad2f9302"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

@@ -52,6 +52,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/phase4-v29-pro-r2.log
 !product/evidence/formal-release-20261205/clean-v29-build.log
 !product/evidence/formal-release-20261205/phase4-clean-v29.log
+!product/evidence/formal-release-20261205/final-python-golden-legal-tests.log
 temp/
 tmp/
 /)

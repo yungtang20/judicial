@@ -19,7 +19,8 @@ public sealed record SyntheticEvidence(
     string Id,
     string Description,
     IReadOnlyList<string> FactIds,
-    IReadOnlyDictionary<string, string> ElementDirections);
+    IReadOnlyDictionary<string, string> ElementDirections,
+    IReadOnlyList<string>? DisclosedTo = null);
 
 public sealed record TemporalContext(
     string EventDateStatus,

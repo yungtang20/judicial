@@ -1,0 +1,426 @@
+{
+  "schema": "judicial3-python-golden/v1",
+  "generator": "integration/fraud_debt_analysis.py + fraud_debt_questions.py + traceability.py",
+  "scope": "Only fields defined on both Python and C# contracts; extended catalogs and Python-only reviews are excluded.",
+  "excludedPythonOnlyElementIds": [
+    "FRAUD_ACT_CROSS_BORDER",
+    "FRAUD_ACT_ORGANIZATION_LEADERSHIP",
+    "FRAUD_ACT_PARTICIPANT_CIRCUMSTANCE",
+    "FRAUD_AGG_JOINT_ACTORS",
+    "FRAUD_AGG_PUBLIC_AUTHORITY",
+    "FRAUD_AGG_PUBLIC_DISSEMINATION",
+    "FRAUD_AGG_TECH_FABRICATION"
+  ],
+  "input": {
+    "caseId": "TEST-PORTABLE-001",
+    "facts": [
+      {
+        "id": "F1",
+        "personId": "P-B",
+        "text": "合成：乙表示在提供服務前看過付款畫面。",
+        "elementIds": [
+          "FRAUD_ERROR",
+          "FRAUD_CAUSATION"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "description": "合成的付款畫面存檔，時間戳記尚待核對",
+        "factIds": [
+          "F1"
+        ],
+        "elementDirections": {}
+      }
+    ]
+  },
+  "analysis": {
+    "caseId": "TEST-PORTABLE-001",
+    "legalConclusion": "WITHHELD",
+    "fieldUsePermitted": false,
+    "formalApproved": false,
+    "modelAvailable": false,
+    "elements": [
+      {
+        "elementId": "FRAUD_KNOWLEDGE",
+        "name": "詐欺故意",
+        "statute": "C0000001:13",
+        "sourceIds": [
+          "C0000001:13"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "區分當時的認識與意思、事後變故；不得用後來未付款反推當時故意。"
+      },
+      {
+        "elementId": "FRAUD_INTENT",
+        "name": "不法所有意圖",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "是否意圖為自己或第三人不法所有該物，須依行為時事證審查。"
+      },
+      {
+        "elementId": "FRAUD_DECEPTION",
+        "name": "詐術行為",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "確認行為人說了什麼或做了什麼、何處不實；如主張不作為，另查告知義務及其依據。"
+      },
+      {
+        "elementId": "FRAUD_ERROR",
+        "name": "被害人錯誤",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339",
+          "TPSM,115,台上,3231,20260924,1"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [
+          "F1"
+        ],
+        "requirement": "辨明相對人當時的認知；明知真相而同意處分，不因未獲付款就等於陷於錯誤。"
+      },
+      {
+        "elementId": "FRAUD_DISPOSITION",
+        "name": "處分財產",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "確認實際交付的物、交付人及受領人；僅作承諾或提供勞務不是物之交付。"
+      },
+      {
+        "elementId": "FRAUD_DAMAGE",
+        "name": "財產損害",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339",
+          "TPSM,115,台上,3231,20260924,1"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "確認受損主體、具體財產損害與依據，不以契約未履行直接替代。"
+      },
+      {
+        "elementId": "FRAUD_BENEFIT_INTENT",
+        "name": "取得不法利益之意圖",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "辨明行為時預期的財產上利益、受益者與不法性的正反事證。"
+      },
+      {
+        "elementId": "FRAUD_BENEFIT_DISPOSITION",
+        "name": "財產上利益的處分",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "區分提供勞務、免除給付等利益與物之交付，具體說明處分與結果。"
+      },
+      {
+        "elementId": "FRAUD_CAUSATION",
+        "name": "詐術至財產結果的因果鏈",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339",
+          "TPSM,115,台上,3231,20260924,1"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [
+          "F1"
+        ],
+        "requirement": "逐段釐清因果，包括沒有該說法時是否仍會作同一處分。"
+      },
+      {
+        "elementId": "FRAUD_BENEFIT_GAIN",
+        "name": "財產上不法利益",
+        "statute": "C0000001:339",
+        "sourceIds": [
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "是否取得可辨識的財產上利益、其不法性與詐術之間關係，均待查證。"
+      },
+      {
+        "elementId": "FRAUD_ATTEMPT",
+        "name": "已著手而未遂",
+        "statute": "C0000001:25",
+        "sourceIds": [
+          "C0000001:25",
+          "C0000001:339"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "區分未著手與著手後未取得結果；不得將未交易或未付款直接等同詐欺未遂。"
+      },
+      {
+        "elementId": "CIVIL_OBLIGATION",
+        "name": "債務存在",
+        "statute": "B0000001:229",
+        "sourceIds": [
+          "B0000001:229"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "雙方間有成立有效之契約或法律關係，產生給付義務。"
+      },
+      {
+        "elementId": "CIVIL_DUE_DATE",
+        "name": "給付期限屆滿",
+        "statute": "B0000001:229",
+        "sourceIds": [
+          "B0000001:229"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "確定期限屆滿；未定期限則查可請求時點、催告到達、所定期限屆滿或法律規定的同效事由。"
+      },
+      {
+        "elementId": "CIVIL_NON_PERFORMANCE",
+        "name": "未履行給付",
+        "statute": "B0000001:229",
+        "sourceIds": [
+          "B0000001:229"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "依適用的期限或催告路徑確認遲延起點，查該時點是否仍未為給付。"
+      },
+      {
+        "elementId": "CIVIL_NO_ATTRIUTABLE_CAUSE",
+        "name": "不可歸責事由",
+        "statute": "B0000001:230",
+        "sourceIds": [
+          "B0000001:230"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "若因不可歸責於債務人之事由致未為給付，不負遲延責任。"
+      },
+      {
+        "elementId": "CIVIL_DELAY_DAMAGE",
+        "name": "因遲延而生之損害",
+        "statute": "B0000001:231",
+        "sourceIds": [
+          "B0000001:231"
+        ],
+        "elementStatus": "NOT_DETERMINED",
+        "evidenceSupportIds": [],
+        "evidenceOpposeIds": [],
+        "relatedFactIds": [],
+        "requirement": "如主張損害賠償，確認損害及因果；遲延中的不可抗力另查第231條第2項但書。"
+      }
+    ],
+    "evidenceRelations": [],
+    "candidates": [
+      {
+        "candidateId": "FRAUD_TAKING",
+        "pythonCandidateId": "FRAUD_339_CANDIDATE",
+        "pythonOffense": "刑法第339條第1項詐欺取財（候選，未定案）",
+        "status": "WITHHELD",
+        "elementIds": [
+          "FRAUD_INTENT",
+          "FRAUD_DECEPTION",
+          "FRAUD_ERROR",
+          "FRAUD_DISPOSITION",
+          "FRAUD_DAMAGE",
+          "FRAUD_CAUSATION"
+        ]
+      },
+      {
+        "candidateId": "FRAUD_BENEFIT",
+        "pythonCandidateId": "FRAUD_BENEFIT_339_CANDIDATE",
+        "pythonOffense": "刑法第339條第2項詐欺得利（候選，未定案）",
+        "status": "WITHHELD",
+        "elementIds": [
+          "FRAUD_BENEFIT_INTENT",
+          "FRAUD_BENEFIT_DISPOSITION",
+          "FRAUD_BENEFIT_GAIN",
+          "FRAUD_CAUSATION"
+        ]
+      },
+      {
+        "candidateId": "CIVIL_DELAY",
+        "pythonCandidateId": "CIVIL_DEBT_CANDIDATE",
+        "pythonOffense": "民法給付遲延（替代解釋，未定案）",
+        "status": "WITHHELD",
+        "elementIds": [
+          "CIVIL_OBLIGATION",
+          "CIVIL_DUE_DATE",
+          "CIVIL_NON_PERFORMANCE",
+          "CIVIL_NO_ATTRIUTABLE_CAUSE"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "personId": "P-B",
+    "personRole": "VICTIM",
+    "excludedRoleSpecificElementIds": [
+      "CIVIL_NO_ATTRIUTABLE_CAUSE",
+      "FRAUD_INTENT"
+    ],
+    "textPurposeParity": "DIFFERENT_BY_DESIGN_NOT_COMPARED",
+    "legalConclusion": "WITHHELD",
+    "fieldUsePermitted": false,
+    "formalApproved": false,
+    "items": [
+      {
+        "elementId": "FRAUD_DECEPTION",
+        "name": "詐術行為",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明交易對方在促成交付前，具體提供了哪些資訊？其中有沒有不實之處？",
+        "purpose": "釐清是否有以詐術使人陷於錯誤的不實陳述或隱瞞",
+        "sourceIds": [
+          "C0000001:339"
+        ]
+      },
+      {
+        "elementId": "FRAUD_ERROR",
+        "name": "被害人錯誤",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明您是因為對方的什麼說法，才決定交付財物？",
+        "purpose": "釐清被害人是否基於對方說法陷於錯誤而交付財物",
+        "sourceIds": [
+          "C0000001:339"
+        ]
+      },
+      {
+        "elementId": "CIVIL_OBLIGATION",
+        "name": "債務存在",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明您與對方之間成立了什麼契約？義務內容為何？",
+        "purpose": "釐清雙方是否存在有效的給付義務",
+        "sourceIds": [
+          "B0000001:229"
+        ]
+      },
+      {
+        "elementId": "CIVIL_DUE_DATE",
+        "name": "給付期限屆滿",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "有無確定的給付期限？若沒有，何時可以請求給付？有無催告、訴狀或支付命令送達紀錄？若催告另定期限，何時屆滿？",
+        "purpose": "釐清是以確定期限、催告或法定同效事由判斷遲延起點",
+        "sourceIds": [
+          "B0000001:229"
+        ]
+      },
+      {
+        "elementId": "FRAUD_DISPOSITION",
+        "name": "處分財產",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明您交付了什麼財物或財產上利益給對方？",
+        "purpose": "釐清被害人是否處分財產並交付財物",
+        "sourceIds": [
+          "C0000001:339"
+        ]
+      },
+      {
+        "elementId": "FRAUD_DAMAGE",
+        "name": "財產損害",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明因為交付財物，您受到什麼財產上損害？金額多少？",
+        "purpose": "釐清被害人是否受財產上損害",
+        "sourceIds": [
+          "C0000001:339"
+        ]
+      },
+      {
+        "elementId": "CIVIL_NON_PERFORMANCE",
+        "name": "未履行給付",
+        "personId": "P-B",
+        "personRole": "VICTIM",
+        "text": "請說明對方是否在期限屆滿後仍未交付財物或給付款項？",
+        "purpose": "釐清債務人是否未為給付",
+        "sourceIds": [
+          "B0000001:229"
+        ]
+      }
+    ]
+  },
+  "trace": {
+    "evidenceId": "E1",
+    "disclosedTo": [
+      "P-B"
+    ],
+    "question": {
+      "question_id": "Q-TRACE",
+      "person_id": "P-B",
+      "person_role": "VICTIM",
+      "related_element_id": "FRAUD_DECEPTION",
+      "related_evidence_ids": [
+        "E1"
+      ],
+      "procedure_source_ids": []
+    },
+    "questionEdges": [
+      {
+        "from": "question:Q-TRACE",
+        "to": "element:FRAUD_DECEPTION",
+        "relation": "ASKS_ABOUT_ELEMENT",
+        "status": "RESEARCH_LINK_UNVERIFIED"
+      },
+      {
+        "from": "question:Q-TRACE",
+        "to": "evidence:E1",
+        "relation": "REVIEWS_DISCLOSED_EVIDENCE",
+        "status": "CALLER_ASSERTED_UNVERIFIED"
+      }
+    ],
+    "undisclosedError": "TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED"
+  }
+}

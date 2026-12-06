@@ -147,23 +147,25 @@
    "python": "integration/fraud_debt_analysis.py",
    "csharp": "Judicial3.Legal.Analysis.FraudDebtAnalyzer",
    "phase": "P1",
-   "status": "PARTIAL",
+   "status": "DONE",
    "parity_tests": [
     "test_portable_contract.py",
     "test_product_slice_fraud_debt_12_items.py",
-    "FraudDebtAnalysisTests"
+    "FraudDebtAnalysisTests",
+    "PythonGoldenFixtureTests"
    ],
-   "notes": "16 個詐欺／民事要件目錄、決定性分析、證據關係、缺口分類與 WITHHELD 候選已移植；行為測試完成，Python golden fixture 尚未建立，法律審查未完成。"
+   "notes": "16 個共同要件已以 Python golden fixture 逐欄對照；Python 獨有 7 個加重／參與要件明列排除，C# 擴充罪章不改變共同契約。Legal 212 項測試通過；法律審查仍獨立進行。"
   },
   {
    "python": "integration/fraud_debt_questions.py",
    "csharp": "Judicial3.Legal.Questions.QuestionPlanner",
    "phase": "P1",
-   "status": "PARTIAL",
-   "notes": "依角色與要件優先序的初始問句規劃已移植（未覆蓋要件列缺口、草稿 UNAPPROVED_RESEARCH_DRAFT）；AI 初始問句與 Python golden fixture 未完成。",
+   "status": "DONE",
+   "notes": "7 個共同角色問句已以 Python golden fixture 對照對象、角色、要件與共同法源；2 個角色分配差異明列排除。文字與 Purpose 採不同契約，標記 DIFFERENT_BY_DESIGN_NOT_COMPARED，法律審查另辦。",
    "parity_tests": [
     "test_portable_contract.py",
-    "FraudDebtAnalysisTests"
+    "FraudDebtAnalysisTests",
+    "PythonGoldenFixtureTests"
    ]
   },
   {
@@ -181,12 +183,13 @@
    "python": "integration/traceability.py",
    "csharp": "Judicial3.Legal.Trace.TraceGraph",
    "phase": "P1",
-   "status": "PARTIAL",
+   "status": "DONE",
    "parity_tests": [
     "test_portable_contract.py",
-    "FraudDebtAnalysisTests"
+    "FraudDebtAnalysisTests",
+    "PythonGoldenFixtureTests"
    ],
-   "notes": "事實／證據／要件／問句／法源邊與未核驗狀態已移植；Desktop 呈現與 Python golden fixture 未完成。"
+   "notes": "TraceQuestion 增加 PersonId、SyntheticEvidence 增加 DisclosedTo；未揭露證據與 Python 同樣回 TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED，已揭露才建立 REVIEWS_DISCLOSED_EVIDENCE。共同追溯邊與錯誤碼已由 golden fixture 對照。"
   },
   {
    "python": "knowledge/rights_guard.py",

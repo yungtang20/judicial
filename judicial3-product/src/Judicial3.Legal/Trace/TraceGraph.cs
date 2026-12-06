@@ -16,6 +16,7 @@ public sealed record TraceGraphResult(
 public sealed record TraceQuestion(
     string QuestionId,
     string ElementId,
+    string PersonId,
     IReadOnlyList<string> EvidenceIds,
     IReadOnlyList<string> ProcedureSourceIds,
     bool Retired = false);
@@ -38,6 +39,7 @@ public static class TraceGraph
     public const string RetiredDraft = "RETIRED_DRAFT";
     public const string ProcedureUnverified = "PROCEDURE_APPLICABILITY_UNVERIFIED";
     public const string ReferenceNotFound = "TRACE_REFERENCE_NOT_FOUND";
+    public const string QuestionEvidenceNotDisclosed = "TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED";
 
     public static TraceGraphResult Build(
         SyntheticFraudDebtCase input,
@@ -103,8 +105,14 @@ public static class TraceGraph
             string status = question.Retired ? RetiredDraft : ResearchLinkUnverified;
             Add(key, "element:" + question.ElementId, AsksAboutElement, status);
             foreach (string evidenceId in question.EvidenceIds)
+            {
+                SyntheticEvidence? evidence = input.Evidence.FirstOrDefault(item => item.Id == evidenceId);
+                if (evidence is null) throw new LegalAnalysisException(ReferenceNotFound);
+                if (evidence.DisclosedTo?.Contains(question.PersonId, StringComparer.Ordinal) != true)
+                    throw new LegalAnalysisException(QuestionEvidenceNotDisclosed);
                 Add(key, "evidence:" + evidenceId, ReviewsDisclosedEvidence,
                     question.Retired ? RetiredDraft : CallerAsserted);
+            }
             foreach (string sourceId in question.ProcedureSourceIds)
                 Add(key, "source:" + sourceId, ProcedureReference,
                     question.Retired ? RetiredDraft : ProcedureUnverified);

@@ -90,10 +90,46 @@ public sealed class FraudDebtAnalysisTests
     public void Trace_rejects_a_question_that_references_unknown_evidence()
     {
         FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(Case());
-        var question = new TraceQuestion("Q-X", "FRAUD_DECEPTION", ["E404"], []);
+        var question = new TraceQuestion("Q-X", "FRAUD_DECEPTION", "P-B", ["E404"], []);
         LegalAnalysisException error = Assert.Throws<LegalAnalysisException>(() =>
             TraceGraph.Build(Case(), analysis.Draft, [question]));
         Assert.Equal("TRACE_REFERENCE_NOT_FOUND", error.Code);
+    }
+
+    [Fact]
+    public void Trace_rejects_evidence_not_disclosed_to_the_question_person()
+    {
+        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(Case());
+        var question = new TraceQuestion("Q-X", "FRAUD_DECEPTION", "P-B", ["E1"], []);
+
+        LegalAnalysisException error = Assert.Throws<LegalAnalysisException>(() =>
+            TraceGraph.Build(Case(), analysis.Draft, [question]));
+
+        Assert.Equal("TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED", error.Code);
+    }
+
+    [Fact]
+    public void Trace_links_only_evidence_disclosed_to_the_question_person()
+    {
+        SyntheticFraudDebtCase input = Case();
+        var disclosed = input with
+        {
+            Evidence =
+            [
+                input.Evidence[0] with { DisclosedTo = ["P-B"] },
+                input.Evidence[1]
+            ]
+        };
+        FraudDebtAnalysis analysis = FraudDebtAnalyzer.Analyze(disclosed);
+        var question = new TraceQuestion("Q-X", "FRAUD_DECEPTION", "P-B", ["E1"], []);
+
+        TraceGraphResult trace = TraceGraph.Build(disclosed, analysis.Draft, [question]);
+
+        Assert.Contains(trace.Edges, edge => edge.From == "question:Q-X" && edge.To == "evidence:E1" &&
+            edge.Relation == "REVIEWS_DISCLOSED_EVIDENCE" && edge.Status == "CALLER_ASSERTED_UNVERIFIED");
+        var wrongPerson = question with { PersonId = "P-A" };
+        Assert.Equal("TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED", Assert.Throws<LegalAnalysisException>(() =>
+            TraceGraph.Build(disclosed, analysis.Draft, [wrongPerson])).Code);
     }
 
     [Fact]
