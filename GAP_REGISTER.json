@@ -272,19 +272,20 @@
    "id": "GAP-015",
    "goal": "G12",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "桌面端到端操作尚未實際執行",
-   "detail": "沒有以虛構案件在 WinForms／WebView2 完成建案到備份／還原的實際操作證據。",
+   "status": "CLOSED",
+   "title": "虛構案件 Desktop 端到端與備份還原已實機執行",
+   "detail": "已在 Windows／WebView2 以虛構案件執行完整 Phase3／Phase4；5c54795 的全新 detached worktree 重新 restore、發布並完成完整 Phase4 PASS，含建案、來源修訂、AI 分析、問句、條陳、移送文件及重開追溯。v29 備份還原 16 項全過，SHA-256、integrity_check、foreign_key_check、文件雜湊與 schema v21 均一致。",
    "evidence": [
-    "product/ACCEPTANCE.md ACC-M0-12",
+    "product/evidence/formal-release-20261205/phase3-v21-agnes3.log",
+    "product/evidence/formal-release-20261205/clean-v29-build.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29/evidence-phase4-exit.json",
+    "product/evidence/formal-release-20261205/restore-v29/restore-evidence.json",
     "judicial3-product/src/Judicial3.Desktop/"
    ],
-   "impact": "GATE-10 未通過；分段測試與 UI 存在不能代替。",
-   "next_action": "在乾淨環境以虛構案件執行完整流程，保存操作紀錄、版本與資料一致性證據。",
-   "blocked_by": [
-    "乾淨 Windows 環境",
-    "實機操作"
-   ],
+   "impact": "本機實機 Desktop 端到端及資料一致性證據已補齊；目標機關的乾淨 Windows、政策與搬入驗收仍屬 GAP-014，不因本項關閉而通過。",
+   "next_action": "本機操作缺口關閉；目標機關環境依 GAP-014 另行驗收。",
+   "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
   {
@@ -737,16 +738,18 @@
    "id": "GAP-040",
    "goal": "G01",
    "severity": "P2",
-   "status": "OPEN",
-   "title": "check-desktop.ps1 覆蓋範圍需隨 UI 變更同步維護",
-   "detail": "2026-12-03 在本機以隔離資料目錄重測 tools/check-desktop.ps1（Release 建置輸出、無既有桌面程序）：完整流程 PASS，含建立案件、兩輪案情輸入、加入人物與重啟讀回；負例（不存在 EXE）exit=1、未啟動程序，且不覆寫既有 WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS。舊 e2e-check-desktop.log 的『虛構姓名』逾時未能重現；該失敗可能屬當時環境或時序，不影響本輪結論。工具只覆蓋既有腳本步驟，未覆蓋新功能頁面；UIA 控制項名稱與步驟定義仍會隨 UI 變更，需同步維護。",
+   "status": "CLOSED",
+   "title": "UI 回歸已由 canonical Node 測試與 Phase3／Phase4 分工覆蓋",
+   "detail": "check-desktop.ps1 維持 UIA smoke probe，不冒充完整 UI 測試入口。PROGRESS.json 的 canonical Node 命令現涵蓋 ai-preview、analysis-runs、followup、modern-web 與新增 brief-ui，共 20 項全過；條陳保存／確認的實際 CDP 操作由 Phase4 覆蓋，並在乾淨 checkout 重現 PASS。新 UI 功能須沿用此分工補測，不另建第二套測試命令。",
    "evidence": [
     "judicial3-product/tools/check-desktop.ps1",
-    "product/evidence/engineering-acceptance-20261128/e2e-check-desktop.log",
-    "product/evidence/engineering-acceptance-20261128/phase3-e2e-final3.log"
+    "judicial3-product/tests/brief-ui.test.cjs",
+    "product/evidence/formal-release-20261205/final-v29-ui-tests.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29.log",
+    "PROGRESS.json node_ui_tests、desktop_e2e.clean_checkout"
    ],
-   "impact": "本輪重測顯示工具與現行 Release 輸出可正常驅動既有步驟；舊失敗紀錄不再是目前狀態的證據。工具覆蓋範圍有限，新頁面與控制項變更仍需同步更新腳本。",
-   "next_action": "保留本輪重測結論作為 GAP-040 現況；工具覆蓋範圍擴充（如新功能頁面）與 Phase3／Phase4 CDP 路徑整合由程式 agent 另行規劃。",
+   "impact": "目前 UI 變更有可重跑的單元行為與實機端對端覆蓋；未來新增控制項仍須同步擴充既有測試，屬持續維護而非未處理缺口。",
+   "next_action": "目前覆蓋缺口關閉；後續 UI 變更依現行 Node＋Phase3／Phase4 分工補齊對應案例。",
    "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },
