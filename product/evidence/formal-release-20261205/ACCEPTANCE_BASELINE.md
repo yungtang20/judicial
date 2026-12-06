@@ -1,0 +1,73 @@
+# 2026-12-06 工程驗收基線
+
+本文件記錄目前提交與可重跑證據。`product/ACCEPTANCE.md` 保留 2026-11-14 的歷史契約與舊結果，不描述目前版本。
+
+## 版本與範圍
+
+| 項目 | 值 |
+| --- | --- |
+| 產品程式基線 | `5c54795b40fd2f4a98494f0a4d3dc533b2935438` |
+| 乾淨重現證據提交 | `3264faa5326038fb7ae49cc981a4f0dc304d656a` |
+| 後續缺口登錄提交 | `77fac8b96c85baae8708dc07c9b87561d3308246` |
+| 作業系統 | Windows 10.0.26200 x64 |
+| .NET SDK／Runtime | 10.0.403／10.0.14 |
+| WebView2 Runtime | 158.0.4370.61 |
+| 測試資料 | 完全虛構資料 |
+| 法律結論 | `WITHHELD` |
+| 正式發布 | `NOT_READY` |
+
+本基線涵蓋工程測試、實機 Desktop 操作、Provider 外傳、零安裝及備份還原。法律審查、獨立安全審查、目標機關環境與正式勤務核准不在已完成範圍內。
+
+## 可重跑結果
+
+| 檢查 | 結果 | 證據（repo 根目錄相對路徑） |
+| --- | --- | --- |
+| AI 單元與提示契約 | 166/166 PASS | `product/evidence/formal-release-20261205/final-v29-ai-tests.log` |
+| Node UI 行為 | 20/20 PASS | `product/evidence/formal-release-20261205/final-v29-ui-tests.log` |
+| 原工作樹完整 Phase4 | PASS；同版本另有一次 Provider 空 JSON FAIL | `phase4-v29-pro-r2.log`、`phase4-v29-pro.log` |
+| 乾淨 checkout 建置與 Phase4 | PASS | `clean-v29-build.log`、`phase4-clean-v29.log` |
+| R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |
+| 零安裝 | 9/9 PASS；ZI-08／09 由 Phase3 CDP 驗證 | `zero-install-v29/zero-install-evidence.json` |
+| 備份還原 | 16/16 PASS；schema v21、雜湊與完整性一致 | `restore-v29/restore-evidence.json` |
+
+乾淨 checkout 從產品程式基線建立 detached worktree，重新執行 `dotnet restore`、測試、publish、UiHarness restore/build 與完整 Phase4。未沿用原工作樹的建置產物。
+
+## Gate 狀態
+
+狀態權威為 `PROGRESS.json`，通過條件權威為 `ACCEPTANCE_CRITERIA.json`。
+
+| Gate | 狀態 | 目前限制 |
+| --- | --- | --- |
+| GATE-01 官方法源 | PARTIAL | 原文字元比對、行為時適用性與法律審查未完成。 |
+| GATE-02 模型介接 | PASS | Agnes 合成資料實測與完整 Phase4 已通過；Provider 仍可能回傳無效內容，系統會拒收。 |
+| GATE-03 法律分析 | PARTIAL | 工程追溯已驗證，法律審查未完成。 |
+| GATE-04 智慧問句 | PARTIAL | 中立性與程序風險仍需法律審查。 |
+| GATE-05 動態追問 | PARTIAL | 法律審查與核定案例驗收未完成。 |
+| GATE-06 證據與程序 | PARTIAL | 詞義、時點與程序核定未完成。 |
+| GATE-07 法源更新 | PARTIAL | 官方端點、版本適用性與人工核對未完成。 |
+| GATE-08 安全與外傳 | PARTIAL | 獨立安全審查與正式勤務核准未完成。 |
+| GATE-09 主程式整合 | PARTIAL | 非實作者契約審查未完成。 |
+| GATE-10 端到端 | PARTIAL | 本機 Phase4 與還原已通過；目標環境與完整指定操作鏈未驗收。 |
+| GATE-11 可移植性 | PARTIAL | self-contained 與零安裝已通過；指定機關安裝、政策與回滾未驗證。 |
+| GATE-12 獨立驗證 | NOT_RUN | 非實作者重跑、P0 關閉及分層簽認未完成。 |
+
+## 未驗證與接受狀態
+
+- `GAP-016`：法律、安全與正式勤務審查維持 `BLOCKED_HUMAN_REVIEW`。
+- `GAP-022`、`GAP-024`、`GAP-044`：P0 缺口尚未全部關閉，GATE-12 不得通過。
+- 公司機 AppLocker、SmartScreen、Word、USB 或內部共用搬入、指定資料夾權限與回滾均未驗證。
+- Provider 空 JSON、漏引文或改寫引文時，`AnalysisContract` 會拒收。一次 Phase4 PASS 不代表 Provider 每次都能產生可用輸出。
+- 本基線的接受狀態為 `NOT_ACCEPTED`。工程測試通過不等於法律品質或正式勤務核准。
+
+## 重跑入口
+
+```powershell
+cd judicial3-product
+dotnet restore Judicial3.sln --nologo
+dotnet test tests/Judicial3.Ai.Tests/Judicial3.Ai.Tests.csproj -c Release --no-restore --nologo
+node --test tests/ai-preview-ui.test.cjs tests/analysis-runs-ui.test.cjs tests/followup-ui.test.cjs tests/modern-web-p0.test.cjs tests/brief-ui.test.cjs
+pwsh tools/verify-zero-install.ps1 -DesktopFolder <publish-folder> -EvidenceDirectory <evidence-directory>
+pwsh tools/verify-backup-restore.ps1 -EvidenceDirectory <evidence-directory>
+```
+
+Phase4 只能使用完全虛構資料與已授權 Provider。每次外傳都須重新預覽並明確確認，不得啟用自動重試或改用未核准 Provider。

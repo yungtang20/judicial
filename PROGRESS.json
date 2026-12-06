@@ -370,12 +370,15 @@
   },
   "G12": {
    "status": "PARTIAL",
-   "summary": "可建置與測試；未完成乾淨環境安裝、桌面 E2E、可攜性與獨立驗證。",
+   "summary": "5c54795 乾淨 checkout 已完成 AI 166、UI 20、self-contained publish 與完整 Phase4；v29 零安裝 9 項及備份還原 16 項通過。目標機關環境、完整 GATE-10 操作鏈與非實作者獨立驗證未完成。",
    "evidence": [
-    "product/ACCEPTANCE.md",
-    "product/evidence/legal-skill-goal-baseline-20261128.dotnet-test.log"
+    "product/evidence/formal-release-20261205/ACCEPTANCE_BASELINE.md",
+    "product/evidence/formal-release-20261205/clean-v29-build.log",
+    "product/evidence/formal-release-20261205/phase4-clean-v29.log",
+    "product/evidence/formal-release-20261205/zero-install-v29/zero-install-evidence.json",
+    "product/evidence/formal-release-20261205/restore-v29/restore-evidence.json"
    ],
-   "next": "執行乾淨環境 E2E 與 publish 驗收。"
+   "next": "在目標機關乾淨 Windows 環境補齊 GATE-10／GATE-11，並由非實作者依 GATE-12 重跑與簽認。"
   }
  },
  "gates": {
@@ -388,8 +391,8 @@
   "GATE-07": "PARTIAL",
   "GATE-08": "PARTIAL",
   "GATE-09": "PARTIAL",
-  "GATE-10": "NOT_RUN",
-  "GATE-11": "NOT_RUN",
+  "GATE-10": "PARTIAL",
+  "GATE-11": "PARTIAL",
   "GATE-12": "NOT_RUN"
  },
  "next_units": [
