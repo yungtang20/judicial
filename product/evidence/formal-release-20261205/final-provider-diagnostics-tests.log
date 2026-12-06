@@ -1,0 +1,12 @@
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(15,25): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\AiContractElementTests.cs(64,148): warning CS8625: 無法將 null 常值轉換成不可為 Null 的參考型別。 [C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\Judicial3.Ai.Tests.csproj]
+  Judicial3.Ai.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll
+C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll 的測試回合 (.NETCoreApp,Version=v10.0)
+總共有 1 個測試檔案與指定的模式相符。
+
+已通過! - 失敗:     0，通過:   166，略過:     0，總計:   166，持續時間: 2 s - Judicial3.Ai.Tests.dll (net10.0)

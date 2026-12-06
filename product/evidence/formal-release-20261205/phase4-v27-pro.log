@@ -1,0 +1,25 @@
+桌面程式：C:\Users\yungtang\AppData\Local\Temp\judicial3-release-external-20261205-v27\Judicial3.Desktop.exe
+證據目錄：C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\product\evidence\formal-release-20261205\phase4-v27-pro
+AI Key：有（Agnes／agnes-3.0-pro）
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=aa29b5c0-3f25-441b-bf6f-5aff5571ec2a；名稱=【虛構】1151112P4破獲退出E2E詐欺案（aa29b5c0-3f25-441b-bf6f-5aff5571ec2a）
+[PASS] append-source-rev1 — 來源 revision 1 已寫入並顯示
+[PASS] set-case-fields — toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）
+[PASS] ai-settings-save-key — 連線成功：Agnes｜agnes-3.0-pro
+[FAIL] ai-generate-analysis-rev1 — AI 生成失敗（已提供 Key）：送出失敗：Output is not valid JSON.
+[FAIL] review-analysis-rev1 — 等待逾時：revision 1 元素級分析標示須人工查核
+[PASS] add-participant-victim — 被害人 林小美 已加入
+[PASS] add-victim-question — 被害人問句（Draft）已建立
+[PASS] confirm-victim-question — 被害人問句已確認
+[PASS] record-victim-answer — 被害人實際回答已記錄
+[FAIL] save-acceptance-brief — UI 未回報條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。
+[FAIL] Phase 4 E2E 例外：System.InvalidOperationException: UI 未回報條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。
+   at Judicial3.UiHarness.Phase4E2E.<>c__DisplayClass29_0.<<RunFlowAsync>b__10>d.MoveNext() in C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 378
+--- End of stack trace from previous location ---
+   at Judicial3.UiHarness.Phase4E2E.StepAsync(Phase4Evidence ev, String name, Func`1 body, Boolean fatal) in C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 1455
+   at Judicial3.UiHarness.Phase4E2E.RunFlowAsync(Phase4Evidence ev, String apiKey, String provider, String model) in C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 359
+   at Judicial3.UiHarness.Phase4E2E.Run(String[] args) in C:\Users\yungtang\AppData\Local\Temp\judicial-common-offenses-complete\judicial3-product\tools\Judicial3.UiHarness\Phase4E2E.cs:line 117
+
+=== 結果 ===
+phase4-exit：FAIL — InvalidOperationException: UI 未回報條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。
+RESULT: FAIL

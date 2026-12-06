@@ -143,11 +143,20 @@
     },
     "provider_comparison": {
      "provider": "Agnes",
-     "model": "agnes-3.0-pro",
      "result": "FAIL",
-     "scope": "revision 1 與 revision 2 均回傳非 JSON，依契約拒收；Gemini 無可用憑證，NVIDIA 既有 403 不重試",
-     "log": "product/evidence/formal-release-20261205/phase4-v24-pro.log",
-     "log_sha256": "c196917959ed1924014068c56f734783fc27561d2f37d3373e4aa31c4ffa2251"
+     "scope": "Pro 於 v24-v27 均無法穩定完成；簡化請求在 reasoning_effort=low 下成功，完整 prompt 於 8192 耗盡 reasoning tokens，16384 單次直測成功但 Phase4 仍失敗。Flash v27 的 revision 2 通過、revision 1 回 {}。推理與預算調參已撤回，不納入產品；Gemini 無憑證，NVIDIA 既有 403 不重試。",
+     "pro_log": "product/evidence/formal-release-20261205/phase4-v27-pro.log",
+     "pro_log_sha256": "452587e255a829bcf1660006f5f6cb74820748cb0b345bb3d3abdc319c49ee23",
+     "flash_log": "product/evidence/formal-release-20261205/phase4-v27-flash.log",
+     "flash_log_sha256": "6d4f8ae96ebb2fc90dc972f8b9ceecbf0c609d47ff96db5bad3c373741b2ea27",
+     "low_reasoning_probe": "product/evidence/formal-release-20261205/agnes-pro-reasoning-low-response.json",
+     "low_reasoning_probe_sha256": "83e020bfa40c8ba286dcabdf8e3ba79ca485cc667a0cf2178f88aea3205555cc",
+     "full_8192_probe": "product/evidence/formal-release-20261205/agnes-pro-v25-full-response.json",
+     "full_8192_probe_sha256": "0ccd51fb744995d1feba0a09cf8c6084a1047a22a2571f286b2f9b580edf9245",
+     "full_16384_probe": "product/evidence/formal-release-20261205/agnes-pro-v25-full-16384-response.json",
+     "full_16384_probe_sha256": "7a0aaa06653aa2ddfe6f4093cbdbf7e634590e68a3892c8665629dc2a99e1e9a",
+     "diagnostic_tests": "product/evidence/formal-release-20261205/final-provider-diagnostics-tests.log",
+     "diagnostic_tests_sha256": "e16b5c4d774c069b170fbafb9818dc38f8267ed92b52426fb1962d0e92457029"
     }
    }
   },

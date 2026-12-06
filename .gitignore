@@ -43,6 +43,9 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/phase4-v24.log
 !product/evidence/formal-release-20261205/phase4-v24-r2.log
 !product/evidence/formal-release-20261205/phase4-v24-pro.log
+!product/evidence/formal-release-20261205/final-provider-diagnostics-tests.log
+!product/evidence/formal-release-20261205/phase4-v27-pro.log
+!product/evidence/formal-release-20261205/phase4-v27-flash.log
 temp/
 tmp/
 /)

@@ -854,10 +854,15 @@
    "severity": "P1",
    "status": "OPEN",
    "title": "Agnes 結構化分析輸出不穩定，完整 Phase4 尚未通過",
-   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。agnes-3.0-pro 對照的 revision 1、2 均回傳非 JSON；Gemini 無可用憑證，NVIDIA 既有 403 不重試。不得放寬逐字引文驗證或以單項 PASS 取代完整結果。",
+   "detail": "v21-v24 診斷區分出兩個原因：Desktop 曾以全來源送出，卻僅以最新來源再次解析與定位，造成跨版本引文誤拒；此程式缺陷已修正。Provider 仍會漏附 ConfirmedFact 必要引文、輸入不存在逐字字串的省略號引文，或輸出空選填 legalArticleKey。v24-r2 的 R-12 已 PASS，5 段 revision 1 引文正確落庫並可反切；同次 revision 1 因 Provider 漏引文被拒，完整 Phase4 仍 FAIL。Pro 在 v24-v27 均不穩定；低推理僅讓簡化請求成功，完整 prompt 於 8192 耗盡 reasoning tokens，16384 單次直測成功但 Phase4 仍失敗。Flash v27 的 revision 2 通過、revision 1 回 {}。推理與預算調參已撤回，Gemini 無可用憑證，NVIDIA 既有 403 不重試。不得放寬逐字引文驗證或以單項 PASS 取代完整結果。",
    "evidence": [
     "product/evidence/formal-release-20261205/phase4-v24-r2.log",
     "product/evidence/formal-release-20261205/phase4-v24-pro.log",
+    "product/evidence/formal-release-20261205/phase4-v27-pro.log",
+    "product/evidence/formal-release-20261205/phase4-v27-flash.log",
+    "product/evidence/formal-release-20261205/agnes-pro-reasoning-low-response.json",
+    "product/evidence/formal-release-20261205/agnes-pro-v25-full-response.json",
+    "product/evidence/formal-release-20261205/agnes-pro-v25-full-16384-response.json",
     "product/evidence/formal-release-20261205/phase4-v24-r2/evidence-phase4-exit.json",
     "product/evidence/formal-release-20261205/r12-source-binding-validation.json",
     "product/evidence/formal-release-20261205/final-r12-source-tests.log",
@@ -866,7 +871,7 @@
     "judicial3-product/src/Judicial3.Desktop/Program.cs"
    ],
    "impact": "全來源引文誤拒已修復，R-12 已有實際成功證據；Provider 契約遵守不穩定，完整 Phase4 與正式發布仍不可宣稱通過。",
-   "next_action": "以固定合成案例做 Provider 輸出品質評測與人工法源審查；每次重新送出必須另行預覽確認，不自動重試、不降低逐字引文驗證。",
+   "next_action": "取得可穩定遵守結構化契約的 Provider／模型後，以固定合成案例重跑完整 Phase4 與人工法源審查；不再盲目提高 token，不自動重試、不降低逐字引文驗證。",
    "blocked_by": [
     "Provider 結構化輸出穩定性",
     "完整 Phase4"

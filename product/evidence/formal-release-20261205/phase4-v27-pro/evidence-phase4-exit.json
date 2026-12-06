@@ -1,0 +1,100 @@
+{
+  "scenario": "phase4-exit",
+  "status": "FAIL",
+  "detail": "InvalidOperationException: UI 未回報條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。",
+  "startedAtUtc": "2026-12-06T11:01:58.5430724+00:00",
+  "finishedAtUtc": "2026-12-06T11:04:15.5006609+00:00",
+  "desktopExe": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-release-external-20261205-v27\\Judicial3.Desktop.exe",
+  "evidenceDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\formal-release-20261205\\phase4-v27-pro",
+  "dataDirectory": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial3-p4e2e-d28c9cc406094a5588c0982b79c62918",
+  "databasePath": "",
+  "caseId": "aa29b5c0-3f25-441b-bf6f-5aff5571ec2a",
+  "initialName": "【虛構】1151112P4破獲退出E2E詐欺案（aa29b5c0-3f25-441b-bf6f-5aff5571ec2a）",
+  "sourceOrigin": "內建虛構案情（票 07 自建，全程虛構）",
+  "aiState": "key-available:Agnes/agnes-3.0-pro",
+  "questionGenerateUiEntry": false,
+  "suspectPromptClauses": [],
+  "slotsFirstRun": {},
+  "slotsSecondRun": {},
+  "consoleErrorsFirstRun": [],
+  "consoleErrorsSecondRun": [],
+  "steps": [
+    {
+      "step": "attach-first-run",
+      "status": "PASS",
+      "detail": "https://judicial3-dev.local/index.html",
+      "ms": 8278
+    },
+    {
+      "step": "create-case",
+      "status": "PASS",
+      "detail": "caseId=aa29b5c0-3f25-441b-bf6f-5aff5571ec2a；名稱=【虛構】1151112P4破獲退出E2E詐欺案（aa29b5c0-3f25-441b-bf6f-5aff5571ec2a）",
+      "ms": 598
+    },
+    {
+      "step": "append-source-rev1",
+      "status": "PASS",
+      "detail": "來源 revision 1 已寫入並顯示",
+      "ms": 712
+    },
+    {
+      "step": "set-case-fields",
+      "status": "PASS",
+      "detail": "toast=受理日期、罪名、承辦人員已保存。（受理日期／罪名／承辦人員）",
+      "ms": 594
+    },
+    {
+      "step": "ai-settings-save-key",
+      "status": "PASS",
+      "detail": "連線成功：Agnes｜agnes-3.0-pro",
+      "ms": 4795
+    },
+    {
+      "step": "ai-generate-analysis-rev1",
+      "status": "FAIL",
+      "detail": "InvalidOperationException: AI 生成失敗（已提供 Key）：送出失敗：Output is not valid JSON.",
+      "ms": 58026
+    },
+    {
+      "step": "review-analysis-rev1",
+      "status": "FAIL",
+      "detail": "TimeoutException: 等待逾時：revision 1 元素級分析標示須人工查核",
+      "ms": 60126
+    },
+    {
+      "step": "add-participant-victim",
+      "status": "PASS",
+      "detail": "被害人 林小美 已加入",
+      "ms": 610
+    },
+    {
+      "step": "add-victim-question",
+      "status": "PASS",
+      "detail": "被害人問句（Draft）已建立",
+      "ms": 534
+    },
+    {
+      "step": "confirm-victim-question",
+      "status": "PASS",
+      "detail": "被害人問句已確認",
+      "ms": 360
+    },
+    {
+      "step": "record-victim-answer",
+      "status": "PASS",
+      "detail": "被害人實際回答已記錄",
+      "ms": 767
+    },
+    {
+      "step": "save-acceptance-brief",
+      "status": "FAIL",
+      "detail": "InvalidOperationException: UI 未回報條陳確認成功：沒有可確認的草稿；請先在「案件資料」頁籤保存條陳。",
+      "ms": 433
+    }
+  ],
+  "findings": [],
+  "acceptance": [],
+  "sqlChain": [],
+  "documents": [],
+  "caseFolderListing": []
+}

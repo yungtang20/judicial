@@ -87,8 +87,12 @@ public abstract class OpenAiCompatibleClient : IAiClient
             if (operation == "analysis")
             {
                 draft = NormalizeAnalysisDraft(draft);
-                LogInvalidDraftForSyntheticDiagnostics(draft, payload.Text);
-                AnalysisContract.Validate(draft, payload.Text);
+                try { AnalysisContract.Validate(draft, payload.Text); }
+                catch
+                {
+                    LogInvalidDraftForSyntheticDiagnostics(draft, payload.Text);
+                    throw;
+                }
             }
             return new AiResult(draft, model, inputHash,
                 Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(draft))), null, null);
