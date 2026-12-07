@@ -30,7 +30,7 @@
       "sources": 6
     },
     "police_coverage_map.json": {
-      "sha256": "4b50992d31e49ca89c4f0e3f90b9b2bc0cf6c0fe92a9371096e4ef814ed43d71",
+      "sha256": "ff128e8aae21b07f5a67290624df7a80fc601792dcdfb027d2ce3c597a9f1d9d",
       "items": 12,
       "provided": 10,
       "pending": 2
@@ -40,8 +40,8 @@
       "sources": 3
     },
     "police_procedure_public_sources.json": {
-      "sha256": "b16e5929c185e75f2c91d36eebd9bc6ca40909da978d010ba8625629100f7553",
-      "sources": 138
+      "sha256": "53dbd7b109d5edef9ae27194bb1701816684f9c3f992de60ffbd4ab8fef94de9",
+      "sources": 237
     }
   },
   "references": {
@@ -101,6 +101,7 @@
     "GAP-001-JUVENILE-DIVERSION 2026-12-07: fraud_debt 補入少年事件處理法第3條（C0010011:3），police_procedure 補入少年法院與相關機關處理少年事件聯繫辦法第1至78條（C0010034:1-78），共79筆；官方回應、沿革與 text_sha256 已保存。第3條 published_date/effective_date=2019-06-19，聯繫辦法78條均為2020-08-27；兩輪 LawSingle 去空白比對均79/79 TEXT_MATCH、skipped=0、problems=[]。獨立審查三方核對79筆 READY_SUBSET。event_date_applicability 與 verification_status 維持 NOT_VERIFIED，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不把原文完整或比對通過視為法律核定。",
     "GAP-001/018-JUVENILE-PROCEDURES 2026-12-07: 補入少年事件處理法第3-3、3-4、18-8、18-9條，並重查第3、3-1至3-4、18、18-1至18-9條共15筆；兩輪 LawSingle 均15/15 TEXT_MATCH、skipped=0、problems=[]。第3-1至3-4條 published_date/effective_date=2019-06-19；第18-1至18-8條 published_date=2023-06-21、effective_date=2024-01-01；第18-9條為2023-06-21。第18條因項次施行日與過渡規定不同，published_date=2023-06-21、effective_date=NOT_VERIFIED。全部 event_date_applicability 與 verification_status 維持 NOT_VERIFIED，兩個流程仍 PENDING、legal_basis=[]。",
     "GAP-018-STALKING-FAMILY 2026-12-07: follow_harassment 補入《跟蹤騷擾防制法施行細則》18條（D0080213）與《跟蹤騷擾案件保護令執行辦法》8條（D0080214），並補齊母法23筆日期。母法2021-12-01公布，依第23條自公布後六個月即2022-06-01施行；兩子法2022-03-18發布且末條均明定2022-06-01施行。細則第1條對應母法第22條授權，保護令執行辦法第1條對應母法第14條第3項授權。母子法49筆兩輪 LawSingle 均49/49 TEXT_MATCH、skipped=0、problems=[]；新增26筆 verification_status=NOT_VERIFIED，母法既有核驗狀態不變，全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 仍 PENDING、legal_basis=[]。",
-    "GAP-001/018-ORGANIZED-CRIME 2026-12-07: 補齊組織犯罪防制條例18個有效條文，新增13筆並更新既有5筆版本日期；第5、17、18條為刪除條不收錄。第2、12條為2018-01-03，第3、4、6-1、7、8、13條為2023-05-24，第7-1條為2017-04-19，其餘9筆為1996-12-11，published_date=effective_date。18筆兩輪 LawSingle 均18/18 TEXT_MATCH、skipped=0、problems=[]，獨立審查 READY_SUBSET。全部 event_date_applicability=NOT_VERIFIED；手冊正式版本仍缺，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不以全法原文取代程序核定。"
+    "GAP-001/018-ORGANIZED-CRIME 2026-12-07: 補齊組織犯罪防制條例18個有效條文，新增13筆並更新既有5筆版本日期；第5、17、18條為刪除條不收錄。第2、12條為2018-01-03，第3、4、6-1、7、8、13條為2023-05-24，第7-1條為2017-04-19，其餘9筆為1996-12-11，published_date=effective_date。18筆兩輪 LawSingle 均18/18 TEXT_MATCH、skipped=0、problems=[]，獨立審查 READY_SUBSET。全部 event_date_applicability=NOT_VERIFIED；手冊正式版本仍缺，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不以全法原文取代程序核定。",
+    "GAP-001/018-SEXUAL-ASSAULT 2026-12-07: police_procedure 補入性侵害犯罪防治法56條、施行細則18條、專業人士資格及協助辦法8條及加害人強制治療作業辦法18條，新增99筆並更新既有第19條日期，共100個有效條文。母法僅第13條施行日為2023-08-15，其餘為2023-02-15；施行細則第7至10、17條為2023-08-15，其餘為2023-02-17；專業辦法為2023-08-16，強制治療辦法為2024-07-22。授權依據與官方沿革已核對；兩輪 LawSingle 均100/100 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "round": 1,
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-sexual-assault-statute-20261207/validation-catalog.json\" > \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-sexual-assault-statute-20261207\\crosscheck-round1.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "validation_catalog_sha256": "c9944f87c492d48ddeb49b779036a4f0000b70e081d06e85907f182c4bb54c59",
+  "result_file": "crosscheck-round1.json",
+  "result_sha256": "d16c65cde0d41482de9216e290614bfbc799cce6351e67732005d5cc85de8162",
+  "result_file_mtime_iso8601": "2026-12-07T19:46:00+08:00",
+  "result": {
+    "catalog": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-sexual-assault-statute-20261207\\validation-catalog.json",
+    "checked": 100,
+    "skipped": 0,
+    "statuses": {
+      "TEXT_MATCH": 100
+    },
+    "problems": []
+  },
+  "independence_note": "由 Main 實際分次執行；此檔記錄命令、工具版本與產物時間，不把相同統計內容當成獨立性本身的證明。"
+}

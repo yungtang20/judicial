@@ -212,6 +212,37 @@ public sealed class LegalSourceAuthorityTests
         });
     }
 
+    [Fact]
+    public void Sexual_assault_catalog_contains_parent_and_subordinate_law_with_effective_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        AssertFamily("D0080079", 56, "2023-02-15");
+        AssertFamily("D0080080", 18, "2023-08-16");
+        AssertFamily("D0080220", 8, "2023-08-16");
+        AssertFamily("I0030032", 18, "2024-07-22");
+
+        void AssertFamily(string pcode, int count, string published)
+        {
+            string[] ids = Enumerable.Range(1, count).Select(number => $"{pcode}:{number}").ToArray();
+            Assert.Equal(count, catalog.Sources.Keys.Count(id => id.StartsWith($"{pcode}:", StringComparison.Ordinal)));
+            Assert.All(ids, id =>
+            {
+                PublicSource source = catalog.Sources[id];
+                string effective = pcode switch
+                {
+                    "D0080079" when id == "D0080079:13" => "2023-08-15",
+                    "D0080079" => "2023-02-15",
+                    "D0080080" when id is "D0080080:7" or "D0080080:8" or "D0080080:9" or "D0080080:10" or "D0080080:17" => "2023-08-15",
+                    "D0080080" => "2023-02-17",
+                    _ => published
+                };
+                Assert.Equal(published, source.PublishedDate);
+                Assert.Equal(effective, source.EffectiveDate);
+                Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+            });
+        }
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
