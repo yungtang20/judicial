@@ -60,6 +60,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/gap025-evidence-state-tests.log
 !product/evidence/formal-release-20261205/gap041-source-precision-tests.log
 !product/evidence/formal-release-20261205/gap018-money-laundering-tests.log
+!product/evidence/formal-release-20261205/gap018-urine-articles-tests.log
 temp/
 tmp/
 /)

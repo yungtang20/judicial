@@ -1,8 +1,8 @@
 {
   "schema": "lst-public-research-sources/v1",
   "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
-  "observed_at_local_date": "2026-11-24",
-  "catalog_updated_on": "2026-11-27",
+  "observed_at_local_date": "2026-12-07",
+  "catalog_updated_on": "2026-12-07",
   "history_and_effective_dates": "PARTIAL_NOT_SUFFICIENT_FOR_EVENT_TIME_APPLICABILITY",
   "sources": [
     {
@@ -690,7 +690,7 @@
       "text_sha256": "1ad30bff28e5f11720387d4d0a6000ffd80bf88108828802360888fc94bd0a63",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2025-11-11",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
@@ -712,7 +712,7 @@
       "text_sha256": "a23661b2c5a5828fa6ba168213a456e85228075375e84190d9e909b78ce3b909",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2025-11-11",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
@@ -734,7 +734,7 @@
       "text_sha256": "015cf848aadfdcf9eb4895fb9608470b8114d0d361b94fee900dd32a830f151c",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2025-11-11",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],

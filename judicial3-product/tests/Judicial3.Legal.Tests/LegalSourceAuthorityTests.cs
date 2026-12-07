@@ -81,6 +81,21 @@ public sealed class LegalSourceAuthorityTests
         });
     }
 
+    [Fact]
+    public void Urine_collection_articles_do_not_infer_effective_date_from_publication()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] ids = ["C0010001:205-2", "C0010001:205-3", "C0010001:205-4"];
+
+        Assert.All(ids, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2025-11-11", source.PublishedDate);
+            Assert.Equal("NOT_VERIFIED", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
