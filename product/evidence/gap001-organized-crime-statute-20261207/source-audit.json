@@ -1,0 +1,18 @@
+{
+  "schema": "judicial3-source-audit/v1",
+  "date": "2026-12-07",
+  "result": "PASS",
+  "operative_articles": 18,
+  "new_sources": 13,
+  "date_updates": 5,
+  "deleted_articles_excluded": [
+    "5",
+    "17",
+    "18"
+  ],
+  "official_text_matches_no_whitespace": 18,
+  "text_sha256_matches": 18,
+  "two_rounds": "18/18 TEXT_MATCH each",
+  "special_case_procedures": "PENDING",
+  "event_date_applicability": "NOT_VERIFIED"
+}

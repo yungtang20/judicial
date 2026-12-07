@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "round": 2,
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-organized-crime-statute-20261207/validation-catalog.json\" > \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-organized-crime-statute-20261207\\crosscheck-round2.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "validation_catalog_sha256": "1e846d1744e73c06ee8903dede64c5c2f90b85a0d2aeddf432bab18d7a8a79a3",
+  "result_file": "crosscheck-round2.json",
+  "result_sha256": "853bcc091250d6e7cc77555eff5c98b287080e66f98da97f950d515a6535f04e",
+  "result_file_mtime_iso8601": "2026-12-07T18:45:28+08:00",
+  "result": {
+    "catalog": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-organized-crime-statute-20261207\\validation-catalog.json",
+    "checked": 18,
+    "skipped": 0,
+    "statuses": {
+      "TEXT_MATCH": 18
+    },
+    "problems": []
+  },
+  "independence_note": "由 Main 實際分次執行；此檔記錄命令、工具版本與產物時間，不把相同統計內容當成獨立性本身的證明。"
+}

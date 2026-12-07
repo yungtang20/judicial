@@ -189,6 +189,29 @@ public sealed class LegalSourceAuthorityTests
         }
     }
 
+    [Fact]
+    public void Organized_crime_catalog_contains_every_operative_article_with_revision_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] ids = new[] { "1", "2", "3", "4", "6", "6-1", "7", "7-1", "8", "9", "10", "11", "12", "13", "14", "15", "16", "19" }
+            .Select(number => $"C0000013:{number}").ToArray();
+        Assert.Equal(18, catalog.Sources.Keys.Count(id => id.StartsWith("C0000013:", StringComparison.Ordinal)));
+        Assert.All(ids, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            string expected = id switch
+            {
+                "C0000013:2" or "C0000013:12" => "2018-01-03",
+                "C0000013:3" or "C0000013:4" or "C0000013:6-1" or "C0000013:7" or "C0000013:8" or "C0000013:13" => "2023-05-24",
+                "C0000013:7-1" => "2017-04-19",
+                _ => "1996-12-11"
+            };
+            Assert.Equal(expected, source.PublishedDate);
+            Assert.Equal(expected, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
