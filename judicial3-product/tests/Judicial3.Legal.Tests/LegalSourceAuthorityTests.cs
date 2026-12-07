@@ -133,6 +133,40 @@ public sealed class LegalSourceAuthorityTests
         });
     }
 
+    [Fact]
+    public void Juvenile_procedure_catalog_preserves_article_specific_effective_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        Assert.Equal(15, catalog.Sources.Keys.Count(id => id.StartsWith("C0010011:", StringComparison.Ordinal)));
+
+        string[] inquiryIds = ["C0010011:3-1", "C0010011:3-2", "C0010011:3-3", "C0010011:3-4"];
+        Assert.All(inquiryIds, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2019-06-19", source.PublishedDate);
+            Assert.Equal("2019-06-19", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+
+        PublicSource article18 = catalog.Sources["C0010011:18"];
+        Assert.Equal("2023-06-21", article18.PublishedDate);
+        Assert.Equal("NOT_VERIFIED", article18.EffectiveDate);
+
+        string[] delayedIds = Enumerable.Range(1, 8).Select(number => $"C0010011:18-{number}").ToArray();
+        Assert.All(delayedIds, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2023-06-21", source.PublishedDate);
+            Assert.Equal("2024-01-01", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+
+        PublicSource article18_9 = catalog.Sources["C0010011:18-9"];
+        Assert.Equal("2023-06-21", article18_9.PublishedDate);
+        Assert.Equal("2023-06-21", article18_9.EffectiveDate);
+        Assert.Equal("NOT_VERIFIED", article18_9.EventDateApplicability);
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

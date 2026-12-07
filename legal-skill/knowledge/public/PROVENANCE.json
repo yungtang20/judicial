@@ -22,15 +22,15 @@
       "sources": 23
     },
     "fraud_debt_public_sources.json": {
-      "sha256": "e3abf17daf3d4febd8438c59932539635409df51294522db661a8aba60f03d72",
-      "sources": 59
+      "sha256": "5201780c67a5e714658062228eaf28b816d703adedd142b636fb5a94847a9b6d",
+      "sources": 63
     },
     "money_laundering_public_sources.json": {
       "sha256": "83328ab19f1ee0bb3538c313f645688bdc3e11c8366f9b6e75c174b10a0aeb54",
       "sources": 6
     },
     "police_coverage_map.json": {
-      "sha256": "bf7cecf50e47708c676e2fdb5f75a13eaa22643d1e157e5c13a2b9786a1b7454",
+      "sha256": "cd5b11018bc37bf74fce6d323d88df299ddd562f7a7f4592d6830f8b59d7ce44",
       "items": 12,
       "provided": 10,
       "pending": 2
@@ -40,7 +40,7 @@
       "sources": 3
     },
     "police_procedure_public_sources.json": {
-      "sha256": "b963d5f2139e892b0e86a103edf35c81e7ca05ca76fafb1824c576459128f3c5",
+      "sha256": "d02329b0824b12a0dc78f35981627b44aee37dfc962efc79327a8e93dad888b4",
       "sources": 125
     }
   },
@@ -98,6 +98,7 @@
     "GAP-018-MONEY-LAUNDERING 2026-12-07: 依全國法規資料庫現行第31條、105年第23條及官方沿革，補齊6筆 effective_date：2016-12-28 版第2、3、14條為2017-06-28（公布後六個月），2024-07-31 版第2、3、19條為2024-07-31（除第6、11條外自公布日施行）。text、text_sha256、url、published_date、verification_status 與 event_date_applicability=NOT_VERIFIED 均不變；不把版本公布日或施行日當成個案行為時適用核定。目錄日期僅為中繼資料修訂日。",
     "GAP-018-URINE-ARTICLES 2026-12-07: 依刑事訴訟法官方沿革第54項，114-11-11修正第205-2條、增訂第205-3及205-4條，補齊3筆 published_date=2025-11-11。沿革未明定個別施行條款，effective_date 與 event_date_applicability 均維持 NOT_VERIFIED，不自行以公布日或一般期間規則推定施行日。text、text_sha256、url 與 verification_status 不變。",
     "GAP-001-URINE-PROCEDURE 2026-12-07: fraud_debt 補入採驗尿液實施辦法第2至14、17、18條共15筆，與既有第1條合計16個有效條文；原文由 taiwan-legal-db 全法回應保存，published_date/effective_date=2025-04-22，event_date_applicability 與 verification_status 維持 NOT_VERIFIED。16筆第一輪 LawSingle 去空白比對 TEXT_MATCH、problems=[]，全目錄58筆比對曾逾時而未完成，未記為通過。SPECIAL_CASE_PROCEDURES 維持 PENDING；組織犯罪手冊第253至259點僅列候選，官方公布版本仍待查。",
-    "GAP-001-JUVENILE-DIVERSION 2026-12-07: fraud_debt 補入少年事件處理法第3條（C0010011:3），police_procedure 補入少年法院與相關機關處理少年事件聯繫辦法第1至78條（C0010034:1-78），共79筆；官方回應、沿革與 text_sha256 已保存。第3條 published_date/effective_date=2019-06-19，聯繫辦法78條均為2020-08-27；兩輪 LawSingle 去空白比對均79/79 TEXT_MATCH、skipped=0、problems=[]。獨立審查三方核對79筆 READY_SUBSET。event_date_applicability 與 verification_status 維持 NOT_VERIFIED，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不把原文完整或比對通過視為法律核定。"
+    "GAP-001-JUVENILE-DIVERSION 2026-12-07: fraud_debt 補入少年事件處理法第3條（C0010011:3），police_procedure 補入少年法院與相關機關處理少年事件聯繫辦法第1至78條（C0010034:1-78），共79筆；官方回應、沿革與 text_sha256 已保存。第3條 published_date/effective_date=2019-06-19，聯繫辦法78條均為2020-08-27；兩輪 LawSingle 去空白比對均79/79 TEXT_MATCH、skipped=0、problems=[]。獨立審查三方核對79筆 READY_SUBSET。event_date_applicability 與 verification_status 維持 NOT_VERIFIED，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不把原文完整或比對通過視為法律核定。",
+    "GAP-001/018-JUVENILE-PROCEDURES 2026-12-07: 補入少年事件處理法第3-3、3-4、18-8、18-9條，並重查第3、3-1至3-4、18、18-1至18-9條共15筆；兩輪 LawSingle 均15/15 TEXT_MATCH、skipped=0、problems=[]。第3-1至3-4條 published_date/effective_date=2019-06-19；第18-1至18-8條 published_date=2023-06-21、effective_date=2024-01-01；第18-9條為2023-06-21。第18條因項次施行日與過渡規定不同，published_date=2023-06-21、effective_date=NOT_VERIFIED。全部 event_date_applicability 與 verification_status 維持 NOT_VERIFIED，兩個流程仍 PENDING、legal_basis=[]。"
   ]
 }

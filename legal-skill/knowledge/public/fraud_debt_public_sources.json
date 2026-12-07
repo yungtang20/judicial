@@ -1163,16 +1163,64 @@
       "text_sha256": "d05d841f175097a07ac84b7ca4e447a1a29065d5da7e3cf490d9163d9fc71401",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2019-06-19",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2019-06-19",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
+    },
+    {
+      "id": "C0010011:3-3",
+      "kind": "STATUTE",
+      "name": "少年事件處理法第3-3條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=3-3",
+      "text": "詢問、訊問、護送少年或使其等候時，應與一般刑事案件之嫌疑人或被告隔離。但偵查、審判中認有對質、詰問之必要者，不在此限。",
+      "provenance": "TAIWAN_LEGAL_DB_MCP_RESPONSE_20261207",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "dafa430d7c51f7d21147f48731b40677b487917959ee1dbb596c94ea6f57472b",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "2019-06-19",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "SPECIAL_CASE_PROCEDURES"
+      ],
+      "related_legal_elements": [],
+      "supersedes": [],
+      "effective_date": "2019-06-19",
+      "retrieved_at": "2026-12-07T16:52:46+08:00",
+      "verification_status": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
+    },
+    {
+      "id": "C0010011:3-4",
+      "kind": "STATUTE",
+      "name": "少年事件處理法第3-4條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=3-4",
+      "text": "連續詢問或訊問少年時，得有和緩之休息時間。詢問或訊問少年，不得於夜間行之。但有下列情形之一者，不在此限：一、有急迫之情形。二、查驗其人有無錯誤。三、少年、其法定代理人或現在保護少年之人請求立即詢問或訊問。前項所稱夜間者，為日出前，日沒後。",
+      "provenance": "TAIWAN_LEGAL_DB_MCP_RESPONSE_20261207",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "bbd21410331fdd690e1709058f9c22c5e6b0ad6fafaf3f49991e1c9e8affe507",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "2019-06-19",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "SPECIAL_CASE_PROCEDURES"
+      ],
+      "related_legal_elements": [],
+      "supersedes": [],
+      "effective_date": "2019-06-19",
+      "retrieved_at": "2026-12-07T16:52:46+08:00",
+      "verification_status": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18",
@@ -1185,7 +1233,7 @@
       "text_sha256": "27b00fe44bbf4287a224097eb56675a716a464c3e62d64c81ea0c22b33846ce0",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
@@ -1194,7 +1242,7 @@
       "effective_date": "NOT_VERIFIED",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-1",
@@ -1207,16 +1255,16 @@
       "text_sha256": "fd59968746d2c8969ba3997c81817d0ab6bf84bed92095736b178cdf6b3cf510",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-2",
@@ -1229,16 +1277,16 @@
       "text_sha256": "061df9316ee3262d184314c84570ccbe31120c97641ae9304cf181d731aff93f",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-3",
@@ -1251,16 +1299,16 @@
       "text_sha256": "7c62a9448114af8153c28f179145ef422c7445a5adf6a9028a60b73e5a2545c4",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-4",
@@ -1273,16 +1321,16 @@
       "text_sha256": "3f3fedbe4a8ef9b18aeaad31ccd90a28310707ffb483d861c3fa9608ebe765dc",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-5",
@@ -1295,16 +1343,16 @@
       "text_sha256": "7b7758f43183519daecd13fdeaaed81bd48b9cd880b0befbc15ae4219a21dc6b",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-6",
@@ -1317,16 +1365,16 @@
       "text_sha256": "0b39cc86d8a36c109d85566aa12ae9072beb588388951605e5440278df83a218",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010011:18-7",
@@ -1339,16 +1387,66 @@
       "text_sha256": "5fcd08dbbd74b08273c7ff0b9ec49b38ca4b4cba3c097a9a18452b794d94bae4",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2023-06-21",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-01-01",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
+    },
+    {
+      "id": "C0010011:18-8",
+      "kind": "STATUTE",
+      "name": "少年事件處理法第18-8條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=18-8",
+      "text": "對少年執行同行、逕行同行、協尋、護送或逮捕時，應注意其身體及名譽；除依少年之身心狀況、使用暴力情形、所處環境、年齡或其他事實，認有防止其自傷、傷人、脫逃或嚴重毀損他人財物之必要，且無其他約制方法外，不應對少年使用約束工具。前項除外情形，不得逾必要之程度，避免公然暴露少年之約束工具及確保少年不致於因而受到侵害；認已無繼續使用之必要時，應即解除。前二項使用約束工具之範圍、方式、程序及其他應遵行事項之實施辦法，由行政院會同司法院定之。",
+      "provenance": "TAIWAN_LEGAL_DB_MCP_RESPONSE_20261207",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "dbaebf6fffffa4293aba1c679f634bfbada929ca282182d581d21fa0050795f6",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "2023-06-21",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "CASE_DIVERSION",
+        "SPECIAL_CASE_PROCEDURES"
+      ],
+      "related_legal_elements": [],
+      "supersedes": [],
+      "effective_date": "2024-01-01",
+      "retrieved_at": "2026-12-07T16:52:46+08:00",
+      "verification_status": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
+    },
+    {
+      "id": "C0010011:18-9",
+      "kind": "STATUTE",
+      "name": "少年事件處理法第18-9條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=18-9",
+      "text": "少年法院接受移送、報告或請求之事件後，認為有關證據或其他可供參考之資料未完備者，得於收案後以書面敘明應補足或調查之部分，並指定期間將卷證發回或發交司法警察機關或其他相關機關補足或調查；受發回或發交之機關應於限定之期間內補正。",
+      "provenance": "TAIWAN_LEGAL_DB_MCP_RESPONSE_20261207",
+      "event_date_applicability": "NOT_VERIFIED",
+      "text_sha256": "fc60d99492617141f526fe7bcbabc7faa026b2d465b6489026320eab096f0233",
+      "source_type": "STATUTE",
+      "authority_level": "STATUTE",
+      "published_date": "2023-06-21",
+      "valid_until": null,
+      "issuing_authority": "NOT_VERIFIED",
+      "related_workflows": [
+        "CASE_DIVERSION",
+        "SPECIAL_CASE_PROCEDURES"
+      ],
+      "related_legal_elements": [],
+      "supersedes": [],
+      "effective_date": "2023-06-21",
+      "retrieved_at": "2026-12-07T16:52:46+08:00",
+      "verification_status": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     }
   ]
 }

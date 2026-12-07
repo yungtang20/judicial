@@ -3565,8 +3565,8 @@
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
       "issuing_authority": "NOT_VERIFIED",
-      "published_date": "NOT_VERIFIED",
-      "effective_date": "NOT_VERIFIED",
+      "published_date": "2019-06-19",
+      "effective_date": "2019-06-19",
       "valid_until": null,
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
@@ -3575,7 +3575,7 @@
       ],
       "related_legal_elements": [],
       "supersedes": [],
-      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "D0080079:19",
