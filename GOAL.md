@@ -241,6 +241,7 @@
 - 日期未知時填 `NOT_VERIFIED`；不得用猜測或模型補值。
 - 每筆新增或重查來源至少完成兩輪獨立官方比對；兩輪不一致時不得寫入，標 `BLOCKED_SOURCE` 並保留差異。
 - `PROVIDED` 的 basis 必須能解析到上述紀錄；找不到直接法源時維持 `PENDING`，候選條文只寫入待查欄位。
+- `related_workflows` 僅表示研究關聯，不等同 `legal_basis`；PENDING 項可保存候選關聯，但 `legal_basis` 必須保持空陣列，直到直接依據與適用範圍完成核定。
 - 官方網站需要登入、付費或繞過限制時停止，不使用替代頁面冒充官方原文。
 
 欄位對應：`source_id` 沿用既有 `id`、`official_url` 沿用既有 `url`、`content_sha256` 沿用既有 `text_sha256`；`source_type` 以既有 `kind` 為基礎，必要時擴充值。若既有欄位不足以表達效力層級，新增 `authority_level`；不重複建立同義欄位，也不改寫舊值。

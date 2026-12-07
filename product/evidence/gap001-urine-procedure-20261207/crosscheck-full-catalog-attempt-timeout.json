@@ -1,0 +1,12 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "attempt": "full-fraud-debt-catalog",
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"fraud_debt_public_sources.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "timeout_seconds": 300,
+  "status": "TIMEOUT_NO_RESULT",
+  "result": "UNVERIFIED",
+  "note": "全目錄58筆比對在300秒逾時，未產生完成結果；不記為PASS。之後改用16筆本次變更範圍的validation-catalog.json完成兩輪。"
+}

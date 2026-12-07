@@ -96,6 +96,23 @@ public sealed class LegalSourceAuthorityTests
         });
     }
 
+    [Fact]
+    public void Urine_procedure_catalog_contains_every_operative_article()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] ids = Enumerable.Range(1, 14).Select(number => $"I0030029:{number}")
+            .Concat(["I0030029:17", "I0030029:18"]).ToArray();
+
+        Assert.Equal(16, catalog.Sources.Keys.Count(id => id.StartsWith("I0030029:", StringComparison.Ordinal)));
+        Assert.All(ids, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2025-04-22", source.PublishedDate);
+            Assert.Equal("2025-04-22", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
