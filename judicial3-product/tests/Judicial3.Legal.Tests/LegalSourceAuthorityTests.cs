@@ -32,6 +32,8 @@ public sealed class LegalSourceAuthorityTests
         PublicSource source = catalog.Sources["C0000001:185-3"];
 
         Assert.Equal("TEXT_MATCH_OFFICIAL", source.VerificationStatus);
+        Assert.Equal("TEXT_MATCH_OFFICIAL", catalog.Sources["K0040013:114"].VerificationStatus);
+        Assert.Equal("TEXT_MATCH_OFFICIAL", catalog.Sources["C0010028:1-15"].VerificationStatus);
         Assert.Equal("TEXT_MATCH_LAW_ALL_20261204", source.OfficialPageCrosscheck);
         Assert.False(string.IsNullOrWhiteSpace(source.RetrievedAt));
         Assert.Equal("STATUTE", source.SourceType);
@@ -39,6 +41,21 @@ public sealed class LegalSourceAuthorityTests
         Assert.Equal("NOT_VERIFIED", source.PublishedDate);
         Assert.Equal("NOT_VERIFIED", source.EffectiveDate);
         Assert.Null(source.ValidUntil);
+    }
+
+    [Fact]
+    public void No_whitespace_matches_do_not_claim_exact_official_verification()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        PublicSource[] normalized = catalog.Sources.Values.Where(source =>
+            source.OfficialPageCrosscheck?.StartsWith("TEXT_MATCH_NO_WHITESPACE", StringComparison.Ordinal) == true)
+            .ToArray();
+
+        Assert.NotEmpty(normalized);
+        Assert.All(normalized, source =>
+            Assert.NotEqual("TEXT_MATCH_OFFICIAL", source.VerificationStatus));
+        Assert.All(catalog.Sources.Values.Where(source => source.VerificationStatus == "TEXT_MATCH_NO_WHITESPACE"),
+            source => Assert.StartsWith("TEXT_MATCH_NO_WHITESPACE", source.OfficialPageCrosscheck, StringComparison.Ordinal));
     }
 
     private static string ManifestPath() => Path.Combine(

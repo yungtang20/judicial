@@ -58,6 +58,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/gate09-final-tests.log
 !product/evidence/formal-release-20261205/gap044-security-tests.log
 !product/evidence/formal-release-20261205/gap025-evidence-state-tests.log
+!product/evidence/formal-release-20261205/gap041-source-precision-tests.log
 temp/
 tmp/
 /)

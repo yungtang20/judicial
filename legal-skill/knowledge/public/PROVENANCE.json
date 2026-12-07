@@ -1,20 +1,20 @@
 {
   "schema": "lsk-public-knowledge-provenance/v1",
-  "snapshot_date": "2026-12-06",
+  "snapshot_date": "2026-12-07",
   "scope": "PUBLIC_OFFICIAL_TEXTS_ONLY",
   "authority": "legal-skill/knowledge/public is the working authority from 2026-11-28; the datasys snapshot is a frozen read-only reference (no sync back)",
   "source_root": "D:/工作用/_refs/datasys/legal-skills-taiwan/knowledge",
   "files": {
     "civil_public_sources.json": {
-      "sha256": "5f67a67f3de422557112731c45bdf6fa324eefb82d80a62f1a3d6fb9c6440e79",
+      "sha256": "7608cc4d79d30523b6766c0c78cd3528b868aa2f5b8ecd2e94d80aa2389ce636",
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "c52e868f7359dbf1d7eda09d671a866246036434b065216329acd6633baaacdd",
+      "sha256": "61c71ba315e2917ebadf834b8ea73da618f5c2c711ca216253ead302a4c4b42a",
       "sources": 112
     },
     "sexual_harassment_public_sources.json": {
-      "sha256": "37254b1e2381a799599f2e0503f37a8363199f918dec362c3e4c1ea7070e5af4",
+      "sha256": "e6d5f34c33c41b0769b9617dc082aabc783eb3194564a86c2b40d4666c43fe61",
       "sources": 34
     },
     "follow_harassment_public_sources.json": {
@@ -40,7 +40,7 @@
       "sources": 3
     },
     "police_procedure_public_sources.json": {
-      "sha256": "0e4aa26ba00459827e32f076978f16fef10db441f29d63e0d9f3241a8c23199f",
+      "sha256": "25ffb0be3fbf4708d218e3442f72d2be5e47be12a9730286602905e56fca5739",
       "sources": 47
     }
   },
@@ -93,6 +93,7 @@
     "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。",
     "COMMON-OFFENSES-BATCH2-20261204: criminal 新增刑法第185-3、210、211、216、217、302、335、349條；police_procedure 新增道路交通安全規則第114條。文字取自官方 LawSingle，並由 LawAll 逐字交叉核對一致；刑事與道路行政酒精門檻分列。毒駕行政院公告品項濃度仍須按行為時版本查證；所有來源行為時適用性維持 NOT_VERIFIED。",
     "COMMON-OFFENSES-COMPLETE-20261204: criminal 擴充至112筆，新增本批人身暴力、強盜搶奪、性影像、槍砲組織、妨害司法、電腦洗錢及性自主兒少條文。本批新增47筆均由官方 LawSingle 取得並與 LawAll 核對一致；完整 manifest 的100筆中99筆 LawAll 一致，毒品危害防制條例第2條未取得解析比對。兒少性剝削條例沿革版本未能由現有解析器辨識，僅記現行法規版本與原文核對結果。行為時適用性全部維持 NOT_VERIFIED，獨立法律審查仍未完成。",
-    "INVESTIGATION-CONFIDENTIALITY-20261206: 新增《偵查不公開作業辦法》全文15條（C0010028:1-15），由 taiwan-legal-db 官方 LawAll API 取得並保存原始回應與 text_sha256；police_coverage_map 新增 INVESTIGATION_CONFIDENTIALITY=PROVIDED。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING，行為時適用性及個案公開適法性不因此核定。"
+    "INVESTIGATION-CONFIDENTIALITY-20261206: 新增《偵查不公開作業辦法》全文15條（C0010028:1-15），由 taiwan-legal-db 官方 LawAll API 取得並保存原始回應與 text_sha256；police_coverage_map 新增 INVESTIGATION_CONFIDENTIALITY=PROVIDED。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING，行為時適用性及個案公開適法性不因此核定。",
+    "GAP-041 2026-12-07: civil 23、criminal 104、sexual_harassment 34、follow_harassment 23、police_procedure 25，共209筆只有 TEXT_MATCH_NO_WHITESPACE 證據且原標 TEXT_MATCH_OFFICIAL 的來源，verification_status 降準為 TEXT_MATCH_NO_WHITESPACE；未修改 text、text_sha256、url、provenance 或法律核定，未把本次標記修正冒充兩輪逐字重查；五檔目錄日期僅為中繼資料修訂日，不是重新觀察官方原文日。NOT_VERIFIED 與 TEXT_MATCH_LAW_ALL 等其他核對證據不變。C0000001:27 經 taiwan-legal-db 現行官方內容逐字复核一致，但不以此升格其他來源。"
   ]
 }

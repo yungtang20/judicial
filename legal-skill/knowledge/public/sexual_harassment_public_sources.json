@@ -1,8 +1,8 @@
 {
   "schema": "lst-public-research-sources/v1",
   "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
-  "observed_at_local_date": "2026-11-30",
-  "catalog_updated_on": "2026-11-30",
+  "observed_at_local_date": "2026-12-07",
+  "catalog_updated_on": "2026-12-07",
   "history_and_effective_dates": "PARTIAL_NOT_SUFFICIENT_FOR_EVENT_TIME_APPLICABILITY",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -44,7 +44,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -66,7 +66,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -88,7 +88,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -110,7 +110,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -132,7 +132,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -154,7 +154,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -176,7 +176,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -198,7 +198,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -220,7 +220,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -242,7 +242,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -264,7 +264,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -286,7 +286,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -308,7 +308,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -330,7 +330,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -352,7 +352,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -374,7 +374,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -396,7 +396,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -418,7 +418,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -440,7 +440,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -462,7 +462,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -484,7 +484,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -506,7 +506,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -528,7 +528,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -550,7 +550,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -572,7 +572,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -594,7 +594,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -616,7 +616,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -638,7 +638,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -660,7 +660,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -682,7 +682,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -704,7 +704,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -726,7 +726,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
@@ -748,7 +748,7 @@
       "effective_date": "NOT_VERIFIED",
       "valid_until": null,
       "retrieved_at": "2026-11-30T00:06:42+08:00",
-      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "verification_status": "TEXT_MATCH_NO_WHITESPACE",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []

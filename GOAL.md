@@ -236,6 +236,8 @@
 
 - 既有 `id`、`kind`、`name`、`url`、`text`、`text_sha256`、`provenance`、`event_date_applicability` 不得任意改名或刪除；新增欄位採 additive。
 - `content_sha256` 證明內容是否變動，**不證明**法律正確、現行有效或適用於行為時。
+- `verification_status=TEXT_MATCH_OFFICIAL` 僅用於依所保存的官方來源形式逐字比對，比對前不做去空白正規化。
+- 只有去空白後相符的證據標為 `TEXT_MATCH_NO_WHITESPACE`，不得宣稱符合保留官方款項與換行的原字串要求；兩輪去空白比對也不得升格為逐字核對。`official_page_crosscheck` 保留實際方法與日期。
 - 日期未知時填 `NOT_VERIFIED`；不得用猜測或模型補值。
 - 每筆新增或重查來源至少完成兩輪獨立官方比對；兩輪不一致時不得寫入，標 `BLOCKED_SOURCE` 並保留差異。
 - `PROVIDED` 的 basis 必須能解析到上述紀錄；找不到直接法源時維持 `PENDING`，候選條文只寫入待查欄位。
