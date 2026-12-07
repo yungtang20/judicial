@@ -14,8 +14,8 @@
       "sources": 112
     },
     "sexual_harassment_public_sources.json": {
-      "sha256": "e6d5f34c33c41b0769b9617dc082aabc783eb3194564a86c2b40d4666c43fe61",
-      "sources": 34
+      "sha256": "e7ead40324820468012587a96ddb2e7ff7e3117cb27674c3f70ade307a34c460",
+      "sources": 74
     },
     "follow_harassment_public_sources.json": {
       "sha256": "b23072898b0e406f43018cb77526bc3255293537a7a3c57b07753d2b2eae498a",
@@ -30,7 +30,7 @@
       "sources": 6
     },
     "police_coverage_map.json": {
-      "sha256": "fc3e9faadd7cfb2d2c8faefa80a58fe799a131e0672efca784d77a129be1fbd0",
+      "sha256": "6863e31b045eb8a34f6ce68b54f83a5a65128520d66ea08f37d9ed7ef9df61f0",
       "items": 12,
       "provided": 10,
       "pending": 2
@@ -103,6 +103,7 @@
     "GAP-018-STALKING-FAMILY 2026-12-07: follow_harassment 補入《跟蹤騷擾防制法施行細則》18條（D0080213）與《跟蹤騷擾案件保護令執行辦法》8條（D0080214），並補齊母法23筆日期。母法2021-12-01公布，依第23條自公布後六個月即2022-06-01施行；兩子法2022-03-18發布且末條均明定2022-06-01施行。細則第1條對應母法第22條授權，保護令執行辦法第1條對應母法第14條第3項授權。母子法49筆兩輪 LawSingle 均49/49 TEXT_MATCH、skipped=0、problems=[]；新增26筆 verification_status=NOT_VERIFIED，母法既有核驗狀態不變，全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 仍 PENDING、legal_basis=[]。",
     "GAP-001/018-ORGANIZED-CRIME 2026-12-07: 補齊組織犯罪防制條例18個有效條文，新增13筆並更新既有5筆版本日期；第5、17、18條為刪除條不收錄。第2、12條為2018-01-03，第3、4、6-1、7、8、13條為2023-05-24，第7-1條為2017-04-19，其餘9筆為1996-12-11，published_date=effective_date。18筆兩輪 LawSingle 均18/18 TEXT_MATCH、skipped=0、problems=[]，獨立審查 READY_SUBSET。全部 event_date_applicability=NOT_VERIFIED；手冊正式版本仍缺，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，不以全法原文取代程序核定。",
     "GAP-001/018-SEXUAL-ASSAULT 2026-12-07: police_procedure 補入性侵害犯罪防治法56條、施行細則18條、專業人士資格及協助辦法8條及加害人強制治療作業辦法18條，新增99筆並更新既有第19條日期，共100個有效條文。母法僅第13條施行日為2023-08-15，其餘為2023-02-15；施行細則第7至10、17條為2023-08-15，其餘為2023-02-17；專業辦法為2023-08-16，強制治療辦法為2024-07-22。授權依據與官方沿革已核對；兩輪 LawSingle 均100/100 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。",
-    "GAP-001/018-DOMESTIC-VIOLENCE 2026-12-07: 補齊家庭暴力防治母法77個有效條文及施行細則30個有效條文，新增101筆並更新既有6筆日期；細則第19條為刪除條不收錄，跨檔107個ID無重複。母法版本日分為2007-03-28、2008-01-09、2015-02-04、2021-01-27、2023-12-06，第63-1條公布日2023-12-06、施行日2016-02-04；細則版本日分為2015-07-29、2024-07-03。授權與官方沿革已核對；兩輪 LawSingle 均107/107 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。"
+    "GAP-001/018-DOMESTIC-VIOLENCE 2026-12-07: 補齊家庭暴力防治母法77個有效條文及施行細則30個有效條文，新增101筆並更新既有6筆日期；細則第19條為刪除條不收錄，跨檔107個ID無重複。母法版本日分為2007-03-28、2008-01-09、2015-02-04、2021-01-27、2023-12-06，第63-1條公布日2023-12-06、施行日2016-02-04；細則版本日分為2015-07-29、2024-07-03。授權與官方沿革已核對；兩輪 LawSingle 均107/107 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。",
+    "GAP-001/018-SEXUAL-HARASSMENT 2026-12-07: sexual_harassment 補入性騷擾防治法施行細則26條及性騷擾防治準則14條，並更新母法34筆日期，共74筆。母法2023-08-16公布，第14至24、27、30條施行日為2024-03-08，第7、28條因部分項次延後而保留 effective_date=NOT_VERIFIED，其餘為2023-08-16；兩部子法均為2024-03-06。細則對應母法第33條、準則對應第7條第4項授權。兩輪 LawSingle 均74/74 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，職場與校園等場域特別法仍分離。"
   ]
 }

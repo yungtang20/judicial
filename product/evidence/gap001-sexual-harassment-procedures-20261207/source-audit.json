@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-audit/v1",
+  "date": "2026-12-07",
+  "result": "PASS",
+  "parent_articles": 34,
+  "enforcement_rules": 26,
+  "guidelines": 14,
+  "operative_articles": 74,
+  "new_sources": 40,
+  "date_updates": 34,
+  "official_text_matches_no_whitespace": 74,
+  "text_sha256_matches": 74,
+  "mixed_effective_dates": [
+    "D0050074:7",
+    "D0050074:28"
+  ],
+  "round1": "74/74 TEXT_MATCH",
+  "special_case_procedures": "PENDING",
+  "event_date_applicability": "NOT_VERIFIED",
+  "two_rounds": "74/74 TEXT_MATCH each",
+  "provenance_files_verified": 9
+}

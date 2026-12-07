@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "keyword": "性騷擾",
+  "total_count": 6,
+  "offset": 0,
+  "has_more": false,
+  "results": [
+    {
+      "law_name": "地方主管機關受理工作場所性騷擾事件申訴處理辦法",
+      "pcode": "N0030029",
+      "status": "現行法規",
+      "last_amended": "2023-12-28",
+      "category": "行政＞勞動部＞勞動條件及就業平等目"
+    },
+    {
+      "law_name": "工作場所性騷擾防治措施準則",
+      "pcode": "N0030019",
+      "status": "現行法規",
+      "last_amended": "2024-01-17",
+      "category": "行政＞勞動部＞勞動條件及就業平等目"
+    },
+    {
+      "law_name": "性騷擾防治法",
+      "pcode": "D0050074",
+      "status": "現行法規",
+      "last_amended": "2023-08-16",
+      "category": "行政＞衛生福利部＞保護服務目"
+    },
+    {
+      "law_name": "性騷擾防治法施行細則",
+      "pcode": "D0050135",
+      "status": "現行法規",
+      "last_amended": "2024-03-06",
+      "category": "行政＞衛生福利部＞保護服務目"
+    },
+    {
+      "law_name": "性騷擾防治準則",
+      "pcode": "D0050136",
+      "status": "現行法規",
+      "last_amended": "2024-03-06",
+      "category": "行政＞衛生福利部＞保護服務目"
+    },
+    {
+      "law_name": "性騷擾事件調解辦法",
+      "pcode": "D0050137",
+      "status": "已廢止",
+      "last_amended": "2024-03-06",
+      "category": "廢止法規＞衛生福利部"
+    }
+  ]
+}

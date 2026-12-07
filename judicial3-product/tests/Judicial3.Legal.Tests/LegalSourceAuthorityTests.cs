@@ -278,6 +278,35 @@ public sealed class LegalSourceAuthorityTests
         Assert.DoesNotContain("D0050072:19", catalog.Sources.Keys);
     }
 
+    [Fact]
+    public void Sexual_harassment_catalog_preserves_delayed_and_mixed_effective_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        Assert.Equal(34, catalog.Sources.Keys.Count(id => id.StartsWith("D0050074:", StringComparison.Ordinal)));
+        Assert.All(Enumerable.Range(1, 34), number =>
+        {
+            PublicSource source = catalog.Sources[$"D0050074:{number}"];
+            string effective = number is >= 14 and <= 24 or 27 or 30 ? "2024-03-08" : number is 7 or 28 ? "NOT_VERIFIED" : "2023-08-16";
+            Assert.Equal("2023-08-16", source.PublishedDate);
+            Assert.Equal(effective, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+        AssertFamily("D0050135", 26);
+        AssertFamily("D0050136", 14);
+
+        void AssertFamily(string pcode, int count)
+        {
+            Assert.Equal(count, catalog.Sources.Keys.Count(id => id.StartsWith($"{pcode}:", StringComparison.Ordinal)));
+            Assert.All(Enumerable.Range(1, count), number =>
+            {
+                PublicSource source = catalog.Sources[$"{pcode}:{number}"];
+                Assert.Equal("2024-03-06", source.PublishedDate);
+                Assert.Equal("2024-03-06", source.EffectiveDate);
+                Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+            });
+        }
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
