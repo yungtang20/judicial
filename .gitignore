@@ -62,6 +62,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/gap018-money-laundering-tests.log
 !product/evidence/formal-release-20261205/gap018-urine-articles-tests.log
 !product/evidence/formal-release-20261205/gap001-urine-procedure-tests.log
+!product/evidence/formal-release-20261205/gap001-juvenile-diversion-tests.log
 temp/
 tmp/
 /)

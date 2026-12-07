@@ -113,6 +113,26 @@ public sealed class LegalSourceAuthorityTests
         });
     }
 
+    [Fact]
+    public void Juvenile_diversion_catalog_contains_article3_and_every_liaison_article()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        PublicSource article3 = catalog.Sources["C0010011:3"];
+        Assert.Equal("2019-06-19", article3.PublishedDate);
+        Assert.Equal("2019-06-19", article3.EffectiveDate);
+        Assert.Equal("NOT_VERIFIED", article3.EventDateApplicability);
+
+        string[] ids = Enumerable.Range(1, 78).Select(number => $"C0010034:{number}").ToArray();
+        Assert.Equal(78, catalog.Sources.Keys.Count(id => id.StartsWith("C0010034:", StringComparison.Ordinal)));
+        Assert.All(ids, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2020-08-27", source.PublishedDate);
+            Assert.Equal("2020-08-27", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

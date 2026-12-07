@@ -1,6 +1,6 @@
 {
  "schema": "legal-skill-goal-progress/v1",
- "updated_on": "2026-12-06",
+ "updated_on": "2026-12-07",
  "authority": "GOAL.md",
  "acceptance_criteria": "ACCEPTANCE_CRITERIA.json",
  "gap_register": "GAP_REGISTER.json",
@@ -353,9 +353,10 @@
   },
   "G02": {
    "status": "PARTIAL",
-   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
+   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。2026-12-07 補入少年事件處理法第3條與少年聯繫辦法78條，共79筆，兩輪官方比對均79/79 TEXT_MATCH，獨立審查 READY_SUBSET；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
    "evidence": [
     "product/evidence/legal-agent-phase1-report-20261128.md",
+    "product/evidence/gap001-juvenile-diversion-20261207/",
     "product/evidence/legal-gap-019-correction-20261129.md",
     "product/evidence/legal-gap-021-research-20261129.md",
     "legal-skill/knowledge/public/",
@@ -364,7 +365,7 @@
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-review-20261128-advisory-02.md"
    ],
-   "next": "補正 GAP-001（CASE_DIVERSION／SPECIAL_CASE_PROCEDURES）與 GAP-021（警政署現行單一窗口要點全文、文號、版本）；核對 GAP-041 的逐字與去空白比對證據。GATE-01 維持 PARTIAL，等待獨立法律審查者。"
+   "next": "GAP-001 的少年第3條與聯繫辦法78條原文及兩輪比對已補齊；後續核定刑事／行政／其他機關分流與特別程序適用範圍，並依 GAP-021 取得警政署現行單一窗口要點全文、文號、版本。GAP-018 行為時適用與兩個 PENDING 流程未核定前，GATE-01 維持 PARTIAL，等待獨立法律審查者。"
   },
   "G03": {
    "status": "PARTIAL",

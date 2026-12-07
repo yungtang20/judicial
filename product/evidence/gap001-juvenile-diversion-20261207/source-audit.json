@@ -1,0 +1,17 @@
+{
+  "schema": "judicial3-source-audit/v1",
+  "date": "2026-12-07",
+  "result": "PASS",
+  "new_sources": 79,
+  "new_source_ids_unique": true,
+  "official_text_matches": 79,
+  "text_sha256_matches": 79,
+  "catalog_source_records": 385,
+  "provenance_files_verified": 9,
+  "pending_boundaries": [
+    "CASE_DIVERSION",
+    "SPECIAL_CASE_PROCEDURES"
+  ],
+  "legal_conclusion": "WITHHELD",
+  "event_date_applicability": "NOT_VERIFIED"
+}

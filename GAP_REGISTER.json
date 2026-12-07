@@ -1,6 +1,6 @@
 {
  "schema": "legal-skill-gap-register/v1",
- "updated_on": "2026-11-29",
+ "updated_on": "2026-12-07",
  "authority": "GOAL.md",
  "status_source": "PROGRESS.json",
  "status_vocabulary": [
@@ -17,16 +17,17 @@
    "severity": "P1",
    "status": "OPEN",
    "title": "警察流程涵蓋圖仍有 2 個 PENDING 項目",
-   "detail": "官方檢索（2026-11-28）確認多項先前遺漏或誤述的法源：刑訴 §229–231、§242（司法警察官／司法警察職權、調查義務、受理）及 §232–242（告訴／告發，另列 GAP-019）；少年事件處理法 §3、§3-1、§18 與《少年法院與相關機關處理少年事件聯繫辦法》（C0010034）為少年事件分流依據；行政程序法 §3 第 3 項第 3 款排除刑事偵查，§17／§18 僅於行政行為適用；毒品 §25 與《採驗尿液實施辦法》（I0030029）為警察採尿程序；毒品 §32-1 主體包含刑訴 §229 之司法警察官（GAP-020 已於 2026-11-28 更正描述）；組織犯罪防制條例 §11 為檢舉人保密程序；證人保護法為證人保護依據；《警察機關受理刑事案件報案單一窗口實施要點》全國法規資料庫查無。以上均未完成兩輪 TEXT_MATCH／雜湊／PROVENANCE，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING。",
+   "detail": "官方檢索（2026-11-28）確認多項先前遺漏或誤述的法源：刑訴 §229–231、§242（司法警察官／司法警察職權、調查義務、受理）及 §232–242（告訴／告發，另列 GAP-019）；少年事件處理法 §3、§3-1、§18 與《少年法院與相關機關處理少年事件聯繫辦法》（C0010034）為少年事件分流依據；行政程序法 §3 第 3 項第 3 款排除刑事偵查，§17／§18 僅於行政行為適用；毒品 §25 與《採驗尿液實施辦法》（I0030029）為警察採尿程序；毒品 §32-1 主體包含刑訴 §229 之司法警察官（GAP-020 已於 2026-11-28 更正描述）；組織犯罪防制條例 §11 為檢舉人保密程序；證人保護法為證人保護依據；《警察機關受理刑事案件報案單一窗口實施要點》全國法規資料庫查無。刑訴 §232–242 與採驗尿液程序已另補齊。2026-12-07 再補入少年事件處理法第3條及《少年法院與相關機關處理少年事件聯繫辦法》第1至78條，共79筆；兩輪 LawSingle 均79/79 TEXT_MATCH、problems=[]，原文、沿革、雜湊、PROVENANCE 與獨立 READY_SUBSET 審查已保存。CASE_DIVERSION 的刑事／行政／其他機關分流面、SPECIAL_CASE_PROCEDURES 的適用範圍與組織犯罪官方程序版本仍待核定，兩項維持 PENDING、legal_basis=[]。",
    "evidence": [
     "legal-skill/knowledge/public/police_coverage_map.json",
+    "product/evidence/gap001-juvenile-diversion-20261207/",
     "legal-skill/LEGAL_AGENT_PLAN.md §5",
     "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-gap-020-correction-20261128.md"
    ],
    "impact": "GATE-01 與 GATE-07 仍無法完整通過；已知遺漏範圍已縮小，但另發現一處主體描述錯誤（GAP-020），不得以候選條文或常識補洞。",
-   "next_action": "依 LEGAL_REVIEW_DECISION_2026-11-28 逐項完成官方原文、兩輪 TEXT_MATCH、text_sha256、PROVENANCE 後，才得更新 legal_basis 或改 PROVIDED；§32-1／§11 描述已更正（GAP-020），《警察機關受理刑事案件報案單一窗口實施要點》另取原文（GAP-021）。治理裁示 HR-19（2026-11-28）：CASE_DIVERSION、SPECIAL_CASE_PROCEDURES 維持 PENDING；僅供開發與合成資料測試，不用於特別程序自動判斷或正式勤務，GATE-01 不得因此標 PASS。",
+   "next_action": "少年事件處理法第3條與聯繫辦法78條的官方原文、兩輪 TEXT_MATCH、text_sha256、PROVENANCE 已完成；後續由具資格人員核定各條規範主體、刑事／行政／其他機關分流及特別程序適用範圍，未核定前不得更新 legal_basis 或改 PROVIDED。《警察機關受理刑事案件報案單一窗口實施要點》仍依 GAP-021 取得現行全文、文號與版本。治理裁示 HR-19（2026-11-28）：CASE_DIVERSION、SPECIAL_CASE_PROCEDURES 維持 PENDING；僅供開發與合成資料測試，不用於特別程序自動判斷或正式勤務，GATE-01 不得因此標 PASS。",
    "blocked_by": [],
    "owner_role": "LEGAL_SKILL_AGENT"
   },
