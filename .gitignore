@@ -69,6 +69,7 @@ data/official-templates/files/*/
 !product/evidence/formal-release-20261205/gap001-sexual-assault-statute-tests.log
 !product/evidence/formal-release-20261205/gap001-domestic-violence-statute-tests.log
 !product/evidence/formal-release-20261205/gap001-sexual-harassment-procedures-tests.log
+!product/evidence/formal-release-20261205/gap001-drug-statute-tests.log
 temp/
 tmp/
 /)

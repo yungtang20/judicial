@@ -1,0 +1,24 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "round": 2,
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-drug-statute-20261207/validation-catalog.json\" > \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-drug-statute-20261207\\crosscheck-round2.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "input_evidence_file": "validation-catalog.json",
+  "validation_catalog_sha256": "5ea95f72c8c62944df6a7f0cb776c07ec2ac5be38aa206987e04d8e0bae58893",
+  "result_file": "crosscheck-round2.json",
+  "result_sha256": "a530bcc5dda20365aca2bba724f86faf7e8edaca41f91225bf5bebdcfe56e08c",
+  "result_file_mtime_iso8601": "2026-12-08T00:42:27+08:00",
+  "result": {
+    "catalog": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-drug-statute-20261207\\validation-catalog.json",
+    "checked": 108,
+    "skipped": 0,
+    "statuses": {
+      "TEXT_MATCH": 108
+    },
+    "problems": []
+  },
+  "input_note": "最終輸入包含I0030019:2/9-1/27 effective_date=2013-06-01修正；原文與第一輪相同。",
+  "independence_note": "由 Main 實際分次執行；此檔記錄命令、工具版本與產物時間，不把相同統計內容當成獨立性本身的證明。"
+}

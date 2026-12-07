@@ -668,16 +668,16 @@
       "text_sha256": "4b191e658e422c6784fedae9bf63b45a5480a9b2c0f913deaeb5daf7a96201de",
       "source_type": "STATUTE",
       "authority_level": "STATUTE",
-      "published_date": "NOT_VERIFIED",
+      "published_date": "2009-05-20",
       "valid_until": null,
       "issuing_authority": "NOT_VERIFIED",
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2009-11-20",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED",
-      "official_page_crosscheck": "TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128"
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261207"
     },
     {
       "id": "C0010001:205-2",

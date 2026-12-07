@@ -307,6 +307,57 @@ public sealed class LegalSourceAuthorityTests
         }
     }
 
+    [Fact]
+    public void Drug_procedure_catalog_contains_parent_and_direct_subordinate_law_with_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] parentNumbers = Enumerable.Range(1, 36).Where(number => number is not 16 and not 22).Select(number => number.ToString())
+            .Concat(["2-1", "2-2", "11-1", "20-1", "23-1", "23-2", "24-1", "30-1", "31-1", "32-1", "32-2", "33-1", "35-1"]).ToArray();
+        string[] latest2020 = ["2", "4", "9", "11", "15", "17", "19", "20", "21", "23", "27", "28", "32-1", "34", "35-1"];
+        Assert.Equal(47, parentNumbers.Distinct().Count());
+        Assert.Equal(47, catalog.Sources.Keys.Count(id => id.StartsWith("C0000008:", StringComparison.Ordinal)));
+        Assert.All(parentNumbers, number =>
+        {
+            PublicSource source = catalog.Sources[$"C0000008:{number}"];
+            string published = number is "12" or "36" ? "2022-05-04" : number is "2-2" or "31-1" ? "2017-06-14" : number == "2-1" ? "2010-11-24" : number is "11-1" or "25" ? "2009-05-20" : "2003-07-09";
+            if (number is "18" or "24" or "33-1" || latest2020.Contains(number)) published = "2020-01-15";
+            string effective = number is "18" or "24" ? "2021-05-01" : number == "33-1" ? "2021-07-01" : latest2020.Contains(number) ? "2020-07-15" : number is "11-1" or "25" ? "2009-11-20" : number == "2-1" ? "2010-11-24" : number is "2-2" or "31-1" ? "2017-06-14" : number is "12" or "36" ? "2022-05-04" : "2004-01-09";
+            Assert.Equal(published, source.PublishedDate);
+            Assert.Equal(effective, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+
+        Assert.Equal(27, catalog.Sources.Keys.Count(id => id.StartsWith("I0030019:", StringComparison.Ordinal)));
+        string[] rules2023 = ["4", "6", "7", "9", "9-2", "9-3", "10", "11", "11-1", "12", "14", "18"];
+        string[] ruleNumbers = Enumerable.Range(1, 27).Where(number => number is not 13 and not 16 and not 20 and not 22).Select(number => number.ToString())
+            .Concat(["9-1", "9-2", "9-3", "11-1"]).ToArray();
+        Assert.All(ruleNumbers, number =>
+        {
+            PublicSource source = catalog.Sources[$"I0030019:{number}"];
+            string published = rules2023.Contains(number) ? "2023-06-28" : number is "2" or "9-1" or "27" ? "2013-05-31" : number is "17" or "25" or "26" ? "2004-01-09" : "1999-04-21";
+            string effective = number is "2" or "9-1" or "27" ? "2013-06-01" : published;
+            Assert.Equal(published, source.PublishedDate);
+            Assert.Equal(effective, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+        AssertFamily("I0030027", 10, "2018-09-06", "2018-09-06", ["3", "4", "5", "8"], "2004-01-07", "2004-01-07");
+        AssertFamily("I0030057", 8, "2021-04-29", "2021-05-01", [], "2021-04-29", "2021-05-01");
+        AssertFamily("I0030024", 16, "2021-04-29", "2021-05-01", [], "2021-04-29", "2021-05-01");
+
+        void AssertFamily(string pcode, int count, string published, string effective, string[] special, string otherPublished, string otherEffective)
+        {
+            Assert.Equal(count, catalog.Sources.Keys.Count(id => id.StartsWith($"{pcode}:", StringComparison.Ordinal)));
+            Assert.All(Enumerable.Range(1, count), number =>
+            {
+                PublicSource source = catalog.Sources[$"{pcode}:{number}"];
+                bool isSpecial = special.Contains(number.ToString());
+                Assert.Equal(isSpecial ? published : otherPublished, source.PublishedDate);
+                Assert.Equal(isSpecial ? effective : otherEffective, source.EffectiveDate);
+                Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+            });
+        }
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

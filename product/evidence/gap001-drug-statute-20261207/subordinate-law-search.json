@@ -1,0 +1,93 @@
+{
+  "success": true,
+  "keyword": "毒品",
+  "total_count": 12,
+  "offset": 0,
+  "has_more": false,
+  "results": [
+    {
+      "law_name": "偵辦跨國性毒品犯罪入出境協調管制作業辦法",
+      "pcode": "I0030027",
+      "status": "現行法規",
+      "last_amended": "2018-09-06",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "檢察機關辦理查獲毒品判決確定前銷燬作業辦法",
+      "pcode": "I0030057",
+      "status": "現行法規",
+      "last_amended": "2021-04-29",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "毒品危害事件統一裁罰基準及講習辦法",
+      "pcode": "I0030025",
+      "status": "現行法規",
+      "last_amended": "2009-11-19",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "毒品危害防制條例",
+      "pcode": "C0000008",
+      "status": "現行法規",
+      "last_amended": "2022-05-04",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "毒品危害防制條例施行細則",
+      "pcode": "I0030019",
+      "status": "現行法規",
+      "last_amended": "2023-06-28",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "毒品戒癮治療實施辦法及完成治療認定標準",
+      "pcode": "I0030024",
+      "status": "現行法規",
+      "last_amended": "2021-04-29",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "毒品防制基金收支保管及運用辦法",
+      "pcode": "I0030055",
+      "status": "現行法規",
+      "last_amended": "2023-09-28",
+      "category": "行政＞法務部＞保護目"
+    },
+    {
+      "law_name": "特定營業場所執行毒品防制措施辦法",
+      "pcode": "I0030054",
+      "status": "現行法規",
+      "last_amended": "2021-12-06",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "轉讓毒品加重其刑之數量標準",
+      "pcode": "I0030028",
+      "status": "現行法規",
+      "last_amended": "2009-11-20",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "酒駕毒駕防制教育及酒癮毒品戒癮治療實施管理辦法",
+      "pcode": "K0040075",
+      "status": "現行法規",
+      "last_amended": "2026-10-30",
+      "category": "行政＞交通部＞公路目"
+    },
+    {
+      "law_name": "醫藥研究訓練或製成標準品用毒品及器具管理辦法",
+      "pcode": "I0010024",
+      "status": "現行法規",
+      "last_amended": "2022-03-30",
+      "category": "行政＞法務部＞檢察目"
+    },
+    {
+      "law_name": "防制毒品危害獎懲辦法",
+      "pcode": "I0030020",
+      "status": "現行法規",
+      "last_amended": "2021-03-16",
+      "category": "行政＞法務部＞檢察目"
+    }
+  ]
+}
