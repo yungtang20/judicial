@@ -10,7 +10,7 @@
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "3e4a98b6f0113affb6e58ce6eaa6d3901d73cab8668afb96619b05f15e8a3155",
+      "sha256": "bf5e2e9b49256652e93e874861e1f14b463cd8eeb4ebdaa2c00d8b7f2b629aa6",
       "sources": 112
     },
     "sexual_harassment_public_sources.json": {
@@ -22,7 +22,7 @@
       "sources": 49
     },
     "fraud_debt_public_sources.json": {
-      "sha256": "a66f96df7baf7d833adc6898b9f9e676fad6b4616ec6480ad5a4996641fb5ba2",
+      "sha256": "8f66b24bde10387c14bef1333150cb7c89ac08b732f94de647a2807cbb03a960",
       "sources": 63
     },
     "money_laundering_public_sources.json": {

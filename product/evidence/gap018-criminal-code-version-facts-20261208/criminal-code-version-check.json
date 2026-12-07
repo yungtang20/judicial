@@ -1,0 +1,869 @@
+{
+  "schema": "gap018-criminal-code-version-facts/v1",
+  "status": "PASS",
+  "mode": "OFFLINE_CHECK",
+  "law": {
+    "pcode": "C0000001",
+    "name": "中華民國刑法"
+  },
+  "manifest_sha256": "d1f7e2bbe4d47f500734e600685dc0a726c2054411e9571f0a0d86d8e4781459",
+  "law_history_original_sha256": "acdbab537878abeaf6a4b888b2fd36fe17ff4a839ba7bd37d31b10e2be12e9b4",
+  "law_history_round2_sha256": "248bad3beabef8c783214281d7f0aa602d42bb92a7ee756ce3da2852fb82b821",
+  "target_catalog_entries": 47,
+  "target_unique_articles": 47,
+  "changed_sources": 0,
+  "unchanged_sources": 47,
+  "changes": [],
+  "unchanged": [
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:26",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-26.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:27",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-27.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:28",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-28.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:33",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-33.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:34",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-34.json",
+      "mcp_revision_action": "刪除",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:35",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-35.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:36",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-36.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:38-1",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-38-1.json",
+      "mcp_revision_action": "增訂",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:41",
+      "amendment_record_no": 23,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-41.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20091230",
+      "effective_derivation": {
+        "value": "2009-12-30",
+        "rocRaw": null,
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文『自公布日施行』",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:47",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-47.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20191225",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:50",
+      "amendment_record_no": 28,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-50.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20130123",
+      "effective_derivation": {
+        "value": "2013-01-23",
+        "rocRaw": null,
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文『自公布日施行』",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:51",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-51.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:52",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-52.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:53",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-53.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:54",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-54.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:55",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-55.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:57",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-57.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:59",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-59.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:62",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-62.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:64",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-64.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:65",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-65.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:66",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-66.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:67",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-67.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:68",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-68.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:69",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-69.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:70",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-70.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:71",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-71.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:72",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-72.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:73",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-73.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:74",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-74.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:80",
+      "amendment_record_no": 58,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-80.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20260722",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:87",
+      "amendment_record_no": 49,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-87.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20220218",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:99",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-99.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:185-4",
+      "amendment_record_no": 44,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-185-4.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20210528",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:224",
+      "amendment_record_no": 15,
+      "version_match_mode": "ARTICLE_HISTORY_CURRENT_TEXT_GLOBAL_DATE_UNSCOPED",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-224.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20020130",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_FOR_UNSCOPED_ARTICLE_HISTORY",
+        "rule": "逐條歷史確認公布日；全法同日沿革未列本條，不套用其施行規則",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:224-1",
+      "amendment_record_no": 11,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-224-1.json",
+      "mcp_revision_action": "增訂",
+      "mcp_latest_revision_date": "19990421",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:229",
+      "amendment_record_no": 11,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-229.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "19990421",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:305",
+      "amendment_record_no": 40,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-305.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20191225",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:314",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-314.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:321",
+      "amendment_record_no": 38,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-321.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20190529",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:342",
+      "amendment_record_no": 31,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-342.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20140618",
+      "effective_derivation": {
+        "value": "2014-06-18",
+        "rocRaw": null,
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文『自公布日施行』",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:346",
+      "amendment_record_no": 40,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-346.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20191225",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:2",
+      "amendment_record_no": 32,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-2.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20151230",
+      "effective_derivation": {
+        "value": "2016-07-01",
+        "rocRaw": "一百零五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:339-4",
+      "amendment_record_no": 51,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-339-4.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20230531",
+      "effective_derivation": {
+        "value": null,
+        "rocRaw": null,
+        "status": "NOT_STATED_IN_SOURCE",
+        "rule": null,
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:16",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-16.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:19",
+      "amendment_record_no": 17,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-19.json",
+      "mcp_revision_action": "修正",
+      "mcp_latest_revision_date": "20050202",
+      "effective_derivation": {
+        "value": "2006-07-01",
+        "rocRaw": "九十五年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:24",
+      "amendment_record_no": 1,
+      "version_match_mode": "LAW_HISTORY_ARTICLE_TOKEN",
+      "mcp_response": "product/evidence/gap018-criminal-code-version-facts-20261208/mcp-C0000001-24.json",
+      "mcp_revision_action": "制定",
+      "mcp_latest_revision_date": "19350101",
+      "effective_derivation": {
+        "value": "1935-07-01",
+        "rocRaw": "二十四年七月一日",
+        "status": "STATED_IN_SOURCE",
+        "rule": "來源明文指定施行日",
+        "articleScopedExceptions": [],
+        "executiveOrderDates": []
+      },
+      "changes": {}
+    }
+  ],
+  "preserved_invariants": [
+    "event_date_applicability, verification_status, valid_until, text, text_sha256 and url remain unchanged",
+    "effective_date remains NOT_VERIFIED unless LawHistory explicitly states it"
+  ]
+}
