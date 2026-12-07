@@ -38,7 +38,7 @@ public sealed class LegalSourceAuthorityTests
         Assert.False(string.IsNullOrWhiteSpace(source.RetrievedAt));
         Assert.Equal("STATUTE", source.SourceType);
         Assert.Equal("STATUTE", source.AuthorityLevel);
-        Assert.Equal("NOT_VERIFIED", source.PublishedDate);
+        Assert.Equal("2026-11-20", source.PublishedDate);
         Assert.Equal("NOT_VERIFIED", source.EffectiveDate);
         Assert.Null(source.ValidUntil);
     }

@@ -10,7 +10,7 @@
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "eb96ec9617ce31e2fa30f689d146b73860ed5766d5593b099f29a0db9e723bdb",
+      "sha256": "3e4a98b6f0113affb6e58ce6eaa6d3901d73cab8668afb96619b05f15e8a3155",
       "sources": 112
     },
     "sexual_harassment_public_sources.json": {
@@ -22,7 +22,7 @@
       "sources": 49
     },
     "fraud_debt_public_sources.json": {
-      "sha256": "737189780448a4b9abf57f29d3d58e2cd00e2c94e774802eef7ab3fabadb3026",
+      "sha256": "a66f96df7baf7d833adc6898b9f9e676fad6b4616ec6480ad5a4996641fb5ba2",
       "sources": 63
     },
     "money_laundering_public_sources.json": {
@@ -106,6 +106,7 @@
     "GAP-001/018-DOMESTIC-VIOLENCE 2026-12-07: 補齊家庭暴力防治母法77個有效條文及施行細則30個有效條文，新增101筆並更新既有6筆日期；細則第19條為刪除條不收錄，跨檔107個ID無重複。母法版本日分為2007-03-28、2008-01-09、2015-02-04、2021-01-27、2023-12-06，第63-1條公布日2023-12-06、施行日2016-02-04；細則版本日分為2015-07-29、2024-07-03。授權與官方沿革已核對；兩輪 LawSingle 均107/107 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。",
     "GAP-001/018-SEXUAL-HARASSMENT 2026-12-07: sexual_harassment 補入性騷擾防治法施行細則26條及性騷擾防治準則14條，並更新母法34筆日期，共74筆。母法2023-08-16公布，第14至24、27、30條施行日為2024-03-08，第7、28條因部分項次延後而保留 effective_date=NOT_VERIFIED，其餘為2023-08-16；兩部子法均為2024-03-06。細則對應母法第33條、準則對應第7條第4項授權。兩輪 LawSingle 均74/74 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，職場與校園等場域特別法仍分離。",
     "GAP-001/018-DRUG-PROCEDURES 2026-12-08: 補入毒品危害防制母法47個有效條文、施行細則27個有效條文、跨國入出境協調管制10條、確定前銷燬8條及戒癮治療16條，新增106筆並更新第25、32-1條日期，共108筆且跨檔無重複；母法第16、22條及細則第13、16、20、22條為刪除條不收錄。各條公布／施行日依官方沿革與行政院指定日期登錄，授權鏈已核對。兩輪 LawSingle 均108/108 TEXT_MATCH、skipped=0、problems=[]。獨立審查發現細則第2、9-1、27條施行日應為2013-06-01（發布日2013-05-31），已修正並保留第一輪原始輸入與最終輸入。全部 event_date_applicability=NOT_VERIFIED，刑訴新舊法、憲判過渡與個案強制處分適用仍未核定，SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]。",
-    "GAP-001/018-CASE-DIVERSION-BOUNDARIES 2026-12-08: 補入刑事訴訟法第5、8、9、10、250條（法院管轄／檢察官，非警察端直接依據）、行政程序法第3、17、18條、社會秩序維護法第33、35條、警院聯繫辦法16個有效條文及社維案件處理辦法57個有效條文，共83筆且跨檔無重複；聯繫辦法第13條及處理辦法第12、34至37、45、46、60條為刪除條不收錄。各條版本日期依官方沿革登錄；兩輪 LawSingle 均83/83 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，刑事／其他機關分流與單一窗口要點仍待核定。"
+    "GAP-001/018-CASE-DIVERSION-BOUNDARIES 2026-12-08: 補入刑事訴訟法第5、8、9、10、250條（法院管轄／檢察官，非警察端直接依據）、行政程序法第3、17、18條、社會秩序維護法第33、35條、警院聯繫辦法16個有效條文及社維案件處理辦法57個有效條文，共83筆且跨檔無重複；聯繫辦法第13條及處理辦法第12、34至37、45、46、60條為刪除條不收錄。各條版本日期依官方沿革登錄；兩輪 LawSingle 均83/83 TEXT_MATCH、skipped=0、problems=[]。全部 event_date_applicability=NOT_VERIFIED，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING、legal_basis=[]，刑事／其他機關分流與單一窗口要點仍待核定。",
+    "GAP-018-MANIFEST-VERSION-FACTS 2026-12-08: criminal 與 fraud_debt 以既有官方 LawSingle／LawHistory manifest 核對77個目錄項目（75個唯一ID），補齊68筆 published_date，其中40筆一併補齊 effective_date；28筆沿革未明定施行日，保留 NOT_VERIFIED。6部法規第二輪官方 LawHistory 對應沿革紀錄全部吻合，原始 LawSingle／LawHistory 雜湊與條文去空白比對通過。event_date_applicability、verification_status、valid_until、text、text_sha256 與 url 均不變；版本事實不等於個案行為時法核定，GAP-018 維持 OPEN。"
   ]
 }

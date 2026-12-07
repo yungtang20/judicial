@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "files_checked": 9,
+  "sources_checked": 857,
+  "version_fact_changes": 68,
+  "matched_catalog_entries": 77,
+  "unique_matched_ids": 75,
+  "law_history_second_round": 6,
+  "event_date_applicability": "NOT_VERIFIED",
+  "line_endings": {
+    "criminal_public_sources.json": "LF",
+    "fraud_debt_public_sources.json": "CRLF",
+    "PROVENANCE.json": "LF"
+  },
+  "problems": []
+}

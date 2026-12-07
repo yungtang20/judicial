@@ -1,0 +1,1084 @@
+{
+  "schema": "gap018-manifest-version-facts/v1",
+  "status": "PASS",
+  "manifest_path": "judicial3-product/evaluation/legal-sources/manifest.json",
+  "manifest_sha256": "d1f7e2bbe4d47f500734e600685dc0a726c2054411e9571f0a0d86d8e4781459",
+  "mode": "OFFLINE_CHECK",
+  "matched_sources": 75,
+  "changed_sources": 0,
+  "changes": [],
+  "unchanged_sources": [
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:135",
+      "amendment_record_no": 43,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-135",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:140",
+      "amendment_record_no": 47,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-140",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:185-3",
+      "amendment_record_no": 59,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-185-3",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:210",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-210",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:211",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-211",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:216",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-216",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:217",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-217",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:221",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-221",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:222",
+      "amendment_record_no": 45,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-222",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:225",
+      "amendment_record_no": 17,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-225",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:227",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-227",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:228",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-228",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:277",
+      "amendment_record_no": 38,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-277",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:302",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-302",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:304",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-304",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:309",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-309",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:310",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-310",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:319-1",
+      "amendment_record_no": 50,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-319-1",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:320",
+      "amendment_record_no": 38,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-320",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:328",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-328",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:329",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-329",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:335",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-335",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:349",
+      "amendment_record_no": 31,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-349",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:136",
+      "amendment_record_no": 43,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-136",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:138",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-138",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:164",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-164",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:165",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-165",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:168",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-168",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:169",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-169",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:271",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-271",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:272",
+      "amendment_record_no": 38,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-272",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:289",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-289",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:290",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-290",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:291",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-291",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:292",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-292",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:293",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-293",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:294",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-294",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:315-1",
+      "amendment_record_no": 30,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-315-1",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:319-2",
+      "amendment_record_no": 50,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-319-2",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:319-3",
+      "amendment_record_no": 50,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-319-3",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:319-4",
+      "amendment_record_no": 50,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-319-4",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:325",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-325",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:358",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-358",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:359",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-359",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:360",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-360",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:361",
+      "amendment_record_no": 16,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-361",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:362",
+      "amendment_record_no": 40,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-362",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:363",
+      "amendment_record_no": 16,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-363",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "G0380131:2",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-G0380131-lawHistory",
+      "law_single_snapshot_id": "law-G0380131-LawSingle-2",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "G0380131:3",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-G0380131-lawHistory",
+      "law_single_snapshot_id": "law-G0380131-LawSingle-3",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050071:2",
+      "amendment_record_no": 6,
+      "law_history_snapshot_id": "law-D0050071-lawHistory",
+      "law_single_snapshot_id": "law-D0050071-LawSingle-2",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050071:3",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050071-lawHistory",
+      "law_single_snapshot_id": "law-D0050071-LawSingle-3",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050071:14",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050071-lawHistory",
+      "law_single_snapshot_id": "law-D0050071-LawSingle-14",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050071:50",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050071-lawHistory",
+      "law_single_snapshot_id": "law-D0050071-LawSingle-50",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050071:61",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050071-lawHistory",
+      "law_single_snapshot_id": "law-D0050071-LawSingle-61",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:2",
+      "amendment_record_no": 12,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-2",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:31",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-31",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:32",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-32",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:33",
+      "amendment_record_no": 8,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-33",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:35",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-35",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:36",
+      "amendment_record_no": 12,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-36",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:38",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-38",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0050023:39",
+      "amendment_record_no": 12,
+      "law_history_snapshot_id": "law-D0050023-lawHistory",
+      "law_single_snapshot_id": "law-D0050023-LawSingle-39",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0080047:8",
+      "amendment_record_no": 15,
+      "law_history_snapshot_id": "law-D0080047-lawHistory",
+      "law_single_snapshot_id": "law-D0080047-LawSingle-8",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0080047:9",
+      "amendment_record_no": 15,
+      "law_history_snapshot_id": "law-D0080047-lawHistory",
+      "law_single_snapshot_id": "law-D0080047-LawSingle-9",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "D0080047:12",
+      "amendment_record_no": 5,
+      "law_history_snapshot_id": "law-D0080047-lawHistory",
+      "law_single_snapshot_id": "law-D0080047-LawSingle-12",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000013:2",
+      "amendment_record_no": 4,
+      "law_history_snapshot_id": "law-C0000013-lawHistory",
+      "law_single_snapshot_id": "law-C0000013-LawSingle-2",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000013:3",
+      "amendment_record_no": 5,
+      "law_history_snapshot_id": "law-C0000013-lawHistory",
+      "law_single_snapshot_id": "law-C0000013-LawSingle-3",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000013:4",
+      "amendment_record_no": 5,
+      "law_history_snapshot_id": "law-C0000013-lawHistory",
+      "law_single_snapshot_id": "law-C0000013-LawSingle-4",
+      "changes": {}
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000013:6",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000013-lawHistory",
+      "law_single_snapshot_id": "law-C0000013-LawSingle-6",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:13",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-13",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:23",
+      "amendment_record_no": 1,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-23",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:25",
+      "amendment_record_no": 17,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-25",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:339",
+      "amendment_record_no": 31,
+      "law_history_snapshot_id": "law-C0000001-lawHistory",
+      "law_single_snapshot_id": "law-C0000001-LawSingle-339",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "G0380131:2",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-G0380131-lawHistory",
+      "law_single_snapshot_id": "law-G0380131-LawSingle-2",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "G0380131:3",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-G0380131-lawHistory",
+      "law_single_snapshot_id": "law-G0380131-LawSingle-3",
+      "changes": {}
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "G0380131:19",
+      "amendment_record_no": 11,
+      "law_history_snapshot_id": "law-G0380131-lawHistory",
+      "law_single_snapshot_id": "law-G0380131-LawSingle-19",
+      "changes": {}
+    }
+  ],
+  "unmatched_sources": [
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:26"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:27"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:28"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:33"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:34"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:35"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:36"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:38-1"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:41"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:47"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:50"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:51"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:52"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:53"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:54"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:55"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:57"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:59"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:62"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:64"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:65"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:66"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:67"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:68"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:69"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:70"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:71"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:72"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:73"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:74"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:80"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:87"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:99"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:185-4"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:224"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:224-1"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:229"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:305"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:314"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:321"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:342"
+    },
+    {
+      "catalog": "criminal_public_sources.json",
+      "id": "C0000001:346"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "D0080226:47"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "D0080226:2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "D0080226:44"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:284-1"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "D0080226:43"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:339-4"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:16"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:19"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000001:24"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "B0000001:231"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:96"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:98"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:100-1"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:100-3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:154"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:156"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "B0000001:229"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "B0000001:230"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "moj:FE082280"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "G0380131:22"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "G0380131:31"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0000008:25"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:205-2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:205-3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010001:205-4"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:1"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:4"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:5"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:6"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:7"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:8"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:9"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:10"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:11"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:12"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:13"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:14"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:17"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "I0030029:18"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:3-2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:3-3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:3-4"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-1"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-2"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-3"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-4"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-5"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-6"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-7"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-8"
+    },
+    {
+      "catalog": "fraud_debt_public_sources.json",
+      "id": "C0010011:18-9"
+    }
+  ],
+  "second_round_law_history": [
+    {
+      "snapshot_id": "law-C0000001-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+      "original_sha256": "acdbab537878abeaf6a4b888b2fd36fe17ff4a839ba7bd37d31b10e2be12e9b4",
+      "round2_sha256": "248bad3beabef8c783214281d7f0aa602d42bb92a7ee756ce3da2852fb82b821",
+      "round2_bytes": 71626,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-C0000001-lawHistory-round2.html",
+      "fetched_at_utc": null
+    },
+    {
+      "snapshot_id": "law-C0000013-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000013",
+      "original_sha256": "3cc2758d6ddbb78b73d28b0077e6936c6a99321c06010e094599d2e71a4a1841",
+      "round2_sha256": "e74583428f2155060d3750404e03c1e3b1107ecf15893eb7496f8094efe620f5",
+      "round2_bytes": 38894,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-C0000013-lawHistory-round2.html",
+      "fetched_at_utc": null
+    },
+    {
+      "snapshot_id": "law-D0050023-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0050023",
+      "original_sha256": "d6ad4a3996943cb12236d74be8defb937df650e33d9b483976aba11b8f389e44",
+      "round2_sha256": "a745a5f126f5d37b95313862bc0db6dc8d8db11e132d15b48215418c47714583",
+      "round2_bytes": 45163,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-D0050023-lawHistory-round2.html",
+      "fetched_at_utc": null
+    },
+    {
+      "snapshot_id": "law-D0050071-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0050071",
+      "original_sha256": "7cd2e79044a7ec71510f39397201514f32c1671c40b79ad51c1c52c7849cde17",
+      "round2_sha256": "5a1a171f1f4a7ae5846096b7c8f1c34c3a05bf19dc7c64cf2b227a5db176b49b",
+      "round2_bytes": 41378,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-D0050071-lawHistory-round2.html",
+      "fetched_at_utc": null
+    },
+    {
+      "snapshot_id": "law-D0080047-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0080047",
+      "original_sha256": "c4950de2595c8d0643921520b92a0c320affe40982d1c96246a4ad58e9737393",
+      "round2_sha256": "cfcd7173e1ccd24c1e98d9c80e970baf146851c8c5418be599f61d1b4b1097dd",
+      "round2_bytes": 46073,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-D0080047-lawHistory-round2.html",
+      "fetched_at_utc": null
+    },
+    {
+      "snapshot_id": "law-G0380131-lawHistory",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380131",
+      "original_sha256": "ec0f234ffc43fe24cecd8ff2857fefacb1162bd9820d31bb7b51a6fa198b93e6",
+      "round2_sha256": "8002f117fcc9d09003b05e358e5a84486bd084fc31cd3ff50547e331c2b28458",
+      "round2_bytes": 42973,
+      "round2_path": "product/evidence/gap018-manifest-version-facts-20261208/law-G0380131-lawHistory-round2.html",
+      "fetched_at_utc": null
+    }
+  ],
+  "preserved_invariants": [
+    "event_date_applicability remains unchanged",
+    "verification_status remains unchanged",
+    "effective_date remains NOT_VERIFIED when the amendment record does not state it",
+    "valid_until remains unchanged"
+  ]
+}
