@@ -221,6 +221,14 @@
    "evidence_limit": "205-3 個別 MCP 確認；205-2／205-4 個別查詢逾時，三者依全法沿革第54項",
    "gap_status": "GAP-018 維持 OPEN"
   },
+  "gap018_const_111_16_review": {
+   "result": "READY_SUBSET",
+   "scope": "憲法法庭全文與 MCP 主文一致；公告日2022-10-14、屆滿2年失效及過渡期程序；獨立 reviewer 實際重開官方全文",
+   "review": "product/evidence/GAP018_CONST_111_16_REVIEW.md",
+   "official_source": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310030",
+   "transition": "VERSION_FACTS_CONFIRMED_TRANSITION_UNREVIEWED；失效與個案適用仍待法律審查",
+   "gap_status": "GAP-018 與 SPECIAL_CASE_PROCEDURES 維持 OPEN／PENDING"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",
