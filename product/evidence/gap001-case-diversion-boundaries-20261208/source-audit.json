@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-audit/v1",
+  "date": "2026-12-08",
+  "result": "PASS",
+  "criminal_procedure_boundaries": 5,
+  "admin_procedure_boundaries": 3,
+  "social_order_jurisdiction": 2,
+  "liaison_articles": 16,
+  "handling_articles": 57,
+  "operative_articles": 83,
+  "unique_ids": 83,
+  "new_sources": 83,
+  "official_text_matches": 83,
+  "text_sha256_matches": 83,
+  "round1": "83/83 TEXT_MATCH",
+  "case_diversion": "PENDING",
+  "legal_basis": [],
+  "event_date_applicability": "NOT_VERIFIED",
+  "two_rounds": "83/83 TEXT_MATCH each",
+  "provenance_files_verified": 9,
+  "police_procedure_sources": 527
+}

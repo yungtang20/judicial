@@ -358,6 +358,48 @@ public sealed class LegalSourceAuthorityTests
         }
     }
 
+    [Fact]
+    public void Case_diversion_boundary_catalog_preserves_actor_scope_and_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        AssertFamily("C0010001", ["5", "8", "9", "10", "250"], "1928-07-28", "1928-09-01");
+        AssertFamily("A0030055", ["3", "17", "18"], "1999-02-03", "2001-01-01");
+        AssertFamily("D0080067", ["33", "35"], "1991-06-29", "1991-06-29");
+        Assert.All(Enumerable.Range(1, 17).Where(number => number != 13), number =>
+        {
+            PublicSource source = catalog.Sources[$"D0080076:{number}"];
+            string expected = number == 3 ? "2012-05-29" : "1994-01-24";
+            Assert.Equal(expected, source.PublishedDate);
+            Assert.Equal(expected, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+        Assert.DoesNotContain("D0080076:13", catalog.Sources.Keys);
+
+        string[] handlingIds = Enumerable.Range(1, 65).Where(number => number is not 12 and not 34 and not 35 and not 36 and not 37 and not 45 and not 46 and not 60)
+            .Select(number => number.ToString()).ToArray();
+        Assert.Equal(57, handlingIds.Length);
+        Assert.Equal(57, catalog.Sources.Keys.Count(id => id.StartsWith("D0080070:", StringComparison.Ordinal)));
+        Assert.All(handlingIds, number =>
+        {
+            PublicSource source = catalog.Sources[$"D0080070:{number}"];
+            string expected = number is "33" or "50" ? "2012-06-21" : "1992-02-21";
+            Assert.Equal(expected, source.PublishedDate);
+            Assert.Equal(expected, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+
+        void AssertFamily(string pcode, string[] ids, string published, string effective)
+        {
+            Assert.All(ids, number =>
+            {
+                PublicSource source = catalog.Sources[$"{pcode}:{number}"];
+                Assert.Equal(published, source.PublishedDate);
+                Assert.Equal(effective, source.EffectiveDate);
+                Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+            });
+        }
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

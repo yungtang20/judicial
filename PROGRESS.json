@@ -353,7 +353,7 @@
   },
   "G02": {
    "status": "PARTIAL",
-   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。2026-12-07 補入少年事件處理法第3、3-3、3-4、18-8、18-9條與少年聯繫辦法78條，並將少年程序15筆及聯繫辦法79筆分別完成兩輪15/15、79/79 TEXT_MATCH；第18條混合施行日保持 NOT_VERIFIED，獨立審查 READY_SUBSET；跟騷母法23筆補齊日期並新增施行細則18條、保護令執行辦法8條，母子法49筆兩輪均49/49 TEXT_MATCH，統一施行日2022-06-01有母法第23條與子法末條依據；組織犯罪防制條例補齊18個有效條文及逐條版本日期，兩輪均18/18 TEXT_MATCH，獨立審查 READY_SUBSET；性侵害母法56條與三部子法44條已補齊，共100個有效條文，兩輪官方比對均100/100 TEXT_MATCH，並依沿革登錄母法第13條及施行細則不同施行日；家庭暴力母法77個有效條文與施行細則30個有效條文已補齊，共107筆且跨檔無重複，兩輪官方比對均107/107 TEXT_MATCH，並依沿革登錄逐條版本日期；性騷擾母法34條、施行細則26條及防治準則14條已補齊，共74筆，兩輪官方比對均74/74 TEXT_MATCH，並依沿革登錄延後與混合施行日，第7、28條保留 NOT_VERIFIED；毒品母法47個有效條文、施行細則27個有效條文及三部直接程序命令已補齊，共108筆且跨檔無重複，兩輪官方比對均108/108 TEXT_MATCH，並依沿革與行政院指定日期登錄版本事實；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
+   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。2026-12-07 補入少年事件處理法第3、3-3、3-4、18-8、18-9條與少年聯繫辦法78條，並將少年程序15筆及聯繫辦法79筆分別完成兩輪15/15、79/79 TEXT_MATCH；第18條混合施行日保持 NOT_VERIFIED，獨立審查 READY_SUBSET；跟騷母法23筆補齊日期並新增施行細則18條、保護令執行辦法8條，母子法49筆兩輪均49/49 TEXT_MATCH，統一施行日2022-06-01有母法第23條與子法末條依據；組織犯罪防制條例補齊18個有效條文及逐條版本日期，兩輪均18/18 TEXT_MATCH，獨立審查 READY_SUBSET；性侵害母法56條與三部子法44條已補齊，共100個有效條文，兩輪官方比對均100/100 TEXT_MATCH，並依沿革登錄母法第13條及施行細則不同施行日；家庭暴力母法77個有效條文與施行細則30個有效條文已補齊，共107筆且跨檔無重複，兩輪官方比對均107/107 TEXT_MATCH，並依沿革登錄逐條版本日期；性騷擾母法34條、施行細則26條及防治準則14條已補齊，共74筆，兩輪官方比對均74/74 TEXT_MATCH，並依沿革登錄延後與混合施行日，第7、28條保留 NOT_VERIFIED；毒品母法47個有效條文、施行細則27個有效條文及三部直接程序命令已補齊，共108筆且跨檔無重複，兩輪官方比對均108/108 TEXT_MATCH，並依沿革與行政院指定日期登錄版本事實；CASE_DIVERSION 邊界與社維程序已補入83個有效條文，兩輪官方比對均83/83 TEXT_MATCH，法院與檢察官條文僅作邊界，不作警察端直接依據；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
    "evidence": [
     "product/evidence/legal-agent-phase1-report-20261128.md",
     "product/evidence/gap001-juvenile-diversion-20261207/",
@@ -364,6 +364,7 @@
     "product/evidence/gap001-domestic-violence-statute-20261207/",
     "product/evidence/gap001-sexual-harassment-procedures-20261207/",
     "product/evidence/gap001-drug-statute-20261207/",
+    "product/evidence/gap001-case-diversion-boundaries-20261208/",
     "product/evidence/legal-gap-019-correction-20261129.md",
     "product/evidence/legal-gap-021-research-20261129.md",
     "legal-skill/knowledge/public/",

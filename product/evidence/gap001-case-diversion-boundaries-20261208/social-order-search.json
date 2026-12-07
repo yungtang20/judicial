@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "keyword": "社會秩序維護法",
+  "total_count": 3,
+  "offset": 0,
+  "has_more": false,
+  "results": [
+    {
+      "law_name": "地方法院與警察機關處理違反社會秩序維護法案件聯繫辦法",
+      "pcode": "D0080076",
+      "status": "現行法規",
+      "last_amended": "2020-11-16",
+      "category": "行政＞內政部＞警政目"
+    },
+    {
+      "law_name": "社會秩序維護法",
+      "pcode": "D0080067",
+      "status": "現行法規",
+      "last_amended": "2025-06-11",
+      "category": "行政＞內政部＞警政目"
+    },
+    {
+      "law_name": "違反社會秩序維護法案件處理辦法",
+      "pcode": "D0080070",
+      "status": "現行法規",
+      "last_amended": "2020-11-16",
+      "category": "行政＞內政部＞警政目"
+    }
+  ]
+}

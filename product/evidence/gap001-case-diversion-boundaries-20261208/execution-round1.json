@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "round": 1,
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-case-diversion-boundaries-20261208/validation-catalog.json\" > \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-case-diversion-boundaries-20261208\\crosscheck-round1.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "validation_catalog_sha256": "8474d928122241f6eebbb9251c6f410488c3262e0884b7ec40753c18b7886f43",
+  "result_file": "crosscheck-round1.json",
+  "result_sha256": "b858ac6e6bff7bd715ebb5c0086b5c531a6a3c0aaf9153ec5e0aa829041420e7",
+  "result_file_mtime_iso8601": "2026-12-08T01:39:04+08:00",
+  "result": {
+    "catalog": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-case-diversion-boundaries-20261208\\validation-catalog.json",
+    "checked": 83,
+    "skipped": 0,
+    "statuses": {
+      "TEXT_MATCH": 83
+    },
+    "problems": []
+  },
+  "independence_note": "由 Main 實際分次執行；此檔記錄命令、工具版本與產物時間，不把相同統計內容當成獨立性本身的證明。"
+}
