@@ -201,6 +201,16 @@
    "provenance": "九檔雜湊實算相符；未修改條文、URL 或法律核定",
    "gate01": "不得將209筆去空白比對當成原字串逐字證據；不是 GATE-01 PASS"
   },
+  "gap018_money_laundering_review": {
+   "commit": "3fbe78327dfc14150529b51f6b40f3ccff886c97",
+   "result": "READY_SUBSET",
+   "scope": "洗錢防制法6筆施行日中繼資料；2016版為2017-06-28、2024版為2024-07-31；Legal 221、Architecture 40 項全過",
+   "review": "product/evidence/formal-release-20261205/GAP018_MONEY_LAUNDERING_REVIEW.md",
+   "log": "product/evidence/formal-release-20261205/gap018-money-laundering-tests.log",
+   "log_sha256": "c073a90bc2ad2ae22a2591c67e6e3a9c693be00ee9ee3dfc4f9d8d37ae10e9b4",
+   "event_date_applicability": "NOT_VERIFIED",
+   "gap_status": "GAP-018 維持 OPEN；其餘來源與法律審查未完成"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

@@ -349,15 +349,17 @@
    "severity": "P1",
    "status": "OPEN",
    "title": "所有來源的行為時適用性均為 NOT_VERIFIED",
-   "detail": "目前 catalog 的 event_date_applicability 一致標 NOT_VERIFIED；沒有足以判斷行為時法的公布／施行／沿革資料。 官方沿革（2026-11-28 查得）：洗錢防制法現行 §19 為 113-07-31 公布、除 §6、§11 外自公布日施行（§6、§11 定自 113-11-30）；105-12-28 版 §14 為當時一般洗錢罪；刑訴 §205-2 於 114-11-11 修正、§205-3／§205-4 同日增訂，施行日未明定；111 年憲判字第 16 號公告日 111-10-14。以上僅為版本事實，不構成行為時法適用判斷。 第二份 AI 複核指出：需以實際案例日期與法規版本對照驗證，不能只以 NOT_VERIFIED 結案；未取得對照前維持現狀。",
+   "detail": "目前 catalog 的 event_date_applicability 一致標 NOT_VERIFIED；沒有足以判斷行為時法的公布／施行／沿革資料。 官方沿革（2026-11-28 查得）：洗錢防制法現行 §19 為 113-07-31 公布、除 §6、§11 外自公布日施行（§6、§11 定自 113-11-30）；105-12-28 版 §14 為當時一般洗錢罪；刑訴 §205-2 於 114-11-11 修正、§205-3／§205-4 同日增訂，施行日未明定；111 年憲判字第 16 號公告日 111-10-14。以上僅為版本事實，不構成行為時法適用判斷。 第二份 AI 複核指出：需以實際案例日期與法規版本對照驗證，不能只以 NOT_VERIFIED 結案；未取得對照前維持現狀。2026-12-07 已依官方第31條、105年第23條及沿革，補齊洗錢防制法6筆 effective_date：2016版2/3/14為2017-06-28，2024版2/3/19為2024-07-31；event_date_applicability 與 verification_status 均維持 NOT_VERIFIED，valid_until 不推定。非實作者逐筆審查 READY，Legal 221、Architecture 40 項全過；此僅完成6筆中繼資料，不關閉本缺口。",
    "evidence": [
     "legal-skill/knowledge/public/*.json",
+    "product/evidence/formal-release-20261205/GAP018_MONEY_LAUNDERING_REVIEW.md",
+    "product/evidence/formal-release-20261205/gap018-money-laundering-tests.log",
     "legal-skill/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-review-20261128-advisory-02.md"
    ],
    "impact": "不得對特定行為日宣稱適用版本；GATE-01 的日期條件與 GATE-03 的舊法案例受限。",
-   "next_action": "分離 event_date／procedure_date／analysis_date，並分開 TEXT_MATCH、VERSION_VERIFIED、APPLICABILITY_VERIFIED；行為時法、程序時法、分析時法各別審查。",
+   "next_action": "其餘來源續補官方公布／施行／沿革資料；分離 event_date／procedure_date／analysis_date 與 TEXT_MATCH、VERSION_VERIFIED、APPLICABILITY_VERIFIED，行為時法、程序時法、分析時法各別審查。洗錢6筆只完成施行日中繼資料，不視為個案適用核定。",
    "blocked_by": [
     "官方日期與沿革資料",
     "法律審查"
