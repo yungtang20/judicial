@@ -243,6 +243,41 @@ public sealed class LegalSourceAuthorityTests
         }
     }
 
+    [Fact]
+    public void Domestic_violence_catalog_contains_parent_and_enforcement_rules_with_revision_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] parentNumbers = Enumerable.Range(1, 66).Select(number => number.ToString())
+            .Concat(["30-1", "34-1", "36-1", "36-2", "50-1", "50-2", "58-1", "58-2", "61-1", "61-2", "63-1"]).ToArray();
+        string[] ruleNumbers = Enumerable.Range(1, 25).Where(number => number != 19).Select(number => number.ToString())
+            .Concat(["9-1", "9-2", "9-3", "23-1", "23-2", "23-3"]).ToArray();
+        string[] parent2023 = ["3", "4", "6", "14", "15", "16", "32", "50", "50-1", "50-2", "54", "58-2", "59", "60", "61", "61-1", "61-2", "62", "63-1", "64", "66"];
+        string[] parent2015 = ["2", "5", "8", "11", "17", "19", "20", "30-1", "31", "34", "34-1", "36", "36-1", "36-2", "37", "38", "42", "48", "49", "58-1"];
+        string[] rules2024 = ["5", "9-1", "9-2", "9-3", "10", "12", "20", "22", "23-1", "23-2", "23-3"];
+
+        Assert.Equal(77, parentNumbers.Select(number => $"D0050071:{number}").Distinct().Count());
+        Assert.Equal(77, catalog.Sources.Keys.Count(id => id.StartsWith("D0050071:", StringComparison.Ordinal)));
+        Assert.All(parentNumbers, number =>
+        {
+            PublicSource source = catalog.Sources[$"D0050071:{number}"];
+            string published = parent2023.Contains(number) ? "2023-12-06" : parent2015.Contains(number) ? "2015-02-04" : number == "58" ? "2021-01-27" : number == "10" ? "2008-01-09" : "2007-03-28";
+            Assert.Equal(published, source.PublishedDate);
+            Assert.Equal(number == "63-1" ? "2016-02-04" : published, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+
+        Assert.Equal(30, catalog.Sources.Keys.Count(id => id.StartsWith("D0050072:", StringComparison.Ordinal)));
+        Assert.All(ruleNumbers, number =>
+        {
+            PublicSource source = catalog.Sources[$"D0050072:{number}"];
+            string published = rules2024.Contains(number) ? "2024-07-03" : "2015-07-29";
+            Assert.Equal(published, source.PublishedDate);
+            Assert.Equal(published, source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+        Assert.DoesNotContain("D0050072:19", catalog.Sources.Keys);
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

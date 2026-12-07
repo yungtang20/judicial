@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "keyword": "家庭暴力防治",
+  "total_count": 3,
+  "offset": 0,
+  "has_more": false,
+  "results": [
+    {
+      "law_name": "家庭暴力防治法",
+      "pcode": "D0050071",
+      "status": "現行法規",
+      "last_amended": "2023-12-06",
+      "category": "行政＞衛生福利部＞保護服務目"
+    },
+    {
+      "law_name": "家庭暴力防治法施行細則",
+      "pcode": "D0050072",
+      "status": "現行法規",
+      "last_amended": "2024-07-03",
+      "category": "行政＞衛生福利部＞保護服務目"
+    },
+    {
+      "law_name": "內政部家庭暴力防治委員會組織規程",
+      "pcode": "D0000061",
+      "status": "已廢止",
+      "last_amended": "2002-07-24",
+      "category": "廢止法規＞內政部"
+    }
+  ]
+}

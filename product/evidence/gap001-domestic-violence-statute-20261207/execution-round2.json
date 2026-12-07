@@ -1,0 +1,22 @@
+{
+  "schema": "judicial3-source-check-execution/v1",
+  "round": 2,
+  "command": "\"../.local/dev-venv/Scripts/python.exe\" -m tools.catalog_crosscheck \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-domestic-violence-statute-20261207/validation-catalog.json\" > \"C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-domestic-violence-statute-20261207\\crosscheck-round2.json\"",
+  "working_directory": "D:/工作用/_refs/datasys/legal-skills-taiwan",
+  "tool_path": "D:\\工作用\\_refs\\datasys\\legal-skills-taiwan\\tools\\catalog_crosscheck.py",
+  "tool_sha256": "34ff8556ed38046ffcee5de40b3a17606eb3375afe549b89b58c2255ef3d15b6",
+  "validation_catalog_sha256": "723b80082b6095f3be21987c09f7e2137167756f660c7390a715b6266485df90",
+  "result_file": "crosscheck-round2.json",
+  "result_sha256": "0c0d0ded54f365fd93135d80bfe1798c5f8e7105a4ceeee35a844538a9498dd0",
+  "result_file_mtime_iso8601": "2026-12-07T21:47:41+08:00",
+  "result": {
+    "catalog": "C:\\Users\\yungtang\\AppData\\Local\\Temp\\judicial-common-offenses-complete\\product\\evidence\\gap001-domestic-violence-statute-20261207\\validation-catalog.json",
+    "checked": 107,
+    "skipped": 0,
+    "statuses": {
+      "TEXT_MATCH": 107
+    },
+    "problems": []
+  },
+  "independence_note": "由 Main 實際分次執行；此檔記錄命令、工具版本與產物時間，不把相同統計內容當成獨立性本身的證明。"
+}
