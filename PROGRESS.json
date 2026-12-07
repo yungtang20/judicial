@@ -211,6 +211,16 @@
    "event_date_applicability": "NOT_VERIFIED",
    "gap_status": "GAP-018 維持 OPEN；其餘來源與法律審查未完成"
   },
+  "gap018_urine_articles_review": {
+   "commit": "2067c6755968879182ee157574040b655adf3d87",
+   "result": "READY_SUBSET",
+   "scope": "刑訴205-2／205-3／205-4 公布日2025-11-11；施行日與行為時適用性維持未核實；Legal 222、Architecture 40 項全過",
+   "review": "product/evidence/formal-release-20261205/GAP018_URINE_ARTICLES_REVIEW.md",
+   "log": "product/evidence/formal-release-20261205/gap018-urine-articles-tests.log",
+   "log_sha256": "444f62030a40ec38be38a14e15503d7bf3a55e87ff1d1a56e674e9c6d503f4be",
+   "evidence_limit": "205-3 個別 MCP 確認；205-2／205-4 個別查詢逾時，三者依全法沿革第54項",
+   "gap_status": "GAP-018 維持 OPEN"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

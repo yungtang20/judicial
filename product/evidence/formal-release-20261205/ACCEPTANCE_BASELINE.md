@@ -34,6 +34,7 @@
 | GAP-025 工程審查 | Legal 219、Architecture 40 項 PASS；六態分離，法律核定中 | `GAP025_EVIDENCE_STATE_REVIEW.md`、`gap025-evidence-state-tests.log` |
 | GAP-041 精度審查 | Legal 220、Architecture 40 項 PASS；209 筆降準，非 GATE-01 PASS | `GAP041_SOURCE_PRECISION_REVIEW.md`、`gap041-source-precision-tests.log` |
 | GAP-018 洗錢子集 | Legal 221、Architecture 40 項 PASS；6 筆施行日，GAP-018 仍 OPEN | `GAP018_MONEY_LAUNDERING_REVIEW.md`、`gap018-money-laundering-tests.log` |
+| GAP-018 採驗子集 | Legal 222、Architecture 40 項 PASS；3 筆公布日，施行日未核實 | `GAP018_URINE_ARTICLES_REVIEW.md`、`gap018-urine-articles-tests.log` |
 | R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |
 | 零安裝 | 9/9 PASS；ZI-08／09 由 Phase3 CDP 驗證 | `zero-install-v29/zero-install-evidence.json` |
 | 備份還原 | 16/16 PASS；schema v21、雜湊與完整性一致 | `restore-v29/restore-evidence.json` |
