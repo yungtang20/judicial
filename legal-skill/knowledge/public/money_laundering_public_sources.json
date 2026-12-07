@@ -1,9 +1,9 @@
 {
   "schema": "lst-public-research-sources/v1",
   "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
-  "observed_at_local_date": "2026-11-28",
-  "catalog_updated_on": "2026-11-28",
-  "history_and_effective_dates": "SELECTED_TWO_PUBLISHED_TEXTS_EVENT_TIME_APPLICABILITY_UNVERIFIED",
+  "observed_at_local_date": "2026-12-07",
+  "catalog_updated_on": "2026-12-07",
+  "history_and_effective_dates": "OFFICIAL_VERSION_METADATA_RECORDED_EVENT_TIME_APPLICABILITY_UNVERIFIED",
   "note": "版本化複本；與 fraud_debt_public_sources.json 的現行 G0380131 條文並存，id 以公布版本區分。",
   "sources": [
     {
@@ -25,7 +25,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2017-06-28",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     },
@@ -48,7 +48,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2017-06-28",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     },
@@ -71,7 +71,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2017-06-28",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     },
@@ -94,7 +94,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-07-31",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     },
@@ -117,7 +117,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-07-31",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     },
@@ -140,7 +140,7 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": [],
-      "effective_date": "NOT_VERIFIED",
+      "effective_date": "2024-07-31",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
     }

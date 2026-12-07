@@ -58,6 +58,29 @@ public sealed class LegalSourceAuthorityTests
             source => Assert.StartsWith("TEXT_MATCH_NO_WHITESPACE", source.OfficialPageCrosscheck, StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void Money_laundering_versions_keep_effective_dates_separate_from_event_applicability()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        string[] currentIds = ["G0380131:2024-07-31:2", "G0380131:2024-07-31:3", "G0380131:2024-07-31:19"];
+        string[] historicalIds = ["G0380131:2016-12-28:2", "G0380131:2016-12-28:3", "G0380131:2016-12-28:14"];
+
+        Assert.All(currentIds, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2024-07-31", source.PublishedDate);
+            Assert.Equal("2024-07-31", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+        Assert.All(historicalIds, id =>
+        {
+            PublicSource source = catalog.Sources[id];
+            Assert.Equal("2016-12-28", source.PublishedDate);
+            Assert.Equal("2017-06-28", source.EffectiveDate);
+            Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+        });
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");
