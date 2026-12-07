@@ -178,6 +178,16 @@
    "desktop_ui_legal_article_key_e2e": "法律核定前待辦，未以 Application 整合測試冒充",
    "legal_review": "GAP-016 維持 BLOCKED_HUMAN_REVIEW"
   },
+  "gap025_evidence_state_review": {
+   "commit": "02089ef6c5635e4d2158f1acb41d21b84651f39b",
+   "result": "READY",
+   "scope": "非實作者工程審查；六態分離、raw JSON 與保存 Support 傳播；Legal 219、Architecture 40 項全過",
+   "review": "product/evidence/formal-release-20261205/GAP025_EVIDENCE_STATE_REVIEW.md",
+   "log": "product/evidence/formal-release-20261205/gap025-evidence-state-tests.log",
+   "log_sha256": "82a7eadda20d45af28eff51c323ba9d31a28b00b490c4c543a667a42c2448a7a",
+   "legal_review": "BLOCKED_HUMAN_REVIEW；六態詞義與 WITHDRAWN 研究範圍語意待核定",
+   "desktop_ui": "未實際操作，不宣稱 UI 驗收"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",

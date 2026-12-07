@@ -31,6 +31,7 @@
 | 乾淨 checkout 建置與 Phase4 | PASS | `clean-v29-build.log`、`phase4-clean-v29.log` |
 | GATE-09 獨立審查 | Architecture 39、Desktop 離線研究 14 項 PASS | `GATE09_INDEPENDENT_REVIEW.md`、`offline-research-gate09-final.json` |
 | GAP-044 安全審查 | Ai 166、法源權威 3、Storage 213 項 PASS；未核對項次不升格 | `GAP044_SECURITY_REVIEW.md`、`gap044-security-tests.log` |
+| GAP-025 工程審查 | Legal 219、Architecture 40 項 PASS；六態分離，法律核定中 | `GAP025_EVIDENCE_STATE_REVIEW.md`、`gap025-evidence-state-tests.log` |
 | R-12 來源座標 | 4 段 revision 1 引文均可反切原文 | `r12-v29-source-binding-validation.json` |
 | 零安裝 | 9/9 PASS；ZI-08／09 由 Phase3 CDP 驗證 | `zero-install-v29/zero-install-evidence.json` |
 | 備份還原 | 16/16 PASS；schema v21、雜湊與完整性一致 | `restore-v29/restore-evidence.json` |

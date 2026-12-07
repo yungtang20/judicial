@@ -483,20 +483,24 @@
    "id": "GAP-025",
    "goal": "G06",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "NEW-06：證據能力、證明力與要件支持混淆",
-   "detail": "證據狀態僅在引擎層驗證；未區分 SUPPORTS／CONTRADICTS／INSUFFICIENT／WITHDRAWN／ADMISSIBILITY_UNKNOWN／PROBATIVE_VALUE_UNDETERMINED。證據支持某要件不代表具證據能力或要件已證實。以合成資料執行先前建置的 C# Release 組件：對 EVIDENCE_ADMISSIBILITY 傳入 SUPPORTED 後，GAP-EVIDENCE_ADMISSIBILITY 不再列出，但要件仍為 NOT_DETERMINED、關聯仍為 CALLER_ASSERTED_UNVERIFIED、法律結論仍為 WITHHELD。QuestionPlanner 仍產生該要件問句，但目的由『釐清事實』變為『反證』；計畫仍為 UNAPPROVED_RESEARCH_DRAFT 且不得勤務使用。此缺口清單按是否有支持資料產生，不得解讀為已確認證據能力；實際產品呈現與端到端狀態傳播尚未核驗，法律審查未完成。",
+   "status": "BLOCKED_HUMAN_REVIEW",
+   "title": "NEW-06：六態證據模型已完成工程分離，法律語義待核定",
+   "detail": "2026-12-07 工程修正：方向詞彙切換為 SUPPORTS／CONTRADICTS／INSUFFICIENT／WITHDRAWN；只有支持與反駁進入相應集合，不足與撤回保留支持缺口。每個 EvidenceRelation 獨立保存 ADMISSIBILITY_UNKNOWN 與 PROBATIVE_VALUE_UNDETERMINED，支持 EVIDENCE_ADMISSIBILITY 也不會使要件脫離 NOT_DETERMINED。離線研究 raw JSON 與 AnalysisElementRecord.Support 均保存三態；舊四欄 raw JSON 由 reviewer 實測採兩個安全預設值。活躍程式及三份評測 fixtures 已切換，Legal 219、Architecture 40 項全過，非實作者工程審查 READY。法律詞義與 WITHDRAWN 是否退出研究候選範圍仍待核定。", 
    "evidence": [
+    "product/evidence/formal-release-20261205/GAP025_EVIDENCE_STATE_REVIEW.md",
+    "product/evidence/formal-release-20261205/gap025-evidence-state-tests.log",
     "judicial3-product/src/Judicial3.Legal/Analysis/FraudDebtAnalyzer.cs",
     "judicial3-product/src/Judicial3.Legal/Questions/QuestionPlanner.cs",
     "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/EvidenceAnalysisTests.cs",
     "product/evidence/legal-review-20261128-advisory.md"
    ],
-   "impact": "GATE-06 法律層與 LR-04 無法通過。靜態搜尋 src 未發現 Application／Desktop 呼叫 FraudDebtAnalyzer、QuestionPlanner 或 EvidenceInvalidation；目前不足以認定前述合成案例已由產品路徑觸發，也不能排除原始碼外的公開 API 消費者。",
-   "next_action": "擴充證據狀態詞彙與端到端傳播測試；法律審查者確認詞義。",
-   "blocked_by": [],
-   "owner_role": "PROGRAM_AGENT"
+   "impact": "產品已分離方向、證據能力與證明力，不再需由支持缺口推定法律狀態；GATE-06 法律層與 LR-04 仍須法律核定，Desktop UI 未操作不構成 UI 驗收。",
+   "next_action": "由法律審查者確認六態詞義，以及 WITHDRAWN 是否應退出 CandidateSelection 研究範圍；核定前維持 BLOCKED_HUMAN_REVIEW、WITHHELD 與禁止勤務使用。",
+   "blocked_by": [
+    "法律審查者確認六態詞義與 WITHDRAWN 研究範圍語意"
+   ],
+   "owner_role": "LEGAL_REVIEWER"
   },
   {
    "id": "GAP-026",
