@@ -783,10 +783,13 @@
    "id": "GAP-041",
    "goal": "G02",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "法源核對標記未區分原文字元與去空白比對",
-   "detail": "公開目錄中 162 筆 verification_status 為 TEXT_MATCH_OFFICIAL，但 official_page_crosscheck 標記為 TEXT_MATCH_NO_WHITESPACE：civil 23、criminal 57、sexual_harassment 34、follow_harassment 23、police_procedure 25。LEGAL-002 報告亦明載去空白後比對；參考工具 catalog_crosscheck.py 的 normalize 會移除所有空白，比對前即正規化。LEGAL_AGENT_PLAN.md §C 要求 text 保留官方標點、款項與換行且不做空白正規化；§D 只要求兩輪工具 TEXT_MATCH，因此兩輪結果本身不足以證明符合 §C 的原字串要求。PublicSourceCatalog.ReadSources 僅取出 provenance 與 text 等欄位，其 PublicSource 未保留 verification_status 或 official_page_crosscheck，經此載入器的消費者無法從該物件區分比對精度。抽查 B0000001:184 官方 HTML 以兩個獨立 div 呈現條文，目錄 text 連成單行。另在五個目錄各抽一條，以官網 HTML 條文行去除各段首尾空白後用換行連接：B0000001:169、D0080211:1 與目錄相同；C0000001:27、D0050074:1、C0010001:155 的段落表達不同，五條去空白後均相同。C0000001:27 三源深入比對（2026-12-03）：目錄 text 的 UTF-8 SHA-256 與登錄 text_sha256 相符；官方 LawSingle HTML 兩個 div、MCP query_regulation 與 include_history 的現行條文三種途徑，去除空白後與目錄文字一致，但官方 HTML 段首尾去空白後以換行連接的結果與目錄單行文字不同（目錄無換行）。此為單輪抽樣與單條深入，不是全部來源查核；純文字段落規則、其餘證據與標記定義待核，不因此推定文字內容有誤。",
+   "status": "CLOSED",
+   "title": "法源核對標記已區分原文字元與去空白比對",
+   "detail": "2026-12-07 依現有證據降準209筆去空白比對來源：civil 23、criminal 104、sexual_harassment 34、follow_harassment 23、police_procedure 25。只有去空白證據者不再宣稱 TEXT_MATCH_OFFICIAL；NOT_VERIFIED 與 TEXT_MATCH_LAW_ALL 逐字證據保持不變。GOAL.md 已定義逐字與去空白狀態，PublicSource 持續暴露兩個精度欄位。測試具雙向約束並釘選三筆逐字代表來源。非實作者逐筆確認 text、text_sha256、url、provenance 與法律核定不變，PROVENANCE 九檔雜湊相符；Legal 220、Architecture 40 項全過，最終聚焦4項全過。此次是標記降準，不是209筆官方原文重新查證。", 
    "evidence": [
+    "product/evidence/formal-release-20261205/GAP041_SOURCE_PRECISION_REVIEW.md",
+    "product/evidence/formal-release-20261205/gap041-source-precision-tests.log",
+    "GOAL.md §6.3",
     "legal-skill/knowledge/public/PROVENANCE.json",
     "legal-skill/LEGAL_AGENT_PLAN.md §C–D",
     "judicial3-product/src/Judicial3.Legal/Catalog/PublicSourceCatalog.cs",
@@ -800,8 +803,8 @@
     "D:/工作用/_refs/datasys/legal-skills-taiwan/tools/catalog_crosscheck.py",
     "GOAL.md §3 G02、§6.3"
    ],
-   "impact": "若將去空白一致誤稱為原字串完全一致，可能高估 GATE-01 的來源核對證據；兩輪正規化比對亦不能單獨證明遵守保留原始換行的規則。PublicSource 物件不呈現這兩個核對欄位，消費者無法直接由該物件辨別比對精度。不影響既有本地 text_sha256 只對資料字串提供完整性保證的意義。",
-   "next_action": "由來源維護者核對標記定義及原始比對證據，區分原字串與去空白比對；無證據者維持未核實，依專案法源紀律重新查證，不自行改寫法律核定。",
+   "impact": "去空白比對不再被誤稱為原字串逐字核對，GATE-01 不得把這209筆當成滿足保留官方款項與換行的證據；本地 text_sha256 的完整性意義不變。",
+   "next_action": "標記精度缺口關閉；後續須取得保留原字串的官方核對證據才能升為 TEXT_MATCH_OFFICIAL，法律審查與行為時適用性另行處理。",
    "blocked_by": [],
    "owner_role": "LEGAL_SKILL_AGENT"
   },

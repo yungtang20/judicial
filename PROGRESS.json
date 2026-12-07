@@ -188,6 +188,19 @@
    "legal_review": "BLOCKED_HUMAN_REVIEW；六態詞義與 WITHDRAWN 研究範圍語意待核定",
    "desktop_ui": "未實際操作，不宣稱 UI 驗收"
   },
+  "gap041_source_precision_review": {
+   "commits": [
+    "f3631048433d47163c2df529bc72e9ff0f06feb6",
+    "b44afca7f4e945360f6bf2bdd698028a3998a9c0"
+   ],
+   "result": "READY",
+   "scope": "209筆去空白證據降準；逐字與 NOT_VERIFIED 不變；Legal 220、Architecture 40、最終聚焦4項全過",
+   "review": "product/evidence/formal-release-20261205/GAP041_SOURCE_PRECISION_REVIEW.md",
+   "log": "product/evidence/formal-release-20261205/gap041-source-precision-tests.log",
+   "log_sha256": "20df72629f190919762c1470dfa62a52fea21a99554b7ef0c3fceb9a35972746",
+   "provenance": "九檔雜湊實算相符；未修改條文、URL 或法律核定",
+   "gate01": "不得將209筆去空白比對當成原字串逐字證據；不是 GATE-01 PASS"
+  },
   "desktop_e2e": {
    "phase3": {
     "scenario": "ai-available+ai-unavailable",
