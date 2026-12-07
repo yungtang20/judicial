@@ -353,11 +353,12 @@
   },
   "G02": {
    "status": "PARTIAL",
-   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。2026-12-07 補入少年事件處理法第3、3-3、3-4、18-8、18-9條與少年聯繫辦法78條，並將少年程序15筆及聯繫辦法79筆分別完成兩輪15/15、79/79 TEXT_MATCH；第18條混合施行日保持 NOT_VERIFIED，獨立審查 READY_SUBSET；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
+   "summary": "既有 LEGAL-000~004 與 R1 補正完成。2026-11-29 補入刑訴 §232–242 共12筆官方單條頁來源，GAP-019 目錄缺漏與測試例外已關閉；32筆警政程序目錄兩輪官方複查均 TEXT_MATCH、problems=[]，資料完整性 RESULT PASS，Legal 99項測試通過，PROVENANCE 已同步。CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING；GAP-021 補得鐵路警察局113-05-30官方SOP，僅列地方流程線索，警政署現行通用要點仍未取得。2026-12-07 補入少年事件處理法第3、3-3、3-4、18-8、18-9條與少年聯繫辦法78條，並將少年程序15筆及聯繫辦法79筆分別完成兩輪15/15、79/79 TEXT_MATCH；第18條混合施行日保持 NOT_VERIFIED，獨立審查 READY_SUBSET；跟騷母法23筆補齊日期並新增施行細則18條、保護令執行辦法8條，母子法49筆兩輪均49/49 TEXT_MATCH，統一施行日2022-06-01有母法第23條與子法末條依據；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍維持 PENDING。event_date_applicability 全部維持 NOT_VERIFIED，法律審查與正式勤務核准未完成。",
    "evidence": [
     "product/evidence/legal-agent-phase1-report-20261128.md",
     "product/evidence/gap001-juvenile-diversion-20261207/",
     "product/evidence/gap001-juvenile-act-procedures-20261207/",
+    "product/evidence/gap018-stalking-effective-dates-20261207/",
     "product/evidence/legal-gap-019-correction-20261129.md",
     "product/evidence/legal-gap-021-research-20261129.md",
     "legal-skill/knowledge/public/",

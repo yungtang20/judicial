@@ -167,6 +167,28 @@ public sealed class LegalSourceAuthorityTests
         Assert.Equal("NOT_VERIFIED", article18_9.EventDateApplicability);
     }
 
+    [Fact]
+    public void Stalking_catalog_preserves_parent_and_subordinate_law_effective_dates()
+    {
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+        AssertDateFamily(catalog, "D0080211", 23, "2021-12-01");
+        AssertDateFamily(catalog, "D0080213", 18, "2022-03-18");
+        AssertDateFamily(catalog, "D0080214", 8, "2022-03-18");
+
+        static void AssertDateFamily(PublicSourceCatalog catalog, string pcode, int count, string published)
+        {
+            string[] ids = Enumerable.Range(1, count).Select(number => $"{pcode}:{number}").ToArray();
+            Assert.Equal(count, catalog.Sources.Keys.Count(id => id.StartsWith($"{pcode}:", StringComparison.Ordinal)));
+            Assert.All(ids, id =>
+            {
+                PublicSource source = catalog.Sources[id];
+                Assert.Equal(published, source.PublishedDate);
+                Assert.Equal("2022-06-01", source.EffectiveDate);
+                Assert.Equal("NOT_VERIFIED", source.EventDateApplicability);
+            });
+        }
+    }
+
     private static string ManifestPath() => Path.Combine(
         Path.GetFullPath(Path.Combine(LegalSkillLayout.Resolve().SkillRoot, "..")),
         "judicial3-product", "evaluation", "legal-sources", "manifest.json");

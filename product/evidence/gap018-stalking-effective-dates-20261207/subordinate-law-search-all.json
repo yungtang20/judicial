@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "keyword": "跟蹤騷擾",
+  "total_count": 3,
+  "offset": 0,
+  "has_more": false,
+  "results": [
+    {
+      "law_name": "跟蹤騷擾案件保護令執行辦法",
+      "pcode": "D0080214",
+      "status": "現行法規",
+      "last_amended": "2022-03-18",
+      "category": "行政＞內政部＞警政目"
+    },
+    {
+      "law_name": "跟蹤騷擾防制法",
+      "pcode": "D0080211",
+      "status": "現行法規",
+      "last_amended": "2021-12-01",
+      "category": "行政＞內政部＞警政目"
+    },
+    {
+      "law_name": "跟蹤騷擾防制法施行細則",
+      "pcode": "D0080213",
+      "status": "現行法規",
+      "last_amended": "2022-03-18",
+      "category": "行政＞內政部＞警政目"
+    }
+  ]
+}
