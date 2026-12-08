@@ -8,7 +8,8 @@
   "repository": "yungtang20/judicial1",
   "branch": "agent/release-audit-20261208",
   "baselineCommitSha": "9f355977c589daed17f50bbc5125eea17f19d0e2",
-  "dirtyWorktree": true,
+  "commitSha": "c714ee2b0f80d6803238d82947bbb0490792d5bb",
+  "dirtyWorktree": false,
   "schemaUserVersion": 19,
   "environment": {
     "os": "Windows 10.0.26200 x64",
