@@ -70,7 +70,7 @@ node 01_規則/audit.js
 node 01_規則/integration.js 02_評測/cases/S14-INPUT-TE-001.json
 ```
 
-靜態網站入口是 [`02_網站/index.html`](02_網站/index.html)。網站與 Node 共用同一份規則及問句引擎，只接受虛構資料，候選與問句都是研究草稿。[`render.yaml`](render.yaml) 從倉庫根目錄發布靜態檔案，將根路徑導向此頁面，並設定同源 CSP、隱私與安全標頭；這項部署不包含 Windows 桌面程式。
+靜態網站入口是 [`02_網站/index.html`](02_網站/index.html)，公開測試網址為 <https://yungtang20.github.io/judicial/>。網站與 Node 共用同一份規則及問句引擎，只接受虛構資料，候選與問句都是研究草稿。GitHub Pages 從 `main` 根目錄發布；[`render.yaml`](render.yaml) 保留 Render 部署設定及同源 CSP、隱私與安全標頭，GitHub Pages 不套用這些自訂標頭。兩種託管都不包含 Windows 桌面程式。
 
 ## 其他目錄
 
