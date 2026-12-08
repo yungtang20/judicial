@@ -61,7 +61,7 @@ for (const file of fs.readdirSync(CASES_DIR).filter(name => /^TC-.*\.json$/.test
     context.__ruleEngineRunFromState(chapterId, chapter, testCase.state_map)));
   assert.deepEqual(actualRules, expectedRules, `${testCase.case_id}: browser rule output differs`);
 
-  for (const identity of ['被害人', '被告']) {
+  for (const identity of ['被害人', '被告', '證人', '關係人']) {
     const expectedQuestions = nodeQuestions.generateQuestions(
       chapterId, testCase.state_map, chapter.charges, chapter.elements, identity);
     const actualQuestions = JSON.parse(JSON.stringify(

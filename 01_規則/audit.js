@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const QLIB = require('./question_library.js');
+const { loadChapters, generateQuestions } = require('./question_engine.js');
 
 // 法律用語黑名單（R33：問句不得含罪名、法律用語、元件名稱）
 // 這些是技術/法律專業術語，日常對話不會用
@@ -53,6 +54,14 @@ function audit() {
       for (const [groupId, questions] of Object.entries(chargeData.group_questions || {})) {
         for (const q of questions) allQuestions.push({ section: `${chapter}.${chargeId}.${groupId}`, ...q });
       }
+    }
+  }
+
+  const chapters = loadChapters();
+  for (const [chapterId, chapter] of Object.entries(chapters)) {
+    for (const role of ['被害人', '被告', '證人', '關係人']) {
+      const questions = generateQuestions(chapterId, {}, chapter.charges, chapter.elements, role);
+      for (const q of questions) allQuestions.push({ section: `generated.${chapterId}.${role}`, ...q });
     }
   }
 

@@ -1,7 +1,6 @@
 // question_engine.js
-// 混合問句方案（C）：引擎依 rule_engine 的缺口 + question_library 查表產出問句
-// 核心要件（necessary + requires_one_of 群組）→ 查表
-// 其他缺口 → 標 `generated_by: llm`，由 LLM 依 v15 第九節措辭規則生成
+// 混合問句方案（C）：引擎依缺口產生專用或離線通用問句
+// 專用問句優先查 question_library；其餘缺口依元件種類補上中性開放問句
 
 (function () {
 'use strict';
@@ -43,15 +42,65 @@ function lookupQuestions(chapterId, chargeId, elementId) {
   return questions;
 }
 
-// 依缺口產生問句
-// stateMap: 元件狀態
-// charges: 該罪章的 charges
-// elements: 該罪章的 elements
-// chapterId: 罪章 id
-// inquiredIdentity: 受詢問人身分（被害人/證人/被告/關係人）
+const FALLBACK_QUESTIONS = {
+  行為: {
+    被告: '請你按時間順序說明你當時做了什麼，為什麼這樣做。',
+    default: '請你按時間順序說明對方當時做了什麼，你還記得哪些細節。',
+  },
+  客體: '這件事涉及哪些人、物品或資料？當時分別由誰使用或保管？',
+  結果: '事情發生後，現場、物品或相關人員出現了什麼變化？請你描述。',
+  主觀: {
+    被告: '你當時怎麼理解發生的事情？原本打算怎麼做？',
+    default: '依你當時看到或聽到的內容，對方說了什麼、做了什麼？請你描述。',
+  },
+  狀態: '事情發生時，現場有哪些人、物品或特殊情況？請你描述。',
+  形態: '事情後來如何結束？哪些部分完成了，哪些沒有？',
+  其他: '關於這段經過，還有哪些具體細節可以補充？',
+};
+
+function fallbackQuestion(elementType, inquiredIdentity) {
+  const template = FALLBACK_QUESTIONS[elementType] || FALLBACK_QUESTIONS.其他;
+  if (typeof template === 'string') return template;
+  return template[inquiredIdentity] || template.default;
+}
+
+function lookupGroupQuestions(chapterId, chargeId, groupId) {
+  return QLIB.chapters[chapterId]?.[chargeId]?.group_questions?.[groupId] || [];
+}
+
+// 依缺口產生問句；沒有專用模板時，以元件種類產生離線中性問句。
 function generateQuestions(chapterId, stateMap, charges, elements, inquiredIdentity = '被害人') {
   const out = [];
   const seen = new Set(); // 去重（v15 第九節 14）
+  const elementsById = new Map(elements.elements.map(element => [element.id, element]));
+  const fallbackGaps = new Map();
+
+  function appendCurated(questions, binding) {
+    let usable = false;
+    for (const q of questions) {
+      if (!q.identity_sensitive.includes(inquiredIdentity)) continue;
+      const key = `B:${q.text}`;
+      if (seen.has(key)) {
+        usable = true;
+        continue;
+      }
+      seen.add(key);
+      out.push({ ...q, generated_by: 'rule_library', ...binding });
+      usable = true;
+    }
+    return usable;
+  }
+
+  function collectFallback(elementId, chargeId, groupId) {
+    const elementType = elementsById.get(elementId).type || '其他';
+    if (!fallbackGaps.has(elementType)) {
+      fallbackGaps.set(elementType, { elementIds: new Set(), chargeIds: new Set(), groupIds: new Set() });
+    }
+    const gap = fallbackGaps.get(elementType);
+    gap.elementIds.add(elementId);
+    gap.chargeIds.add(chargeId);
+    if (groupId) gap.groupIds.add(groupId);
+  }
 
   // 通用 A 自由陳述段
   for (const q of QLIB.common.free_statement) {
@@ -71,80 +120,63 @@ function generateQuestions(chapterId, stateMap, charges, elements, inquiredIdent
     out.push({ ...q, generated_by: 'rule_library', bound_element: null });
   }
 
-  // 缺口聚焦段（B）：查表核心要件
+  // 缺口聚焦段（B）：專用問句優先，未涵蓋的缺口再離線生成。
   const processedElements = new Set();
   const processedGroups = new Set();
   for (const charge of charges.charges) {
     const chargeId = charge.id;
 
-    // 1) requires_elements 缺口
     for (const eid of (charge.requires_elements || [])) {
-      if (processedElements.has(eid)) continue; // 跨罪名去重
+      if (processedElements.has(eid)) continue;
       processedElements.add(eid);
-      const st = normalizeStatus(stateMap[eid]);
-      if (isPositive(st)) continue; // 已符合，不問
-      const qs = lookupQuestions(chapterId, chargeId, eid);
-      for (const q of qs) {
-        if (!q.identity_sensitive.includes(inquiredIdentity)) continue;
-        const key = `B:${q.text}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        out.push({ ...q, generated_by: 'rule_library', bound_element: eid, bound_charge: chargeId });
-      }
-      // 查表無對應問句 → 標 LLM
-      if (qs.length === 0) {
-        out.push({
-          stage: 'B', priority: 5, type: '開放',
-          text: `（LLM 依 v15 措辭規則生成，針對元件 ${eid}）`,
-          generated_by: 'llm', bound_element: eid, bound_charge: chargeId,
-          identity_sensitive: [inquiredIdentity], neutral: true
-        });
-      }
+      if (isPositive(normalizeStatus(stateMap[eid]))) continue;
+      const covered = appendCurated(lookupQuestions(chapterId, chargeId, eid), {
+        bound_element: eid, bound_charge: chargeId,
+      });
+      if (!covered) collectFallback(eid, chargeId);
     }
 
-    // 2) requires_one_of 群組缺口
     for (const [groupId, candidates] of Object.entries(charge.requires_one_of || {})) {
       const anyPositive = candidates.some(eid => isPositive(normalizeStatus(stateMap[eid])));
-      if (anyPositive) continue;
-      if (processedGroups.has(groupId)) continue;
+      if (anyPositive || processedGroups.has(groupId)) continue;
       processedGroups.add(groupId);
+      const groupCovered = appendCurated(lookupGroupQuestions(chapterId, chargeId, groupId), {
+        bound_element: null, bound_elements: [...candidates].sort(),
+        bound_charge: chargeId, bound_group: groupId,
+      });
       for (const eid of candidates) {
-        const qs = lookupQuestions(chapterId, chargeId, eid);
-        for (const q of qs) {
-          if (!q.identity_sensitive.includes(inquiredIdentity)) continue;
-          const key = `B:${q.text}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-          out.push({ ...q, generated_by: 'rule_library', bound_element: eid, bound_charge: chargeId, bound_group: groupId });
-        }
-        if (qs.length === 0) {
-          out.push({
-            stage: 'B', priority: 4, type: '開放',
-            text: `（LLM 依 v15 措辭規則生成，針對群組 ${groupId} / 元件 ${eid}）`,
-            generated_by: 'llm', bound_element: eid, bound_charge: chargeId, bound_group: groupId,
-            identity_sensitive: [inquiredIdentity], neutral: true
-          });
-        }
+        const covered = appendCurated(lookupQuestions(chapterId, chargeId, eid), {
+          bound_element: eid, bound_charge: chargeId, bound_group: groupId,
+        });
+        if (!covered && !groupCovered) collectFallback(eid, chargeId, groupId);
       }
     }
 
-    // 3) requires_all_optional / requires_any_result 缺口
     const extras = [
       ...(charge.requires_all_optional || []),
       ...(charge.requires_any_result || []),
     ];
     for (const eid of extras) {
-      const st = normalizeStatus(stateMap[eid]);
-      if (isPositive(st)) continue;
-      const qs = lookupQuestions(chapterId, chargeId, eid);
-      for (const q of qs) {
-        if (!q.identity_sensitive.includes(inquiredIdentity)) continue;
-        const key = `B:${q.text}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        out.push({ ...q, generated_by: 'rule_library', bound_element: eid, bound_charge: chargeId });
-      }
+      if (isPositive(normalizeStatus(stateMap[eid]))) continue;
+      const covered = appendCurated(lookupQuestions(chapterId, chargeId, eid), {
+        bound_element: eid, bound_charge: chargeId,
+      });
+      if (!covered) collectFallback(eid, chargeId);
     }
+  }
+
+  for (const [elementType, gap] of fallbackGaps) {
+    const question = {
+      stage: 'B', priority: elementType === '主觀' ? 4 : 5, type: '開放',
+      text: fallbackQuestion(elementType, inquiredIdentity),
+      generated_by: 'rule_fallback',
+      bound_element: null,
+      bound_elements: [...gap.elementIds].sort(),
+      bound_charges: [...gap.chargeIds].sort(),
+      identity_sensitive: [inquiredIdentity], neutral: true,
+    };
+    if (gap.groupIds.size > 0) question.bound_groups = [...gap.groupIds].sort();
+    out.push(question);
   }
 
   // C 結尾開放段
@@ -156,7 +188,6 @@ function generateQuestions(chapterId, stateMap, charges, elements, inquiredIdent
     out.push({ ...q, generated_by: 'rule_library', bound_element: null });
   }
 
-  // 依 priority 排序（v15 第九節 3：身分與程序 > 證據保全 > 證據能力 > 主觀 > 阻卻 > 其他 > 量刑）
   out.sort((a, b) => {
     const stageOrder = { A: 0, E: 1, B: 2, C: 3 };
     if (stageOrder[a.stage] !== stageOrder[b.stage]) return stageOrder[a.stage] - stageOrder[b.stage];

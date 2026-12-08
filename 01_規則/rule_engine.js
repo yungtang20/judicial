@@ -240,7 +240,6 @@ function runFromData(chapter, elements, exclusionsData, stateMap) {
         llm_must_do: [
           '抽取事實（第 4 層）',
           '映射元件（第 7 層）',
-          '依缺口生成問句（第 16 層）',
         ],
         llm_must_not_do: [
           '直接輸出罪名（R30）',

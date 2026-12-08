@@ -200,9 +200,9 @@
       const known = ['criminal_221','criminal_computer','criminal_defame','criminal_drugs','criminal_forgery','criminal_fraud','criminal_gambling','criminal_harm_dv','criminal_intimidation','criminal_obscenity','criminal_public_danger','criminal_robbery','criminal_sexual_harassment','criminal_theft_embezzle','criminal_traffic'];
       for (const ch of known) {
         const [els, chs, exs] = await Promise.all([
-          fetchJson(`/00_資料/罪章/${ch}/elements.json`),
-          fetchJson(`/00_資料/罪章/${ch}/charges.json`),
-          fetchJson(`/00_資料/罪章/${ch}/exclusions.json`),
+          fetchJson(`../00_資料/罪章/${ch}/elements.json`),
+          fetchJson(`../00_資料/罪章/${ch}/charges.json`),
+          fetchJson(`../00_資料/罪章/${ch}/exclusions.json`),
         ]);
         state.chapters[ch] = { elements: els, charges: chs, exclusions: exs };
       }
@@ -348,7 +348,7 @@
         lastStage = question.stage;
       }
       const item = document.createElement('div');
-      item.className = question.generated_by === 'llm' ? 'q-item optional' : 'q-item';
+      item.className = 'q-item';
       const text = document.createElement('div');
       text.className = 'q';
       text.textContent = `${question.type === '封閉' ? '〔確認〕' : ''}${question.text}`;
@@ -357,8 +357,9 @@
       answer.textContent = '答：';
       const meta = document.createElement('div');
       meta.className = 'meta';
-      const generator = question.generated_by === 'llm' ? '[待 LLM 產生草稿，目前只有元件定位]' : '[規則庫]';
-      meta.textContent = `${generator} ${question.bound_element ? `綁定 ${question.bound_element}` : ''}`;
+      const generator = question.generated_by === 'rule_fallback' ? '[離線通用問句]' : '[規則庫]';
+      const bindings = question.bound_elements || (question.bound_element ? [question.bound_element] : []);
+      meta.textContent = `${generator}${bindings.length ? ` 綁定 ${bindings.join('、')}` : ''}`;
       item.append(text, answer, meta);
       resultQuestions.append(item);
     }
@@ -394,7 +395,6 @@
       if (q.stage !== lastStage) { lines.push(''); lines.push(`─── ${stageNames[q.stage] || q.stage} ───`); lines.push(''); lastStage = q.stage; }
       lines.push(`問：${q.text}`);
       lines.push('答：');
-      if (q.generated_by === 'llm') lines.push('[待 LLM 產生草稿，目前只有元件定位]');
     }
     return lines.join('\n');
   }
@@ -410,7 +410,16 @@
       run();
     }
   });
-  $('btn-clear').addEventListener('click', () => { $('case-text').value = ''; });
+  $('btn-clear').addEventListener('click', () => {
+    $('case-form').reset();
+    state.role = null;
+    state.chapter = null;
+    state.lastOutput = null;
+    $('step4').hidden = true;
+    $('export-area').hidden = true;
+    $('export-area').textContent = '';
+    $('case-text').focus();
+  });
   $('btn-copy').addEventListener('click', async () => {
     const t = buildText();
     try { await navigator.clipboard.writeText(t); alert('已複製'); }

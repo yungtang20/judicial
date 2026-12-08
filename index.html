@@ -3,66 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="0; url=02_網站/">
 <title>事實要件規則比對研究原型</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/02_網站/styles.css">
-<script defer src="/01_規則/question_library.js"></script>
-<script defer src="/01_規則/rule_engine.js"></script>
-<script defer src="/01_規則/question_engine.js"></script>
-<script defer src="/02_網站/app.js"></script>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>事實要件規則比對研究原型</h1>
-    <div class="sub">同一規則引擎的瀏覽器入口｜候選與問句均為研究草稿｜不作事實認定或法律結論</div>
-  </header>
-
-  <aside class="notice" aria-labelledby="synthetic-only-title">
-    <strong id="synthetic-only-title">僅限完全虛構資料</strong>
-    <p>請勿輸入真實案件、姓名、聯絡方式、地址或其他可識別資訊。關鍵詞只建立研究用元件狀態；輸出必須由具權人員核對事實、現行法源與程序。</p>
-  </aside>
-
-  <div id="error-box" role="alert" hidden></div>
-  <div id="loading" role="status">載入中……（讀取 15 個罪章資料）</div>
-
-  <main id="main" hidden>
-    <form id="case-form" action="/02_網站/index.html" method="post">
-      <fieldset class="card" id="step1">
-        <legend>步驟一：選受詢問人身分</legend>
-        <div class="radio-group" id="role-group"></div>
-      </fieldset>
-
-      <section class="card" id="step2" aria-labelledby="step2-title">
-        <h2 id="step2-title">步驟二：選罪章族群</h2>
-        <label for="chapter-select">罪章族群</label>
-        <select id="chapter-select" name="chapter" required>
-          <option value="">請選擇</option>
-        </select>
-      </section>
-
-      <section class="card" id="step3" aria-labelledby="step3-title">
-        <h2 id="step3-title">步驟三：輸入虛構案情</h2>
-        <label for="case-text">虛構案情摘要</label>
-        <p id="case-text-hint" class="hint">只輸入不存在的人物與事件。系統不會把這個頁面標示的待生成問句當成已完成的 AI 輸出。</p>
-        <textarea id="case-text" name="caseText" aria-describedby="case-text-hint" required placeholder="例：虛構報案人稱於超商內發現一名男子將商品放入背包未結帳即離開，現場監視器已調閱。"></textarea>
-        <button class="btn" id="btn-run" type="submit">產出研究草稿（Ctrl+Enter）</button>
-        <button class="btn secondary" id="btn-clear" type="button">清空</button>
-      </section>
-    </form>
-
-    <section class="card" id="step4" aria-labelledby="step4-title" aria-live="polite" hidden>
-      <h2 id="step4-title">步驟四：研究草稿</h2>
-      <div id="result-summary"></div>
-      <div id="result-charges"></div>
-      <div id="result-questions"></div>
-      <button class="btn" id="btn-copy" type="button">複製全文</button>
-      <button class="btn secondary" id="btn-export" type="button">匯出 .txt</button>
-      <button class="btn secondary" id="btn-print" type="button">列印</button>
-      <pre id="export-area" class="export-area" hidden></pre>
-    </section>
-  </main>
-  <noscript><p role="alert">此研究原型需要 JavaScript；未啟用時不會讀取或處理任何輸入。</p></noscript>
-</div>
+<p><a href="02_網站/">前往事實要件規則比對研究原型</a></p>
 </body>
 </html>

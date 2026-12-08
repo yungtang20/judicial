@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>事實要件規則比對研究原型</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/02_網站/styles.css">
-<script defer src="/01_規則/question_library.js"></script>
-<script defer src="/01_規則/rule_engine.js"></script>
-<script defer src="/01_規則/question_engine.js"></script>
-<script defer src="/02_網站/app.js"></script>
+<link rel="stylesheet" href="styles.css">
+<script defer src="../01_規則/question_library.js"></script>
+<script defer src="../01_規則/rule_engine.js"></script>
+<script defer src="../01_規則/question_engine.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 <div class="container">
@@ -27,7 +27,7 @@
   <div id="loading" role="status">載入中……（讀取 15 個罪章資料）</div>
 
   <main id="main" hidden>
-    <form id="case-form" action="/02_網站/index.html" method="post">
+    <form id="case-form" action="./" method="post">
       <fieldset class="card" id="step1">
         <legend>步驟一：選受詢問人身分</legend>
         <div class="radio-group" id="role-group"></div>
@@ -44,7 +44,7 @@
       <section class="card" id="step3" aria-labelledby="step3-title">
         <h2 id="step3-title">步驟三：輸入虛構案情</h2>
         <label for="case-text">虛構案情摘要</label>
-        <p id="case-text-hint" class="hint">只輸入不存在的人物與事件。系統不會把這個頁面標示的待生成問句當成已完成的 AI 輸出。</p>
+        <p id="case-text-hint" class="hint">只輸入不存在的人物與事件。問句由本機規則產生，不會外傳案情，也不需設定 AI 服務。</p>
         <textarea id="case-text" name="caseText" aria-describedby="case-text-hint" required placeholder="例：虛構報案人稱於超商內發現一名男子將商品放入背包未結帳即離開，現場監視器已調閱。"></textarea>
         <button class="btn" id="btn-run" type="submit">產出研究草稿（Ctrl+Enter）</button>
         <button class="btn secondary" id="btn-clear" type="button">清空</button>

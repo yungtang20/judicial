@@ -14,7 +14,7 @@
   version: "1.1",
   spec_version: "v15",
   review_status: "R33/R34 已審校",
-  note: "本檔為「混合問句方案（C）」之核心要件規則庫。非核心要件缺口由 LLM 依 v15 第九節生成。",
+  note: "本檔為「混合問句方案（C）」之專用問句規則庫。其餘缺口由 question_engine 依元件種類產生離線中性問句。",
 
   // ===== 通用（跨罪章）=====
   common: {
