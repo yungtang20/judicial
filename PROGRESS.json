@@ -155,7 +155,8 @@
    "GAP-036",
    "GAP-037",
    "GAP-038",
-   "GAP-039"
+   "GAP-039",
+   "GAP-031"
   ],
   "screenshots": [
    "product/evidence/engineering-acceptance-20261128/screenshots/initial.png",
@@ -167,7 +168,7 @@
   ],
   "limitations": [
    "AI-available、live Provider、法律分析草稿生成與重新分析未執行（GAP-013 授權）。",
-   "程序檢查與證據事件無主程式 UI（GAP-030、GAP-031）。",
+   "程序檢查無主程式 UI（GAP-030）。證據事件 UI 已於 2026-12-08 補齊，但目前只評估可解析的離線研究 run，其他格式明確列為未評估。",
    "動態追問僅引擎／儲存／Node UI 測試，無桌面 E2E（缺分析 run 與 Provider）。",
    "非乾淨 Windows 機器、非目標機關環境；GATE-10／GATE-11 不得據此 PASS。",
    "法律審查、獨立安全審查、正式勤務核准均未完成。"
@@ -253,13 +254,16 @@
   },
   "G06": {
    "status": "PARTIAL",
-   "summary": "證據新增／撤回／修改會產生 EvidenceStaleness，列出受影響要件、問句與候選；Storage 分析 run 以來源修訂判定 IsStale 並已由整合測試驗證。矛盾與撤回只在引擎層驗證，Desktop 端到端與法律審查未完成。2026-11-28 工程驗收確認：EvidenceInvalidation 尚無 Application／Desktop 操作路徑（GAP-031），來源 revision 造成的 STALE 呈現則已實測。",
+   "summary": "2026-12-08 已補 schema v20、Application／Desktop 證據事件操作路徑與局部 STALE。Desktop 離線研究 E2E 實測撤回 E1 後，關聯分析 run 與問句轉為 STALE，事件影響與原因可讀回；無關產物不全案失效，無法解析的 run 列為未評估。GAP-031 工程缺口關閉；G06 仍因法律審查、其他分析格式與正式勤務驗收未完成而維持 PARTIAL。",
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
-    "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
-    "judicial3-product/tests/Judicial3.Architecture.Tests/LegalSkillContractFlowTests.cs"
+    "judicial3-product/src/Judicial3.Application/EvidenceApplication.cs",
+    "judicial3-product/src/Judicial3.Storage/SourceStore.Evidence.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/EvidenceEventTests.cs",
+    "product/evidence/20261208-evidence-events/offline-research-e2e.json",
+    "docs/adr/0012-evidence-event-invalidation.md"
    ],
-   "next": "以 Desktop 命令層補證據撤回／矛盾的操作路徑與 GATE-08 證據。"
+   "next": "完成法律、安全與正式勤務審查；其他分析格式另建可解析契約與局部失效驗收。"
   },
   "G07": {
    "status": "PARTIAL",

@@ -23,6 +23,10 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 問句保存為人工 `Draft`，每批 1 至 12 題，並記錄要件、法源與審查狀態。關閉程式後可重開同案讀回；追加案情後，舊分析與關聯問句會標為 `STALE`。這些操作只允許虛構案件與隔離資料目錄，不是法律審查或正式勤務功能。
 
+同頁「證據事件與局部失效」可追加虛構證據的新增、撤回或修改事件。事件會保存要件關聯與影響原因，只讓可解析離線研究 run 的關聯分析與問句轉為 `STALE`；其他格式明確列為未評估，不猜測全案失效，也不改變證明力或法律結論。
+
+「詢問與筆錄」頁籤的「AI 生成問句草稿」按鈕使用與分析相同的外傳預覽及單次確認流程。取消預覽不會產生 AI 問句；目前環境未執行 live Provider 驗收。
+
 同頁的程序受理與警權篩檢表單只處理虛構狀態，不落庫、不外傳。輸出固定 `RESEARCH_ONLY`、`HUMAN_REVIEW_REQUIRED`、`NOT_PERMITTED`，用於列出人工覆核檢查點，不判定程序合法性或准許勤務處置。
 
 使用下列命令驗證正式桌面入口。`--evidence` 必須指定新的輸出檔，程式會保存畫面與唯讀 SQLite 交叉證據：
@@ -31,7 +35,7 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 dotnet run --project tools/Judicial3.UiHarness -c Release -- --offline-research-e2e --exe .\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.exe --evidence "$env:TEMP\judicial3-offline-research-unique.json"
 ```
 
-目前全方案測試為 570 項，桌面 UI 靜態測試為 12 項。GATE-09 仍為 `PARTIAL`，尚缺非實作者的獨立契約審查與全域法源權威決策。
+目前全方案測試為 573 項，桌面 UI 靜態測試為 12 項。GATE-09 仍為 `PARTIAL`，尚缺非實作者的獨立契約審查與全域法源權威決策。
 
 ## 可重跑驗證
 
@@ -62,9 +66,9 @@ pwsh -NoProfile -File tools/verify-zero-install.ps1 -Dotnet dotnet -EvidenceDire
 ## 已知限制
 
 - 公司端 L0、機關外傳核准範圍、B0/G0 專家評測、UI v1.4 原件及正式受理／破獲 Word 範本仍須取得對應證據。
-- 開啟 v2 測試資料庫時會依既有遷移鏈（v2→v3→…→v19，每步先寫一份遷移前備份）升級至目前 schema v19；正式資料遷移與公司實機驗收仍未完成。早期錯誤版本已建立的 v6 缺表資料庫不在本次自動補建範圍。
+- 開啟 v2 測試資料庫時會依既有遷移鏈（v2→v3→…→v20，每步先寫一份遷移前備份）升級至目前 schema v20；正式資料遷移與公司實機驗收仍未完成。早期錯誤版本已建立的 v6 缺表資料庫不在本次自動補建範圍。
 - 備份還原只接受本程式產生的備份檔名（解析到資料資料夾的 `backups/`），或以原生檔案對話框挑選的外部備份檔；還原目標資料夾一律由原生資料夾對話框選擇，還原只寫入該空資料夾，不會覆蓋目前資料庫。驗證方式見 `tools/verify-backup-restore.ps1`。
-- WebView2 NuGet 參考產生 `MSB3277` 的 WindowsBase 版本衝突警告；尚未完成根因排除與公司環境驗證。
+- WebView2 的 WPF 參考已在套件注入後排除，桌面與架構測試建置不再產生 `MSB3277`；公司環境驗證仍未完成。
 - 官方法規快照（`Judicial3.Legal.Sources.LawSnapshot`／`LawRefresh`／`LawImpact`）只有程式庫與離線測試，尚未介接 Application／Desktop，也未對官方端點實測；匯入結果固定 `IMPORTED_NOT_LEGALLY_REVIEWED`，事件日適用性固定 `NOT_VERIFIED`，影響清單只供人工分流、不宣告規則變更。`LawHistory` 只驗證呼叫端提供的官方回應；`ImpactTargetRegistry` 已補警權檢查點並由測試核對，其餘模組仍須逐項核對。
 - 詐欺／債務離線研究已接入 Desktop，其他警政程序與案類尚未接入。警政結果固定 `RESEARCH_ONLY`／`NOT_PERMITTED`，分析候選與法律結論固定 `WITHHELD`，問句為 `UNAPPROVED_RESEARCH_DRAFT`。Python golden fixture 逐欄對照與法律審查均未完成。
 - AI 產出的分析與問句皆為草稿，須人工確認。元素級分析可儲存來源引文座標，但尚未連結已核驗的法源版本；動態追問已可在詢問頁籤產生、審查、回答與結束，草稿固定 `WITHHELD`、回答僅為未驗證陳述，法律適切性審查尚未完成；偵查品質檢查尚未打通。

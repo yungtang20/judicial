@@ -1,0 +1,63 @@
+BLOCKED: 環境存在 AI Key，但未設定 JUDICIAL3_E2E_AI_ALLOW_EXTERNAL=1 或模型屬禁用清單；AI 步驟改標 NOT_RUNNABLE。
+桌面程式：C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\artifacts\desktop\Judicial3.Desktop.exe
+證據目錄：C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\.audit\final4-phase3
+AI Key：無（AI 步驟預期 NOT_RUNNABLE）
+案情來源：GOLD_CASES_v1.0.json:GC-01（核定虛構案例）
+
+===== 情境：ai-unavailable =====
+[PASS] attach-first-run — https://judicial3-dev.local/index.html
+[PASS] create-case — caseId=62892da2-eba2-4364-8455-d3d3e9b8fc4c；名稱=【虛構】1151111E2E詐欺測試案（62892da2-eba2-4364-8455-d3d3e9b8fc4c）
+[PASS] append-source — 來源 1｜敘事｜2026-12-08T18:57:49.6079061+08:00｜2026年10月3日，甲在某二手交易平台向暱稱「小芸」的賣家購買手機，約定價金新台幣12,000元。甲依對方提供的帳號轉帳12,000元後，賣家隨即封鎖甲的聯絡方式，商品始終未寄出。甲保存了轉帳明細與完整對話紀錄。受理員警比對帳號，發現該帳戶同月已有3件類似申訴，帳戶名義人為乙，但提領地點與乙的居住地相距遙遠。
+[PASS] ai-settings-memory-only-key — 已儲存：Gemini｜gemini-2.5-flash｜Key 僅暫存於本次執行記憶體
+[PASS] ai-settings-switch-default — 既有設定切換後，Provider、Model 與作用中名稱一致
+[PASS] ai-settings-reject-partial-write — 超長 API Key 被拒絕，且設定清單無部分寫入
+[PASS] ai-settings-delete-nonactive — 非啟用設定刪除後不可見，預設設定與金鑰狀態正確
+[PASS] procedure-review-ui — RESEARCH_ONLY｜HUMAN_REVIEW_REQUIRED｜NOT_PERMITTED
+[PASS] police-powers-review-ui — RESEARCH_ONLY｜HUMAN_REVIEW_REQUIRED｜NOT_PERMITTED
+[PASS] ai-generate-analysis — 未提供 Key：已顯示外傳預覽（policy=政策結果：Block）並取消；未外傳、未產生草稿
+[PASS] add-participant-victim — 甲｜角色=Victim｜id=ea0fea54-bd9c-4fe0-aa26-6031e4df61d5
+[PASS] ai-generate-questions-cancel — 問句預覽類別正確；取消後無外傳、無 AI 問句
+[PASS] add-opening-question — 
+      
+        問句：妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+        開放式第一題草稿
+      
+      目的：釐清詐術內容與交付財物過程（虛構測試）
+      
+      人工建立｜建立：2026/12/8 下午6:57:54｜尚未實際提出
+      
+      
+      人工確認問句
+      
+      待確認
+    
+[PASS] confirm-question — 已確認
+[PASS] mark-question-asked — 已標記為實際提出
+[PASS] record-answer — 對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+[PASS] edit-and-save-brief — toast=條陳已建立草稿版本（未確認）；confirm=條陳已確認；meta=條陳版本 1｜狀態：已確認｜槽位：Acceptance；brief-output.length=327
+[PASS] word-cta-removed — btn-export-brief-docx 不存在；btn-copy-brief-output 存在
+[PASS] attach-second-run — https://judicial3-dev.local/index.html
+[PASS] reopen-case-persisted — caseId=62892da2-eba2-4364-8455-d3d3e9b8fc4c
+[PASS] reopen-readback-chain — 條陳版本 1｜狀態：已確認｜槽位：Acceptance
+[PASS] opening-question-defaults — 省略文字與目的時，實際命令回傳既有中立範本
+  OK: 唯讀連線拒絕寫入 → SQLite Error 8: 'attempt to write a readonly database'.
+  查詢：case_record → id=62892da2-eba2-4364-8455-d3d3e9b8fc4c revision=1 name=【虛構】1151111E2E詐欺測試案
+  OK: 來源已寫入且為虛構案情 → 1 筆；revision=1
+  OK: 案件 revision 與來源 revision 一致（來源 → 案件） → case=1, source=1
+  查詢：analysis_draft → 0 筆（AI 步驟 NOT_RUNNABLE，無草稿）
+  OK: 虛構被害人已寫入 → 甲/Victim
+  OK: 問句已寫入且經人工確認 → Confirmed:妳是如何發現受騙的？對方當時用什麼理由要求妳操作？
+  OK: 問句引用來源 revision（問答 → 來源） → question_source.revision=1, source=1
+  OK: 實際回答已寫入並繫於該問句 → 1 筆：對方自稱是網購客服，說我的訂單被重複扣款，要我照指示操作自動櫃員機辦理退款，後來才發現錢被轉走了。
+  OK: 條陳已寫入且為已確認受理條陳 → Confirmed/Acceptance/rev1
+  OK: 條陳來源版本等於案件當前 revision（條陳 → 來源） → brief.source_revision=1, case=1
+  OK: 條陳內文含本次 UI 編輯內容（條陳 → 人工編輯） → sections=1；heading=受理條陳
+  OK: 條陳 Word 匯出 CTA 移除後無新 Word 版本登記（純文字交付） → 無任何 document_version（受理條陳純文字交付，不產 Word）
+[PASS] no-console-errors — title='案件管理系統'（第一次）／'案件管理系統'（第二次）；console 錯誤 0
+證據：C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\.audit\final4-phase3\evidence-ai-unavailable.json
+NOT_RUNNABLE：ai-available（環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。）→ C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\.audit\final4-phase3\evidence-ai-available.json
+
+=== 結果 ===
+ai-unavailable：PASS
+ai-available：NOT_RUNNABLE — 環境未提供 AI Key（JUDICIAL3_E2E_AI_KEY／J3_API_KEY／NVAPI_KEY／GEMINI_API_KEY 皆未設定）；不得杜撰 AI 生成結果。
+RESULT: PASS

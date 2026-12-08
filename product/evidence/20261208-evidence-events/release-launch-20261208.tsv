@@ -1,0 +1,21 @@
+ts	phase	decision	why	evidence	result
+2026-12-07T23:16:25Z	frame	使用既有乾淨隔離工作樹與 main 9f355977 作為基線	保護主工作樹並讓所有變更可重現	git status; git worktree list	VERIFIED
+2026-12-07T23:16:25Z	frame	技術交付與正式勤務核准分開判定	法律、安全、目標機關環境及具權核准不能由代理自行簽認	PROGRESS.json; ACCEPTANCE_CRITERIA.json	open
+2026-12-07T23:16:25Z	baseline	執行 locked restore、Release build 與全方案測試	建立修改前的可重現工程基線	dotnet restore/build/test; local://2.log	570 passed; 0 failed; MSB3277 warnings
+2026-12-07T23:16:25Z	baseline	執行靜態規則資料、案例、問句與整合檢查	建立獨立靜態原型的工程基線	node check/test/audit/integration; local://1.log	15 chapters; 21 cases; 71 questions; PASS
+2026-12-07T23:16:25Z	baseline	掃描靜態網站舊式 Web 平台模式	先排除常見平台風險再進行功能審查	modern-web-guidance legacy-scan 02_網站	0 findings; 52 rules; subset only
+2026-12-07T23:56:41Z	engine	瀏覽器與 Node 共用同一規則及問句引擎	21 個案例先前全缺反證自檢且有狀態分歧	02_評測/browser-contract-test.js	21 cases identical; Node 21 passed; audit 71 zero issues
+2026-12-08T00:21:11Z	web	統一網站入口、共用引擎、無障礙與安全標頭	兩入口路徑分歧且原型產品表示不實	agent-browser root/direct flows; axe 0 violations; browser-contract-test.js	VERIFIED
+2026-12-08T00:44:29Z	desktop-ai	補齊設定命令契約並修正切換、刪除與驗證順序	原命令被 UnknownCommand 拒絕且設定狀態不一致	.audit/ai-settings-after/evidence-ai-unavailable.json	Phase3 PASS; config lifecycle 3 PASS; console 0
+2026-12-08T00:59:59Z	build	回復無效 WPF 修正並保留既有 MSB3277 警告	三種排除方式均失敗，依停止條件不再修改同一根因	local://8.log; local://9.log	BLOCKED: MSB3277 remains; nullable warnings fixed
+2026-12-08T01:33:06Z	desktop-procedure	補程序與警權篩檢 UI 並以 DOM click 排除 CDP 座標干擾	原引擎存在但使用者無操作路徑	.audit/append-source-dom-click/evidence-ai-unavailable.json	Phase3 PASS; both review UIs PASS; console 0
+2026-12-08T02:20:02Z	delivery	提交工程候選與證據索引	保留可重現修正而不改寫 main、不推送、不部署	c714ee2b0f80d6803238d82947bbb0490792d5bb; c15f10f2be841150c4fd549dcf90173092a13dfe	clean branch; 21 code/docs paths + evidence update
+2026-12-08T02:22:40Z	verification	發行檔、備份還原、靜態網站與弱點掃描完成	以實際產物與可重跑命令驗證候選	.audit/published-phase3-final; .audit/final-phase4; .audit/final-backup-restore; product/evidence/engineering-candidate-20261208.json	PASS with MSB3277 open
+2026-12-08T02:22:40Z	review	獨立 reviewer 無法執行	三次委派皆因 deepseek-v4.1-flash 已停用返回 410	agent://AshamedFly; agent://IndividualCheetah; agent://ActiveRaven	BLOCKED: GATE-12 and independent security review
+2026-12-08T11:22:56Z	build	排除 WebView2 注入的 WPF-only 參考	桌面不使用 WPF，原參考造成可消除的 MSB3277	product/evidence/20261208-evidence-events/build.txt	VERIFIED: Release solution 0 warnings; 0 errors
+2026-12-08T11:22:56Z	desktop-questions	補 AI 問句外傳預覽入口與取消驗收	dispatcher 已存在但使用者無 UI 入口	product/evidence/20261208-evidence-events/ai-questions/evidence-ai-unavailable.json; product/evidence/20261208-evidence-events/phase4/evidence-phase4-exit.json	PASS: cancel has no egress or AI question; live Provider NOT_RUNNABLE
+2026-12-08T11:22:56Z	evidence-events	以 schema v20 保存附加事件並計算局部 STALE	來源 revision STALE 不能取代證據撤回或矛盾	docs/adr/0012-evidence-event-invalidation.md; product/evidence/20261208-evidence-events/offline-research-e2e.json	PASS: related run/questions STALE; reasons persist; unassessed formats explicit
+2026-12-08T11:22:56Z	desktop-brief	條陳草稿完成讀回後才顯示保存成功	新增讀回命令暴露既有 toast／currentBriefs 競態	product/evidence/20261208-evidence-events/phase4/evidence-phase4-exit.json	PASS: save then confirm and reopen readback
+2026-12-08T11:22:56Z	verification	重建 UiHarness 後驗證發布產物與備份還原	舊 harness 曾輸出已刪除的 F-06，不採認該次結果	product/evidence/20261208-evidence-events/tests.txt; build.txt; phase4; backup-restore	573 tests PASS; 0 warnings; Phase3/4 PASS; evidence E2E PASS; restore 16/16
+2026-12-08T11:22:56Z	review	本輪獨立 reviewer 仍無法執行	五次委派皆持續因 deepseek-v4.1-flash 已停用返回 410，停止相同重試	agent://EvidenceModelReview; agent://DesktopFlowReview; agent://EvidenceModelReviewer; agent://DesktopFlowReviewer; agent://ReleaseDiffReview	BLOCKED: independent review remains incomplete
+2026-12-08T11:22:56Z	delivery	提交已驗證程式修正	只提交實際程式與測試差異，不推送、不部署、不改寫 main	07cd9da5bfc0f523469e3696cb9abac7b73285c1	VERIFIED: app.js 63 insertions/1 deletion; no whole-file line-ending rewrite

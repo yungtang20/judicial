@@ -1,0 +1,23 @@
+  Judicial3.Domain -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Domain\bin\Release\net10.0\Judicial3.Domain.dll
+  Judicial3.Privacy -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Privacy\bin\Release\net10.0\Judicial3.Privacy.dll
+  Judicial3.Legal -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Legal\bin\Release\net10.0\Judicial3.Legal.dll
+  Judicial3.Domain.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Domain.Tests\bin\Release\net10.0\Judicial3.Domain.Tests.dll
+  Judicial3.TemplateCheck -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tools\Judicial3.TemplateCheck\bin\Release\net10.0\Judicial3.TemplateCheck.dll
+  Judicial3.Ai -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Ai\bin\Release\net10.0-windows\Judicial3.Ai.dll
+  Judicial3.Privacy.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Privacy.Tests\bin\Release\net10.0\Judicial3.Privacy.Tests.dll
+  Judicial3.Legal.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Legal.Tests\bin\Release\net10.0\Judicial3.Legal.Tests.dll
+  Judicial3.TemplateCheck.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.TemplateCheck.Tests\bin\Release\net10.0\Judicial3.TemplateCheck.Tests.dll
+  Judicial3.Application -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Application\bin\Release\net10.0\Judicial3.Application.dll
+  Judicial3.Ai.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Ai.Tests\bin\Release\net10.0-windows\Judicial3.Ai.Tests.dll
+  Judicial3.Storage -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Storage\bin\Release\net10.0\Judicial3.Storage.dll
+  Judicial3.Composition -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Composition\bin\Release\net10.0-windows\Judicial3.Composition.dll
+  Judicial3.Storage.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Storage.Tests\bin\Release\net10.0\Judicial3.Storage.Tests.dll
+  Judicial3.SourceCheck -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tools\Judicial3.SourceCheck\bin\Release\net10.0\Judicial3.SourceCheck.dll
+  Judicial3.Desktop -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\src\Judicial3.Desktop\bin\Release\net10.0-windows\Judicial3.Desktop.dll
+  Judicial3.Architecture.Tests -> C:\Users\yungtang\AppData\Local\Temp\judicial-release-audit-20261208\judicial3-product\tests\Judicial3.Architecture.Tests\bin\Release\net10.0-windows\Judicial3.Architecture.Tests.dll
+
+建置成功。
+    0 個警告
+    0 個錯誤
+
+經過時間 00:00:34.85

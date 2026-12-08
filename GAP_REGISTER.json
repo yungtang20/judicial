@@ -1,6 +1,6 @@
 {
  "schema": "legal-skill-gap-register/v1",
- "updated_on": "2026-11-29",
+ "updated_on": "2026-12-08",
  "authority": "GOAL.md",
  "status_source": "PROGRESS.json",
  "status_vocabulary": [
@@ -591,16 +591,19 @@
    "id": "GAP-031",
    "goal": "G06",
    "severity": "P1",
-   "status": "OPEN",
+   "status": "CLOSED",
    "title": "證據新增／撤回／修改的失效傳播只有引擎與測試，無主程式操作路徑",
-   "detail": "EvidenceInvalidation 可依證據變更列出受影響要件、問句與候選，並有正反例測試；但 Application／Desktop 沒有證據新增、撤回或修改的命令與 UI。2026-12-03 以隔離虛構資料庫與 Desktop Release 組件實測：建立分析 run 後追加新來源，ListAnalysisRuns 的 IsStale 由 false 轉為 true；此 STALE 呈現來自來源 revision 變更，不是證據事件。EvidenceInvalidation 與 EvidenceStaleness 只存在於 Judicial3.Legal 引擎及其測試，未在 Storage／Application／Desktop 出現。",
+   "detail": "2026-12-08 已補 schema v20 的 append-only 證據事件、影響與問句影響表，以及 Application／Desktop 命令和表單。事件與局部 STALE 在同一 SQLite 交易寫入；撤回可沿用原要件關聯，無法解析的分析 run 明確列入未評估，不猜測失效範圍。隔離虛構資料的 Storage 測試與發布前 Desktop 離線研究 E2E 已驗證撤回 E1 後，關聯分析 run 與問句轉為 STALE，事件原因及影響可重開讀回。",
    "evidence": [
-    "judicial3-product/src/Judicial3.Legal/Analysis/EvidenceInvalidation.cs",
-    "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
-    "judicial3-product/src/Judicial3.Desktop/ui/app.js"
+    "judicial3-product/src/Judicial3.Domain/EvidenceEvent.cs",
+    "judicial3-product/src/Judicial3.Application/EvidenceApplication.cs",
+    "judicial3-product/src/Judicial3.Storage/SourceStore.Evidence.cs",
+    "judicial3-product/tests/Judicial3.Storage.Tests/EvidenceEventTests.cs",
+    "product/evidence/20261208-evidence-events/offline-research-e2e.json",
+    "docs/adr/0012-evidence-event-invalidation.md"
    ],
-   "impact": "GATE-06 的端到端證據失效傳播未完成；引擎測試通過與來源修訂 STALE 實測不等於證據事件驅動的使用者操作。",
-   "next_action": "由程式 agent 補證據事件命令、持久化與 UI 呈現（含撤回與矛盾），再補端到端測試；法律審查另列。",
+   "impact": "工程操作路徑缺口已關閉。目前只對可還原 FraudDebtDraft 的離線研究 run 計算影響；其他格式列入未評估。此結果不表示證據能力、證明力、法律正確性或正式勤務核准。",
+   "next_action": "工程項目關閉；法律、安全與正式勤務審查依既有 GATE 另行完成。其他分析格式需要失效傳播時，另立資料契約與測試，不得沿用本項宣稱已涵蓋。",
    "blocked_by": [],
    "owner_role": "PROGRAM_AGENT"
   },

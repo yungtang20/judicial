@@ -214,6 +214,8 @@ flowchart LR
 
 本節維護「上游事件 → 依賴條件 → 受影響資料 → 狀態／阻擋 → 歷史處理 → 待補驗收」的資料契約。**As-Is 僅限指定分支已存在的原始碼**；To-Be 不得用於判定已實作。工程實際是否 PASS 需另見 [`ACCEPTANCE.md`](./ACCEPTANCE.md)（DRAFT、未實測）。
 
+> **2026-12-08 工程候選補充**：`agent/release-audit-20261208` 的 SQLite **v20** 新增 `evidence_event`、`evidence_impact`、`evidence_question_impact`。事件、影響與關聯問句 STALE 在同一交易追加或更新；歷史分析與回答不刪除。`evidence_event` 保存證據識別碼、事件種類、明確要件關聯、備註及未評估 run；`evidence_impact` 保存 run、要件、候選與原因；`evidence_question_impact` 保存實際轉為 STALE 的問句。只對可還原 `FraudDebtDraft` 的離線研究 run 計算局部影響，其他格式列入未評估。這是工程候選，不改寫下列舊 main／PR7 基線，也不代表法律或正式勤務核准。詳見 ADR-0012。
+
 | ID／上游事件 | 觸發條件 | 影響對象及變化 | UI／交付限制 | 歷史與驗證 | 版本級別 |
 | --- | --- | --- | --- | --- | --- |
 | INV-001 新增原始來源 | `AppendSource` 比對成功，case revision +1 | **本案全部** `analysis_draft.state IN (Draft,Confirmed) → Stale` | 既有分析不得再顯示為最新已確認 | 原分析保留；驗證 `SourceStore.AppendSource` + regression | **As-Is MAIN** |

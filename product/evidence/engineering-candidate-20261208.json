@@ -8,9 +8,9 @@
   "repository": "yungtang20/judicial1",
   "branch": "agent/release-audit-20261208",
   "baselineCommitSha": "9f355977c589daed17f50bbc5125eea17f19d0e2",
-  "commitSha": "c714ee2b0f80d6803238d82947bbb0490792d5bb",
+  "commitSha": "07cd9da5bfc0f523469e3696cb9abac7b73285c1",
   "dirtyWorktree": false,
-  "schemaUserVersion": 19,
+  "schemaUserVersion": 20,
   "environment": {
     "os": "Windows 10.0.26200 x64",
     "dotnetSdk": "10.0.403",
@@ -20,24 +20,28 @@
   "fixtureId": "GOLD_CASES_v1.0.json:GC-01 and repository synthetic cases",
   "expected": "Repeatable desktop and static-web engineering candidate with no live provider call and no claim of operational approval.",
   "observed": {
-    "dotnetTests": "570 passed, 0 failed, 0 skipped",
+    "dotnetTests": "573 passed, 0 failed, 0 skipped",
     "desktopPhase3Published": "PASS",
-    "desktopPhase4": "PASS",
-    "backupRestore": "16 passed, 0 failed",
+    "desktopPhase4": "PASS with rebuilt UiHarness; stale F-06 observation absent",
+    "desktopEvidenceEventPublished": "PASS; related offline run and questions became STALE; impact reasons persisted",
+    "aiQuestionPreviewCancel": "PASS; no egress and no AI question after cancel; live Provider NOT_RUNNABLE without an authorized key",
+    "backupRestore": "16 passed, 0 failed; schema user_version=20",
     "staticRules": "15 chapters passed; 21 cases passed; 71 questions audited with 0 issues",
     "browserNodeContract": "21 cases produced identical rule and question outputs for two identities",
     "browserAccessibility": "axe-core WCAG A/AA: 0 violations, 0 incomplete",
     "nugetVulnerabilities": "No vulnerable packages reported by the configured NuGet source",
-    "buildWarnings": "MSB3277 remains in Judicial3.Architecture.Tests; no C# or xUnit warnings remain"
+    "buildWarnings": "0 warnings and 0 errors in Release solution and UiHarness builds"
   },
   "providerRequestCount": 0,
   "commands": [
     "dotnet restore Judicial3.sln --locked-mode",
     "dotnet build Judicial3.sln -c Release --no-restore --nologo",
+    "dotnet build tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj -c Release --no-restore --nologo",
     "dotnet test Judicial3.sln -c Release --no-build --nologo",
     "dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-x64 --self-contained true --no-restore -o artifacts/desktop",
     "Judicial3.UiHarness --phase3-e2e against artifacts/desktop/Judicial3.Desktop.exe",
     "Judicial3.UiHarness --phase4-e2e",
+    "Judicial3.UiHarness --offline-research-e2e against artifacts/desktop/Judicial3.Desktop.exe",
     "pwsh tools/verify-backup-restore.ps1",
     "node 03_轉換工具/check.js",
     "node 02_評測/test.js",
@@ -46,27 +50,39 @@
     "agent-browser a11y --tags wcag2a,wcag2aa",
     "dotnet list Judicial3.sln package --vulnerable --include-transitive"
   ],
-  "exitCodes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "exitCodes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   "artifacts": [
     {
       "path": "judicial3-product/artifacts/desktop/Judicial3.Desktop.exe",
-      "sha256": "a208fca0f0e4f5a0a4b0698953a3448bc4bba671c78c274960bd21580be0ddd6",
+      "sha256": "9946403ce0cf189bba98a5fa604a7afef637cc2d1f3f97bb6ab8fca16368457f",
       "bytes": 162304
     },
     {
-      "path": ".audit/published-phase3-final/evidence-ai-unavailable.json",
-      "result": "PASS"
+      "path": "product/evidence/20261208-evidence-events/ai-questions/evidence-ai-unavailable.json",
+      "result": "PASS; AI question preview cancel verified"
     },
     {
-      "path": ".audit/final-phase4",
-      "result": "PASS"
+      "path": "product/evidence/20261208-evidence-events/phase4/evidence-phase4-exit.json",
+      "result": "PASS with rebuilt UiHarness"
     },
     {
-      "path": ".audit/final-backup-restore/restore-evidence.json",
-      "result": "16 checks passed"
+      "path": "product/evidence/20261208-evidence-events/offline-research-e2e.json",
+      "result": "PASS; evidence withdrawal caused local STALE"
     },
     {
-      "path": ".audit/release-launch-20261208.tsv",
+      "path": "product/evidence/20261208-evidence-events/backup-restore/restore-evidence.json",
+      "result": "16 checks passed; schema user_version=20"
+    },
+    {
+      "path": "product/evidence/20261208-evidence-events/build.txt",
+      "result": "0 warnings; 0 errors"
+    },
+    {
+      "path": "product/evidence/20261208-evidence-events/tests.txt",
+      "result": "573 passed; 0 failed; 0 skipped"
+    },
+    {
+      "path": "product/evidence/20261208-evidence-events/release-launch-20261208.tsv",
       "result": "Decision trail"
     }
   ],
@@ -78,8 +94,6 @@
     "GAP-013: no authorized live Provider probe",
     "GAP-014 and GAP-015: no clean target Windows or agency environment verification",
     "GAP-016: independent legal, security, and operational review is incomplete",
-    "GAP-031: evidence-event persistence and invalidation require a separate versioned data-model unit",
-    "GATE-12: the delegated independent reviewer model is unavailable",
-    "MSB3277 remains unresolved after three rejected repair attempts"
+    "GATE-12: the delegated independent reviewer model is unavailable"
   ]
 }
