@@ -5,7 +5,12 @@
 // R34：追問須引用受詢問人自己的用語
 // R35：問句目的為取得準確資訊
 
-module.exports = {
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.QuestionLibrary = api;
+})(this, function () {
+  return {
   version: "1.1",
   spec_version: "v15",
   review_status: "R33/R34 已審校",
@@ -337,4 +342,5 @@ module.exports = {
       }
     }
   }
-};
+  };
+});

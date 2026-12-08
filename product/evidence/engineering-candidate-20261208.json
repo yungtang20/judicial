@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "templateOnly": false,
+  "acceptanceId": "DELIVERY-001",
+  "runId": "RELEASE-CANDIDATE-20261208",
+  "utcStartedAt": "2026-12-07T23:16:25Z",
+  "executorRole": "PROGRAM_AGENT",
+  "repository": "yungtang20/judicial1",
+  "branch": "agent/release-audit-20261208",
+  "baselineCommitSha": "9f355977c589daed17f50bbc5125eea17f19d0e2",
+  "dirtyWorktree": true,
+  "schemaUserVersion": 19,
+  "environment": {
+    "os": "Windows 10.0.26200 x64",
+    "dotnetSdk": "10.0.403",
+    "node": "24.17.0",
+    "webview2": "158.0.4370.61"
+  },
+  "fixtureId": "GOLD_CASES_v1.0.json:GC-01 and repository synthetic cases",
+  "expected": "Repeatable desktop and static-web engineering candidate with no live provider call and no claim of operational approval.",
+  "observed": {
+    "dotnetTests": "570 passed, 0 failed, 0 skipped",
+    "desktopPhase3Published": "PASS",
+    "desktopPhase4": "PASS",
+    "backupRestore": "16 passed, 0 failed",
+    "staticRules": "15 chapters passed; 21 cases passed; 71 questions audited with 0 issues",
+    "browserNodeContract": "21 cases produced identical rule and question outputs for two identities",
+    "browserAccessibility": "axe-core WCAG A/AA: 0 violations, 0 incomplete",
+    "nugetVulnerabilities": "No vulnerable packages reported by the configured NuGet source",
+    "buildWarnings": "MSB3277 remains in Judicial3.Architecture.Tests; no C# or xUnit warnings remain"
+  },
+  "providerRequestCount": 0,
+  "commands": [
+    "dotnet restore Judicial3.sln --locked-mode",
+    "dotnet build Judicial3.sln -c Release --no-restore --nologo",
+    "dotnet test Judicial3.sln -c Release --no-build --nologo",
+    "dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-x64 --self-contained true --no-restore -o artifacts/desktop",
+    "Judicial3.UiHarness --phase3-e2e against artifacts/desktop/Judicial3.Desktop.exe",
+    "Judicial3.UiHarness --phase4-e2e",
+    "pwsh tools/verify-backup-restore.ps1",
+    "node 03_轉換工具/check.js",
+    "node 02_評測/test.js",
+    "node 02_評測/browser-contract-test.js",
+    "node 01_規則/audit.js",
+    "agent-browser a11y --tags wcag2a,wcag2aa",
+    "dotnet list Judicial3.sln package --vulnerable --include-transitive"
+  ],
+  "exitCodes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "artifacts": [
+    {
+      "path": "judicial3-product/artifacts/desktop/Judicial3.Desktop.exe",
+      "sha256": "a208fca0f0e4f5a0a4b0698953a3448bc4bba671c78c274960bd21580be0ddd6",
+      "bytes": 162304
+    },
+    {
+      "path": ".audit/published-phase3-final/evidence-ai-unavailable.json",
+      "result": "PASS"
+    },
+    {
+      "path": ".audit/final-phase4",
+      "result": "PASS"
+    },
+    {
+      "path": ".audit/final-backup-restore/restore-evidence.json",
+      "result": "16 checks passed"
+    },
+    {
+      "path": ".audit/release-launch-20261208.tsv",
+      "result": "Decision trail"
+    }
+  ],
+  "testResult": "ENGINEERING_CANDIDATE_ONLY",
+  "reviewer": null,
+  "reviewedUtc": null,
+  "acceptanceState": "NOT_ACCEPTED",
+  "blockers": [
+    "GAP-013: no authorized live Provider probe",
+    "GAP-014 and GAP-015: no clean target Windows or agency environment verification",
+    "GAP-016: independent legal, security, and operational review is incomplete",
+    "GAP-031: evidence-event persistence and invalidation require a separate versioned data-model unit",
+    "GATE-12: the delegated independent reviewer model is unavailable",
+    "MSB3277 remains unresolved after three rejected repair attempts"
+  ]
+}

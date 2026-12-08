@@ -57,6 +57,9 @@ node 03_轉換工具/check.js
 # 執行規則測試
 node 02_評測/test.js
 
+# 比對瀏覽器與 Node 的規則及問句輸出
+node 02_評測/browser-contract-test.js
+
 # 執行問句審計
 node 01_規則/audit.js
 
@@ -64,7 +67,7 @@ node 01_規則/audit.js
 node 01_規則/integration.js 02_評測/cases/S14-INPUT-TE-001.json
 ```
 
-靜態網站入口是 [`02_網站/index.html`](02_網站/index.html)。[`render.yaml`](render.yaml) 從倉庫根目錄發布靜態檔案，並將根路徑導向此頁面；這項部署不包含 Windows 桌面程式。
+靜態網站入口是 [`02_網站/index.html`](02_網站/index.html)。網站與 Node 共用同一份規則及問句引擎，只接受虛構資料，候選與問句都是研究草稿。[`render.yaml`](render.yaml) 從倉庫根目錄發布靜態檔案，將根路徑導向此頁面，並設定同源 CSP、隱私與安全標頭；這項部署不包含 Windows 桌面程式。
 
 ## 其他目錄
 

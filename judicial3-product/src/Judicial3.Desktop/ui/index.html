@@ -209,6 +209,28 @@
             </div>
             <p id="offline-research-status" class="hint-text" role="status" aria-live="polite">候選與法律結論維持 WITHHELD；法源版本或項次不足時標為未核驗。</p>
           </form>
+
+          <form id="procedure-review-form" action="" method="post" class="mt-0-6" aria-labelledby="procedure-review-title">
+            <h5 id="procedure-review-title">程序受理與身分篩檢（研究用）</h5>
+            <p class="hint-text">只使用虛構狀態，不落庫、不外傳。輸出是人工覆核檢查點，不判定程序合法性或准許勤務處置。</p>
+            <div id="procedure-review-fields"></div>
+            <button type="submit" id="btn-procedure-review" class="btn-secondary">產生程序檢查點</button>
+            <p id="procedure-review-status" class="hint-text" role="status" aria-live="polite"></p>
+            <pre id="procedure-review-output" class="pre-wrap-break-260" hidden></pre>
+          </form>
+
+          <form id="police-powers-form" action="" method="post" class="mt-0-6" aria-labelledby="police-powers-title">
+            <h5 id="police-powers-title">警權篩檢（研究用）</h5>
+            <p class="hint-text">只核對虛構輸入與指定快照的對應，不判定個案要件、法源時點或強制處分合法性。</p>
+            <label for="police-powers-version">公布版本</label>
+            <select id="police-powers-version" class="form-control" required>
+              <option value="2011-04-27">2011-04-27（已登錄研究快照）</option>
+            </select>
+            <div id="police-powers-fields" class="mt-0-4"></div>
+            <button type="submit" id="btn-police-powers-review" class="btn-secondary">產生警權篩檢</button>
+            <p id="police-powers-status" class="hint-text" role="status" aria-live="polite"></p>
+            <pre id="police-powers-output" class="pre-wrap-break-260" hidden></pre>
+          </form>
         </div>
 
         <div class="section-divider">

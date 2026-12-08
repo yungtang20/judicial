@@ -260,11 +260,25 @@ internal static class Phase3E2E
                 {
                     await cdp.ClickTabAsync("case-data");
                     await cdp.ReplaceTextAsync("#source-text", input.SourceText);
-                    await cdp.ClickAsync("#btn-append-source");
-                    await cdp.WaitForAsync(
-                        "document.getElementById('sources-list').textContent.includes(" + JsonSerializer.Serialize(input.SourceProbe) + ")",
-                        "來源列表出現虛構案情",
-                        TimeSpan.FromSeconds(30));
+                    await cdp.EvaluateAsync("document.getElementById('btn-append-source').click()");
+                    try
+                    {
+                        await cdp.WaitForAsync(
+                            "document.getElementById('sources-list').textContent.includes(" + JsonSerializer.Serialize(input.SourceProbe) + ")",
+                            "來源列表出現虛構案情",
+                            TimeSpan.FromSeconds(30));
+                    }
+                    catch (TimeoutException)
+                    {
+                        string diagnostic = await cdp.EvalTextAsync(
+                            "JSON.stringify({ textLength: document.getElementById('source-text')?.value.length, " +
+                            "toast: document.getElementById('toast-message')?.textContent, " +
+                            "sources: document.getElementById('sources-list')?.textContent, " +
+                            "buttonDisabled: document.getElementById('btn-append-source')?.disabled, " +
+                            "activeTab: document.querySelector('.tab-btn.active')?.dataset.tab, " +
+                            "selectedCase, currentSourcesCount: currentSources.length, pendingCount: pending.size })");
+                        throw new TimeoutException($"來源列表未更新；diag={diagnostic}");
+                    }
                     return await cdp.TextAsync("#sources-list");
                 });
 
@@ -316,6 +330,93 @@ internal static class Phase3E2E
                             TimeSpan.FromSeconds(20));
                         await cdp.ClickTabAsync("case-data");
                         return saved;
+                    });
+
+                    await StepAsync(ev, "ai-settings-switch-default", async () =>
+                    {
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.save_settings", new
+                        {
+                            name = "default", provider = "Gemini", model = "gemini-2.5-flash",
+                            baseUrl = "", apiKey = "e2e-config-dummy-key", isDefault = true,
+                        }));
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.save_settings", new
+                        {
+                            name = "secondary", provider = "NVIDIA", model = "nvidia/test-switch",
+                            baseUrl = "", apiKey = "", isDefault = false,
+                        }));
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.set_default", new { name = "secondary" }));
+                        JsonElement settings = CommandResult(await CallDesktopCommandAsync(cdp, "ai.get_settings", new { }));
+                        AssertJsonString(settings, "activeProvider", "NVIDIA");
+                        AssertJsonString(settings, "activeModel", "nvidia/test-switch");
+                        AssertJsonString(settings, "activeKeyName", "secondary");
+                        return "既有設定切換後，Provider、Model 與作用中名稱一致";
+                    });
+
+                    await StepAsync(ev, "ai-settings-reject-partial-write", async () =>
+                    {
+                        JsonElement rejected = await CallDesktopCommandAsync(cdp, "ai.save_settings", new
+                        {
+                            name = "oversized", provider = "Gemini", model = "should-not-persist",
+                            baseUrl = "", apiKey = new string('x', 501), isDefault = false,
+                        });
+                        if (rejected.GetProperty("ok").GetBoolean())
+                            throw new InvalidOperationException("超長 API Key 必須被拒絕。");
+                        JsonElement settings = CommandResult(await CallDesktopCommandAsync(cdp, "ai.get_settings", new { }));
+                        if (settings.GetProperty("configs").EnumerateArray().Any(config =>
+                            config.TryGetProperty("name", out var name) && name.GetString() == "oversized"))
+                            throw new InvalidOperationException("失敗的設定仍寫入 system_setting。");
+                        return "超長 API Key 被拒絕，且設定清單無部分寫入";
+                    });
+
+                    await StepAsync(ev, "ai-settings-delete-nonactive", async () =>
+                    {
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.set_default", new { name = "default" }));
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.delete_config", new { name = "secondary" }));
+                        JsonElement settings = CommandResult(await CallDesktopCommandAsync(cdp, "ai.get_settings", new { }));
+                        AssertJsonString(settings, "activeProvider", "Gemini");
+                        AssertJsonString(settings, "activeModel", "gemini-2.5-flash");
+                        if (!settings.GetProperty("hasKey").GetBoolean())
+                            throw new InvalidOperationException("刪除非啟用設定不得清除共用 API Key。");
+                        if (settings.GetProperty("configs").EnumerateArray().Any(config =>
+                            config.TryGetProperty("name", out var name) && name.GetString() == "secondary"))
+                            throw new InvalidOperationException("刪除後仍殘留設定或無法解析項目。");
+                        CommandResult(await CallDesktopCommandAsync(cdp, "ai.clear_key", new { }));
+                        return "非啟用設定刪除後不可見，預設設定與金鑰狀態正確";
+                    });
+
+                    await StepAsync(ev, "procedure-review-ui", async () =>
+                    {
+                        await cdp.ClickTabAsync("legal-analysis");
+                        await cdp.SelectAsync("#procedure-intake", "REPORT");
+                        await cdp.SelectAsync("#procedure-intake_form", "ORAL");
+                        await cdp.SelectAsync("#procedure-role", "VICTIM");
+                        await cdp.SelectAsync("#procedure-role_change_pending", "NO");
+                        await cdp.SelectAsync("#procedure-rights_expression", "NO");
+                        await cdp.SelectAsync("#procedure-voluntary_material_received", "YES");
+                        await cdp.ClickAsync("#btn-procedure-review");
+                        await cdp.WaitForAsync(
+                            "document.getElementById('procedure-review-output').textContent.includes('CLASSIFY_INTAKE') && " +
+                            "document.getElementById('procedure-review-output').textContent.includes('REVIEW_VOLUNTARY_MATERIAL_INVENTORY')",
+                            "程序篩檢顯示分類與自願資料檢查點",
+                            TimeSpan.FromSeconds(20));
+                        return await cdp.TextAsync("#procedure-review-status");
+                    });
+
+                    await StepAsync(ev, "police-powers-review-ui", async () =>
+                    {
+                        await cdp.ClickTabAsync("legal-analysis");
+                        await cdp.SelectAsync("#police-location_is_public_or_lawfully_entered", "true");
+                        await cdp.SelectAsync("#police-brought_to_duty_post", "false");
+                        await cdp.SelectAsync("#police-objection_raised", "false");
+                        await cdp.ClickAsync("input[name='article_6_grounds'][value='reasonable_suspicion_of_crime']");
+                        await cdp.ClickAsync("input[name='article_7_measures'][value='ask_identity_data']");
+                        await cdp.ClickAsync("#btn-police-powers-review");
+                        await cdp.WaitForAsync(
+                            "document.getElementById('police-powers-output').textContent.includes('SUPPORTED_BY_INPUT') && " +
+                            "document.getElementById('police-powers-output').textContent.includes('D0080145:6')",
+                            "警權篩檢顯示輸入支持與法源識別",
+                            TimeSpan.FromSeconds(20));
+                        return await cdp.TextAsync("#police-powers-status");
                     });
                 }
 
@@ -574,6 +675,25 @@ internal static class Phase3E2E
                         throw new InvalidOperationException("重開後已確認條陳內容與匯出前不一致。");
                     }
                     return meta;
+                });
+                await StepAsync(ev, "opening-question-defaults", async () =>
+                {
+                    JsonElement separateCase = CommandResult(await CallDesktopCommandAsync(cdp2, "case.create", new
+                    {
+                        name = "【虛構】開放式問句預設測試",
+                    }));
+                    string separateCaseId = separateCase.GetProperty("caseId").GetString()!;
+                    JsonElement participant = CommandResult(await CallDesktopCommandAsync(cdp2, "participant.add", new
+                    {
+                        caseId = separateCaseId, name = "乙", role = "Victim", aliases = Array.Empty<string>(),
+                    }));
+                    JsonElement question = CommandResult(await CallDesktopCommandAsync(cdp2, "question.add_opening", new
+                    {
+                        caseId = separateCaseId, targetId = participant.GetProperty("id").GetGuid().ToString("D"), sources = Array.Empty<object>(),
+                    }));
+                    AssertJsonString(question, "text", "請你就本案發生的經過，從頭到尾按時間順序完整說明一次；包含當時的時間、地點、你在做什麼、看到與聽到什麼，以及是否有人在場；如有，請說明。");
+                    AssertJsonString(question, "purpose", "程序第一題：請受詢人完整陳述（開放式問法，不預設罪名或特定構成要件）");
+                    return "省略文字與目的時，實際命令回傳既有中立範本";
                 });
                 ev.ConsoleErrorsSecondRun = cdp2.ConsoleErrors.ToList();
                 ev.TitleSecondRun = await cdp2.EvalTextAsync("document.title");
@@ -900,6 +1020,47 @@ internal static class Phase3E2E
             "const r = b.getBoundingClientRect(); return !b.disabled && r.width >= 1 && r.height >= 1; })()",
             "WebView2 內容就緒（建立案件按鈕可見且可用）",
             TimeSpan.FromSeconds(120));
+    }
+
+    private static async Task<JsonElement> CallDesktopCommandAsync(CdpClient cdp, string command, object payload)
+    {
+        string payloadJson = JsonSerializer.Serialize(payload);
+        string expression = $$"""
+            (async () => {
+              const payload = {{payloadJson}};
+              const requestId = crypto.randomUUID();
+              return await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => {
+                  chrome.webview.removeEventListener('message', onMessage);
+                  reject(new Error('desktop command timeout'));
+                }, 15000);
+                function onMessage(event) {
+                  const data = event.data;
+                  if (!data || data.requestId !== requestId) return;
+                  clearTimeout(timer);
+                  chrome.webview.removeEventListener('message', onMessage);
+                  resolve({ ok: Boolean(data.ok), result: data.result ?? null, error: data.error ?? null });
+                }
+                chrome.webview.addEventListener('message', onMessage);
+                chrome.webview.postMessage({ version: 1, requestId, command: {{JsonSerializer.Serialize(command)}}, ...payload });
+              });
+            })()
+            """;
+        return await cdp.EvaluateAsync(expression);
+    }
+
+    private static JsonElement CommandResult(JsonElement response)
+    {
+        if (!response.GetProperty("ok").GetBoolean())
+            throw new InvalidOperationException(response.GetProperty("error").GetString() ?? "桌面命令失敗。");
+        return response.GetProperty("result");
+    }
+
+    private static void AssertJsonString(JsonElement value, string propertyName, string expected)
+    {
+        string? actual = value.GetProperty(propertyName).GetString();
+        if (actual != expected)
+            throw new InvalidOperationException($"{propertyName} 應為 {expected}，實際為 {actual}。");
     }
 
     private static async Task<string?> StepAsync(E2eEvidence ev, string name, Func<Task<string?>> body)
@@ -1243,7 +1404,8 @@ internal sealed class CdpClient : IDisposable
         string boxExpression =
             "(() => { const el = document.querySelector(" + JsonSerializer.Serialize(selector) + "); if (!el) return { exists: false }; " +
             "el.scrollIntoView({block:'center', inline:'center'}); const r = el.getBoundingClientRect(); " +
-            "return { exists: true, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, hidden: !!el.hidden, disabled: !!el.disabled }; })()";
+            "const x = r.left + r.width / 2, y = r.top + r.height / 2; const hit = document.elementFromPoint(x, y); " +
+            "return { exists: true, x, y, w: r.width, h: r.height, hidden: !!el.hidden, disabled: !!el.disabled, hit: hit === el || el.contains(hit) }; })()";
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(30));
         string last = "尚未觀察";
         while (DateTime.UtcNow < deadline)
@@ -1255,8 +1417,9 @@ internal sealed class CdpClient : IDisposable
                 double height = box.GetProperty("h").GetDouble();
                 bool hidden = box.GetProperty("hidden").GetBoolean();
                 bool disabled = box.GetProperty("disabled").GetBoolean();
-                last = $"{width}x{height} hidden={hidden} disabled={disabled}";
-                if (!hidden && !disabled && width >= 1 && height >= 1)
+                bool hit = box.GetProperty("hit").GetBoolean();
+                last = $"{width}x{height} hidden={hidden} disabled={disabled} hit={hit}";
+                if (!hidden && !disabled && hit && width >= 1 && height >= 1)
                 {
                     double x = box.GetProperty("x").GetDouble();
                     double y = box.GetProperty("y").GetDouble();

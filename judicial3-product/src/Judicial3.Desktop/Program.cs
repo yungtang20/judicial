@@ -663,7 +663,7 @@ internal sealed class Workbench : Form
         string dbBackup = Path.Combine(backupDir, BackupFilePolicy.CaseArchiveBackupFileName(id.Value, now));
         string dbSha256 = cases!.BackupSqliteToNewFile(dbBackup);
         string caseFolder = CaseFolder(id);
-        string filesBackup = null;
+        string? filesBackup = null;
         long filesBytes = 0;
         if (Directory.Exists(caseFolder))
         {
@@ -1182,7 +1182,10 @@ internal sealed class Workbench : Form
                 references.Add(new SourceReference(new SourceId(sourceId), rev, st, len));
             }
         }
-        var question = cases!.AddOpeningQuestion(ReadCaseId(root), new ParticipantId(targetId), content, aim, references, DateTimeOffset.Now, AnswerCommand.ReadOptionalParticipantId(root, "createdById"));
+        var question = cases!.AddOpeningQuestion(ReadCaseId(root), new ParticipantId(targetId),
+            content ?? OpeningQuestionTemplate.DefaultText,
+            aim ?? OpeningQuestionTemplate.DefaultPurpose,
+            references, DateTimeOffset.Now, AnswerCommand.ReadOptionalParticipantId(root, "createdById"));
         return new { id = question.Id.Value, text = question.Text, purpose = question.Purpose };
     }
 
@@ -1615,7 +1618,7 @@ internal sealed class Workbench : Form
     }
 
     // --- AI 多組設定（各組含名稱／提供者／BaseURL／Model／InvokeUrl／是否預設） ---
-    // API Key 不存於 SQLite（明文風險），僅透過 IAiKeyProvider（DPAPI）以設定名稱作 key 儲存。
+    // API Key 不存於 SQLite；目前桌面僅透過 IAiKeyProvider 在行程記憶體暫存。
 
     private object GetAiSettings() => new
     {
@@ -1643,6 +1646,7 @@ internal sealed class Workbench : Form
         {
             foreach (var s in cases!.ListSystemSettings().Where(x => x.Key.StartsWith("ai:config:", StringComparison.Ordinal)))
             {
+                if (string.IsNullOrWhiteSpace(s.Value)) continue;
                 var parts = s.Key.Split(':');
                 if (parts.Length < 3) continue;
                 var name = string.Join(":", parts.Skip(2));
@@ -1695,6 +1699,7 @@ internal sealed class Workbench : Form
         if (provider is not ("Gemini" or "NVIDIA" or "LightVela")) throw new ArgumentException("provider must be Gemini, NVIDIA or LightVela.");
         if (string.IsNullOrWhiteSpace(model) || model.Length > 200) throw new ArgumentException();
         if (!string.IsNullOrWhiteSpace(baseUrl) && baseUrl.Length > 500) throw new ArgumentException();
+        if (apiKey is { Length: > 500 }) throw new ArgumentException();
         string configJson = System.Text.Json.JsonSerializer.Serialize(new
         {
             provider, model, baseUrl,
@@ -1704,14 +1709,13 @@ internal sealed class Workbench : Form
         cases!.SetSystemSetting($"ai:config:{name}", configJson);
         if (isDefault)
         {
-            cases!.SetSystemSetting("ai_active_config", name);
             cases!.SetSystemSetting("ai_provider", provider);
             cases!.SetSystemSetting("ai_model", model.Trim());
+            cases!.SetSystemSetting("ai_active_config", name);
         }
         bool keySaved = false;
         if (!string.IsNullOrWhiteSpace(apiKey))
         {
-            if (apiKey.Length > 500) throw new ArgumentException();
             AiKeys.Save(AiKeyName, apiKey.Trim());
             keySaved = true;
         }
@@ -1728,9 +1732,6 @@ internal sealed class Workbench : Form
         if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("不可刪除目前啟用中的 AI 設定；請先切換至其他設定。");
         cases!.SetSystemSetting($"ai:config:{name}", string.Empty);
-        AiKeys.Clear(name);
-        if (string.Equals(name, active, StringComparison.OrdinalIgnoreCase))
-            cases!.SetSystemSetting("ai_active_config", "default");
         return new { name, deleted = true };
     }
 
@@ -1742,8 +1743,15 @@ internal sealed class Workbench : Form
         if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException();
         var cfg = cases!.GetSystemSetting($"ai:config:{name}");
         if (string.IsNullOrWhiteSpace(cfg.Value)) throw new KeyNotFoundException("AI 設定不存在。");
+        using var document = JsonDocument.Parse(cfg.Value);
+        string? provider = document.RootElement.GetProperty("provider").GetString();
+        string? model = document.RootElement.GetProperty("model").GetString();
+        if (provider is not ("Gemini" or "NVIDIA" or "LightVela") || string.IsNullOrWhiteSpace(model))
+            throw new InvalidDataException("AI 設定內容無效。");
+        cases!.SetSystemSetting("ai_provider", provider);
+        cases!.SetSystemSetting("ai_model", model.Trim());
         cases!.SetSystemSetting("ai_active_config", name);
-        return new { name, isDefault = true };
+        return new { name, provider, model = model.Trim(), isDefault = true };
     }
 
     private object ClearAiKey()

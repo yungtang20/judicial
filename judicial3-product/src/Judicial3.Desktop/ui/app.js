@@ -1600,7 +1600,166 @@ function escapeHtml(str) {
 }
 
 // 初始化所有按鈕與事件綁定
+const PROCEDURE_REVIEW_FIELDS = [
+  { key: 'intake', label: '受理形式', options: ['UNKNOWN', 'REPORT', 'COMPLAINT', 'DENUNCIATION'] },
+  { key: 'intake_form', label: '陳述方式', options: ['UNKNOWN', 'ORAL', 'WRITTEN'] },
+  { key: 'criminal_suspicion', label: '犯罪嫌疑', options: ['UNKNOWN', 'YES', 'NO'] },
+  { key: 'complaint_required', label: '告訴乃論', options: ['UNKNOWN', 'YES', 'NO'] },
+  { key: 'role', label: '受詢身分', options: ['UNKNOWN', 'SUSPECT', 'WITNESS', 'VICTIM', 'REPORTER'] },
+  { key: 'role_change_pending', label: '身分轉換中', options: ['UNKNOWN', 'YES', 'NO'] },
+  { key: 'rights_expression', label: '行使權利', options: ['UNKNOWN', 'YES', 'NO'] },
+  { key: 'victim_protection_scope', label: '被害保護範圍', options: ['UNKNOWN', 'YES', 'NO'] },
+  { key: 'voluntary_material_received', label: '收受自願資料', options: ['UNKNOWN', 'YES', 'NO'] },
+];
+const PROCEDURE_OPTION_LABELS = {
+  UNKNOWN: '未確認', YES: '是', NO: '否', REPORT: '報案', COMPLAINT: '告訴', DENUNCIATION: '告發',
+  ORAL: '言詞', WRITTEN: '書面', SUSPECT: '涉嫌人', WITNESS: '證人', VICTIM: '被害人', REPORTER: '報案人',
+};
+const POLICE_POWERS_BOOL_FIELDS = [
+  ['location_is_public_or_lawfully_entered', '公共場所或合法進入'],
+  ['designated_site_by_competent_supervisor', '主管長官指定場所'],
+  ['obvious_fact_of_carrying_harmful_object', '明顯危險物事實'],
+  ['brought_to_duty_post', '帶往勤務處所'],
+  ['identity_unverifiable_by_questioning_or_document', '詢問或文件仍無法查證身分'],
+  ['resisted', '發生抗拒'],
+  ['used_coercion', '使用強制力'],
+  ['command_center_notified', '已通報勤務指揮中心'],
+  ['designated_person_notified', '已通知指定親友或律師'],
+  ['objection_raised', '當場表示異議'],
+];
+const POLICE_POWERS_GROUNDS = [
+  ['reasonable_suspicion_of_crime', '合理懷疑犯罪嫌疑或之虞'],
+  ['known_information_about_crime', '對已發生或即將發生犯罪知情'],
+  ['prevent_specific_danger_to_life_or_body', '防止生命或身體具體危害'],
+  ['staying_where_major_crime_prepared_or_offender_hidden', '滯留重大犯罪預備或人犯藏匿處所'],
+  ['no_residence_or_stay_permit', '應有停居留許可而無許可'],
+  ['designated_place_or_checkpoint', '行經指定場所、路段或管制站'],
+];
+const POLICE_POWERS_MEASURES = [
+  ['stop_person_vehicle_or_craft', '攔停人、車、船或交通工具'],
+  ['ask_identity_data', '詢問身分資料'],
+  ['demand_identity_document', '令出示身分證明文件'],
+  ['inspect_body_or_belongings', '檢查身體或所攜帶物品'],
+];
+
+function createResearchSelect(prefix, key, labelText, items) {
+  const row = document.createElement('div');
+  row.className = 'input-row';
+  const label = document.createElement('label');
+  label.htmlFor = `${prefix}-${key}`;
+  label.textContent = labelText;
+  const select = document.createElement('select');
+  select.id = `${prefix}-${key}`;
+  select.className = 'form-control';
+  fillSelect(select, items.map(value => ({ value, text: PROCEDURE_OPTION_LABELS[value] ?? value })), null);
+  row.append(label, select);
+  return row;
+}
+
+function createPoliceCheckList(name, legendText, items) {
+  const fieldset = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = legendText;
+  fieldset.append(legend);
+  for (const [value, text] of items) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = name;
+    input.value = value;
+    label.append(input, document.createTextNode(text));
+    fieldset.append(label);
+  }
+  return fieldset;
+}
+
+function initializeResearchReviewForms() {
+  const procedure = document.getElementById('procedure-review-fields');
+  if (procedure) {
+    procedure.replaceChildren(...PROCEDURE_REVIEW_FIELDS.map(field =>
+      createResearchSelect('procedure', field.key, field.label, field.options)));
+  }
+  const police = document.getElementById('police-powers-fields');
+  if (police) {
+    const rows = POLICE_POWERS_BOOL_FIELDS.map(([key, label]) =>
+      createResearchSelect('police', key, label, ['', 'true', 'false']));
+    for (const [key] of POLICE_POWERS_BOOL_FIELDS) {
+      const select = rows.find(row => row.lastElementChild.id === `police-${key}`).lastElementChild;
+      fillSelect(select, [
+        { value: '', text: '未提供' }, { value: 'true', text: '是' }, { value: 'false', text: '否' },
+      ], null);
+    }
+    const elapsedRow = document.createElement('div');
+    elapsedRow.className = 'input-row';
+    const elapsedLabel = document.createElement('label');
+    elapsedLabel.htmlFor = 'police-elapsed-minutes-from-stop';
+    elapsedLabel.textContent = '攔停後經過分鐘數';
+    const elapsed = document.createElement('input');
+    elapsed.id = 'police-elapsed-minutes-from-stop';
+    elapsed.className = 'form-control';
+    elapsed.type = 'number';
+    elapsed.min = '0';
+    elapsed.step = '1';
+    elapsedRow.append(elapsedLabel, elapsed);
+    police.replaceChildren(
+      createPoliceCheckList('article_6_grounds', '查證身分事由（虛構輸入）', POLICE_POWERS_GROUNDS),
+      createPoliceCheckList('article_7_measures', '採取措施（虛構輸入）', POLICE_POWERS_MEASURES),
+      ...rows,
+      elapsedRow);
+  }
+}
+
+function showResearchResult(kind, result) {
+  const status = document.getElementById(`${kind}-status`);
+  const output = document.getElementById(`${kind}-output`);
+  if (status) status.textContent = `${result.status}｜${result.legal_assessment}｜${result.product_field_use}`;
+  if (output) {
+    output.textContent = JSON.stringify(result, null, 2);
+    output.hidden = false;
+  }
+}
+
+async function submitProcedureReview(event) {
+  event.preventDefault();
+  const state = Object.fromEntries(PROCEDURE_REVIEW_FIELDS.map(field => [
+    field.key, document.getElementById(`procedure-${field.key}`).value,
+  ]));
+  try {
+    showResearchResult('procedure-review', await call('procedure.review', { state }));
+  } catch (error) {
+    document.getElementById('procedure-review-status').textContent = error.message;
+    document.getElementById('procedure-review-output').hidden = true;
+  }
+}
+
+async function submitPolicePowersReview(event) {
+  event.preventDefault();
+  const checks = {};
+  for (const [key] of POLICE_POWERS_BOOL_FIELDS) {
+    const value = document.getElementById(`police-${key}`).value;
+    if (value) checks[key] = value === 'true';
+  }
+  for (const name of ['article_6_grounds', 'article_7_measures']) {
+    const selected = [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+    if (selected.length) checks[name] = selected;
+  }
+  const elapsed = document.getElementById('police-elapsed-minutes-from-stop').value;
+  if (elapsed) checks.elapsed_minutes_from_stop = Number(elapsed);
+  try {
+    showResearchResult('police-powers', await call('police-powers.review', {
+      published_version: document.getElementById('police-powers-version').value,
+      checks,
+    }));
+  } catch (error) {
+    document.getElementById('police-powers-status').textContent = error.message;
+    document.getElementById('police-powers-output').hidden = true;
+  }
+}
+
 function initEventListeners() {
+  initializeResearchReviewForms();
+  document.getElementById('procedure-review-form')?.addEventListener('submit', submitProcedureReview);
+  document.getElementById('police-powers-form')?.addEventListener('submit', submitPolicePowersReview);
   // 返回總覽
 
   // 頂部全域搜尋

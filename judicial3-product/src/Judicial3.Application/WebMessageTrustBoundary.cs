@@ -121,6 +121,8 @@ public static class WebMessageTrustBoundary
         ["ai.get_settings"] = new(BaseKeys, []),
         ["ai.save_settings"] = new([.. BaseKeys, "name", "provider", "model", "baseUrl", "apiKey", "isDefault"], []),
         ["ai.clear_key"] = new(BaseKeys, []),
+        ["ai.delete_config"] = new([.. BaseKeys, "name"], []),
+        ["ai.set_default"] = new([.. BaseKeys, "name"], []),
         ["ai.prepare_connection"] = new(BaseKeys, []),
         ["ai.test_connection"] = new([.. BaseKeys, "caseId", "revision", "previewId", "payloadSha256", "mappingSha256", "dataClass", "confirmed"], []),
         // SEC-DEC-20261114-01：AI 出站採「預覽＋逐次確認」兩步（一次性票據），取代一鍵直送。

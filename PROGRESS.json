@@ -1,6 +1,6 @@
 {
  "schema": "legal-skill-goal-progress/v1",
- "updated_on": "2026-12-04",
+ "updated_on": "2026-12-08",
  "authority": "GOAL.md",
  "acceptance_criteria": "ACCEPTANCE_CRITERIA.json",
  "gap_register": "GAP_REGISTER.json",

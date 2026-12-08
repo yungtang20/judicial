@@ -568,19 +568,24 @@
    "id": "GAP-030",
    "goal": "G07",
    "severity": "P1",
-   "status": "OPEN",
-   "title": "程序檢查與警權篩檢尚未接入 Application／Desktop",
-   "detail": "ProcedureReview 與 PolicePowersScreen 已有引擎與行為測試，但 Application 與 Desktop 無對應命令或頁面；使用者在主程式內無法執行程序檢查或看到檢查點狀態。模組輸出固定 RESEARCH_ONLY／NOT_PERMITTED／HUMAN_REVIEW_REQUIRED，尚未形成可操作流程。",
+   "status": "IN_PROGRESS",
+   "title": "程序檢查與警權篩檢已接入 Desktop，待獨立驗證與法律審查",
+   "detail": "ProcedureReview 與 PolicePowersScreen 已經由信任邊界命令接到原生 Desktop 表單。2026-12-08 Phase 3 以虛構狀態實際操作並看到 CLASSIFY_INTAKE、REVIEW_VOLUNTARY_MATERIAL_INVENTORY、SUPPORTED_BY_INPUT 及 D0080145 來源識別；輸出固定 RESEARCH_ONLY／NOT_PERMITTED／HUMAN_REVIEW_REQUIRED，console 錯誤為 0。此工程結果不構成程序合法性或法律審查通過。",
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Police/ProcedureReview.cs",
     "judicial3-product/src/Judicial3.Legal/Police/PolicePowersScreen.cs",
-    "judicial3-product/src/Judicial3.Application/",
-    "judicial3-product/src/Judicial3.Desktop/Program.cs"
+    "judicial3-product/src/Judicial3.Application/WebMessageTrustBoundary.cs",
+    "judicial3-product/src/Judicial3.Desktop/Program.cs",
+    "judicial3-product/src/Judicial3.Desktop/ui/app.js",
+    "judicial3-product/tools/Judicial3.UiHarness/Phase3E2E.cs"
    ],
-   "impact": "GATE-07 工程層只有引擎測試，沒有主程式操作路徑與狀態呈現；不得以引擎測試宣稱程序檢查功能已可用。",
-   "next_action": "由程式 agent 設計唯讀程序檢查命令與 UI（含 RESEARCH_ONLY／NOT_PERMITTED／HUMAN_REVIEW_REQUIRED 三狀態），補負例；法律審查另列。",
-   "blocked_by": [],
-   "owner_role": "PROGRAM_AGENT"
+   "impact": "GATE-07 已有主程式操作路徑與狀態呈現；獨立驗證、法律審查與正式勤務核准仍未完成，GATE-07 維持 PARTIAL。",
+   "next_action": "由非實作者重跑 Phase 3 與程序篩檢負例，再由法律審查者判定程序內容與 GATE-07。",
+   "blocked_by": [
+    "獨立驗證者",
+    "法律審查者"
+   ],
+   "owner_role": "HUMAN_REVIEWER / LEGAL_REVIEWER"
   },
   {
    "id": "GAP-031",

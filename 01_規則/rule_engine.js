@@ -2,8 +2,12 @@
 // Implements v14 layers 12 (12A rule calc + 12B counter-evidence) and 13 (exclusions).
 // Pure data + rules, no LLM.
 
-const fs = require('fs');
-const path = require('path');
+(function () {
+'use strict';
+
+const isNodeRuntime = typeof module !== 'undefined' && module.exports && typeof require === 'function';
+const fs = isNodeRuntime ? require('fs') : null;
+const path = isNodeRuntime ? require('path') : null;
 
 // Status constants
 const S = {
@@ -142,12 +146,9 @@ function determineState(charge, stateMap) {
   return 'not_charged';
 }
 
-// Main entry
+// Shared browser/Node entry with caller-loaded data.
 // stateMap: { "E-221-001": { status, source_raw, source_type, source_count }, ... }
-function run(chapterDir, stateMap) {
-  const chapter = JSON.parse(fs.readFileSync(path.join(chapterDir, 'charges.json'), 'utf-8'));
-  const elements = JSON.parse(fs.readFileSync(path.join(chapterDir, 'elements.json'), 'utf-8'));
-  const exclusionsData = JSON.parse(fs.readFileSync(path.join(chapterDir, 'exclusions.json'), 'utf-8'));
+function runFromData(chapter, elements, exclusionsData, stateMap) {
   const exclusions = Array.isArray(exclusionsData) ? exclusionsData : (exclusionsData.exclusions || []);
 
   // Candidate charges (12A)
@@ -263,10 +264,20 @@ function run(chapterDir, stateMap) {
   };
 }
 
-module.exports = { run, S, isPositive, normalizeStatus, chargeHolds };
+// Node entry retains the existing filesystem contract.
+function run(chapterDir, stateMap) {
+  const chapter = JSON.parse(fs.readFileSync(path.join(chapterDir, 'charges.json'), 'utf-8'));
+  const elements = JSON.parse(fs.readFileSync(path.join(chapterDir, 'elements.json'), 'utf-8'));
+  const exclusionsData = JSON.parse(fs.readFileSync(path.join(chapterDir, 'exclusions.json'), 'utf-8'));
+  return runFromData(chapter, elements, exclusionsData, stateMap);
+}
+
+const RuleEngine = { run, runFromData, S, isPositive, normalizeStatus, chargeHolds };
+if (isNodeRuntime) module.exports = RuleEngine;
+if (typeof window !== 'undefined') window.RuleEngine = RuleEngine;
 
 // CLI: node rule_engine.js <chapter_dir> <state_map.json>
-if (require.main === module) {
+if (isNodeRuntime && require.main === module) {
   const [chapterDir, stateFile] = process.argv.slice(2);
   if (!chapterDir || !stateFile) {
     console.error('Usage: node rule_engine.js <chapter_dir> <state_map.json>');
@@ -278,3 +289,4 @@ if (require.main === module) {
   const result = run(chapterDir, stateMap);
   console.log(JSON.stringify(result, null, 2));
 }
+})();

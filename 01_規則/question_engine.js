@@ -3,9 +3,13 @@
 // 核心要件（necessary + requires_one_of 群組）→ 查表
 // 其他缺口 → 標 `generated_by: llm`，由 LLM 依 v15 第九節措辭規則生成
 
-const fs = require('fs');
-const path = require('path');
-const QLIB = require('./question_library.js');
+(function () {
+'use strict';
+
+const isNodeRuntime = typeof module !== 'undefined' && module.exports && typeof require === 'function';
+const fs = isNodeRuntime ? require('fs') : null;
+const path = isNodeRuntime ? require('path') : null;
+const QLIB = isNodeRuntime ? require('./question_library.js') : window.QuestionLibrary;
 
 function loadChapters() {
   const chapterDirs = fs.readdirSync(path.join(__dirname, '..', '00_資料', '罪章'))
@@ -162,10 +166,12 @@ function generateQuestions(chapterId, stateMap, charges, elements, inquiredIdent
   return out;
 }
 
-module.exports = { generateQuestions, lookupQuestions, loadChapters };
+const QuestionEngine = { generateQuestions, lookupQuestions, loadChapters };
+if (isNodeRuntime) module.exports = QuestionEngine;
+if (typeof window !== 'undefined') window.QuestionEngine = QuestionEngine;
 
 // CLI: node question_engine.js <chapter_id> <state_map.json> [identity]
-if (require.main === module) {
+if (isNodeRuntime && require.main === module) {
   const [chapterId, stateFile, identity] = process.argv.slice(2);
   if (!chapterId || !stateFile) {
     console.error('Usage: node question_engine.js <chapter_id> <state_map.json> [identity]');
@@ -185,3 +191,4 @@ if (require.main === module) {
   );
   console.log(JSON.stringify({ s11_output: { spec_version: 'v15', chapter_id: chapterId, questions } }, null, 2));
 }
+})();

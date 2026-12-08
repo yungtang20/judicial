@@ -17,6 +17,18 @@ services:
       - path: /*
         name: Content-Type-Charset
         value: utf-8
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
     envVars:
       - key: NODE_VERSION
         value: 22.23.2

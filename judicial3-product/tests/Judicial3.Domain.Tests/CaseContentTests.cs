@@ -34,7 +34,7 @@ public sealed class CaseContentTests
         Assert.Throws<InvalidOperationException>(() => content.RecordAnswer(draftQuestion.Id, null, "回答", DateTimeOffset.UtcNow));
         content.ReviewQuestion(draftQuestion.Id, approve: true);
         content.RecordAnswer(draftQuestion.Id, null, "確認後可回答", DateTimeOffset.UtcNow);
-        Assert.Equal(1, content.Answers.Count);
+        Assert.Single(content.Answers);
         var answer = content.RecordAnswer(asked.Id, null, "我不知情。", DateTimeOffset.UtcNow);
         Assert.Equal("我不知情。", content.Answers.Last(a => a.QuestionId == asked.Id).Text);
         Assert.Equal(answer.Id, content.Answers[^1].Id);

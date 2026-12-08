@@ -23,6 +23,8 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 問句保存為人工 `Draft`，每批 1 至 12 題，並記錄要件、法源與審查狀態。關閉程式後可重開同案讀回；追加案情後，舊分析與關聯問句會標為 `STALE`。這些操作只允許虛構案件與隔離資料目錄，不是法律審查或正式勤務功能。
 
+同頁的程序受理與警權篩檢表單只處理虛構狀態，不落庫、不外傳。輸出固定 `RESEARCH_ONLY`、`HUMAN_REVIEW_REQUIRED`、`NOT_PERMITTED`，用於列出人工覆核檢查點，不判定程序合法性或准許勤務處置。
+
 使用下列命令驗證正式桌面入口。`--evidence` 必須指定新的輸出檔，程式會保存畫面與唯讀 SQLite 交叉證據：
 
 ```powershell

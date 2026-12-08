@@ -64,7 +64,7 @@ public sealed record QuestionRecord(
     IReadOnlyList<SourceReference> Sources,
     DraftState Review,
     QuestionStatus Status = QuestionStatus.Draft,
-    IReadOnlyList<QuestionElement> Elements = null,
+    IReadOnlyList<QuestionElement>? Elements = null,
     int Round = 1,
     int? FollowUpRound = null);
 
