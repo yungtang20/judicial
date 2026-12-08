@@ -20,6 +20,8 @@ let currentAnalysisRuns = [];
 let currentFollowUp = { exists: false };
 let currentIssues = [];
 let currentGaps = [];
+let currentEvidenceEvents = [];
+let currentEvidenceElements = [];
 let pendingEgress = null;
 let egressGeneration = 0;
 let uncertain = false;
@@ -355,6 +357,8 @@ async function reloadCaseDetails(caseId) {
     }
     currentIssues = await call('issue.list', { caseId });
     currentGaps = await call('gap.list', { caseId });
+    currentEvidenceEvents = await call('evidence.event.list', { caseId });
+    currentEvidenceElements = await call('evidence.element.list', { caseId });
     // 每案欄位：受理日期／罪名／承辦人員（承辦人員未設定時帶入系統設定的全局承辦警員）
     let globalOfficer = '';
     try {
@@ -385,6 +389,7 @@ async function reloadCaseDetails(caseId) {
     renderAnalysisRuns();
     renderFollowUp();
     renderCoreIssues();
+    renderEvidenceEvents();
 
     // 流程輔助：有已確認分析時顯示「下一步」按鈕
     const hasConfirmed = currentAnalyses.some(d => d.state === 'Confirmed');
@@ -1600,6 +1605,62 @@ function escapeHtml(str) {
 }
 
 // 初始化所有按鈕與事件綁定
+function renderEvidenceEvents() {
+  const elementSelect = document.getElementById('evidence-element-select');
+  if (elementSelect) {
+    const previous = new Set([...elementSelect.selectedOptions].map(option => option.value));
+    elementSelect.replaceChildren();
+    for (const element of currentEvidenceElements) {
+      const option = document.createElement('option');
+      option.value = element.id;
+      option.textContent = `${element.id}｜${element.name}`;
+      option.selected = previous.has(element.id);
+      elementSelect.append(option);
+    }
+  }
+  const list = document.getElementById('evidence-event-list');
+  if (!list) return;
+  list.replaceChildren();
+  for (const view of currentEvidenceEvents) {
+    const item = document.createElement('li');
+    item.className = 'item';
+    const impacts = view.runImpacts.map(impact =>
+      `${impact.elementId}（候選：${impact.candidateIds.join('、') || '無'}；${impact.reasons.join('、')}）`).join('；');
+    item.textContent = `${view.kind}｜${view.evidenceId}｜${impacts || '無已評估影響'}\n` +
+      `問句影響：${view.questionIds.length}｜未評估分析：${view.unassessedRunIds.length}${view.note ? `｜${view.note}` : ''}`;
+    item.style.whiteSpace = 'pre-wrap';
+    list.append(item);
+  }
+}
+
+async function submitEvidenceEvent(event) {
+  event.preventDefault();
+  if (!selectedCase) return;
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const kind = document.getElementById('evidence-kind-select').value;
+  const elementIds = [...document.getElementById('evidence-element-select').selectedOptions].map(option => option.value);
+  if (kind === 'Added' && elementIds.length === 0) {
+    document.getElementById('evidence-event-status').textContent = '新增證據至少選擇一個關聯要件。';
+    document.getElementById('evidence-element-select').focus();
+    return;
+  }
+  try {
+    const result = await call('evidence.event.add', {
+      caseId: selectedCase.caseId,
+      evidenceId: document.getElementById('evidence-id-input').value.trim(),
+      kind,
+      elementIds,
+      note: document.getElementById('evidence-note-input').value.trim() || null,
+    });
+    document.getElementById('evidence-event-status').textContent =
+      `已追加事件｜分析影響 ${result.runImpactCount}｜問句影響 ${result.questionImpactCount}｜未評估 ${result.unassessedRunIds.length}`;
+    await reloadCaseDetails(selectedCase.caseId);
+  } catch (error) {
+    document.getElementById('evidence-event-status').textContent = error.message;
+  }
+}
+
 const PROCEDURE_REVIEW_FIELDS = [
   { key: 'intake', label: '受理形式', options: ['UNKNOWN', 'REPORT', 'COMPLAINT', 'DENUNCIATION'] },
   { key: 'intake_form', label: '陳述方式', options: ['UNKNOWN', 'ORAL', 'WRITTEN'] },
@@ -1760,6 +1821,7 @@ function initEventListeners() {
   initializeResearchReviewForms();
   document.getElementById('procedure-review-form')?.addEventListener('submit', submitProcedureReview);
   document.getElementById('police-powers-form')?.addEventListener('submit', submitPolicePowersReview);
+  document.getElementById('evidence-event-form')?.addEventListener('submit', submitEvidenceEvent);
   // 返回總覽
 
   // 頂部全域搜尋
@@ -2130,8 +2192,8 @@ function initEventListeners() {
         });
         briefDirty = false;
         saveBriefBtn.hidden = true;
-        showToast('條陳已建立草稿版本（未確認）');
         await reloadCaseDetails(selectedCase.caseId);
+        showToast('條陳已建立草稿版本（未確認）');
       } catch (err) {
         showToast(err.message);
       }

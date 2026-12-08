@@ -154,7 +154,7 @@ public sealed class LegalSourceOperationTests : IDisposable
         Assert.Single(reopened.ListDocumentVersions(id));
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v9-*.bak"));
         using (var versionConnection = OpenRaw())
-            Assert.Equal(19L, ReadVersion(versionConnection));
+            Assert.Equal(20L, ReadVersion(versionConnection));
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public sealed class LegalSourceOperationTests : IDisposable
     {
         SourceStore.CreateNew(Pathname);
         using (var versionConnection = OpenRaw())
-            Assert.Equal(19L, ReadVersion(versionConnection));
+            Assert.Equal(20L, ReadVersion(versionConnection));
         using var connection = OpenRaw();
         foreach (string table in new[] { "ai_operation", "legal_source", "legal_source_verification" })
         {
@@ -508,7 +508,7 @@ public sealed class LegalSourceOperationTests : IDisposable
             Execute(repair, "DROP VIEW legal_source");
         var reopened = SourceStore.OpenExisting(Pathname);
         using (var versionConnection = OpenRaw())
-            Assert.Equal(19L, ReadVersion(versionConnection));
+            Assert.Equal(20L, ReadVersion(versionConnection));
         Assert.Equal("虛構來源", Assert.Single(reopened.ReadSources(id)).Text);
     }
 

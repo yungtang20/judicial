@@ -9,6 +9,7 @@ using Judicial3.Application;
 using Judicial3.Application.FollowUp;
 using Judicial3.Composition;
 using Judicial3.Domain;
+using Judicial3.Legal.Analysis;
 using Judicial3.Legal.Police;
 using SourceReference = Judicial3.Domain.SourceReference;
 using Microsoft.Web.WebView2.Core;
@@ -133,6 +134,9 @@ internal sealed class Workbench : Form
                 "participant.role.effective" => ListEffectiveRoleAssignments(root),
                 "fact.list" => ListFacts(root),
                 "fact.add" => AddFact(root),
+                "evidence.element.list" => ListEvidenceElements(root),
+                "evidence.event.list" => ListEvidenceEvents(root),
+                "evidence.event.add" => AddEvidenceEvent(root),
                 "reporter.list" => ListReporterClaims(root),
                 "reporter.add" => AddReporterClaim(root),
                 "candidate.list" => ListCandidateOffenses(root),
@@ -862,6 +866,70 @@ internal sealed class Workbench : Form
         }
         var fact = cases!.AddFact(ReadCaseId(root), content, factConfidence, factKind, references);
         return new { id = fact.Id.Value };
+    }
+
+    private object ListEvidenceElements(JsonElement root)
+    {
+        _ = ReadCaseId(root);
+        return OffenseCatalog.All.Select(element => new { id = element.Id, name = element.Name }).ToArray();
+    }
+
+    private object ListEvidenceEvents(JsonElement root) => cases!.ListEvidenceEvents(ReadCaseId(root))
+        .Select(view => new
+        {
+            eventId = view.Event.EventId.ToString("D"),
+            evidenceId = view.Event.EvidenceId,
+            kind = view.Event.Kind.ToString(),
+            elementIds = view.Event.ElementIds,
+            note = view.Event.Note,
+            unassessedRunIds = view.Event.UnassessedRunIds,
+            recordedAt = view.Event.RecordedAt,
+            runImpacts = view.RunImpacts.Select(impact => new
+            {
+                runId = impact.RunId.ToString("D"),
+                elementId = impact.ElementId,
+                candidateIds = impact.CandidateIds,
+                reasons = impact.Reasons
+            }).ToArray(),
+            questionIds = view.QuestionIds
+        }).ToArray();
+
+    private object AddEvidenceEvent(JsonElement root)
+    {
+        var id = ReadCaseId(root);
+        var evidenceElement = root.GetProperty("evidenceId");
+        var kindElement = root.GetProperty("kind");
+        var elementsElement = root.GetProperty("elementIds");
+        if (evidenceElement.ValueKind != JsonValueKind.String || kindElement.ValueKind != JsonValueKind.String ||
+            elementsElement.ValueKind != JsonValueKind.Array)
+            throw new ArgumentException();
+        string? evidenceId = evidenceElement.GetString();
+        if (string.IsNullOrWhiteSpace(evidenceId) || evidenceId.Length > 200 ||
+            !Enum.TryParse<EvidenceEventKind>(kindElement.GetString(), out EvidenceEventKind kind))
+            throw new ArgumentException();
+        var elementIds = new List<string>();
+        foreach (JsonElement item in elementsElement.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.String || item.GetString() is not { Length: > 0 } elementId)
+                throw new ArgumentException();
+            elementIds.Add(elementId);
+        }
+        if (elementIds.Count > 50) throw new ArgumentException();
+        string? note = null;
+        if (root.TryGetProperty("note", out JsonElement noteElement))
+        {
+            if (noteElement.ValueKind is not (JsonValueKind.String or JsonValueKind.Null)) throw new ArgumentException();
+            note = noteElement.GetString();
+            if (note?.Length > 2000) throw new ArgumentException();
+        }
+        EvidenceEventView view = cases!.RecordEvidenceEvent(id, evidenceId, kind, elementIds, note, DateTimeOffset.Now);
+        return new
+        {
+            eventId = view.Event.EventId.ToString("D"),
+            runImpactCount = view.RunImpacts.Count,
+            questionImpactCount = view.QuestionIds.Count,
+            unassessedRunIds = view.Event.UnassessedRunIds
+        };
     }
 
     private object ListReporterClaims(JsonElement root) => cases!.ListReporterClaimedOffenses(ReadCaseId(root))

@@ -12,7 +12,7 @@ public sealed class AiContractElementTests
     private const string Sanitized = "虛構案情：甲在超商拿取貨品未結帳。";
 
     private static string Element(string status = "Unknown", string inference = "SourceMissing",
-        object quotes = null, string offense = "竊盜罪（刑法第320條第1項）", string candStatus = "unknown",
+        object? quotes = null, string offense = "竊盜罪（刑法第320條第1項）", string candStatus = "unknown",
         string gapCategory = "SubjectiveEvidence", string gapText = "查證意圖")
     {
         string quotesJson = quotes is string q ? "[\"" + q + "\"]" : "[]";

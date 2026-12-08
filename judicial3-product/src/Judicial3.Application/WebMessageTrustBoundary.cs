@@ -80,6 +80,9 @@ public static class WebMessageTrustBoundary
         ["fact.list"] = new([.. BaseKeys, "caseId"], []),
         // fact.add 的 kind 為選填：未知時由儲存層沿用 Unknown，不讓命令層自選「已知事實」。
         ["fact.add"] = new([.. BaseKeys, "caseId", "text", "confidence", "sources"], ["kind"]),
+        ["evidence.element.list"] = new([.. BaseKeys, "caseId"], []),
+        ["evidence.event.list"] = new([.. BaseKeys, "caseId"], []),
+        ["evidence.event.add"] = new([.. BaseKeys, "caseId", "evidenceId", "kind", "elementIds"], ["note"]),
         ["reporter.list"] = new([.. BaseKeys, "caseId"], []),
         ["reporter.add"] = new([.. BaseKeys, "caseId", "participantId", "offenseText", "source"], []),
         ["candidate.list"] = new([.. BaseKeys, "caseId"], []),

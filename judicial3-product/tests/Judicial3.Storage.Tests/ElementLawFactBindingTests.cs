@@ -86,7 +86,7 @@ public sealed class ElementLawFactBindingTests : IDisposable
         SourceStore.CreateNew(Pathname);
 
         using var connection = OpenRaw();
-        Assert.Equal(19L, ReadVersion(connection));
+        Assert.Equal(20L, ReadVersion(connection));
         Assert.Equal(3L, Scalar(connection,
             "SELECT COUNT(1) FROM pragma_table_info('analysis_element') WHERE name IN ('article_key', 'law_version_id', 'verification_status')"));
         Assert.Equal(1L, Scalar(connection,
@@ -121,15 +121,15 @@ public sealed class ElementLawFactBindingTests : IDisposable
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v14-*.bak"));
 
         using var connection = OpenRaw();
-        Assert.Equal(19L, ReadVersion(connection));
+        Assert.Equal(20L, ReadVersion(connection));
     }
 
     [Fact]
-    public void VersionTwentyIsRefusedFailClosed()
+    public void VersionTwentyOneIsRefusedFailClosed()
     {
         SourceStore.CreateNew(Pathname);
         using (var connection = OpenRaw())
-            Execute(connection, "PRAGMA user_version = 20");
+            Execute(connection, "PRAGMA user_version = 21");
 
         Assert.Throws<InvalidDataException>(() => SourceStore.OpenExisting(Pathname));
     }

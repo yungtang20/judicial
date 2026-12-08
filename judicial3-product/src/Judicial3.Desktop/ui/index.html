@@ -307,6 +307,33 @@
           </div>
           <div id="review-items-container" class="mt-1"></div>
 
+          <form id="evidence-event-form" action="" method="post" aria-labelledby="evidence-event-title" class="mt-1">
+            <h5 id="evidence-event-title">證據事件與局部失效</h5>
+            <p class="hint-text">只記錄虛構事件與明確要件關聯。事件只追加，不撤回歷史、不改變證明力，也不作法律結論。</p>
+            <div class="input-row">
+              <label for="evidence-id-input">證據識別碼</label>
+              <input type="text" id="evidence-id-input" class="form-control" maxlength="200" required>
+              <label for="evidence-kind-select">事件類型</label>
+              <select id="evidence-kind-select" class="form-control w-180" required>
+                <option value="Added">新增</option>
+                <option value="Withdrawn">撤回</option>
+                <option value="Modified">修改或矛盾</option>
+              </select>
+            </div>
+            <div class="input-row mt-0-4">
+              <label for="evidence-element-select">關聯要件（撤回或修改無關聯時可留空）</label>
+              <select id="evidence-element-select" class="form-control" multiple size="5" aria-describedby="evidence-element-hint"></select>
+              <span id="evidence-element-hint" class="hint-text">新增證據至少選一項；撤回或修改可沿用原關聯。</span>
+            </div>
+            <div class="input-row mt-0-4">
+              <label for="evidence-note-input">備註（選填）</label>
+              <input type="text" id="evidence-note-input" class="form-control" maxlength="2000">
+              <button type="submit" id="btn-add-evidence-event" class="btn-secondary btn-compact">追加事件</button>
+            </div>
+            <p id="evidence-event-status" class="hint-text" role="status" aria-live="polite"></p>
+          </form>
+          <ul id="evidence-event-list" class="item-list"></ul>
+
         <div class="section-divider">
           <h4 class="section-title">⚖ Legal-Skills-Taiwan 法源整合</h4>
           <p class="hint-text">透過 Legal-Skills-Taiwan 技能登錄已查核法源（刑法、刑事訴訟法等），並顯示法條查證狀態。技能負責法律查詢與要件分析；主程式負責 UI 與案件資料。</p>
@@ -389,6 +416,7 @@
             </div>
             <div class="input-row mt-0-5">
               <button type="button" id="btn-start-opening-question" class="btn-secondary btn-compact" aria-label="開始正式詢問並建立開放式第一題">▶ 開始正式詢問：開放式第一題</button>
+              <button type="button" id="btn-ai-generate-questions" class="btn-secondary btn-compact" aria-label="以 AI 產生問句草稿並先預覽外傳內容">🤖 AI 生成問句草稿</button>
               <span id="qa-opening-status" class="hint-text m-0">每位受詢人只有一題開放式第一題；未實際提出前不得提出其他問句。</span>
             </div>
             <div class="input-row mt-0-5">

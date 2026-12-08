@@ -108,6 +108,8 @@ public interface ICaseStore
     void UpdateGapStatus(
         CaseId id, GapId gapId, GapStatus newStatus,
         string basis, string recordedBy, DateTimeOffset recordedAt);
+    void RecordEvidenceEvent(EvidenceEventRecord record, IReadOnlyList<EvidenceRunImpact> runImpacts, IReadOnlyList<Guid> questionIds);
+    IReadOnlyList<EvidenceEventView> ListEvidenceEvents(CaseId id);
     IReadOnlyList<IssueRecord> ListIssues(CaseId id);
     IReadOnlyList<GapRecord> ListGaps(CaseId id);
 }
@@ -123,6 +125,7 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     private const string DatabaseFileName = "development.sqlite3";
     private readonly FollowUpApplication followUps = new(store);
     private readonly OfflineLegalResearchApplication offlineResearch = new(store);
+    private readonly EvidenceApplication evidenceEvents = new(store);
 
     public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory)
     {
@@ -302,6 +305,11 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         CaseId id, Judicial3.Domain.GapId gapId, Judicial3.Domain.GapStatus newStatus,
         string basis, string recordedBy, DateTimeOffset recordedAt) =>
         store.UpdateGapStatus(id, gapId, newStatus, basis, recordedBy, recordedAt);
+
+    public EvidenceEventView RecordEvidenceEvent(CaseId id, string evidenceId, EvidenceEventKind kind,
+        IReadOnlyList<string> elementIds, string? note, DateTimeOffset recordedAt) =>
+        evidenceEvents.Record(id, evidenceId, kind, elementIds, note, recordedAt);
+    public IReadOnlyList<EvidenceEventView> ListEvidenceEvents(CaseId id) => store.ListEvidenceEvents(id);
 
     public IReadOnlyList<IssueRecord> ListIssues(CaseId id) => store.ListIssues(id);
     public IReadOnlyList<GapRecord> ListGaps(CaseId id) => store.ListGaps(id);

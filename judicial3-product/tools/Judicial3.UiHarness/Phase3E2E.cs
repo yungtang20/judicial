@@ -513,6 +513,20 @@ internal static class Phase3E2E
                     return await cdp.TextAsync("#participant-list");
                 });
 
+                await StepAsync(ev, "ai-generate-questions-cancel", async () =>
+                {
+                    await cdp.ClickTabAsync("interview");
+                    await cdp.ClickAsync("#btn-ai-generate-questions");
+                    await cdp.WaitForAsync("!document.getElementById('modal-egress-preview').hidden", "AI 問句外傳預覽開啟", TimeSpan.FromSeconds(60));
+                    string kind = await cdp.EvalTextAsync("pendingEgress?.kind");
+                    string dataClass = await cdp.EvalTextAsync("pendingEgress?.dataClass");
+                    if (kind != "questions" || dataClass != "questions")
+                        throw new InvalidOperationException($"問句預覽類別錯誤：kind={kind}, dataClass={dataClass}");
+                    await cdp.ClickAsync("#btn-egress-cancel");
+                    await cdp.WaitForAsync("document.getElementById('modal-egress-preview').hidden && !pendingEgress", "問句預覽已取消", TimeSpan.FromSeconds(20));
+                    return "問句預覽類別正確；取消後無外傳、無 AI 問句";
+                });
+
                 await StepAsync(ev, "add-opening-question", async () =>
                 {
                     await cdp.ReplaceTextAsync("#qa-text-input", FictionalQuestion);
@@ -581,6 +595,7 @@ internal static class Phase3E2E
                         throw new InvalidOperationException($"UI 未回報條陳草稿建立成功：{toast}");
                     }
 
+                    await cdp.WaitForAsync("currentBriefs.some(b => b.state === 'Draft')", "條陳草稿已讀回", TimeSpan.FromSeconds(30));
                     await cdp.ClickTabAsync("brief");
                     await cdp.WaitForAsync("!document.getElementById('tab-panel-brief').hidden", "條陳輸出頁籤開啟", TimeSpan.FromSeconds(15));
                     string confirmBefore = await cdp.TextAsync("#toast-message");

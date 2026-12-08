@@ -232,7 +232,7 @@ public sealed class FollowUpPersistenceTests : IDisposable
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v17-*.bak"));
 
         using var reopened = OpenRaw();
-        Assert.Equal(19L, Scalar(reopened, "PRAGMA user_version"));
+        Assert.Equal(20L, Scalar(reopened, "PRAGMA user_version"));
         Assert.Equal(5L, Scalar(reopened,
             "SELECT COUNT(1) FROM sqlite_master WHERE type = 'table' AND name LIKE 'follow_up_%'"));
         Assert.True(Scalar(reopened,

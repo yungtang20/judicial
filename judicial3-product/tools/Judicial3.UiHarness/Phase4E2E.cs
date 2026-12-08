@@ -431,10 +431,15 @@ internal static class Phase4E2E
                         return new Outcome("FAIL", $"涉嫌人問句含預設有罪字面「{marker}」：{Truncate(box, 240)}");
                 }
                 await CollectNeutralityEvidenceAsync(ev);
-                if (!ev.QuestionGenerateUiEntry)
-                    AddFinding(ev, "F-06", "observation",
-                        "questions.generate 無 UI 入口（dispatcher 已接線）",
-                        "app.js 未出現 questions.generate，UI 無法觸發 AI 問句生成；涉嫌人問句只能人工輸入，故本票之 AI 問句生成步驟為 NOT_RUNNABLE（無 Key 亦同）。");
+                await cdp.ClickAsync("#btn-ai-generate-questions");
+                await cdp.WaitForAsync("!document.getElementById('modal-egress-preview').hidden", "AI 問句預覽開啟", TimeSpan.FromSeconds(60));
+                string kind = await cdp.EvalTextAsync("pendingEgress?.kind");
+                string dataClass = await cdp.EvalTextAsync("pendingEgress?.dataClass");
+                if (kind != "questions" || dataClass != "questions")
+                    return new Outcome("FAIL", $"AI 問句預覽類別錯誤：kind={kind}, dataClass={dataClass}");
+                ev.QuestionGenerateUiEntry = true;
+                await cdp.ClickAsync("#btn-egress-cancel");
+                await cdp.WaitForAsync("document.getElementById('modal-egress-preview').hidden && !pendingEgress", "取消 AI 問句預覽", TimeSpan.FromSeconds(20));
                 return Ok($"問句逐字寫入且無預設有罪字面；中立性提示語已收錄（prompt 條款 {ev.SuspectPromptClauses.Count} 條）");
             });
 

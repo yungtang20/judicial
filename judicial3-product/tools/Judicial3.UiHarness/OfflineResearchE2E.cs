@@ -101,6 +101,24 @@ internal static class OfflineResearchE2E
                     "問句未顯示要件、法源與人工 Draft");
                 evidence["questionTextBeforeReopen"] = questionText;
                 checks.Add(Check("問句草稿與依據", questionText));
+
+                cdp.ClickTabAsync("legal-analysis").GetAwaiter().GetResult();
+                cdp.ReplaceTextAsync("#evidence-id-input", "E1").GetAwaiter().GetResult();
+                cdp.SelectAsync("#evidence-kind-select", "Withdrawn").GetAwaiter().GetResult();
+                cdp.SelectAsync("#evidence-element-select", "FRAUD_DECEPTION").GetAwaiter().GetResult();
+                cdp.ClickAsync("#btn-add-evidence-event").GetAwaiter().GetResult();
+                cdp.WaitForAsync("document.getElementById('evidence-event-status').textContent.includes('已追加事件')",
+                    "追加證據撤回事件", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
+                cdp.WaitForAsync("document.getElementById('analysis-runs-container').textContent.includes('STALE')",
+                    "證據撤回使關聯分析 STALE", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
+                evidence["evidenceEventText"] = cdp.TextAsync("#evidence-event-list").GetAwaiter().GetResult();
+                Require(evidence["evidenceEventText"]!.ToString()!.Contains("EVIDENCE_WITHDRAWN:E1", StringComparison.Ordinal),
+                    "證據事件歷史未記錄撤回原因");
+                checks.Add(Check("證據撤回事件與局部分析 STALE", evidence["evidenceEventText"]));
+                cdp.ClickTabAsync("interview").GetAwaiter().GetResult();
+                cdp.WaitForAsync("document.getElementById('qa-container').textContent.includes('已過期')",
+                    "證據撤回使關聯問句 STALE", TimeSpan.FromSeconds(40)).GetAwaiter().GetResult();
+                checks.Add(Check("證據撤回使關聯問句 STALE", cdp.TextAsync("#qa-container").GetAwaiter().GetResult()));
             }
             finally
             {

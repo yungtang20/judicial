@@ -10,6 +10,11 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="NetArchTest.Rules" />
   </ItemGroup>
+  <Target Name="RemoveWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="$(NugetRoot)\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll" />
+    </ItemGroup>
+  </Target>
   <ItemGroup>
     <ProjectReference Include="../../src/Judicial3.Domain/Judicial3.Domain.csproj" />
     <ProjectReference Include="../../src/Judicial3.Application/Judicial3.Application.csproj" />

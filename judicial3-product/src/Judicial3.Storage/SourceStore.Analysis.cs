@@ -451,7 +451,8 @@ public sealed partial class SourceStore
                     reader.IsDBNull(6) ? null : reader.GetString(6),
                     reader.IsDBNull(7) ? null : reader.GetString(7),
                     reader.GetInt64(8) == 1, reader.GetString(9), ParseO(reader.GetString(10)));
-                runs.Add(new AnalysisRunView(run, [], [], run.SourceRevision < currentRevision));
+                runs.Add(new AnalysisRunView(run, [], [],
+                    run.SourceRevision < currentRevision || HasEvidenceImpact(connection, run.RunId)));
             }
         }
 
