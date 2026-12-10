@@ -1,0 +1,112 @@
+{
+ "generated": "2026-12-11 dedup (audit phase 3)",
+ "rule": "raw-*.json byte-identical copies: keep first sorted path per MD5 group, delete rest. evaluation.json/logs untouched.",
+ "groups": [
+  {
+   "md5": "1cd89bc0c3cf810449998193700a791c",
+   "kept": "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-FRAUD.json",
+   "copies": 6
+  },
+  {
+   "md5": "55e33a221a63320427f16f4bf24389d6",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-HARM.json",
+   "copies": 6
+  },
+  {
+   "md5": "6417a5f0912a966f53f645ff9db8e896",
+   "kept": "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-DEFAMATION.json",
+   "copies": 30
+  },
+  {
+   "md5": "b9d7529c3d2b721118f4b7dc87e8166e",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-DRUG.json",
+   "copies": 6
+  },
+  {
+   "md5": "c20dfbd2238b7030b224efc8737421c0",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-SEARCH.json",
+   "copies": 6
+  },
+  {
+   "md5": "d96583f009a7a5372821632006faf9bb",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-DEFAMATION.json",
+   "copies": 6
+  },
+  {
+   "md5": "e55cf259fa8a69aee881c5e7c60bb303",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-LOST.json",
+   "copies": 6
+  },
+  {
+   "md5": "fd96066662dadcfd4c3e26cf748e10ea",
+   "kept": "product/evidence/loop4-20261204/C/run1/raw-TEST-EVAL-FRAUD.json",
+   "copies": 6
+  }
+ ],
+ "deleted": [
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/A/run1/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/A/run2/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/A/run3/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/B/run1/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/B/run2/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-HARM.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/B/run3/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-DRUG.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-SEARCH.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-DEFAMATION.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-LOST.json",
+  "product/evidence/loop4-20261204/C/run2/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/C/run3/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/H/run1/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/H/run2/raw-TEST-EVAL-FRAUD.json",
+  "product/evidence/loop4-20261204/H/run3/raw-TEST-EVAL-FRAUD.json"
+ ]
+}

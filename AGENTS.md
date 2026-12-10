@@ -11,8 +11,7 @@
 | `judicial3-product/` | C#/.NET 10、WinForms、WebView2、SQLite 桌面產品（唯一主程式） | 動程式碼前先讀 `product/AGENTS.md` |
 | `legal-skill/` | 唯一 runtime 法律 skill（agent 入口）：公開法源快照、外部私有快取接口、modern-web-guidance vendor | 私有資料不得進 repo；只讀 `docs/architecture/` |
 | `Legal-Skills-Taiwan/` | 臺灣法域法律推理 Agent Skills（38 技能，上游 `Legal-Skills-Chinese-main` 的衍生改作） | local-only，不得推到 remote，見 `docs/adr/0002`；過渡期逐步併入 `legal-skill/` |
-| `Legal-Skills-Chinese-main/` | 中國大陸法域上游技能庫 | **唯讀參照，不改** |
-| `case-manager-preview/` | 獨立 Windows 測試介面原型 | 未整合 `judicial3-product/` SQLite 與 AI Gateway |
+| `Legal-Skills-Chinese-main/` | 中國大陸法域上游技能庫（English 鏡像已於 2026-12-11 刪除） | **唯讀參照，不改** |
 
 最深層 AGENTS.md 優先：越靠近工作區越優先，平行文件只連結，不另寫不同標準。
 
@@ -65,7 +64,6 @@ tools/                      建置、來源、備份還原、桌面驗證工具
 | `Legal-Skills-Taiwan/evals/cases/` | 39 筆離線案例 YAML（must_include / must_exclude / lint） |
 | `product/` | 產品規格（SCOPE/ARCHITECTURE/TECHNICAL_DESIGN/DATA_MODEL/SECURITY/ACCEPTANCE…） |
 | `product/six-stage/` | V0 切片規格與 TICKET_INDEX（本地草稿，待核准後才發布 Issue） |
-| `case-manager-preview/` | Windows 測試介面原型（ApprovalGate、CaseFolderService、DraftWordExporter…） |
 | `docs/adr/`、`GLOSSARY.md` | ADR 與領域詞彙 |
 
 # Development Commands
@@ -149,7 +147,7 @@ CI：GitHub Actions `tw-lint.yml`，`windows-latest`，Python 3.13，`pip instal
 # Testing & QA
 
 - 產品測試框架：`.NET` 內建測試（`tests/`），執行 `dotnet test`。
-- 案例管理測試介面：`case-manager-preview/tests/PrivacyChecks.csproj`。
+- （`case-manager-preview/` 原型已於 2026-12-11 退役刪除，見 `docs/audit-20261211/DELETION_MANIFEST.md`。）
 - 法域技能包 QA：`run_evals.py` 39 筆案例，每個案例檢查 `must_include` / `must_exclude` 與呼叫 `lint_tw.py` 驗形式契約；39/39 通過為合格。
 - 覆蓋率：無明確門檻；重點在「法域殘留零命中」「未查核條號零命中」「偵測 ghost law」。
 - 測試失敗時：先分析根因並優先修正產品程式碼；不得刪除測試、降低 assertion、任意 skip/xfail 或修改測試設定掩蓋問題；同一失敗根因連續自動修復兩次仍失敗時，停止修改並回報阻礙。
