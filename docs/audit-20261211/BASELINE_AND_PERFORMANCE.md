@@ -87,3 +87,9 @@ SQLite 每交易 fsync（耐久性下限）——三者皆不可由本機最佳�
   `ListRuns` R=50 Mean 10.24ms（StdDev 0.42ms）、R=200 Mean 30.92ms（StdDev 1.89ms）。
   對照原版手測 R=200 671.4ms，總改善約 21.7×（BDN Mean vs 手測中位數，跨量測法僅供量級參考）。
 - 手測同口徑複核：R=200 v21 38.8ms 中位數（7 輪），與 BDN Mean 同量級，互相印證。
+
+## 8. 第四階段追加（2026-12-11 續全數執行）
+
+- Top-4：`VerifySourceQuote` 改單查投影（不再全量載入本案來源逐筆呼叫）。
+- Top-10：`ListCandidateOffenses` 改 3 次批量查詢；`ListIssues`/`ListGaps` 改批量分組（主表＋子查詢），逐筆 helper 已刪；v21 補 `candidate_offense_source` 與 `issue_element_link` 索引。
+- 未做：Top-1 UI 重載路徑（需介面重構，另案）、Top-5 連線池化（刻意維持 Pooling=false：備份/測試檔案生命週期語意）。

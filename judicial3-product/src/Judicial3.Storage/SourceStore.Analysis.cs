@@ -218,182 +218,11 @@ public sealed partial class SourceStore
             Guid.NewGuid(), caseId, sourceRevision, ruleVersion, modelVersion, inputDigest,
             legalSourceDigest, operationId, requiresHumanReview, rawJson, recordedAt);
 
-        var elementIds = new Dictionary<int, Guid>();
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
         try
         {
-            using (var runCommand = connection.CreateCommand())
-            {
-                runCommand.Transaction = transaction;
-                runCommand.CommandText = """
-                    INSERT INTO analysis_run(run_id, case_id, source_revision, rule_version, model_version,
-                        input_digest, legal_source_digest, operation_id, requires_human_review, raw_json, created_at)
-                    VALUES ($run, $case, $rev, $rule, $model, $inD, $legalD, $op, $hr, $json, $at)
-                    """;
-                runCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
-                runCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-                runCommand.Parameters.AddWithValue("$rev", sourceRevision);
-                runCommand.Parameters.AddWithValue("$rule", ruleVersion);
-                runCommand.Parameters.AddWithValue("$model", modelVersion);
-                runCommand.Parameters.AddWithValue("$inD", inputDigest);
-                runCommand.Parameters.AddWithValue("$legalD", (object?)legalSourceDigest ?? DBNull.Value);
-                runCommand.Parameters.AddWithValue("$op", (object?)operationId ?? DBNull.Value);
-                runCommand.Parameters.AddWithValue("$hr", requiresHumanReview ? 1 : 0);
-                runCommand.Parameters.AddWithValue("$json", rawJson);
-                runCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                runCommand.ExecuteNonQuery();
-            }
-
-            for (int i = 0; i < elements.Count; i++)
-            {
-                var element = elements[i];
-                var elementId = Guid.NewGuid();
-                elementIds[i] = elementId;
-                (string articleKey, string lawVersionId) = NormalizeLegalBinding(element);
-                using var elementCommand = connection.CreateCommand();
-                elementCommand.Transaction = transaction;
-                elementCommand.CommandText = """
-                    INSERT INTO analysis_element(element_id, run_id, case_id, offense, element, support, against, status, inference,
-                        article_key, law_version_id, verification_status, created_at)
-                    VALUES ($el, $run, $case, $offense, $element, $support, $against, $status, $inference,
-                        $article, $lawVersion, $verification, $at)
-                    """;
-                elementCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
-                elementCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
-                elementCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-                elementCommand.Parameters.AddWithValue("$offense", element.Offense);
-                elementCommand.Parameters.AddWithValue("$element", element.Element);
-                elementCommand.Parameters.AddWithValue("$support", element.Support ?? "");
-                elementCommand.Parameters.AddWithValue("$against", element.Against ?? "");
-                elementCommand.Parameters.AddWithValue("$status", element.Status.ToString());
-                elementCommand.Parameters.AddWithValue("$inference", element.Inference.ToString());
-                elementCommand.Parameters.AddWithValue("$article", articleKey);
-                elementCommand.Parameters.AddWithValue("$lawVersion", lawVersionId);
-                elementCommand.Parameters.AddWithValue("$verification", element.VerificationStatus.ToStorageValue());
-                elementCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                elementCommand.ExecuteNonQuery();
-
-                if (element.FactIds is { Count: > 0 })
-                {
-                    foreach (var factId in element.FactIds.Distinct())
-                    {
-                        using var factCommand = connection.CreateCommand();
-                        factCommand.Transaction = transaction;
-                        factCommand.CommandText = """
-                            INSERT INTO analysis_element_fact(element_id, fact_id, created_at)
-                            VALUES ($el, $fact, $at)
-                            """;
-                        factCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
-                        factCommand.Parameters.AddWithValue("$fact", factId.Value.ToString("D"));
-                        factCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                        factCommand.ExecuteNonQuery();
-                    }
-                }
-
-                if (element.Quotes is { Count: > 0 })
-                {
-                    foreach (var quote in element.Quotes)
-                    {
-                        using var quoteCommand = connection.CreateCommand();
-                        quoteCommand.Transaction = transaction;
-                        quoteCommand.CommandText = """
-                            INSERT INTO analysis_element_quote(quote_id, element_id, source_id, revision, start, length, quote_text, created_at)
-                            VALUES ($q, $el, $sid, $rev, $start, $len, $text, $at)
-                            """;
-                        string quoteText = ExtractQuoteText(quote, connection);
-                        quoteCommand.Parameters.AddWithValue("$q", Guid.NewGuid().ToString("D"));
-                        quoteCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
-                        quoteCommand.Parameters.AddWithValue("$sid", quote.SourceId.Value.ToString("D"));
-                        quoteCommand.Parameters.AddWithValue("$rev", quote.Revision);
-                        quoteCommand.Parameters.AddWithValue("$start", quote.Start);
-                        quoteCommand.Parameters.AddWithValue("$len", quote.Length);
-                        quoteCommand.Parameters.AddWithValue("$text", quoteText);
-                        quoteCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                        quoteCommand.ExecuteNonQuery();
-                    }
-                }
-            }
-
-            for (int g = 0; g < gaps.Count; g++)
-            {
-                var gap = gaps[g];
-                using var gapCommand = connection.CreateCommand();
-                gapCommand.Transaction = transaction;
-                gapCommand.CommandText = """
-                    INSERT INTO analysis_gap(gap_id, run_id, case_id, category, description, created_at)
-                    VALUES ($gap, $run, $case, $cat, $desc, $at)
-                    """;
-                gapCommand.Parameters.AddWithValue("$gap", Guid.NewGuid().ToString("D"));
-                gapCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
-                gapCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-                gapCommand.Parameters.AddWithValue("$cat", gap.Category.ToString());
-                gapCommand.Parameters.AddWithValue("$desc", gap.Text);
-                gapCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                gapCommand.ExecuteNonQuery();
-            }
-
-            for (int c = 0; c < candidates.Count; c++)
-            {
-                var candidate = candidates[c];
-                if (candidate.Sources is null || candidate.Sources.Count == 0) continue;
-                var candidateId = Guid.NewGuid();
-                using var candidateCommand = connection.CreateCommand();
-                candidateCommand.Transaction = transaction;
-                candidateCommand.CommandText = """
-                    INSERT INTO candidate_offense(id, case_id, run_id, source_revision, input_digest, offense, status,
-                        reasons_for, reasons_against, origin, created_at)
-                    VALUES ($id, $case, $run, $rev, $digest, $offense, $status, $reasonsFor, $reasonsAgainst, 'Ai', $at)
-                    """;
-                candidateCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
-                candidateCommand.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-                candidateCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
-                candidateCommand.Parameters.AddWithValue("$rev", sourceRevision);
-                candidateCommand.Parameters.AddWithValue("$digest", inputDigest);
-                candidateCommand.Parameters.AddWithValue("$offense", candidate.Offense);
-                candidateCommand.Parameters.AddWithValue("$status", (object?)candidate.Status ?? DBNull.Value);
-                candidateCommand.Parameters.AddWithValue("$reasonsFor", (object?)candidate.ReasonsFor ?? DBNull.Value);
-                candidateCommand.Parameters.AddWithValue("$reasonsAgainst", (object?)candidate.ReasonsAgainst ?? DBNull.Value);
-                candidateCommand.Parameters.AddWithValue("$at", NowO(recordedAt));
-                candidateCommand.ExecuteNonQuery();
-
-                foreach (var source in candidate.Sources)
-                {
-                    using var sourceCommand = connection.CreateCommand();
-                    sourceCommand.Transaction = transaction;
-                    sourceCommand.CommandText = """
-                        INSERT INTO candidate_offense_source(candidate_id, source_id, revision, start, length)
-                        VALUES ($id, $source, $revision, $start, $length)
-                        """;
-                    sourceCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
-                    sourceCommand.Parameters.AddWithValue("$source", source.SourceId.Value.ToString("D"));
-                    sourceCommand.Parameters.AddWithValue("$revision", source.Revision);
-                    sourceCommand.Parameters.AddWithValue("$start", source.Start);
-                    sourceCommand.Parameters.AddWithValue("$length", source.Length);
-                    sourceCommand.ExecuteNonQuery();
-                }
-            }
-
-            if (operationId is not null)
-            {
-                using var complete = connection.CreateCommand();
-                complete.Transaction = transaction;
-                complete.CommandText = """
-                    UPDATE ai_operation SET status = 'Completed', completed_at = $at,
-                        accepted_artifact_kind = 'analysis_run', accepted_artifact_id = $artifact
-                    WHERE operation_id = $op AND case_id = $case AND source_revision = $revision
-                      AND input_digest = $digest AND kind = 'AnalysisGenerate' AND status = 'Pending'
-                      AND source_revision = (SELECT revision FROM case_record WHERE id = $case)
-                    """;
-                complete.Parameters.AddWithValue("$at", NowO(recordedAt));
-                complete.Parameters.AddWithValue("$artifact", run.RunId.ToString("D"));
-                complete.Parameters.AddWithValue("$op", operationId);
-                complete.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-                complete.Parameters.AddWithValue("$revision", sourceRevision);
-                complete.Parameters.AddWithValue("$digest", inputDigest);
-                if (complete.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is no longer valid.");
-            }
-
+            InsertAnalysisRun(connection, transaction, run, elements, gaps, candidates);
             transaction.Commit();
         }
         catch
@@ -403,6 +232,185 @@ public sealed partial class SourceStore
         }
 
         return run;
+    }
+
+    private static void InsertAnalysisRun(SqliteConnection connection, SqliteTransaction transaction,
+        AnalysisRunRecord run, IReadOnlyList<AnalysisElementInput> elements,
+        IReadOnlyList<AnalysisGapInput> gaps, IReadOnlyList<CandidateOffenseInput> candidates)
+    {
+        gaps ??= [];
+        candidates ??= [];
+        var elementIds = new Dictionary<int, Guid>();
+        using (var runCommand = connection.CreateCommand())
+        {
+            runCommand.Transaction = transaction;
+            runCommand.CommandText = """
+                INSERT INTO analysis_run(run_id, case_id, source_revision, rule_version, model_version,
+                    input_digest, legal_source_digest, operation_id, requires_human_review, raw_json, created_at)
+                VALUES ($run, $case, $rev, $rule, $model, $inD, $legalD, $op, $hr, $json, $at)
+                """;
+            runCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
+            runCommand.Parameters.AddWithValue("$case", run.CaseId.Value.ToString("D"));
+            runCommand.Parameters.AddWithValue("$rev", run.SourceRevision);
+            runCommand.Parameters.AddWithValue("$rule", run.RuleVersion);
+            runCommand.Parameters.AddWithValue("$model", run.ModelVersion);
+            runCommand.Parameters.AddWithValue("$inD", run.InputDigest);
+            runCommand.Parameters.AddWithValue("$legalD", (object?)run.LegalSourceDigest ?? DBNull.Value);
+            runCommand.Parameters.AddWithValue("$op", (object?)run.OperationId ?? DBNull.Value);
+            runCommand.Parameters.AddWithValue("$hr", run.RequiresHumanReview ? 1 : 0);
+            runCommand.Parameters.AddWithValue("$json", run.RawJson);
+            runCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+            runCommand.ExecuteNonQuery();
+        }
+
+        for (int i = 0; i < elements.Count; i++)
+        {
+            var element = elements[i];
+            var elementId = Guid.NewGuid();
+            elementIds[i] = elementId;
+            (string articleKey, string lawVersionId) = NormalizeLegalBinding(element);
+            using var elementCommand = connection.CreateCommand();
+            elementCommand.Transaction = transaction;
+            elementCommand.CommandText = """
+                INSERT INTO analysis_element(element_id, run_id, case_id, offense, element, support, against, status, inference,
+                    article_key, law_version_id, verification_status, created_at)
+                VALUES ($el, $run, $case, $offense, $element, $support, $against, $status, $inference,
+                    $article, $lawVersion, $verification, $at)
+                """;
+            elementCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
+            elementCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
+            elementCommand.Parameters.AddWithValue("$case", run.CaseId.Value.ToString("D"));
+            elementCommand.Parameters.AddWithValue("$offense", element.Offense);
+            elementCommand.Parameters.AddWithValue("$element", element.Element);
+            elementCommand.Parameters.AddWithValue("$support", element.Support ?? "");
+            elementCommand.Parameters.AddWithValue("$against", element.Against ?? "");
+            elementCommand.Parameters.AddWithValue("$status", element.Status.ToString());
+            elementCommand.Parameters.AddWithValue("$inference", element.Inference.ToString());
+            elementCommand.Parameters.AddWithValue("$article", articleKey);
+            elementCommand.Parameters.AddWithValue("$lawVersion", lawVersionId);
+            elementCommand.Parameters.AddWithValue("$verification", element.VerificationStatus.ToStorageValue());
+            elementCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+            elementCommand.ExecuteNonQuery();
+
+            if (element.FactIds is { Count: > 0 })
+            {
+                foreach (var factId in element.FactIds.Distinct())
+                {
+                    using var factCommand = connection.CreateCommand();
+                    factCommand.Transaction = transaction;
+                    factCommand.CommandText = """
+                        INSERT INTO analysis_element_fact(element_id, fact_id, created_at)
+                        VALUES ($el, $fact, $at)
+                        """;
+                    factCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
+                    factCommand.Parameters.AddWithValue("$fact", factId.Value.ToString("D"));
+                    factCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+                    factCommand.ExecuteNonQuery();
+                }
+            }
+
+            if (element.Quotes is { Count: > 0 })
+            {
+                foreach (var quote in element.Quotes)
+                {
+                    using var quoteCommand = connection.CreateCommand();
+                    quoteCommand.Transaction = transaction;
+                    quoteCommand.CommandText = """
+                        INSERT INTO analysis_element_quote(quote_id, element_id, source_id, revision, start, length, quote_text, created_at)
+                        VALUES ($q, $el, $sid, $rev, $start, $len, $text, $at)
+                        """;
+                    string quoteText = ExtractQuoteText(quote, connection);
+                    quoteCommand.Parameters.AddWithValue("$q", Guid.NewGuid().ToString("D"));
+                    quoteCommand.Parameters.AddWithValue("$el", elementId.ToString("D"));
+                    quoteCommand.Parameters.AddWithValue("$sid", quote.SourceId.Value.ToString("D"));
+                    quoteCommand.Parameters.AddWithValue("$rev", quote.Revision);
+                    quoteCommand.Parameters.AddWithValue("$start", quote.Start);
+                    quoteCommand.Parameters.AddWithValue("$len", quote.Length);
+                    quoteCommand.Parameters.AddWithValue("$text", quoteText);
+                    quoteCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+                    quoteCommand.ExecuteNonQuery();
+                }
+            }
+        }
+
+        for (int g = 0; g < gaps.Count; g++)
+        {
+            var gap = gaps[g];
+            using var gapCommand = connection.CreateCommand();
+            gapCommand.Transaction = transaction;
+            gapCommand.CommandText = """
+                INSERT INTO analysis_gap(gap_id, run_id, case_id, category, description, created_at)
+                VALUES ($gap, $run, $case, $cat, $desc, $at)
+                """;
+            gapCommand.Parameters.AddWithValue("$gap", Guid.NewGuid().ToString("D"));
+            gapCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
+            gapCommand.Parameters.AddWithValue("$case", run.CaseId.Value.ToString("D"));
+            gapCommand.Parameters.AddWithValue("$cat", gap.Category.ToString());
+            gapCommand.Parameters.AddWithValue("$desc", gap.Text);
+            gapCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+            gapCommand.ExecuteNonQuery();
+        }
+
+        for (int c = 0; c < candidates.Count; c++)
+        {
+            var candidate = candidates[c];
+            if (candidate.Sources is null || candidate.Sources.Count == 0) continue;
+            var candidateId = Guid.NewGuid();
+            using var candidateCommand = connection.CreateCommand();
+            candidateCommand.Transaction = transaction;
+            candidateCommand.CommandText = """
+                INSERT INTO candidate_offense(id, case_id, run_id, source_revision, input_digest, offense, status,
+                    reasons_for, reasons_against, origin, created_at)
+                VALUES ($id, $case, $run, $rev, $digest, $offense, $status, $reasonsFor, $reasonsAgainst, 'Ai', $at)
+                """;
+            candidateCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
+            candidateCommand.Parameters.AddWithValue("$case", run.CaseId.Value.ToString("D"));
+            candidateCommand.Parameters.AddWithValue("$run", run.RunId.ToString("D"));
+            candidateCommand.Parameters.AddWithValue("$rev", run.SourceRevision);
+            candidateCommand.Parameters.AddWithValue("$digest", run.InputDigest);
+            candidateCommand.Parameters.AddWithValue("$offense", candidate.Offense);
+            candidateCommand.Parameters.AddWithValue("$status", (object?)candidate.Status ?? DBNull.Value);
+            candidateCommand.Parameters.AddWithValue("$reasonsFor", (object?)candidate.ReasonsFor ?? DBNull.Value);
+            candidateCommand.Parameters.AddWithValue("$reasonsAgainst", (object?)candidate.ReasonsAgainst ?? DBNull.Value);
+            candidateCommand.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+            candidateCommand.ExecuteNonQuery();
+
+            foreach (var source in candidate.Sources)
+            {
+                using var sourceCommand = connection.CreateCommand();
+                sourceCommand.Transaction = transaction;
+                sourceCommand.CommandText = """
+                    INSERT INTO candidate_offense_source(candidate_id, source_id, revision, start, length)
+                    VALUES ($id, $source, $revision, $start, $length)
+                    """;
+                sourceCommand.Parameters.AddWithValue("$id", candidateId.ToString("D"));
+                sourceCommand.Parameters.AddWithValue("$source", source.SourceId.Value.ToString("D"));
+                sourceCommand.Parameters.AddWithValue("$revision", source.Revision);
+                sourceCommand.Parameters.AddWithValue("$start", source.Start);
+                sourceCommand.Parameters.AddWithValue("$length", source.Length);
+                sourceCommand.ExecuteNonQuery();
+            }
+        }
+
+        if (run.OperationId is not null)
+        {
+            using var complete = connection.CreateCommand();
+            complete.Transaction = transaction;
+            complete.CommandText = """
+                UPDATE ai_operation SET status = 'Completed', completed_at = $at,
+                    accepted_artifact_kind = 'analysis_run', accepted_artifact_id = $artifact
+                WHERE operation_id = $op AND case_id = $case AND source_revision = $revision
+                  AND input_digest = $digest AND kind = 'AnalysisGenerate' AND status = 'Pending'
+                  AND source_revision = (SELECT revision FROM case_record WHERE id = $case)
+                """;
+            complete.Parameters.AddWithValue("$at", NowO(run.CreatedAt));
+            complete.Parameters.AddWithValue("$artifact", run.RunId.ToString("D"));
+            complete.Parameters.AddWithValue("$op", run.OperationId);
+            complete.Parameters.AddWithValue("$case", run.CaseId.Value.ToString("D"));
+            complete.Parameters.AddWithValue("$revision", run.SourceRevision);
+            complete.Parameters.AddWithValue("$digest", run.InputDigest);
+            if (complete.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is no longer valid.");
+        }
     }
 
     /// <summary>

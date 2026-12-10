@@ -86,3 +86,11 @@
 附帶發現（屬性測試）：`SourceReference.ExtractFrom` 終點守衛在 `end == text.Length` 時漏判，
 範圍恰收於完整 surrogate pair 高代理項會回傳孤立代理項——已修守衛並以座標屬性鎖定
 （Domain.Tests `SourceReferencePropertyTests`）。
+
+## 第四階段執行狀態（2026-12-11 續全數執行）
+
+| ID | 狀態 | 落地證據 |
+|---|---|---|
+| I-12 | ✅ 已修復（合併交易） | `CommitOfflineResearch` 單一交易（run＋操作＋問句＋meta），三核心抽取（InsertAnalysisRun/AddAiOperationCore/AcceptAiQuestionBatchCore）；失敗全回滾測試改寫（run=0、操作=0）；Application 移除 Discard 舊路徑 |
+| I-04 | 擴充召回（殘留明示） | 新增地址（含路名＋號）、上下文帳號、車牌、案號、長碼數字遮蔽；未登錄姓名/暱稱、無路名地址、無上下文短帳號仍不在範圍（聲明明示，靠逐次預覽） |
+| I-01 | 維持定義（不改碼） | F-03 規格：依賴以 question_source 連結定義，未連結手動問句不受來源推進影響（專屬測試鎖定） |

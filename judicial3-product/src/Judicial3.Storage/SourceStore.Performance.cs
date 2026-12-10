@@ -23,6 +23,8 @@ public sealed partial class SourceStore
         CREATE INDEX IF NOT EXISTS question_case_idx ON question(case_id);
         CREATE INDEX IF NOT EXISTS answer_record_question_idx ON answer_record(question_id);
         CREATE INDEX IF NOT EXISTS evidence_impact_run_idx ON evidence_impact(run_id);
+        CREATE INDEX IF NOT EXISTS candidate_offense_source_candidate_idx ON candidate_offense_source(candidate_id);
+        CREATE INDEX IF NOT EXISTS issue_element_link_issue_idx ON issue_element_link(issue_id);
         CREATE TRIGGER IF NOT EXISTS analysis_draft_state_transition BEFORE UPDATE OF state ON analysis_draft
         WHEN NOT (
             (OLD.state = 'Draft' AND NEW.state IN ('Confirmed', 'Rejected', 'Stale'))

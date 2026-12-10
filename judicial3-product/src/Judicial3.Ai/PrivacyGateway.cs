@@ -13,7 +13,7 @@ namespace Judicial3.Ai;
 public static class EgressLimitations
 {
     public const string RegisteredNamesOnly =
-        "本機將已登錄參與者姓名與自動偵測的電話、電子郵件、身分證字號、車牌、案號及長碼數字格式替換為 [P-…] 記號；未登錄的姓名、暱稱、地址、短帳號及其他可識別資訊不在自動遮蔽範圍，可能仍留在送出的載荷中。自動偵測僅依格式召回，不保證全部命中。確認前請自行檢視載荷全文。";
+        "本機將已登錄參與者姓名與自動偵測的電話、電子郵件、身分證字號、車牌、案號、含路名地址、上下文帳號及長碼數字格式替換為 [P-…] 記號；未登錄的姓名、暱稱、無路名地址、無上下文短帳號及其他可識別資訊不在自動遮蔽範圍，可能仍留在送出的載荷中。自動偵測僅依格式召回，不保證全部命中。確認前請自行檢視載荷全文。";
 
     /// <summary>本次出站適用的限制聲明（逐次預覽與稽核皆須揭露）。</summary>
     public static IReadOnlyList<string> Current { get; } = Array.AsReadOnly(new[] { RegisteredNamesOnly });
@@ -97,6 +97,8 @@ public sealed class PrivacyGateway
         new(@"(?<![A-Z0-9])[A-Z][12]\d{8}(?!\d)", RegexOptions.Compiled), // 身分證字號格式
         new(@"(?<![A-Z0-9])[A-Z]{2,3}-?\d{3,4}(?!\d)", RegexOptions.Compiled), // 車牌格式
         new(@"\d{2,3}年度[^\s，。；、]{1,12}字第\d+號", RegexOptions.Compiled), // 案號格式（如 115年度偵字第1234號）
+        new(@"[\u4e00-\u9fa5]{2,}(?:路|街|大道)[^\s，。；、]{0,20}號", RegexOptions.Compiled), // 地址（含路名與號）
+        new(@"(?:帳號|帳戶|帳戶號碼|銀行帳號|匯款帳號)\s*[:：#]?\s*\d{6,16}", RegexOptions.Compiled), // 上下文帳號
         new(@"(?<!\d)\d{11,16}(?!\d)", RegexOptions.Compiled), // 長碼數字（帳號等；至少 11 位以避開電話與短號碼）
     ];
 

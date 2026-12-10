@@ -370,132 +370,152 @@ public sealed partial class SourceStore
         transaction.Commit();
     }
 
+    /// <summary>效能：批量分組讀取（主表＋三組子查詢），取代逐列子查詢；排序語意同原逐筆實作。</summary>
     public IReadOnlyList<IssueRecord> ListIssues(CaseId caseId)
     {
         using var connection = Connect();
-        using var command = connection.CreateCommand();
-        command.CommandText = """
-            SELECT id, run_id, kind, text, status, created_at, confirmed_by, confirmed_at, superseded_by
-            FROM issue_record WHERE case_id = $case ORDER BY created_at, rowid
-            """;
-        command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        var result = new List<IssueRecord>();
-        while (reader.Read())
+        var rows = new List<(IssueId Id, Guid? RunId, IssueKind Kind, string Text, IssueStatus Status,
+            DateTimeOffset CreatedAt, string? ConfirmedBy, DateTimeOffset? ConfirmedAt, IssueId? SupersededBy)>();
+        using (var command = connection.CreateCommand())
         {
-            var id = new IssueId(Guid.Parse(reader.GetString(0)));
-            Guid? runId = reader.IsDBNull(1) ? null : Guid.Parse(reader.GetString(1));
-            var kind = Enum.Parse<IssueKind>(reader.GetString(2));
-            var text = reader.GetString(3);
-            var status = Enum.Parse<IssueStatus>(reader.GetString(4));
-            var createdAt = DateTimeOffset.ParseExact(reader.GetString(5), "O", CultureInfo.InvariantCulture);
-            string? confirmedBy = reader.IsDBNull(6) ? null : reader.GetString(6);
-            DateTimeOffset? confirmedAt = reader.IsDBNull(7) ? null : DateTimeOffset.ParseExact(reader.GetString(7), "O", CultureInfo.InvariantCulture);
-            IssueId? supersededBy = reader.IsDBNull(8) ? null : new IssueId(Guid.Parse(reader.GetString(8)));
-            var elementIds = ReadIssueElementIds(connection, id);
-            var offenseIds = ReadIssueOffenseIds(connection, id);
-            var basisQuotes = ReadIssueBasisQuotes(connection, id);
-            result.Add(new IssueRecord(id, caseId, runId, text, kind, status, createdAt,
-                confirmedBy, confirmedAt, supersededBy, elementIds, offenseIds, basisQuotes));
+            command.CommandText = """
+                SELECT id, run_id, kind, text, status, created_at, confirmed_by, confirmed_at, superseded_by
+                FROM issue_record WHERE case_id = $case ORDER BY created_at, rowid
+                """;
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                rows.Add((new IssueId(Guid.Parse(reader.GetString(0))),
+                    reader.IsDBNull(1) ? null : Guid.Parse(reader.GetString(1)),
+                    Enum.Parse<IssueKind>(reader.GetString(2)), reader.GetString(3),
+                    Enum.Parse<IssueStatus>(reader.GetString(4)),
+                    DateTimeOffset.ParseExact(reader.GetString(5), "O", CultureInfo.InvariantCulture),
+                    reader.IsDBNull(6) ? null : reader.GetString(6),
+                    reader.IsDBNull(7) ? null : DateTimeOffset.ParseExact(reader.GetString(7), "O", CultureInfo.InvariantCulture),
+                    reader.IsDBNull(8) ? null : new IssueId(Guid.Parse(reader.GetString(8)))));
+            }
         }
-        return result.AsReadOnly();
+        if (rows.Count == 0) return [];
+
+        const string caseIssues = "SELECT id FROM issue_record WHERE case_id = $case";
+        var elementIdsByIssue = new Dictionary<Guid, List<Guid>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT issue_id, element_id FROM issue_element_link WHERE issue_id IN (" + caseIssues + ") AND offense = '' AND element = '' ORDER BY issue_id, element_id";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                if (!Guid.TryParse(reader.GetString(1), out var elementId)) continue;
+                var issueKey = Guid.Parse(reader.GetString(0));
+                if (!elementIdsByIssue.TryGetValue(issueKey, out var list))
+                    elementIdsByIssue[issueKey] = list = [];
+                list.Add(elementId);
+            }
+        }
+
+        var offenseIdsByIssue = new Dictionary<Guid, List<string>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT DISTINCT issue_id, offense FROM issue_element_link WHERE issue_id IN (" + caseIssues + ") AND offense <> '' AND offense <> '引用來源' ORDER BY issue_id, offense";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var issueKey = Guid.Parse(reader.GetString(0));
+                if (!offenseIdsByIssue.TryGetValue(issueKey, out var list))
+                    offenseIdsByIssue[issueKey] = list = [];
+                list.Add(reader.GetString(1));
+            }
+        }
+
+        var basisByIssue = new Dictionary<Guid, List<SourceReference>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT issue_id, element FROM issue_element_link WHERE issue_id IN (" + caseIssues + ") AND offense = '引用來源' ORDER BY rowid";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                string[] parts = reader.GetString(1).Split(':', ',');
+                if (parts.Length != 4 || !Guid.TryParse(parts[0], out Guid sourceId) ||
+                    !long.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out long revision) ||
+                    !int.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int quoteStart) ||
+                    !int.TryParse(parts[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out int quoteLength))
+                    continue;
+                var issueKey = Guid.Parse(reader.GetString(0));
+                if (!basisByIssue.TryGetValue(issueKey, out var list))
+                    basisByIssue[issueKey] = list = [];
+                list.Add(new SourceReference(new SourceId(sourceId), revision, quoteStart, quoteLength));
+            }
+        }
+
+        return rows.Select(row => new IssueRecord(row.Id, caseId, row.RunId, row.Text, row.Kind, row.Status,
+            row.CreatedAt, row.ConfirmedBy, row.ConfirmedAt, row.SupersededBy,
+            elementIdsByIssue.TryGetValue(row.Id.Value, out var elements) ? elements : [],
+            offenseIdsByIssue.TryGetValue(row.Id.Value, out var offenses) ? offenses : [],
+            basisByIssue.TryGetValue(row.Id.Value, out var basis) ? basis : [])).ToArray();
     }
 
+    /// <summary>效能：批量分組讀取（主表＋兩組子查詢），取代逐列子查詢；排序語意同原逐筆實作。</summary>
     public IReadOnlyList<GapRecord> ListGaps(CaseId caseId)
     {
         using var connection = Connect();
-        using var command = connection.CreateCommand();
-        command.CommandText = """
-            SELECT id, run_id, category, text, status, created_at FROM gap_record WHERE case_id = $case ORDER BY created_at, rowid
-            """;
-        command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        var result = new List<GapRecord>();
-        while (reader.Read())
+        var rows = new List<(GapId Id, Guid? RunId, GapCategory Category, string Text, GapStatus Status, DateTimeOffset CreatedAt)>();
+        using (var command = connection.CreateCommand())
         {
-            var id = new GapId(Guid.Parse(reader.GetString(0)));
-            Guid? runId = reader.IsDBNull(1) ? null : Guid.Parse(reader.GetString(1));
-            var category = Enum.Parse<GapCategory>(reader.GetString(2));
-            var text = reader.GetString(3);
-            var status = Enum.Parse<GapStatus>(reader.GetString(4));
-            var createdAt = DateTimeOffset.ParseExact(reader.GetString(5), "O", CultureInfo.InvariantCulture);
-            var issueIds = ReadGapIssueIds(connection, id);
-            var elementIds = ReadGapElementIds(connection, id);
-            result.Add(new GapRecord(id, caseId, runId, category, text, status, issueIds, elementIds));
+            command.CommandText = "SELECT id, run_id, category, text, status, created_at FROM gap_record WHERE case_id = $case ORDER BY created_at, rowid";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                rows.Add((new GapId(Guid.Parse(reader.GetString(0))),
+                    reader.IsDBNull(1) ? null : Guid.Parse(reader.GetString(1)),
+                    Enum.Parse<GapCategory>(reader.GetString(2)), reader.GetString(3),
+                    Enum.Parse<GapStatus>(reader.GetString(4)),
+                    DateTimeOffset.ParseExact(reader.GetString(5), "O", CultureInfo.InvariantCulture)));
+            }
         }
-        return result.AsReadOnly();
-    }
+        if (rows.Count == 0) return [];
 
-    private static List<Guid> ReadIssueElementIds(SqliteConnection connection, IssueId issueId)
-    {
-        var result = new List<Guid>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT element_id FROM issue_element_link WHERE issue_id = $issue AND offense = '' AND element = '' ORDER BY element_id";
-        command.Parameters.AddWithValue("$issue", issueId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
+        const string caseGaps = "SELECT id FROM gap_record WHERE case_id = $case";
+        var issueIdsByGap = new Dictionary<Guid, List<IssueId>>();
+        using (var command = connection.CreateCommand())
         {
-            if (Guid.TryParse(reader.GetString(0), out var guid))
-                result.Add(guid);
+            command.CommandText = "SELECT gap_id, issue_id FROM gap_issue_link WHERE gap_id IN (" + caseGaps + ") ORDER BY gap_id, issue_id";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var gapKey = Guid.Parse(reader.GetString(0));
+                if (!issueIdsByGap.TryGetValue(gapKey, out var list))
+                    issueIdsByGap[gapKey] = list = [];
+                list.Add(new IssueId(Guid.Parse(reader.GetString(1))));
+            }
         }
-        return result;
-    }
 
-    private static List<string> ReadIssueOffenseIds(SqliteConnection connection, IssueId issueId)
-    {
-        var result = new List<string>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT DISTINCT offense FROM issue_element_link WHERE issue_id = $issue AND offense <> '' AND offense <> '引用來源' ORDER BY offense";
-        command.Parameters.AddWithValue("$issue", issueId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-            result.Add(reader.GetString(0));
-        return result;
-    }
-
-    private static List<SourceReference> ReadIssueBasisQuotes(SqliteConnection connection, IssueId issueId)
-    {
-        var result = new List<SourceReference>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT element FROM issue_element_link WHERE issue_id = $issue AND offense = '引用來源' ORDER BY rowid";
-        command.Parameters.AddWithValue("$issue", issueId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
+        var elementIdsByGap = new Dictionary<Guid, List<Guid>>();
+        using (var command = connection.CreateCommand())
         {
-            string[] parts = reader.GetString(0).Split(':', ',');
-            if (parts.Length == 4 && Guid.TryParse(parts[0], out Guid sourceId) &&
-                long.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out long revision) &&
-                int.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int start) &&
-                int.TryParse(parts[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out int length))
-                result.Add(new SourceReference(new SourceId(sourceId), revision, start, length));
+            command.CommandText = "SELECT gap_id, element_id FROM gap_element_link WHERE gap_id IN (" + caseGaps + ") ORDER BY gap_id, element_id";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                if (!Guid.TryParse(reader.GetString(1), out var elementId)) continue;
+                var gapKey = Guid.Parse(reader.GetString(0));
+                if (!elementIdsByGap.TryGetValue(gapKey, out var list))
+                    elementIdsByGap[gapKey] = list = [];
+                list.Add(elementId);
+            }
         }
-        return result;
+
+        return rows.Select(row => new GapRecord(row.Id, caseId, row.RunId, row.Category, row.Text, row.Status,
+            issueIdsByGap.TryGetValue(row.Id.Value, out var issues) ? issues : [],
+            elementIdsByGap.TryGetValue(row.Id.Value, out var elements) ? elements : [])).ToArray();
     }
 
-    private static List<IssueId> ReadGapIssueIds(SqliteConnection connection, GapId gapId)
-    {
-        var result = new List<IssueId>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT issue_id FROM gap_issue_link WHERE gap_id = $gap ORDER BY issue_id";
-        command.Parameters.AddWithValue("$gap", gapId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-            result.Add(new IssueId(Guid.Parse(reader.GetString(0))));
-        return result;
-    }
-
-    private static List<Guid> ReadGapElementIds(SqliteConnection connection, GapId gapId)
-    {
-        var result = new List<Guid>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT element_id FROM gap_element_link WHERE gap_id = $gap ORDER BY element_id";
-        command.Parameters.AddWithValue("$gap", gapId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-            if (Guid.TryParse(reader.GetString(0), out var guid))
-                result.Add(guid);
-        return result;
-    }
 
     private partial void Migrate18To19()
     {

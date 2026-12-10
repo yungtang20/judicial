@@ -299,6 +299,14 @@ public sealed partial class SourceStore
         ArgumentException.ThrowIfNullOrWhiteSpace(inputDigest);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
+        AcceptAiQuestionBatchCore(connection, transaction, id, revision, questions, operationId, inputDigest);
+        transaction.Commit();
+        return questions;
+    }
+
+    private static void AcceptAiQuestionBatchCore(SqliteConnection connection, SqliteTransaction transaction,
+        CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest)
+    {
         foreach (var question in questions)
         {
             if (question.CaseId != id || question.Review != DraftState.Draft ||
@@ -366,7 +374,5 @@ public sealed partial class SourceStore
         complete.Parameters.AddWithValue("$revision", revision);
         complete.Parameters.AddWithValue("$digest", inputDigest);
         if (complete.ExecuteNonQuery() != 1) throw new InvalidOperationException("AI operation is no longer valid.");
-        transaction.Commit();
-        return questions;
     }
 }

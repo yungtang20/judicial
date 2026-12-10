@@ -101,7 +101,7 @@ public sealed class OfflineLegalResearchFlowTests
     }
 
     [Fact]
-    public void QuestionBatchFailureDiscardsPendingOperationWithoutHidingTheRun()
+    public void QuestionBatchFailureRollsBackEntireOfflineResearch()
     {
         string directory = NewDirectory("question-failure");
         var application = CaseHost.OpenOrCreate(directory);
@@ -120,17 +120,15 @@ public sealed class OfflineLegalResearchFlowTests
         Assert.Throws<SqliteException>(() => application.RunOfflineResearch(
             summary.Id, source.Revision, participant.Id, At));
 
+        // I-12 合併交易語意：任一步失敗，run／操作／問句／meta 全部回滾，不留孤兒紀錄。
         using var verify = new SqliteConnection($"Data Source={database};Mode=ReadOnly;Pooling=False");
         verify.Open();
         using var operation = verify.CreateCommand();
-        operation.CommandText = "SELECT status, discarded_reason FROM ai_operation";
-        using var reader = operation.ExecuteReader();
-        Assert.True(reader.Read());
-        Assert.Equal("Discarded", reader.GetString(0));
-        Assert.Equal("OFFLINE_RESEARCH_QUESTIONS_FAILED", reader.GetString(1));
+        operation.CommandText = "SELECT COUNT(*) FROM ai_operation";
+        Assert.Equal(0L, operation.ExecuteScalar());
         using var run = verify.CreateCommand();
         run.CommandText = "SELECT COUNT(*) FROM analysis_run";
-        Assert.Equal(1L, run.ExecuteScalar());
+        Assert.Equal(0L, run.ExecuteScalar());
         using var questions = verify.CreateCommand();
         questions.CommandText = "SELECT COUNT(*) FROM question";
         Assert.Equal(0L, questions.ExecuteScalar());

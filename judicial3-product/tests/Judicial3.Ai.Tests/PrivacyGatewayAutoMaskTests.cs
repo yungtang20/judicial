@@ -47,6 +47,18 @@ public sealed class PrivacyGatewayAutoMaskTests
     }
 
     [Fact]
+    public void AddressAndContextAccountAreMaskedButPlainAmountsRemain()
+    {
+        var gateway = Gateway();
+        string text = "被害人住台北市中正區忠孝東路一段100號，匯款帳號 12345678，金額 5000 元。";
+        var (payload, context) = gateway.BuildPayload(text, []);
+        Assert.DoesNotContain("忠孝東路", payload.Text);
+        Assert.DoesNotContain("12345678", payload.Text);
+        Assert.Contains("5000", payload.Text); // 無上下文的短數字（金額）不遮蔽，避免誤傷
+        Assert.Equal(text, gateway.Restore(payload.Text, context));
+    }
+
+    [Fact]
     public void LimitationsDiscloseAutoDetectionScope()
     {
         Assert.Contains("電話", EgressLimitations.RegisteredNamesOnly);

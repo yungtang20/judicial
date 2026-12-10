@@ -81,6 +81,15 @@ public interface ICaseStore
     QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null);
     IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id);
     IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest);
+    (AnalysisRunRecord Run, IReadOnlyList<QuestionRecord> Questions) CommitOfflineResearch(
+        CaseId caseId, long sourceRevision, string ruleVersion, string modelVersion,
+        string inputDigest, string? legalSourceDigest, string rawJson,
+        IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
+        IReadOnlyList<CandidateOffenseInput> candidates,
+        string operationKind, string operationSnapshot, string? operationAnswerStateDigest,
+        string? operationEvidenceDigest, string operationRuleVersion, string operationModelVersion,
+        IReadOnlyList<QuestionRecord> questions, IReadOnlyList<QuestionMetaWrite> metas,
+        DateTimeOffset recordedAt);
     void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
         string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
         bool elementVerified, DateTimeOffset recordedAt);
@@ -267,6 +276,18 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public QuestionTraceRecord MarkQuestionAsked(CaseId id, QuestionId questionId, DateTimeOffset askedAt, ParticipantId? expectedTarget = null) => store.MarkQuestionAsked(id, questionId, askedAt, expectedTarget);
     public IReadOnlyList<QuestionTraceRecord> ListQuestionTraces(CaseId id) => store.ListQuestionTraces(id);
     public IReadOnlyList<QuestionRecord> AcceptAiQuestionBatch(CaseId id, long revision, IReadOnlyList<QuestionRecord> questions, string operationId, string inputDigest) => store.AcceptAiQuestionBatch(id, revision, questions, operationId, inputDigest);
+    public (AnalysisRunRecord Run, IReadOnlyList<QuestionRecord> Questions) CommitOfflineResearch(
+        CaseId caseId, long sourceRevision, string ruleVersion, string modelVersion,
+        string inputDigest, string? legalSourceDigest, string rawJson,
+        IReadOnlyList<AnalysisElementInput> elements, IReadOnlyList<AnalysisGapInput> gaps,
+        IReadOnlyList<CandidateOffenseInput> candidates,
+        string operationKind, string operationSnapshot, string? operationAnswerStateDigest,
+        string? operationEvidenceDigest, string operationRuleVersion, string operationModelVersion,
+        IReadOnlyList<QuestionRecord> questions, IReadOnlyList<QuestionMetaWrite> metas,
+        DateTimeOffset recordedAt) => store.CommitOfflineResearch(caseId, sourceRevision, ruleVersion, modelVersion,
+        inputDigest, legalSourceDigest, rawJson, elements, gaps, candidates, operationKind, operationSnapshot,
+        operationAnswerStateDigest, operationEvidenceDigest, operationRuleVersion, operationModelVersion,
+        questions, metas, recordedAt);
     public void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
         string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
         bool elementVerified, DateTimeOffset recordedAt) =>

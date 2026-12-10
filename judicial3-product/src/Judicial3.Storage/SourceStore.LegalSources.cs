@@ -381,6 +381,18 @@ public sealed partial class SourceStore
         CaseId caseId, long sourceRevision, string kind, string inputSnapshot, string? answerStateDigest,
         string? evidenceDigest, string? legalSourceDigest, string ruleVersion, string modelVersion, DateTimeOffset recordedAt)
     {
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        var record = AddAiOperationCore(connection, transaction, caseId, sourceRevision, kind, inputSnapshot,
+            answerStateDigest, evidenceDigest, legalSourceDigest, ruleVersion, modelVersion, recordedAt);
+        transaction.Commit();
+        return record;
+    }
+
+    private static AiOperationRecord AddAiOperationCore(SqliteConnection connection, SqliteTransaction transaction,
+        CaseId caseId, long sourceRevision, string kind, string inputSnapshot, string? answerStateDigest,
+        string? evidenceDigest, string? legalSourceDigest, string ruleVersion, string modelVersion, DateTimeOffset recordedAt)
+    {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         if (sourceRevision <= 0) throw new ArgumentOutOfRangeException(nameof(sourceRevision));
         if (kind is not ("AnalysisGenerate" or "QuestionsGenerate" or "FollowUpGenerate"))
@@ -394,8 +406,8 @@ public sealed partial class SourceStore
         string requestHash = Sha256Hex($"{caseId.Value.ToString("D")}|{sourceRevision}|{kind}|{snapshotJson}");
         string inputDigest = Sha256Hex(string.Join("|", requestHash, answerStateDigest ?? "-", evidenceDigest ?? "-", legalSourceDigest ?? "-", ruleVersion, modelVersion));
 
-        using var connection = Connect();
         using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
             INSERT INTO ai_operation(operation_id, case_id, source_revision, answer_state_digest, evidence_digest, legal_source_digest,
                 input_digest, input_snapshot, kind, rule_version, model_version, request_hash, status, created_at)

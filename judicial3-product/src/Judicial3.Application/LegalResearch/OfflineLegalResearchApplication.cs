@@ -80,50 +80,23 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
         string inputDigest = Digest(source.Text);
         string legalSourceDigest = ComputeSourceDigest(sources);
         string rawJson = JsonSerializer.Serialize(new { draft, sources }, JsonOptions);
-        AnalysisRunRecord run = store.AddAnalysisRun(caseId, revision, RuleVersion, ModelVersion,
-            inputDigest, legalSourceDigest, operationId: null, requiresHumanReview: true, rawJson,
-            elements, gaps, candidates, recordedAt);
-
-        (string operationId, string operationDigest) = store.BeginAiOperation(caseId, revision,
-            "QuestionsGenerate", source.Text, answerStateDigest: null, evidenceDigest: null,
-            legalSourceDigest, RuleVersion, ModelVersion, recordedAt);
         var batch = selected.Select(question => new QuestionRecord(
             QuestionId.New(), caseId, target, null, question.Text,
             question.Purpose + "；依據：" + question.Basis, [quote], DraftState.Draft)).ToArray();
-        IReadOnlyList<QuestionRecord> saved;
-        try
+        var metas = batch.Select((savedQuestion, index) =>
         {
-            saved = store.AcceptAiQuestionBatch(caseId, revision, batch, operationId, operationDigest);
-        }
-        catch (Exception error)
-        {
-            try { store.TryDiscardPendingAiOperation(operationId, "OFFLINE_RESEARCH_QUESTIONS_FAILED"); }
-            catch (Exception discardError)
-            {
-                throw new AggregateException("離線問句保存失敗，且操作狀態無法確認。", error, discardError);
-            }
-            throw;
-        }
-        // I-12：中繼資料整批單一交易寫入，任一筆失敗整批回滾，不留半套 meta。
-        // 殘留窗口：run 與問句批次先前已各自交易落庫；meta 失敗不回滾前段（見 INVARIANT_REGISTRY I-12），
-        // 但 meta 為 upsert 冪等，可在錯誤訊息指引下以相同參數補寫。
-        try
-        {
-            store.SaveQuestionMetaBatch(caseId, saved.Select((savedQuestion, index) =>
-            {
-                PlannedQuestion question = selected[index];
-                return new QuestionMetaWrite(savedQuestion.Id.Value, DraftState.Draft.ToString(), 1, null,
-                    question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
-                    ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
-                    AnalysisElementInput.UnresolvedLawVersionId, false, recordedAt);
-            }).ToArray());
-        }
-        catch (Exception error)
-        {
-            throw new InvalidOperationException(
-                "離線研究問句中繼資料寫入失敗：analysis run 與問句已落庫（各自單一交易），meta 未寫入；" +
-                "meta 為 upsert，以相同參數呼叫 SaveQuestionMetaBatch 可安全補寫。", error);
-        }
+            PlannedQuestion question = selected[index];
+            return new QuestionMetaWrite(savedQuestion.Id.Value, DraftState.Draft.ToString(), 1, null,
+                question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
+                ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
+                AnalysisElementInput.UnresolvedLawVersionId, false, recordedAt);
+        }).ToArray();
+        // I-12：run＋操作＋問句批次＋meta 單一交易全有全無（CommitOfflineResearch）；
+        // 任一步失敗整筆回滾，不留孤兒 run 或半套 meta，亦無需事後 Discard 操作。
+        var (run, saved) = store.CommitOfflineResearch(caseId, revision, RuleVersion, ModelVersion,
+            inputDigest, legalSourceDigest, rawJson, elements, gaps, candidates,
+            "QuestionsGenerate", source.Text, null, null, RuleVersion, ModelVersion,
+            batch, metas, recordedAt);
 
         return new OfflineLegalResearchResult(run, saved, sources, legalSourceDigest);
     }

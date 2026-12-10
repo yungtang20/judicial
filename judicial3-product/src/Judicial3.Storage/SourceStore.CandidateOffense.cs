@@ -269,23 +269,93 @@ public sealed partial class SourceStore
         return ReadCandidateOffense(connection, candidateId)!;
     }
 
-    /// <summary>讀取本案全部候選罪名（含最新處分與來源座標）。</summary>
+    /// <summary>讀取本案全部候選罪名（含最新處分與來源座標）。
+    /// 效能：固定 3 次批量查詢分組（候選／處分／來源），取代逐筆 1+3N 往返；順序語意同 ReadCandidateOffense。</summary>
     public IReadOnlyList<CandidateOffense> ListCandidateOffenses(CaseId caseId)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         using var connection = Connect();
-        using var command = connection.CreateCommand();
-        command.CommandText = """
-            SELECT id, case_id, run_id, source_revision, input_digest, offense, status, reasons_for, reasons_against,
-                   origin, created_at
-            FROM candidate_offense WHERE case_id = $case ORDER BY created_at, rowid
-            """;
-        command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
-        using var reader = command.ExecuteReader();
-        var ids = new List<Guid>();
-        while (reader.Read()) ids.Add(Guid.Parse(reader.GetString(0)));
-        var result = new List<CandidateOffense>(ids.Count);
-        foreach (var id in ids) result.Add(ReadCandidateOffense(connection, id)!);
+        var rows = new List<(Guid Id, string RunId, long SourceRevision, string InputDigest, string Offense,
+            string? Status, string? ReasonsFor, string? ReasonsAgainst, string Origin, string CreatedAt)>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT id, run_id, source_revision, input_digest, offense, status, reasons_for, reasons_against,
+                       origin, created_at
+                FROM candidate_offense WHERE case_id = $case ORDER BY created_at, rowid
+                """;
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                rows.Add((Guid.Parse(reader.GetString(0)), reader.GetString(1), reader.GetInt64(2),
+                    reader.GetString(3), reader.GetString(4),
+                    reader.IsDBNull(5) ? null : reader.GetString(5),
+                    reader.IsDBNull(6) ? null : reader.GetString(6),
+                    reader.IsDBNull(7) ? null : reader.GetString(7),
+                    reader.GetString(8), reader.GetString(9)));
+            }
+        }
+        if (rows.Count == 0) return [];
+
+        const string caseCandidates = "SELECT id FROM candidate_offense WHERE case_id = $case";
+        var decisionsByCandidate = new Dictionary<Guid, List<CandidateOffenseDecision>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT candidate_id, id, decision, decided_by, decided_at, reason, supersedes_decision_id, created_at
+                FROM candidate_offense_decision WHERE candidate_id IN (__CANDIDATES__) ORDER BY rowid
+                """.Replace("__CANDIDATES__", caseCandidates);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var candidateId = Guid.Parse(reader.GetString(0));
+                if (!decisionsByCandidate.TryGetValue(candidateId, out var list))
+                    decisionsByCandidate[candidateId] = list = [];
+                list.Add(new CandidateOffenseDecision(
+                    Guid.Parse(reader.GetString(1)), caseId.Value, candidateId,
+                    Enum.Parse<OffenseDisposition>(reader.GetString(2)), reader.GetString(3), ParseO(reader.GetString(4)),
+                    reader.GetString(5), reader.IsDBNull(6) ? null : Guid.Parse(reader.GetString(6)), ParseO(reader.GetString(7))));
+            }
+        }
+
+        var sourcesByCandidate = new Dictionary<Guid, List<SourceReference>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT candidate_id, source_id, revision, start, length
+                FROM candidate_offense_source WHERE candidate_id IN (__CANDIDATES__) ORDER BY rowid
+                """.Replace("__CANDIDATES__", caseCandidates);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var candidateId = Guid.Parse(reader.GetString(0));
+                if (!sourcesByCandidate.TryGetValue(candidateId, out var list))
+                    sourcesByCandidate[candidateId] = list = [];
+                list.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(1))),
+                    reader.GetInt64(2), reader.GetInt32(3), reader.GetInt32(4)));
+            }
+        }
+
+        var result = new List<CandidateOffense>(rows.Count);
+        foreach (var row in rows)
+        {
+            var decisions = decisionsByCandidate.TryGetValue(row.Id, out var found) ? found : [];
+            var latest = decisions.LastOrDefault();
+            var adopted = decisions.LastOrDefault(d => d.Decision == OffenseDisposition.Adopted);
+            var excluded = decisions.LastOrDefault(d => d.Decision == OffenseDisposition.Excluded);
+            var restored = decisions.LastOrDefault(d => d.Decision == OffenseDisposition.Restored);
+            result.Add(new CandidateOffense(
+                row.Id, caseId.Value, row.Offense, row.Status, row.ReasonsFor, row.ReasonsAgainst,
+                latest?.Decision ?? OffenseDisposition.Undecided,
+                ParseO(row.CreatedAt),
+                adopted?.DecidedAt, excluded?.DecidedAt, restored?.DecidedAt,
+                adopted?.DecidedBy, excluded?.DecidedBy, restored?.DecidedBy,
+                row.RunId, row.SourceRevision, row.InputDigest, row.Origin, latest?.Reason,
+                sourcesByCandidate.TryGetValue(row.Id, out var sources) ? sources.AsReadOnly() : []));
+        }
         return result.AsReadOnly();
     }
 

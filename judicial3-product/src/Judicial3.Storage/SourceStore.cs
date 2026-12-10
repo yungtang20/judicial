@@ -669,12 +669,21 @@ public sealed partial class SourceStore : ICaseStore
         if (sourceId.Value == Guid.Empty) throw new ArgumentException("Source ID is required.", nameof(sourceId));
         if (start < 0) throw new ArgumentOutOfRangeException(nameof(start));
         if (length <= 0) throw new ArgumentOutOfRangeException(nameof(length));
-        SourceRecord? found = null;
-        foreach (SourceRecord candidate in ReadSources(id))
-            if (candidate.Id == sourceId) found = candidate;
-        return found is null
-            ? throw new KeyNotFoundException("Source record not found in this case.")
-            : new SourceReference(sourceId, revision, start, length).ExtractFrom(found);
+        // 單查投影取代全量載入本案來源後線性尋找（語義不變：找不到回 KeyNotFound，revision 不符由 ExtractFrom 拒絕）。
+        using var connection = Connect();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT content, revision, recorded_at, kind FROM source_record
+            WHERE case_id = $case AND id = $source
+            """;
+        command.Parameters.AddWithValue("$case", id.Value.ToString("D"));
+        command.Parameters.AddWithValue("$source", sourceId.Value.ToString("D"));
+        using var reader = command.ExecuteReader();
+        if (!reader.Read()) throw new KeyNotFoundException("Source record not found in this case.");
+        var found = new SourceRecord(sourceId, reader.GetString(0), reader.GetInt64(1),
+            DateTimeOffset.ParseExact(reader.GetString(2), "O", CultureInfo.InvariantCulture),
+            Enum.Parse<SourceKind>(reader.GetString(3)));
+        return new SourceReference(sourceId, revision, start, length).ExtractFrom(found);
     }
 
     private SqliteConnection Connect()
