@@ -131,8 +131,7 @@ internal sealed class Workbench : Form
                 "analysis.review" => ReviewAnalysis(root),
                 "participant.list" => ListParticipants(root),
                 "participant.add" => AddParticipant(root),
-                // I-11：participant.role.* 無白名單契約且 UI 未呼叫（不可達），派送項已移除；
-                // handler 方法保留待刪除核准批次一併處理，白名單維持唯一權威。
+                // I-11：participant.role.* 無白名單契約且 UI 未呼叫（不可達），派送項與 handler 已刪除，白名單維持唯一權威。
                 "fact.list" => ListFacts(root),
                 "fact.add" => AddFact(root),
                 "evidence.element.list" => ListEvidenceElements(root),
@@ -187,7 +186,7 @@ internal sealed class Workbench : Form
                 // 以下 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
                 // WinForms UI SynchronizationContext 造成死結（票 03 實測 300 秒無回應）。
                 // Task.Run 讓整段在執行緒集區完成，回應再由 PostWebMessageAsJson 送回。
-                // I-11：field-mapping.* 無契約且 UI 未呼叫，派送項已移除（handler 待刪除核准）。
+                // I-11：field-mapping.* 無契約且 UI 未呼叫，派送項與 handler 已一併刪除。
                 "ai.prepare_connection" => PrepareAiConnection(),
                 "ai.test_connection" => Task.Run(() => TestAiConnectionAsync(root)).GetAwaiter().GetResult(),
                 // SEC-DEC-20261114-01：AI 出站兩步——預覽（純本機）→ 人工確認 → 送出（一次性票據）。
@@ -196,7 +195,7 @@ internal sealed class Workbench : Form
                 "ai.cancel" => CancelEgress(root),
                 "analysis.runs" => AnalysisRuns(root),
                 "research.run" => RunOfflineResearch(root),
-                // I-11：legal-source.* 無契約且 UI 未呼叫，派送項已移除（handler 待刪除核准）。
+                // I-11：legal-source.* 無契約且 UI 未呼叫，派送項與 handler 已一併刪除。
                 // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
                 "procedure.review" => RunProcedureReview(root),
                 "police-powers.review" => RunPolicePowersReview(root),
@@ -762,60 +761,6 @@ internal sealed class Workbench : Form
         return new { id = participant.Id.Value };
     }
 
-    private object AssignRole(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var participant = root.GetProperty("participantId");
-        var roleCode = root.GetProperty("roleCode");
-        var basisKind = root.GetProperty("basisKind");
-        var basisRef = root.GetProperty("basisRef");
-        var effectiveFrom = root.GetProperty("effectiveFrom");
-        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
-            throw new ArgumentException();
-        if (roleCode.ValueKind != JsonValueKind.String) throw new ArgumentException();
-        if (basisKind.ValueKind != JsonValueKind.String) throw new ArgumentException();
-        if (basisRef.ValueKind != JsonValueKind.String) throw new ArgumentException();
-        if (effectiveFrom.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(effectiveFrom.GetString(), out var fromAt))
-            throw new ArgumentException();
-        DateTimeOffset? toAt = null;
-        if (root.TryGetProperty("effectiveTo", out var toEl) && toEl.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(toEl.GetString()))
-            toAt = DateTimeOffset.Parse(toEl.GetString()!);
-        string? note = null;
-        if (root.TryGetProperty("note", out var noteEl) && noteEl.ValueKind == JsonValueKind.String) note = noteEl.GetString();
-        var assigned = cases!.AddRoleAssignment(id, participantId, roleCode.GetString()!, fromAt,
-            basisKind.GetString()!, basisRef.GetString()!, toAt, note);
-        return new { assignmentId = assigned.AssignmentId, roleCode = assigned.RoleCode };
-    }
-
-    private object ListRoleAssignments(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var p = root.GetProperty("participantId");
-        Guid? participantId = null;
-        if (p.ValueKind == JsonValueKind.String && Guid.TryParse(p.GetString(), out var pid) && pid != Guid.Empty)
-            participantId = pid;
-        var rows = cases!.ListRoleAssignments(id, participantId)
-            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
-                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
-                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
-        return rows;
-    }
-
-    private object ListEffectiveRoleAssignments(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var participant = root.GetProperty("participantId");
-        var at = root.GetProperty("at");
-        if (participant.ValueKind != JsonValueKind.String || !Guid.TryParse(participant.GetString(), out var participantId) || participantId == Guid.Empty)
-            throw new ArgumentException();
-        if (at.ValueKind != JsonValueKind.String || !DateTimeOffset.TryParse(at.GetString(), out var atTime))
-            throw new ArgumentException();
-        var rows = cases!.ListEffectiveRoleAssignments(id, participantId, atTime)
-            .Select(r => new { id = r.AssignmentId, participantId = r.ParticipantId, roleCode = r.RoleCode,
-                effectiveFrom = r.EffectiveFrom, effectiveTo = r.EffectiveTo, basisKind = r.BasisKind, basisRef = r.BasisRef,
-                recordedAt = r.RecordedAt, note = r.Note }).ToArray();
-        return rows;
-    }
 
     private object ListFacts(JsonElement root) => cases!.ListFacts(ReadCaseId(root))
         .Select(f => new
@@ -1292,48 +1237,6 @@ internal sealed class Workbench : Form
         return new { reviewed = true };
     }
 
-    private object SaveQuestionMeta(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var question = root.GetProperty("questionId");
-        if (question.ValueKind != JsonValueKind.String || !Guid.TryParse(question.GetString(), out var questionId) || questionId == Guid.Empty)
-            throw new ArgumentException();
-        var status = root.GetProperty("status");
-        var roundEl = root.GetProperty("round");
-        if (status.ValueKind != JsonValueKind.String) throw new ArgumentException();
-        if (!roundEl.TryGetInt32(out int round) || round < 1) throw new ArgumentException();
-        int? followUpRound = null;
-        if (root.TryGetProperty("followUpRound", out var fu) && fu.ValueKind == JsonValueKind.Number) followUpRound = fu.GetInt32();
-        string? element = ReadOptionalString(root, "element");
-        string? factToAscertain = ReadOptionalString(root, "factToAscertain");
-        string? legalBasis = ReadOptionalString(root, "legalBasis");
-        string? articleKey = ReadOptionalString(root, "articleKey");
-        string? lawVersionId = ReadOptionalString(root, "lawVersionId");
-        bool elementVerified = false;
-        if (root.TryGetProperty("elementVerified", out var ev) && ev.ValueKind == JsonValueKind.True) elementVerified = true;
-        cases!.SaveQuestionMeta(id, questionId, status.GetString()!, round, followUpRound,
-            element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, DateTimeOffset.Now);
-        return new { saved = true };
-    }
-
-    private object ReadAllQuestionMeta(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        var dict = cases!.ReadAllQuestionMeta(id);
-        return dict.Select(kv => new
-        {
-            questionId = kv.Key,
-            status = kv.Value.Status,
-            round = kv.Value.Round,
-            followUpRound = kv.Value.FollowUpRound,
-            element = kv.Value.Element,
-            factToAscertain = kv.Value.FactToAscertain,
-            legalBasis = kv.Value.LegalBasis,
-            articleKey = kv.Value.ArticleKey,
-            lawVersionId = kv.Value.LawVersionId,
-            elementVerified = kv.Value.ElementVerified
-        }).ToArray();
-    }
 
     private object ListFollowUp(JsonElement root)
     {
@@ -1833,42 +1736,6 @@ internal sealed class Workbench : Form
         return new { name, removed, hasKey = false };
     }
 
-    private object ListFieldMapping(JsonElement root)
-    {
-        var mappings = new[]
-        {
-            new { sourceField = "accept_date", dataType = "日期", targetDocument = "受理條陳", targetLocation = "受理日期", required = true, formatRule = "民國年月日" },
-            new { sourceField = "offense", dataType = "文字", targetDocument = "受理條陳／破獲條陳", targetLocation = "案由", required = true, formatRule = "原文" },
-            new { sourceField = "officer_name", dataType = "文字", targetDocument = "所有條陳", targetLocation = "處理員警", required = true, formatRule = "原文" },
-            new { sourceField = "officer_title", dataType = "文字", targetDocument = "所有條陳", targetLocation = "員警職稱", required = true, formatRule = "原文" },
-            new { sourceField = "sources", dataType = "長文本", targetDocument = "條陳案情摘要", targetLocation = "案情欄位", required = false, formatRule = "逐字片段" },
-            new { sourceField = "case_occurrence_time", dataType = "日期時間", targetDocument = "受理條陳／破獲條陳", targetLocation = "案發時間", required = true, formatRule = "民國年月日時分" },
-            new { sourceField = "case_report_time", dataType = "日期時間", targetDocument = "受理條陳", targetLocation = "報案時間", required = true, formatRule = "民國年月日時分" },
-            new { sourceField = "case_inquiry_time", dataType = "日期時間", targetDocument = "詢問筆錄", targetLocation = "詢問時間", required = false, formatRule = "民國年月日時分" },
-            new { sourceField = "document_produce_time", dataType = "日期時間", targetDocument = "所有文書", targetLocation = "製作時間", required = true, formatRule = "系統自動填入" }
-        };
-        return mappings;
-    }
-
-    private object ExportFieldMapping(JsonElement root)
-    {
-        var mapping = ListFieldMapping(root);
-        return new { mapping, exportedAt = DateTimeOffset.UtcNow.ToString("O") };
-    }
-
-    private object ImportFieldMapping(JsonElement root)
-    {
-        var mappingElement = root.GetProperty("mapping");
-        if (mappingElement.ValueKind != JsonValueKind.Array) throw new ArgumentException("mapping must be an array.");
-        int count = 0;
-        foreach (var item in mappingElement.EnumerateArray())
-        {
-            if (item.ValueKind != JsonValueKind.Object) throw new ArgumentException("Each mapping entry must be an object.");
-            if (!item.TryGetProperty("sourceField", out var sf) || sf.ValueKind != JsonValueKind.String) throw new ArgumentException("sourceField required.");
-            count++;
-        }
-        return new { imported = count, importedAt = DateTimeOffset.UtcNow.ToString("O") };
-    }
 
     private object PrepareAiConnection()
     {
@@ -2178,34 +2045,6 @@ internal sealed class Workbench : Form
         };
     }
 
-    /// <summary>列出已登錄的 Legal-Skills-Taiwan 法源來源（本機檔案系統，不外傳）。</summary>
-    private object ListLegalSources(JsonElement root)
-    {
-        var id = ReadCaseId(root);
-        string dir = Path.Combine(AppContext.BaseDirectory, "evaluation", "legal-sources");
-        var sources = new List<object>();
-        if (Directory.Exists(dir))
-        {
-            foreach (var file in Directory.GetFiles(dir, "*.json", SearchOption.AllDirectories).OrderBy(f => f))
-            {
-                try
-                {
-                    var json = File.ReadAllText(file);
-                    using var doc = System.Text.Json.JsonDocument.Parse(json);
-                    var rootEl = doc.RootElement;
-                    sources.Add(new {
-                        file = Path.GetFileName(file),
-                        name = rootEl.TryGetProperty("name", out var n) ? n.GetString() : Path.GetFileNameWithoutExtension(file),
-                        version = rootEl.TryGetProperty("version", out var v) ? v.GetString() : "未知",
-                        retrievedAt = rootEl.TryGetProperty("retrieved_at", out var r) ? r.GetString() : null,
-                        articleCount = rootEl.TryGetProperty("articles", out var a) ? a.GetArrayLength() : 0
-                    });
-                }
-                catch { sources.Add(new { file = Path.GetFileName(file), error = "無法解析" }); }
-            }
-        }
-        return sources;
-    }
 
 
     /// <summary>
@@ -2250,24 +2089,6 @@ internal sealed class Workbench : Form
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
-    /// <summary>登錄 Legal-Skills-Taiwan 法源 manifest（僅本機，不寫入案件資料）。</summary>
-    private object RegisterLegalSource(JsonElement root)
-    {
-        var path = root.GetProperty("path");
-        if (path.ValueKind != JsonValueKind.String) throw new ArgumentException();
-        string? filePath = path.GetString();
-        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
-            throw new ArgumentException("法源 manifest 檔案不存在。");
-        try
-        {
-            var json = File.ReadAllText(filePath);
-            using var doc = System.Text.Json.JsonDocument.Parse(json);
-            var rootEl = doc.RootElement;
-            if (!rootEl.TryGetProperty("articles", out var _)) throw new ArgumentException("缺少 articles 欄位。");
-            return new { registered = true, file = Path.GetFileName(filePath), articleCount = rootEl.GetProperty("articles").GetArrayLength() };
-        }
-        catch (Exception ex) { throw new ArgumentException("法源 manifest 無效：" + ex.Message); }
-    }
 
     /// <summary>讀回本案元素級分析 runs（含 IsStale）；UI 用於呈現結構化要件表並標示過期 run。</summary>
     private object RunOfflineResearch(JsonElement root)

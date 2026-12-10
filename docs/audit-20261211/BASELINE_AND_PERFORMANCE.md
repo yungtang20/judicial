@@ -78,3 +78,12 @@ SQLite 每交易 fsync（耐久性下限）——三者皆不可由本機最佳�
 - 備份清單：`ListBackups` 改串流雜湊＋(路徑,長度,mtime) 快取；`CreateBackup` 取長度改 `FileInfo.Length`。
 - `run_evals` 子程序消除（第一階段）後，`lint_tw` 本體仍逐行全掃描 `cite_ok`（allowlist 字典掃描），
   次要項約 2–5 倍潛力，待 Hypothesis 迴歸保護下再優化。
+
+## 7. 第三階段量測（2026-12-11 續）
+
+- EXPLAIN QUERY PLAN（R=200 種子庫，v21）：`ListAnalysisRuns` 六條查詢與 question/answer 查詢
+  全部 `SEARCH ... USING INDEX`，無 SCAN（證據：本階段執行輸出）。
+- BenchmarkDotNet v0.15.8（ShortRun，`benchmarks/Judicial3.Storage.Benchmarks`，未進 sln）：
+  `ListRuns` R=50 Mean 10.24ms（StdDev 0.42ms）、R=200 Mean 30.92ms（StdDev 1.89ms）。
+  對照原版手測 R=200 671.4ms，總改善約 21.7×（BDN Mean vs 手測中位數，跨量測法僅供量級參考）。
+- 手測同口徑複核：R=200 v21 38.8ms 中位數（7 輪），與 BDN Mean 同量級，互相印證。

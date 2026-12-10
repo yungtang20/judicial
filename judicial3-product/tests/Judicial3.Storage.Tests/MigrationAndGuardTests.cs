@@ -237,6 +237,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         })
             Execute(connection, $"DROP INDEX IF EXISTS {index}");
         Execute(connection, "DROP TRIGGER IF EXISTS analysis_draft_state_transition");
+        Execute(connection, "DROP TRIGGER IF EXISTS question_meta_status_transition");
         Execute(connection, "PRAGMA user_version = 20");
         Assert.Equal(20L, ReadVersion(connection));
     }
@@ -265,6 +266,9 @@ public sealed class MigrationAndGuardTests : IDisposable
              'analysis_gap_run_idx', 'question_case_idx', 'answer_record_question_idx', 'evidence_impact_run_idx')
             """;
         Assert.Equal(7L, (long)indexes.ExecuteScalar()!);
+        using var metaTrigger = connection.CreateCommand();
+        metaTrigger.CommandText = "SELECT COUNT(1) FROM sqlite_master WHERE type = 'trigger' AND name = 'question_meta_status_transition'";
+        Assert.Equal(1L, (long)metaTrigger.ExecuteScalar()!);
         // trigger：Stale → Confirmed 非法（I-10 DB 層守衛）
         Assert.Throws<SqliteException>(() =>
             Execute(connection, $"UPDATE analysis_draft SET state = 'Confirmed' WHERE id = '{draft.Id:D}'"));

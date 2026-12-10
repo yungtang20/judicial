@@ -28,8 +28,15 @@
 - A3 診斷殘留（`.scratch/`、`M2/M3/M0`，含明示保留的封存計畫）
 - A4 中文上游本體（溯源鏈）
 - C4 `Legal-Skills-Taiwan/skills/`（待併入 `legal-skill/` 後退役）
-- B 類小項（一次性工具 985 LOC、定義-only 型別 5 個、L0Check 兩工具）與 I-11 殘留 handler 方法
 - `evaluation/round0/runs/` 停損證據（政策保留）
+
+## 第三階段追加執行（B 類＋I-11 handler）
+
+- B2：LST 一次性轉換工具 7 支（985 LOC）
+- B3：定義-only 型別 5 個（`AiConfig`、`IssueElementLink`、`IssueStatusChange`、`GapStatusChange`、`IssueCoverage`）
+- B5：`tools/Judicial3.L0Check`、`Judicial3.L0WordCheck` 兩專案（未進 sln）
+- B6：`templates/brief-formats.txt` 精確複本（runtime 讀 Desktop ui 副本，模板副本已刪）
+- I-11：10 個不可達 handler 方法（178 行）隨派送項一併刪除
 
 ## 文件追蹤已知殘留（歷史文獻不改寫）
 

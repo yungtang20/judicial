@@ -201,6 +201,8 @@ public sealed partial class SourceStore
         DateTimeOffset recordedAt)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
+        // I-09：分析 run 一律須人工審查（與契約層強制一致），儲存層拒絕 false 落庫，杜絕直連 API 雙標。
+        if (!requiresHumanReview) throw new ArgumentException("Analysis runs require human review.", nameof(requiresHumanReview));
         if (sourceRevision <= 0) throw new ArgumentOutOfRangeException(nameof(sourceRevision));
         ArgumentException.ThrowIfNullOrWhiteSpace(ruleVersion);
         ArgumentException.ThrowIfNullOrWhiteSpace(modelVersion);

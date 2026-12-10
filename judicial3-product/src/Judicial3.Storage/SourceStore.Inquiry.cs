@@ -620,6 +620,8 @@ private const string ContentSchemaV16 = """
         if (entry.QuestionId == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(entry));
         if (entry.Status is not ("Draft" or "Adopted" or "Skipped" or "Rejected" or "Stale"))
             throw new ArgumentException("Unknown question status.", nameof(entry));
+        // I-08：問句中繼資料必須綁定要件，element 為空代表連結缺失，拒絕落庫。
+        ArgumentException.ThrowIfNullOrWhiteSpace(entry.Element);
         if (entry.Round < 1) throw new ArgumentOutOfRangeException(nameof(entry));
         // 驗證問題屬於該案
         using var exists = connection.CreateCommand();

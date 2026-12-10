@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using Judicial3.Privacy;
 
 namespace Judicial3.Ai;
@@ -12,7 +13,7 @@ namespace Judicial3.Ai;
 public static class EgressLimitations
 {
     public const string RegisteredNamesOnly =
-        "本機僅將已登錄參與者姓名替換為 [P-…] 記號；未登錄的姓名、暱稱、電話、地址、帳號、車牌、案號及其他可識別資訊不在自動遮蔽範圍，可能仍留在送出的載荷中。確認前請自行檢視載荷全文。";
+        "本機將已登錄參與者姓名與自動偵測的電話、電子郵件、身分證字號格式替換為 [P-…] 記號；未登錄的姓名、暱稱、地址、帳號、車牌、案號及其他可識別資訊不在自動遮蔽範圍，可能仍留在送出的載荷中。自動偵測僅依格式召回，不保證全部命中。確認前請自行檢視載荷全文。";
 
     /// <summary>本次出站適用的限制聲明（逐次預覽與稽核皆須揭露）。</summary>
     public static IReadOnlyList<string> Current { get; } = Array.AsReadOnly(new[] { RegisteredNamesOnly });
@@ -80,8 +81,37 @@ public sealed class PrivacyGateway
                 index += participant.Name.Length;
             }
         }
+        // I-04（PRIV-005 部分）：自動偵測手機/市話/Email/身分證字號格式並遮蔽；
+        // 與參與者 span 重疊時參與者優先，自動 span 彼此去重疊。此為格式召回，非完整去識別化保證。
+        spans.AddRange(AutoIdentifierSpans(text, spans));
         SanitizedPayload payload = pseudonymizer.Sanitize(text, spans);
         return (payload, pseudonymizer.BuildContext());
+    }
+
+    private static readonly Regex[] AutoPatterns =
+    [
+        new(@"(?<!\d)09\d{2}-?\d{3}-?\d{3}(?!\d)", RegexOptions.Compiled), // 手機
+        new(@"(?<!\d)\(0\d{1,2}\)\d{6,8}(?!\d)", RegexOptions.Compiled), // 市話（括號區碼）
+        new(@"(?<!\d)0\d{1,2}-\d{6,7}(?!\d)", RegexOptions.Compiled), // 市話（破折）
+        new(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", RegexOptions.Compiled), // Email
+        new(@"(?<![A-Z0-9])[A-Z][12]\d{8}(?!\d)", RegexOptions.Compiled), // 身分證字號格式
+    ];
+
+    private static List<SensitiveSpan> AutoIdentifierSpans(string text, List<SensitiveSpan> prioritySpans)
+    {
+        var accepted = new List<SensitiveSpan>(prioritySpans);
+        var result = new List<SensitiveSpan>();
+        foreach (var pattern in AutoPatterns)
+        {
+            foreach (Match match in pattern.Matches(text))
+            {
+                var span = new SensitiveSpan(match.Index, match.Length, "auto:" + match.Value);
+                if (accepted.Any(a => match.Index < a.End && a.Start < match.Index + match.Length)) continue;
+                accepted.Add(span);
+                result.Add(span);
+            }
+        }
+        return result;
     }
 
     /// <summary>

@@ -20,6 +20,9 @@ public sealed partial class SourceStore
             OR (OLD.state = 'Confirmed' AND NEW.state = 'Stale')
         )
         BEGIN SELECT RAISE(ABORT, 'invalid analysis draft state transition'); END;
+        CREATE TRIGGER IF NOT EXISTS question_meta_status_transition BEFORE UPDATE OF status ON question_meta
+        WHEN OLD.status <> 'Draft' AND NEW.status <> 'Stale' AND NEW.status <> OLD.status
+        BEGIN SELECT RAISE(ABORT, 'invalid question meta status transition'); END;
         PRAGMA user_version = 21;
         """;
 

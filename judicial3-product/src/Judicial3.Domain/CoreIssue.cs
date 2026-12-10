@@ -37,9 +37,6 @@ public static class IssueStatusTransitions
     public static bool CanTransition(IssueStatus from, IssueStatus to) => from != to;
 }
 
-/// <summary>爭點與要件的多對多關聯；一個爭點可同時涉及多個罪名。</summary>
-public sealed record IssueElementLink(Guid ElementId, string Offense, string Element);
-
 /// <summary>
 /// 核心爭點（第 4 階段）。<paramref name="SupersededBy"/> 非 null 表示已被人工修正版本取代；
 /// 舊列永久保留，不以 UPDATE 改寫文字。
@@ -63,14 +60,6 @@ public sealed record IssueRecord(
     public bool IsCurrent => SupersededBy is null;
 }
 
-/// <summary>爭點狀態移轉紀錄（人、時間、依據）。</summary>
-public sealed record IssueStatusChange(
-    IssueId IssueId,
-    IssueStatus Status,
-    string Basis,
-    string RecordedBy,
-    DateTimeOffset RecordedAt);
-
 /// <summary>
 /// 證據缺口讀取視圖：查什麼、怎麼查、連到哪些爭點與要件、目前狀態。
 /// <see cref="IssueLinkState"/> 為 <see cref="GapIssueLinkState.NeedsIssueLinking"/> 時不得顯示為已覆蓋。
@@ -90,14 +79,6 @@ public sealed record GapRecord(
         : GapIssueLinkState.Linked;
 }
 
-/// <summary>缺口狀態移轉紀錄；「已取得」須以回答或來源為依據，不得只手動打勾。</summary>
-public sealed record GapStatusChange(
-    GapId GapId,
-    GapStatus Status,
-    string Basis,
-    string RecordedBy,
-    DateTimeOffset RecordedAt);
-
 /// <summary>單一要件的覆蓋狀態；沒有已提出問句時一律是 <see cref="CoverageState.NotAsked"/>。</summary>
 public enum CoverageState { Asked, NotAsked }
 
@@ -111,14 +92,3 @@ public sealed record IssueElementCoverage(
     int GapCount,
     int QuestionCount,
     int AskedQuestionCount);
-
-/// <summary>依爭點彙整的覆蓋率視圖。</summary>
-public sealed record IssueCoverage(
-    IssueId IssueId,
-    string Text,
-    IssueStatus Status,
-    IReadOnlyList<IssueElementCoverage> Elements,
-    int GapCount)
-{
-    public bool IsCovered => Elements.Count > 0 && Elements.All(element => element.Coverage == CoverageState.Asked);
-}

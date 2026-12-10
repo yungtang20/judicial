@@ -52,3 +52,10 @@ lint_tw Hypothesis 四性質（`tools/test_lint_tw_property.py`，本地執行�
 屬性測試中發現並修復真實邊界 bug：`SourceReference.ExtractFrom` 在範圍恰收於文字末尾完整 pair
 的高代理項時漏判（見 INVARIANT_REGISTRY 附帶發現）。
 刪除候選仍未執行：本階段僅移除 I-11 已不可達的派送項；handler 方法與 A/B/C 候選待逐項核准。
+
+## 第三階段（2026-12-11 續）：刪除全數執行＋剩餘修復
+
+使用者明示全部執行後：追蹤刪除 C1/C2/C3/C5/A5 與 B 類、I-11 handler（見 `DELETION_MANIFEST.md`），
+磁碟 A1/A2 送回收桶；I-04 自動遮蔽、I-08 element 守衛、I-09 儲存層守衛、I-10 meta trigger 落地；
+EXPLAIN 全查詢走索引；BenchmarkDotNet 專案建立（`benchmarks/Judicial3.Storage.Benchmarks`）。
+I-01 經查為 F-03 規格定義行為（未連結問句不受影響），正名不改碼；I-12 跨交易殘留與 I-04 未涵蓋類別明示於各表。
