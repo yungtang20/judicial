@@ -6,14 +6,16 @@ using Judicial3.Privacy;
 
 namespace Judicial3.Ai;
 
-public sealed class GeminiClient : IAiClient
+// I-02：client 型別僅組裝層（Composition）與 Ai 測試可建構（InternalsVisibleTo），
+// 不得在 Gateway 外直接 new 繞過政策與一次性票據管線。
+internal sealed class GeminiClient : IAiClient
 {
     private const string EndpointTemplate = "https://generativelanguage.googleapis.com/v1beta/models/{0}:generateContent";
     private static readonly string[] AllowedHosts = ["generativelanguage.googleapis.com"];
     private readonly HttpClient http;
     private readonly Func<string> apiKeyProvider;
 
-    public GeminiClient(HttpClient http, Func<string> apiKeyProvider)
+    internal GeminiClient(HttpClient http, Func<string> apiKeyProvider)
     {
         this.http = http ?? throw new ArgumentNullException(nameof(http));
         this.apiKeyProvider = apiKeyProvider ?? throw new ArgumentNullException(nameof(apiKeyProvider));

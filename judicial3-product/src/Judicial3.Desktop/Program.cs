@@ -34,6 +34,8 @@ internal sealed class Workbench : Form
     private const string Origin = WebMessageTrustBoundary.Origin;
     private readonly WebView2 web = new() { Dock = DockStyle.Fill };
     private readonly HashSet<Guid> requestIds = [];
+    // 備份清單雜湊快取：鍵 (路徑, 長度, mtime)；僅供列表顯示，還原路徑仍會重新驗證身分與完整性。
+    private readonly Dictionary<string, (long Length, DateTime LastWriteTimeUtc, string Sha256)> backupHashCache = [];
     private readonly string dataDirectory = Environment.GetEnvironmentVariable("JUDICIAL3_DEV_DATA_DIRECTORY") is { Length: > 0 } path
         ? Path.GetFullPath(path)
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Judicial3-Development");
@@ -129,9 +131,8 @@ internal sealed class Workbench : Form
                 "analysis.review" => ReviewAnalysis(root),
                 "participant.list" => ListParticipants(root),
                 "participant.add" => AddParticipant(root),
-                "participant.role.assign" => AssignRole(root),
-                "participant.role.list" => ListRoleAssignments(root),
-                "participant.role.effective" => ListEffectiveRoleAssignments(root),
+                // I-11：participant.role.* 無白名單契約且 UI 未呼叫（不可達），派送項已移除；
+                // handler 方法保留待刪除核准批次一併處理，白名單維持唯一權威。
                 "fact.list" => ListFacts(root),
                 "fact.add" => AddFact(root),
                 "evidence.element.list" => ListEvidenceElements(root),
@@ -155,8 +156,7 @@ internal sealed class Workbench : Form
                 "question.add_opening" => AddOpeningQuestion(root),
                 "question.mark_asked" => MarkQuestionAsked(root),
                 "question.review" => ReviewQuestion(root),
-                "question.meta.save" => SaveQuestionMeta(root),
-                "question.meta.list" => ReadAllQuestionMeta(root),
+                // I-11：question.meta.* 同上不可達（離線研究流程直接經 Application 寫入，不經此派送），已移除。
                 // FOLLOWUP-UI-001：動態追問草稿落庫與人工審查（接受／修改／拒絕／結束）。
                 "followup.list" => ListFollowUp(root),
                 "followup.start" => StartFollowUp(root),
@@ -187,9 +187,7 @@ internal sealed class Workbench : Form
                 // 以下 AI 命令為 async；直接 GetResult() 會把 continuation 排回被佔用的
                 // WinForms UI SynchronizationContext 造成死結（票 03 實測 300 秒無回應）。
                 // Task.Run 讓整段在執行緒集區完成，回應再由 PostWebMessageAsJson 送回。
-                "field-mapping.list" => ListFieldMapping(root),
-                "field-mapping.export" => ExportFieldMapping(root),
-                "field-mapping.import" => ImportFieldMapping(root),
+                // I-11：field-mapping.* 無契約且 UI 未呼叫，派送項已移除（handler 待刪除核准）。
                 "ai.prepare_connection" => PrepareAiConnection(),
                 "ai.test_connection" => Task.Run(() => TestAiConnectionAsync(root)).GetAwaiter().GetResult(),
                 // SEC-DEC-20261114-01：AI 出站兩步——預覽（純本機）→ 人工確認 → 送出（一次性票據）。
@@ -198,8 +196,7 @@ internal sealed class Workbench : Form
                 "ai.cancel" => CancelEgress(root),
                 "analysis.runs" => AnalysisRuns(root),
                 "research.run" => RunOfflineResearch(root),
-                "legal-source.list" => ListLegalSources(root),
-                "legal-source.register" => RegisterLegalSource(root),
+                // I-11：legal-source.* 無契約且 UI 未呼叫，派送項已移除（handler 待刪除核准）。
                 // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
                 "procedure.review" => RunProcedureReview(root),
                 "police-powers.review" => RunPolicePowersReview(root),
@@ -381,12 +378,9 @@ internal sealed class Workbench : Form
             if (updated is null || stamp > updated) updated = stamp;
         }
 
-        var sources = cases!.ReadSources(id);
-        if (sources.Count > 0)
-        {
-            var latest = sources.Max(s => s.RecordedAt);
-            if (updated is null || latest > updated) updated = latest;
-        }
+        // MAX 投影取代全量載入來源全文（語義不變：取最後來源時間與檔案時間最大值）。
+        if (cases!.GetCaseLastSourceRecordedAt(id) is { } latest && (updated is null || latest > updated))
+            updated = latest;
         return updated;
     }
 
@@ -1570,8 +1564,7 @@ internal sealed class Workbench : Form
         Directory.CreateDirectory(BackupDirectory);
         string backupPath = Path.Combine(BackupDirectory, BackupFilePolicy.DevelopmentBackupFileName(DateTimeOffset.Now));
         string sha256 = application.BackupSqliteToNewFile(backupPath);
-        byte[] bytes = File.ReadAllBytes(backupPath);
-        return new { fileName = Path.GetFileName(backupPath), backupPath, sha256, bytes = bytes.Length, createdAt = DateTimeOffset.Now };
+        return new { fileName = Path.GetFileName(backupPath), backupPath, sha256, bytes = new FileInfo(backupPath).Length, createdAt = DateTimeOffset.Now };
     }
 
     private object ListBackups()
@@ -1584,11 +1577,22 @@ internal sealed class Workbench : Form
             .Select(info => (object)new
             {
                 fileName = info.Name,
-                sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(info.FullName))).ToLowerInvariant(),
+                sha256 = BackupHash(info),
                 bytes = info.Length,
                 createdAt = info.LastWriteTime
             })
             .ToArray();
+    }
+
+    private string BackupHash(FileInfo info)
+    {
+        if (backupHashCache.TryGetValue(info.FullName, out var cached)
+            && cached.Length == info.Length && cached.LastWriteTimeUtc == info.LastWriteTimeUtc)
+            return cached.Sha256;
+        using var stream = File.OpenRead(info.FullName);
+        string sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant();
+        backupHashCache[info.FullName] = (info.Length, info.LastWriteTimeUtc, sha256);
+        return sha256;
     }
 
     /// <summary>
@@ -1875,7 +1879,8 @@ internal sealed class Workbench : Form
         AiGateway gateway = CaseHost.BuildAiGateway(caseId, provider, AiKeys, http, syntheticOnly: true);
         const string text = "測試連線：虛構資料，無任何真實案件內容。";
         const string prompt = "回覆 JSON：{\"requiresHumanReview\":true,\"candidates\":[{\"offense\":\"test\",\"status\":\"unknown\",\"reasonsFor\":\"\",\"reasonsAgainst\":\"\",\"elements\":[{\"element\":\"test\",\"status\":\"Unknown\",\"inference\":\"SourceMissing\",\"support\":\"\",\"against\":\"\",\"basisQuotes\":[]}]}],\"evidenceGaps\":[]}";
-        PreparedEgress prepared = gateway.PrepareAnalysis(model, text, [], prompt);
+        PreparedEgress prepared = gateway.PrepareAnalysis(model, text, [], prompt,
+            new HashSet<string>(StringComparer.Ordinal) { "合成探針" });
         Guid previewId = egressPreviews.Register(caseId.ToString("D"), 1, prepared, EgressDataClasses.Analysis, provider, "connection-test", new Dictionary<string, Guid>());
         return new
         {

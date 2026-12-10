@@ -46,7 +46,8 @@ public sealed class FictionalAnalysisFlowTests
         var client = new FictionalClient();
         var gateway = new AiGateway(keys, new PrivacyGateway(caseId.Value), client, caseId.Value.ToString("D"), syntheticOnly: true);
         var prepared = gateway.PrepareAnalysis("fixture-model", source.Text,
-            [new ParticipantHint(participant.Name, "Victim", participant.Id.Value)], "僅輸出測試草稿");
+            [new ParticipantHint(participant.Name, "Victim", participant.Id.Value)], "僅輸出測試草稿",
+            new HashSet<string>(StringComparer.Ordinal) { "虛構案情" });
         await Assert.ThrowsAsync<AiUnavailableException>(() => gateway.SendAnalysisAsync(prepared, null));
         Assert.Equal(0, client.Calls);
 

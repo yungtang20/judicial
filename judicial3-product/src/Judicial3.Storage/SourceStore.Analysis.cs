@@ -577,11 +577,16 @@ public sealed partial class SourceStore
 
     /// <summary>把 ISO-8601 "O" 格式讀回為 UTC <see cref="DateTimeOffset"/>（與 <c>NowO</c> 互為反演）。</summary>
     private static DateTimeOffset ParseO(string value) => DateTimeOffset.ParseExact(value, "O", CultureInfo.InvariantCulture);
-    /// <summary>v16 → v17（T04）：analysis_element 核驗狀態擴充 FAILED／OUTDATED。</summary>
+    /// <summary>v16 → v17（T04）：analysis_element 核驗狀態擴充 FAILED／OUTDATED。
+    /// I-07 修復：以 rename→add→copy→drop 取代舊版 DROP+ADD，保留既有 verification_status 值。
+    /// 注意：本修復生效前已由 v16 遷移至 v17 之資料庫，其 VERIFIED 值已被舊版重置為
+    /// LEGAL_SOURCE_UNVERIFIED，無法還原；僅能自遷移備份（.migrate-v16-*.bak）回復後重遷，不得推測原值。</summary>
     private const string ContentSchemaV17 = """
-        ALTER TABLE analysis_element DROP COLUMN verification_status;
+        ALTER TABLE analysis_element RENAME COLUMN verification_status TO verification_status_v16;
         ALTER TABLE analysis_element ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'LEGAL_SOURCE_UNVERIFIED'
             CHECK(verification_status IN ('VERIFIED', 'LEGAL_SOURCE_UNVERIFIED', 'FAILED', 'OUTDATED'));
+        UPDATE analysis_element SET verification_status = verification_status_v16;
+        ALTER TABLE analysis_element DROP COLUMN verification_status_v16;
         PRAGMA user_version = 17;
         """;
 
@@ -591,6 +596,9 @@ public sealed partial class SourceStore
         BackupSqliteToNewFile(backup);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
+        // 半成品態守門：臨時欄已存在代表先前遷移中斷（交易本應整體回復，此為資料庫被外部改動時的安全拒絕）。
+        if (ColumnExists(connection, transaction, "analysis_element", "verification_status_v16"))
+            throw new InvalidDataException("analysis_element verification_status migration is in a partial state.");
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = ContentSchemaV17;

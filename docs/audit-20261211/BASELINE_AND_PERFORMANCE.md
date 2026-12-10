@@ -66,3 +66,15 @@ SQLite 每交易 fsync（耐久性下限）——三者皆不可由本機最佳�
 端到端占比（微觀秒數不得換算整體百分比）。未量測的路徑禁止宣稱倍數。
 下一階段工具：BenchmarkDotNet 專案（合成矩陣：案件 1/100/1000、來源版本 1/20/200、runs 0/10/100）、
 逐查詢 `EXPLAIN QUERY PLAN`。
+
+## 6. 第二階段追加（2026-12-11 續）
+
+- `case.list`：逐案 `ReadSources` 全量載入改 `GetCaseLastSourceRecordedAt` 的 `MAX(recorded_at)` 投影
+  （語義不變：與檔案時間取最大值）。未做大規模前後對照量測，效益待 BenchmarkDotNet 補證。
+- schema v21 新增 7 個索引（`analysis_run(case_id)`、`analysis_element(run_id)`、
+  `analysis_element_quote(element_id)`、`analysis_gap(run_id)`、`question(case_id)`、
+  `answer_record_question_idx`、`evidence_impact(run_id)`），皆 `IF NOT EXISTS`、遷移前備份；
+  實際 QUERY PLAN 收益尚未量測，不得據此宣稱倍數。
+- 備份清單：`ListBackups` 改串流雜湊＋(路徑,長度,mtime) 快取；`CreateBackup` 取長度改 `FileInfo.Length`。
+- `run_evals` 子程序消除（第一階段）後，`lint_tw` 本體仍逐行全掃描 `cite_ok`（allowlist 字典掃描），
+  次要項約 2–5 倍潛力，待 Hypothesis 迴歸保護下再優化。

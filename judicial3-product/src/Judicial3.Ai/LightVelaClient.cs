@@ -12,7 +12,8 @@ namespace Judicial3.Ai;
 /// 出站 host 白名單固定，不讀取 caller 提供的任意 URL。
 /// API Key 透過 <see cref="IAiKeyProvider"/> 取得（Desktop 設定頁寫入 DPAPI/記憶體），不得寫進程式碼。
 /// </summary>
-public sealed class LightVelaClient : IAiClient
+// I-02：client 型別僅組裝層（Composition）與 Ai 測試可建構（InternalsVisibleTo）。
+internal sealed class LightVelaClient : IAiClient
 {
     public const string DefaultEndpoint = "https://token.lightvela.ai/v1/chat/completions";
     private static readonly string[] AllowedHosts = ["token.lightvela.ai"];
@@ -20,7 +21,7 @@ public sealed class LightVelaClient : IAiClient
     private readonly Func<string> apiKeyProvider;
     private readonly string endpoint;
 
-    public LightVelaClient(HttpClient http, Func<string> apiKeyProvider, string? endpoint = null)
+    internal LightVelaClient(HttpClient http, Func<string> apiKeyProvider, string? endpoint = null)
     {
         this.http = http ?? throw new ArgumentNullException(nameof(http));
         this.apiKeyProvider = apiKeyProvider ?? throw new ArgumentNullException(nameof(apiKeyProvider));

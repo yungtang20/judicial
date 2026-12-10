@@ -10,4 +10,9 @@
     <!-- 案情分析 prompt 的單一事實來源；評測管線讀取同一檔案（evaluation/round0/pipeline/analysis-ruleset.mjs）。 -->
     <EmbeddedResource Include="Rules\analysis-prompt.txt" LogicalName="Judicial3.Ai.Rules.analysis-prompt.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- I-02：AI client 型別僅組裝層與 Ai 測試可見，不得在 Gateway 外直接建構繞過票據管線。 -->
+    <InternalsVisibleTo Include="Judicial3.Composition" />
+    <InternalsVisibleTo Include="Judicial3.Ai.Tests" />
+  </ItemGroup>
 </Project>

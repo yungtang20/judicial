@@ -1,4 +1,5 @@
 using System.Globalization;
+using Judicial3.Application;
 using Judicial3.Domain;
 using Microsoft.Data.Sqlite;
 
@@ -453,14 +454,44 @@ public sealed partial class SourceStore
         return checkId;
     }
 
-    /// <summary>記錄待查覆蓋：某問句覆蓋某待查項、是否已回答、是否仍不足。</summary>
+    /// <summary>記錄待查覆蓋：某問句覆蓋某待查項、是否已回答、是否仍不足。
+    /// I-05 守衛：sufficient 必包含 answered；answered 必存在該問句的 answer_record；
+    /// 待查項與問句須存在且同屬一案。不符即拒絕落庫，不得憑空標示已覆蓋。</summary>
     public string AddPendingCheckCoverage(string pendingCheckId, QuestionId questionId, bool answered, bool sufficient, DateTimeOffset recordedAt)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(pendingCheckId);
         if (questionId.Value == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(questionId));
+        if (sufficient && !answered)
+            throw new InvalidOperationException("Sufficient coverage requires the question to be answered.");
         string coverageId = Guid.NewGuid().ToString("D");
         using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        string? ScalarText(string sql, string name, object value)
+        {
+            using var command = connection.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = sql;
+            command.Parameters.AddWithValue(name, value);
+            return command.ExecuteScalar() as string;
+        }
+        string? checkCaseId = ScalarText(
+            "SELECT case_id FROM pending_check WHERE pending_check_id = $cid", "$cid", pendingCheckId)
+            ?? throw new KeyNotFoundException("Pending check not found.");
+        string? questionCaseId = ScalarText(
+            "SELECT case_id FROM question WHERE id = $qid", "$qid", questionId.Value.ToString("D"));
+        if (questionCaseId != checkCaseId)
+            throw new InvalidOperationException("Question not found in the pending check's case.");
+        if (answered)
+        {
+            using var answerCheck = connection.CreateCommand();
+            answerCheck.Transaction = transaction;
+            answerCheck.CommandText = "SELECT COUNT(1) FROM answer_record WHERE question_id = $qid";
+            answerCheck.Parameters.AddWithValue("$qid", questionId.Value.ToString("D"));
+            if ((long)(answerCheck.ExecuteScalar() ?? 0L) == 0)
+                throw new InvalidOperationException("Answered coverage requires a recorded answer for the question.");
+        }
         using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
             INSERT INTO pending_check_coverage(coverage_id, pending_check_id, question_id, answered, sufficient, recorded_at)
             VALUES ($coid, $cid, $qid, $answered, $sufficient, $at)
@@ -472,6 +503,7 @@ public sealed partial class SourceStore
         command.Parameters.AddWithValue("$sufficient", sufficient ? 1 : 0);
         command.Parameters.AddWithValue("$at", NowO(recordedAt));
         command.ExecuteNonQuery();
+        transaction.Commit();
         return coverageId;
     }
 
@@ -561,17 +593,39 @@ private const string ContentSchemaV16 = """
         bool elementVerified, DateTimeOffset recordedAt)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
-        if (questionId == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(questionId));
-        if (status is not ("Draft" or "Adopted" or "Skipped" or "Rejected" or "Stale"))
-            throw new ArgumentException("Unknown question status.", nameof(status));
-        if (round < 1) throw new ArgumentOutOfRangeException(nameof(round));
+        var entry = new QuestionMetaWrite(questionId, status, round, followUpRound, element,
+            factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, recordedAt);
         using var connection = Connect();
         using var transaction = connection.BeginTransaction();
+        SaveQuestionMetaCore(connection, transaction, caseId, entry);
+        transaction.Commit();
+    }
+
+    /// <summary>I-12：整批中繼資料單一交易全有全無，任一筆失敗整批回滾（取代逐筆交易的中途半套）。</summary>
+    public void SaveQuestionMetaBatch(CaseId caseId, IReadOnlyList<QuestionMetaWrite> entries)
+    {
+        if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
+        ArgumentNullException.ThrowIfNull(entries);
+        if (entries.Count == 0) return;
+        using var connection = Connect();
+        using var transaction = connection.BeginTransaction();
+        foreach (var entry in entries)
+            SaveQuestionMetaCore(connection, transaction, caseId, entry);
+        transaction.Commit();
+    }
+
+    private static void SaveQuestionMetaCore(SqliteConnection connection, SqliteTransaction transaction,
+        CaseId caseId, QuestionMetaWrite entry)
+    {
+        if (entry.QuestionId == Guid.Empty) throw new ArgumentException("Question ID is required.", nameof(entry));
+        if (entry.Status is not ("Draft" or "Adopted" or "Skipped" or "Rejected" or "Stale"))
+            throw new ArgumentException("Unknown question status.", nameof(entry));
+        if (entry.Round < 1) throw new ArgumentOutOfRangeException(nameof(entry));
         // 驗證問題屬於該案
         using var exists = connection.CreateCommand();
         exists.Transaction = transaction;
         exists.CommandText = "SELECT COUNT(1) FROM question WHERE id = $qid AND case_id = $case";
-        exists.Parameters.AddWithValue("$qid", questionId.ToString("D"));
+        exists.Parameters.AddWithValue("$qid", entry.QuestionId.ToString("D"));
         exists.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
         if ((long)(exists.ExecuteScalar() ?? 0L) != 1) throw new InvalidOperationException("Question not found in this case.");
         // upsert meta
@@ -592,19 +646,18 @@ private const string ContentSchemaV16 = """
                 element_verified = excluded.element_verified,
                 recorded_at = excluded.recorded_at
             """;
-        upsert.Parameters.AddWithValue("$qid", questionId.ToString("D"));
-        upsert.Parameters.AddWithValue("$status", status);
-        upsert.Parameters.AddWithValue("$round", round);
-        upsert.Parameters.AddWithValue("$followUpRound", (object?)followUpRound ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$element", (object?)element ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$factToAscertain", (object?)factToAscertain ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$legalBasis", (object?)legalBasis ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$articleKey", (object?)articleKey ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$lawVersionId", (object?)lawVersionId ?? DBNull.Value);
-        upsert.Parameters.AddWithValue("$elementVerified", elementVerified ? 1 : 0);
-        upsert.Parameters.AddWithValue("$recordedAt", NowO(recordedAt));
+        upsert.Parameters.AddWithValue("$qid", entry.QuestionId.ToString("D"));
+        upsert.Parameters.AddWithValue("$status", entry.Status);
+        upsert.Parameters.AddWithValue("$round", entry.Round);
+        upsert.Parameters.AddWithValue("$followUpRound", (object?)entry.FollowUpRound ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$element", (object?)entry.Element ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$factToAscertain", (object?)entry.FactToAscertain ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$legalBasis", (object?)entry.LegalBasis ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$articleKey", (object?)entry.ArticleKey ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$lawVersionId", (object?)entry.LawVersionId ?? DBNull.Value);
+        upsert.Parameters.AddWithValue("$elementVerified", entry.ElementVerified ? 1 : 0);
+        upsert.Parameters.AddWithValue("$recordedAt", NowO(entry.RecordedAt));
         upsert.ExecuteNonQuery();
-        transaction.Commit();
     }
 
     /// <summary>讀取單一問句的智慧問句中繼資料。</summary>

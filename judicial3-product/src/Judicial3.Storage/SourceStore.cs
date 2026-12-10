@@ -9,7 +9,7 @@ namespace Judicial3.Storage;
 public sealed partial class SourceStore : ICaseStore
 {
     private const int ApplicationId = 1244877363;
-    private const int SchemaVersion = 20;
+    private const int SchemaVersion = 21;
 
     private const string ContentSchemaV1 = """
         CREATE TABLE IF NOT EXISTS case_record (
@@ -185,8 +185,8 @@ public sealed partial class SourceStore : ICaseStore
             command.Transaction = transaction;
             command.CommandText = """
                 PRAGMA application_id = 1244877363;
-                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + ContentSchemaV16 + ContentSchemaV17 + ContentSchemaV18 + ContentSchemaV19 + ContentSchemaV20 + """
-                PRAGMA user_version = 20;
+                """ + ContentSchemaV1 + ContentSchemaV4 + ContentSchemaV5 + ContentSchemaV6 + ContentSchemaV7 + ContentSchemaV8 + ContentSchemaV9 + ContentSchemaV10 + ContentSchemaV11 + ContentSchemaV12 + ContentSchemaV13 + ContentSchemaV14 + ContentSchemaV15 + ContentSchemaV16 + ContentSchemaV17 + ContentSchemaV18 + ContentSchemaV19 + ContentSchemaV20 + ContentSchemaV21 + """
+                PRAGMA user_version = 21;
                 """;
             command.ExecuteNonQuery();
             transaction.Commit();
@@ -235,6 +235,7 @@ public sealed partial class SourceStore : ICaseStore
                 else if (version == 17) { store.Migrate17To18(); version = 18; }
                 else if (version == 18) { store.Migrate18To19(); version = 19; }
                 else if (version == 19) { store.Migrate19To20(); version = 20; }
+                else if (version == 20) { store.Migrate20To21(); version = 21; }
                 else throw new InvalidDataException($"Unsupported schema version {version}.");
             }
             if (version != SchemaVersion) throw new InvalidDataException($"Unsupported schema version {version}.");
@@ -361,7 +362,8 @@ public sealed partial class SourceStore : ICaseStore
     private partial void Migrate15To16();
     /// <summary>
     /// v16 → v17（T04）：analysis_element 核驗狀態擴充 FAILED／OUTDATED。
-    /// 實作在 SourceStore.Analysis.cs（ALTER TABLE verification_status CHECK）。
+    /// 實作在 SourceStore.Analysis.cs（rename→add→copy→drop 保留既有值，I-07；
+    /// 舊版已遷移 DB 的歷史 VERIFIED 不可還原，註記見該檔常數摘要）。
     /// </summary>
     private partial void Migrate16To17();
     /// <summary>
@@ -379,6 +381,11 @@ public sealed partial class SourceStore : ICaseStore
     /// 實作在 SourceStore.Evidence.cs（先備份、單一交易、可重入）。
     /// </summary>
     private partial void Migrate19To20();
+    /// <summary>
+    /// v20 → v21（效能＋I-10）：分析路徑常用查詢鍵索引，及 analysis_draft 狀態轉移 trigger。
+    /// 實作在 SourceStore.Performance.cs（先備份、單一交易、IF NOT EXISTS 可重入）。
+    /// </summary>
+    private partial void Migrate20To21();
 
     public void CreateCase(CaseId id, string initialName)
     {
@@ -590,6 +597,19 @@ public sealed partial class SourceStore : ICaseStore
         return result.AsReadOnly();
     }
 
+    /// <summary>案件最後來源時間（MAX 投影，取代全量載入來源只為取最大值）。</summary>
+    public DateTimeOffset? GetCaseLastSourceRecordedAt(CaseId id)
+    {
+        if (id.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(id));
+        using var connection = Connect();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT MAX(recorded_at) FROM source_record WHERE case_id = $id";
+        command.Parameters.AddWithValue("$id", id.Value.ToString("D"));
+        return command.ExecuteScalar() is string text
+            ? DateTimeOffset.ParseExact(text, "O", CultureInfo.InvariantCulture)
+            : null;
+    }
+
     public string BackupSqliteToNewFile(string destinationPath)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(destinationPath);
@@ -608,24 +628,39 @@ public sealed partial class SourceStore : ICaseStore
         long sourceVersion = GetPragma(source, "user_version");
         if (GetPragma(source, "application_id") != ApplicationId || sourceVersion < 1 || sourceVersion > SchemaVersion)
             throw new InvalidDataException("Source database has an unsupported identity or version.");
-        using (new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { }
-        using (var target = new SqliteConnection(new SqliteConnectionStringBuilder
-            { DataSource = path, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString()))
+        bool created = false;
+        try
         {
-            target.Open();
-            source.BackupDatabase(target);
-            if (GetPragma(target, "application_id") != ApplicationId || GetPragma(target, "user_version") != sourceVersion)
-                throw new InvalidDataException("Backup identity or version does not match.");
-            using var check = target.CreateCommand();
-            check.CommandText = "PRAGMA integrity_check";
-            if (!string.Equals(check.ExecuteScalar() as string, "ok", StringComparison.Ordinal))
-                throw new InvalidDataException("Backup integrity check failed.");
-            check.CommandText = "PRAGMA foreign_key_check";
-            using var violations = check.ExecuteReader();
-            if (violations.Read()) throw new InvalidDataException("Backup foreign key check failed.");
+            using (new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { }
+            created = true;
+            using (var target = new SqliteConnection(new SqliteConnectionStringBuilder
+                { DataSource = path, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString()))
+            {
+                target.Open();
+                source.BackupDatabase(target);
+                if (GetPragma(target, "application_id") != ApplicationId || GetPragma(target, "user_version") != sourceVersion)
+                    throw new InvalidDataException("Backup identity or version does not match.");
+                using var check = target.CreateCommand();
+                check.CommandText = "PRAGMA integrity_check";
+                if (!string.Equals(check.ExecuteScalar() as string, "ok", StringComparison.Ordinal))
+                    throw new InvalidDataException("Backup integrity check failed.");
+                check.CommandText = "PRAGMA foreign_key_check";
+                using var violations = check.ExecuteReader();
+                if (violations.Read()) throw new InvalidDataException("Backup foreign key check failed.");
+            }
+            using var input = File.OpenRead(path);
+            return Convert.ToHexString(SHA256.HashData(input));
         }
-        using var input = File.OpenRead(path);
-        return Convert.ToHexString(SHA256.HashData(input));
+        catch
+        {
+            // I-06：備份失敗不得留下半成品檔（與其 sidecar）冒充可用備份。
+            if (created)
+            {
+                foreach (string candidate in new[] { path, path + "-wal", path + "-shm", path + "-journal" })
+                    if (File.Exists(candidate)) File.Delete(candidate);
+            }
+            throw;
+        }
     }
 
     public string VerifySourceQuote(CaseId id, SourceId sourceId, long revision, int start, int length)

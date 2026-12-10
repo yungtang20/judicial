@@ -99,7 +99,7 @@ public sealed class EvidenceEventTests : IDisposable
         versionConnection.Open();
         using var version = versionConnection.CreateCommand();
         version.CommandText = "PRAGMA user_version";
-        Assert.Equal(20L, (long)version.ExecuteScalar()!);
+        Assert.Equal(21L, (long)version.ExecuteScalar()!);
         reopened.RecordEvidenceEvent(id, "E1", EvidenceEventKind.Added, ["FRAUD_DAMAGE"], null, DateTimeOffset.UtcNow);
         Assert.Single(reopened.ListEvidenceEvents(id));
     }

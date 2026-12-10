@@ -28,8 +28,10 @@ public sealed record SourceReference
         if (Start >= text.Length || Length > text.Length - Start)
             throw new ArgumentOutOfRangeException(nameof(source), "Source range is outside the source text.");
         int end = Start + Length;
+        // 終點守衛須含 end == text.Length：範圍恰收在完整 pair 的高代理項且其為文字末字時，
+        // 舊版 (end < Length) 條件漏判，會回傳孤立高代理項（屬性測試發現）。
         if ((Start > 0 && char.IsLowSurrogate(text[Start]) && char.IsHighSurrogate(text[Start - 1])) ||
-            (end < text.Length && char.IsHighSurrogate(text[end - 1]) && char.IsLowSurrogate(text[end])))
+            (char.IsHighSurrogate(text[end - 1]) && (end == text.Length || char.IsLowSurrogate(text[end]))))
             throw new ArgumentException("Source range splits a Unicode surrogate pair.", nameof(source));
         return text.Substring(Start, Length);
     }

@@ -104,14 +104,15 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             }
             throw;
         }
-        for (int index = 0; index < saved.Count; index++)
+        // I-12：中繼資料整批單一交易寫入，任一筆失敗整批回滾，不留半套 meta。
+        store.SaveQuestionMetaBatch(caseId, saved.Select((savedQuestion, index) =>
         {
             PlannedQuestion question = selected[index];
-            store.SaveQuestionMeta(caseId, saved[index].Id.Value, DraftState.Draft.ToString(), 1, null,
+            return new QuestionMetaWrite(savedQuestion.Id.Value, DraftState.Draft.ToString(), 1, null,
                 question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
                 ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
-                AnalysisElementInput.UnresolvedLawVersionId, elementVerified: false, recordedAt);
-        }
+                AnalysisElementInput.UnresolvedLawVersionId, false, recordedAt);
+        }).ToArray());
 
         return new OfflineLegalResearchResult(run, saved, sources, legalSourceDigest);
     }

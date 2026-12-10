@@ -111,8 +111,8 @@ public static class PolicyEngine
     /// 文號／條款雜湊待補（FormalPendingFields）不單獨硬擋，缺件由逐次預覽揭露。
     /// </para>
     /// <para>
-    /// 虛構立場同樣不得跳過供應商檢查：只允許測試 Provider 白名單（PRIV-006），
-    /// 且不得靠 <c>isSynthetic</c> 讓未知或未授權範圍通過。
+    /// 虛構立場同樣不得跳過供應商檢查與資料類別宣告：只允許測試 Provider 白名單（PRIV-006），
+    /// 未宣告資料類別的虛構載荷一律 Block，且不得靠 <c>isSynthetic</c> 讓未知或未授權範圍通過。
     /// </para>
     /// </summary>
     public static PolicyOutcome Evaluate(ApprovalBaseline? baseline, bool isSynthetic, SanitizedPayload payload, DateOnly today, EgressScope scope)
@@ -124,9 +124,15 @@ public static class PolicyEngine
         if (scope.Purpose is not (EgressDataClasses.Analysis or EgressDataClasses.Questions))
             return new PolicyOutcome(PolicyDecision.Block, "未知出站用途。");
         if (isSynthetic)
+        {
+            // I-03：虛構立場同樣不得跳過資料類別宣告（分類未知一律 Block）；
+            // baseline 核准不要求，但本次載荷的資料類別必須明列，杜絕以 synthetic 偽裝未分類真實文本。
+            if (scope.DataClasses.Count == 0)
+                return new PolicyOutcome(PolicyDecision.Block, "虛構測試立場未宣告資料類別；分類未知不得外送。");
             return EgressProviders.SyntheticTestAllowlist.Contains(scope.Provider)
                 ? new PolicyOutcome(PolicyDecision.AllowSynthetic, "虛構測試立場，供應商在測試白名單內。")
                 : new PolicyOutcome(PolicyDecision.Block, $"虛構測試立場，但供應商（{scope.Provider}）不在測試 Provider 白名單內。");
+        }
         if (baseline is null)
             return new PolicyOutcome(PolicyDecision.Block, "無核准基線；真實案件不得出站。");
         if (baseline.IsExpired(today))

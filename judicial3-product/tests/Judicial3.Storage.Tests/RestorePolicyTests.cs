@@ -151,6 +151,8 @@ public sealed class RestorePolicyTests : IDisposable
         string failedTarget = Path.Combine(root, "failed-target");
         Assert.ThrowsAny<Exception>(() => application.RestoreBackupToNewDirectory(garbage, failedTarget));
         Assert.False(File.Exists(CaseApplication.DatabasePathFor(failedTarget)));
+        // I-06：驗證失敗不得留暫存檔或 -wal/-shm 殘檔，目標必須完全為空以利重試還原。
+        Assert.Empty(Directory.EnumerateFileSystemEntries(failedTarget));
     }
 
     private static string Envelope(string command, params (string Key, string Json)[] fields)

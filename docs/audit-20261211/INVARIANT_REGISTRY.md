@@ -55,3 +55,24 @@
   SQLite/WinForms/HTTP 邊界無法進入證明，全專案 Lean 不現實，不建議。
 - 已有真守衛集中在三處（AppendSource 單交易述詞、AiGateway 票據管線、SQLite trigger），
   限定版皆可證；上表修復即把「紀律」升級為「守衛」。
+
+## 第二階段執行狀態（2026-12-11 續）
+
+| ID | 狀態 | 落地證據 |
+|---|---|---|
+| I-01 | 限定版維持；通用版定義待定（未改行為） | 無連結問句是否應 STALE 屬領域定義，未代為裁示 |
+| I-02 | 大部修復 | clients 改 internal＋IVT（Composition/Ai.Tests）；殘留：EgressTicket init 屬性公開、自鑄假票需湊齊九欄雜湊，風險中低 |
+| I-03 | 修復 | synthetic 分支要求 DataClasses 非空；連線探針宣告「合成探針」、虛構測試宣告「虛構案情」；Policy 矩陣屬性鎖定 |
+| I-04 | 未修（已知限制） | 維持人工預覽揭露，自動遮蔽擴充屬 PRIV-005 路線 |
+| I-05 | 修復 | `AddPendingCheckCoverage` 同案/存在/answered 守衛＋5 測試 |
+| I-06 | 修復（主路徑） | 備份失敗清殘檔；還原 temp-copy→rename、失敗清 sidecar＋空目錄斷言；舊版備份還原觸發就地遷移致 SHA 與備份不同屬既有語意，維持並註記 |
+| I-07 | 修復（未來遷移） | v17 改 rename→add→copy→drop＋半成品守門＋VERIFIED 保全迴歸測試；已遷移 DB 歷史值不可還原（常數註記明示） |
+| I-08 | 未改行為 | 手動路徑 sources 非空屬行為變更，待產品定義（同 I-01） |
+| I-09 | 未修（規格未定） | candidate=true 定義待裁示；`requires_human_review` CHECK 雙標未收緊（需遷移，併下表待辦） |
+| I-10 | 部分修復 | v21 補 analysis_draft 狀態轉移 trigger；question_meta upsert 任意改寫未修（需事件表設計） |
+| I-11 | 修復 | 活性（第一階段）＋移除 10 條不可達派送項；handler 方法保留不可達，待刪除核准一併移除 |
+| I-12 | 部分修復 | meta 整批單交易；run/operation/questions/meta 跨交易窗口殘留（全合一交易需重構 AddAnalysisRun 介面，列待辦） |
+
+附帶發現（屬性測試）：`SourceReference.ExtractFrom` 終點守衛在 `end == text.Length` 時漏判，
+範圍恰收於完整 surrogate pair 高代理項會回傳孤立代理項——已修守衛並以座標屬性鎖定
+（Domain.Tests `SourceReferencePropertyTests`）。

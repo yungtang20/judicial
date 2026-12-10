@@ -38,3 +38,17 @@ D 槽主工作樹全程未更動。本輪**未刪除任何檔案**；刪除候�
   導致原 `run_evals.py` 以 `FileNotFoundError` 崩潰。本輪僅改為逐案 FAIL 續跑；
   補檔屬技能內容工作，未代為建立。
 - 案例數文件落差：`AGENTS.md` 稱 39 筆、實測 41 案例 YAML（主線量測）。
+
+## 第二階段追加落地（2026-12-11 續，同一分支第二 commit）
+
+不變量修復：I-05 Coverage 存在性/同案守衛；I-07 v16→v17 改 rename-copy-drop 保留舊值＋迴歸測試；
+schema v21（7 索引＋`analysis_draft` 狀態轉移 trigger，含 16 處版號斷言同步與 2 處未來版夾具改 22）；
+I-06 備份失敗清理＋還原 temp-copy→rename＋sidecar 清理；I-11 移除 10 條不可達派送命令；
+I-12 `SaveQuestionMetaBatch` 整批單交易；I-03 synthetic 分支要求宣告資料類別（同步連線探針與測試呼叫）；
+I-02 AI clients 改 internal＋`InternalsVisibleTo`（Composition、Ai.Tests）。
+效能追加：`case.list` 改 `MAX(recorded_at)` 投影；備份清單雜湊快取＋串流雜湊；`CreateBackup` 不再全讀取長度。
+屬性測試擴充：Policy 矩陣 oracle、QuoteLocator 首現、SourceReference 座標三性質、FollowUp/RightsGuard 變形不變三性質、
+lint_tw Hypothesis 四性質（`tools/test_lint_tw_property.py`，本地執行）、JS fast-check 覆蓋完整性一性質（300 runs）。
+屬性測試中發現並修復真實邊界 bug：`SourceReference.ExtractFrom` 在範圍恰收於文字末尾完整 pair
+的高代理項時漏判（見 INVARIANT_REGISTRY 附帶發現）。
+刪除候選仍未執行：本階段僅移除 I-11 已不可達的派送項；handler 方法與 A/B/C 候選待逐項核准。

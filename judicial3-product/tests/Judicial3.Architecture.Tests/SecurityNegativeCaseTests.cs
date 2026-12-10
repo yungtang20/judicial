@@ -72,7 +72,8 @@ public sealed class SecurityNegativeCaseTests
         AiGateway gateway = CaseHost.BuildAiGateway(caseId.Value, "Gemini", keys, http, syntheticOnly: true);
 
         PreparedEgress prepared = gateway.PrepareAnalysis("test-model", source.Text,
-            [new ParticipantHint("虛構甲", "Victim", Guid.NewGuid())], "僅輸出研究草稿");
+            [new ParticipantHint("虛構甲", "Victim", Guid.NewGuid())], "僅輸出研究草稿",
+            new HashSet<string>(StringComparer.Ordinal) { "虛構案情" });
         string audit = JsonSerializer.Serialize(EgressAuditSummary.From(prepared, caseId.Value.ToString("D"), gateway.Stance),
             new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
 

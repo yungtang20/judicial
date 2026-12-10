@@ -8,6 +8,11 @@ namespace Judicial3.Application;
 
 public sealed record CaseSummary(CaseId Id, string InitialName, long Revision);
 
+/// <summary>問句中繼資料批量寫入的一筆（I-12：整批單一交易，取代逐筆交易）。</summary>
+public sealed record QuestionMetaWrite(Guid QuestionId, string Status, int Round, int? FollowUpRound,
+    string? Element, string? FactToAscertain, string? LegalBasis, string? ArticleKey, string? LawVersionId,
+    bool ElementVerified, DateTimeOffset RecordedAt);
+
 public interface ICaseStore
 {
     void CreateCase(CaseId id, string initialName);
@@ -16,6 +21,7 @@ public interface ICaseStore
     IReadOnlyList<(string Name, DateTimeOffset RecordedAt)> ReadCaseNameHistory(CaseId id);
     SourceRecord AppendSource(CaseId id, long expectedRevision, string content, DateTimeOffset recordedAt);
     IReadOnlyList<SourceRecord> ReadSources(CaseId id);
+    DateTimeOffset? GetCaseLastSourceRecordedAt(CaseId id);
     AnalysisDraft AddAnalysisDraft(CaseId id, string content, long sourceRevision);
     void ReviewAnalysis(CaseId id, Guid draftId, bool approve);
     IReadOnlyList<AnalysisDraft> ReadAnalysisDrafts(CaseId id);
@@ -78,6 +84,7 @@ public interface ICaseStore
     void SaveQuestionMeta(CaseId caseId, Guid questionId, string status, int round, int? followUpRound,
         string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
         bool elementVerified, DateTimeOffset recordedAt);
+    void SaveQuestionMetaBatch(CaseId caseId, IReadOnlyList<QuestionMetaWrite> entries);
     IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
         string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId);
     FollowUpSessionRecord? ReadFollowUpSession(CaseId caseId);
@@ -163,14 +170,20 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
             throw new InvalidOperationException("Restore destination directory must be empty.");
         Directory.CreateDirectory(target);
         string restoredDb = DatabasePathFor(target);
-        File.Copy(backup, restoredDb, overwrite: true);
+        // I-06：先複製到暫存檔名、完成後以 rename 換入正式名；COPY 中途被殺只留暫存檔，
+        // 不會留下半成品 development.sqlite3。驗證失敗連同 -wal/-shm/-journal 一併清理，
+        // 避免殘檔使目標目錄永久非空而無法再還原。
+        string tempDb = restoredDb + ".restore-tmp";
+        File.Copy(backup, tempDb, overwrite: true);
+        File.Move(tempDb, restoredDb, overwrite: true);
         try
         {
             VerifyExistingDatabase(restoredDb);
         }
         catch
         {
-            File.Delete(restoredDb);
+            foreach (string candidate in new[] { tempDb, restoredDb, restoredDb + "-wal", restoredDb + "-shm", restoredDb + "-journal" })
+                if (File.Exists(candidate)) File.Delete(candidate);
             throw;
         }
         return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(restoredDb)));
@@ -188,6 +201,7 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public void RenameCase(CaseId id, string newName) => store.RenameCase(id, newName);
     public IReadOnlyList<(string Name, DateTimeOffset RecordedAt)> ReadCaseNameHistory(CaseId id) => store.ReadCaseNameHistory(id);
     public IReadOnlyList<SourceRecord> ReadSources(CaseId id) => store.ReadSources(id);
+    public DateTimeOffset? GetCaseLastSourceRecordedAt(CaseId id) => store.GetCaseLastSourceRecordedAt(id);
     public SourceRecord AppendSource(CaseId id, long expectedRevision, string content, DateTimeOffset now) => store.AppendSource(id, expectedRevision, content, now);
     public IReadOnlyList<AnalysisDraft> ReadAnalysisDrafts(CaseId id) => store.ReadAnalysisDrafts(id);
     public AnalysisDraft AddAnalysisDraft(CaseId id, string content, long sourceRevision) => store.AddAnalysisDraft(id, content, sourceRevision);
@@ -257,6 +271,8 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         string? element, string? factToAscertain, string? legalBasis, string? articleKey, string? lawVersionId,
         bool elementVerified, DateTimeOffset recordedAt) =>
         store.SaveQuestionMeta(caseId, questionId, status, round, followUpRound, element, factToAscertain, legalBasis, articleKey, lawVersionId, elementVerified, recordedAt);
+    public void SaveQuestionMetaBatch(CaseId caseId, IReadOnlyList<QuestionMetaWrite> entries) =>
+        store.SaveQuestionMetaBatch(caseId, entries);
     public IReadOnlyDictionary<string, (string Status, int Round, int? FollowUpRound, string? Element, string? FactToAscertain,
         string? LegalBasis, string? ArticleKey, string? LawVersionId, bool ElementVerified)> ReadAllQuestionMeta(CaseId caseId) =>
         store.ReadAllQuestionMeta(caseId);

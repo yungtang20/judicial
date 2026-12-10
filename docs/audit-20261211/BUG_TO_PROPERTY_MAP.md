@@ -38,3 +38,20 @@ GAP-034/039 一次性 UI 未定義函式（E2E 冒煙比屬性經濟）。
 - 推行順序（下一階段）：PolicyEngine 矩陣（純函數、輸入域小）→ FollowUp 停止序列 →
   QuoteLocator 座標 → 遷移冪等/保全 → lint_tw Hypothesis 變異 → fast-check JS 離線覆蓋。
   每條屬性須先以舊範例測試證明「能抓原 Bug」（red on revert），再入主線。
+
+## 第二階段落地（2026-12-11 續）
+
+已入主線（本分支）的屬性，由單一 PoC 擴為六組：
+
+| 組 | 性質 | 對應 Bug/缺口 | 驗證 |
+|---|---|---|---|
+| Privacy（第一階段） | 往返恆等/不外洩、歧義拒絕、跨案拒絕 ×3 | `7be29bd6`、`de1f2886` | Privacy.Tests 18/18 |
+| Policy 矩陣 | 全組合 oracle（含 I-03 新守衛）×1 | `748689d5`、GAP-024 | Ai.Tests 149/149 |
+| QuoteLocator | 首現＋逐字相等 ×1 | `a1f51a33` | 同上 |
+| SourceReference | 邊界提取/越界/切 pair ×3（並抓出末尾代理項真 bug 已修） | `a1f51a33` | Domain.Tests 15/15 |
+| FollowUp 分類 | 可移除字元變形不變、權利不隱藏、純移除字元恆 Empty ×3 | GAP-008/027 | Legal.Tests 158/158 |
+| lint_tw Hypothesis | 未查核必 CIT-001、標待核必豁免（cite_ok＋端到端）×4 | `6db9a66b` | pytest 4 passed（本地，`tools/test_lint_tw_property.py`） |
+| JS fast-check | 覆蓋完整性＋排序 ×1（300 runs） | `8af10b36` | `node 02_評測/property_test.js` PASS（`package.json` 新增 fast-check@3） |
+
+仍缺：GAP-038 單元屬性、GAP-010 Python↔C# 差分（契約未對齊）、GAP-031 故障注入、
+EgressTicket 序列狀態機屬性（現有範例覆蓋重播/併發，序列生成器待建）、JS 側 FollowUp 引擎高階狀態機屬性。

@@ -89,7 +89,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         foreach (string version in new[] { "v2", "v3", "v4", "v5", "v6", "v12" })
             Assert.NotEmpty(Directory.GetFiles(directory, $"*.migrate-{version}-*.bak"));
         using var connection = OpenRaw();
-        Assert.Equal(20L, ReadVersion(connection));
+        Assert.Equal(21L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
         using var bad = connection.CreateCommand();
         bad.CommandText = "UPDATE case_record SET revision = 100";
@@ -114,7 +114,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         Assert.Equal("虛構甲", Assert.Single(reopened.ListParticipants(id)).Name);
         Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v6-*.bak"));
         using var connection = OpenRaw();
-        Assert.Equal(20L, ReadVersion(connection));
+        Assert.Equal(21L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
     }
 
@@ -129,7 +129,7 @@ public sealed class MigrationAndGuardTests : IDisposable
         store.AddFact(id, "虛構事實", FactConfidence.Asserted, [new SourceReference(source.Id, source.Revision, 0, 3)]);
 
         using var connection = OpenRaw();
-        Assert.Equal(20L, ReadVersion(connection));
+        Assert.Equal(21L, ReadVersion(connection));
         Assert.Equal(5L, CountVersionSevenTriggers(connection));
     }
 
@@ -224,5 +224,92 @@ public sealed class MigrationAndGuardTests : IDisposable
         Assert.ThrowsAny<Exception>(() => SourceStore.CreateNew(Pathname));
         Assert.False(File.Exists(Pathname));
         Assert.True(Directory.Exists(shmDirectory));
+    }
+
+    /// <summary>把剛建立的資料庫還原成 v20 外觀：移除 v21 索引與 draft trigger 並回寫版本。</summary>
+    private void StripBackToVersionTwenty()
+    {
+        using var connection = OpenRaw();
+        foreach (string index in new[]
+        {
+            "analysis_run_case_idx", "analysis_element_run_idx", "analysis_element_quote_element_idx",
+            "analysis_gap_run_idx", "question_case_idx", "answer_record_question_idx", "evidence_impact_run_idx",
+        })
+            Execute(connection, $"DROP INDEX IF EXISTS {index}");
+        Execute(connection, "DROP TRIGGER IF EXISTS analysis_draft_state_transition");
+        Execute(connection, "PRAGMA user_version = 20");
+        Assert.Equal(20L, ReadVersion(connection));
+    }
+
+    [Fact]
+    public void Version20DatabaseIsMigratedTo21WithIndexesAndDraftGuard()
+    {
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        store.AppendSource(id, 0, "來源", DateTimeOffset.UtcNow);
+        var draft = store.AddAnalysisDraft(id, "虛構分析", 1);
+        store.AppendSource(id, 1, "補充來源", DateTimeOffset.UtcNow); // draft 級聯為 Stale
+        StripBackToVersionTwenty();
+
+        var reopened = SourceStore.OpenExisting(Pathname);
+
+        Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v20-*.bak"));
+        Assert.Equal(DraftState.Stale, Assert.Single(reopened.ReadAnalysisDrafts(id)).State);
+        using var connection = OpenRaw();
+        Assert.Equal(21L, ReadVersion(connection));
+        using var indexes = connection.CreateCommand();
+        indexes.CommandText = """
+            SELECT COUNT(1) FROM sqlite_master WHERE type = 'index' AND name IN
+            ('analysis_run_case_idx', 'analysis_element_run_idx', 'analysis_element_quote_element_idx',
+             'analysis_gap_run_idx', 'question_case_idx', 'answer_record_question_idx', 'evidence_impact_run_idx')
+            """;
+        Assert.Equal(7L, (long)indexes.ExecuteScalar()!);
+        // trigger：Stale → Confirmed 非法（I-10 DB 層守衛）
+        Assert.Throws<SqliteException>(() =>
+            Execute(connection, $"UPDATE analysis_draft SET state = 'Confirmed' WHERE id = '{draft.Id:D}'"));
+        // Draft → Stale 合法
+        var fresh = reopened.AddAnalysisDraft(id, "第二分析", 2);
+        Execute(connection, $"UPDATE analysis_draft SET state = 'Stale' WHERE id = '{fresh.Id:D}'");
+    }
+
+    [Fact]
+    public void Version16VerifiedStatusSurvivesMigrationTo17()
+    {
+        // I-07 回歸：舊版 DROP+ADD 實作下此測試必失敗（VERIFIED 被洗為未核驗）。
+        var store = SourceStore.CreateNew(Pathname);
+        var id = CaseId.New();
+        store.CreateCase(id, "虛構案");
+        store.AppendSource(id, 0, "來源一二三四", DateTimeOffset.UtcNow);
+        string runId = Guid.NewGuid().ToString("D");
+        string elementId = Guid.NewGuid().ToString("D");
+        using (var connection = OpenRaw())
+        {
+            Execute(connection,
+                "INSERT INTO analysis_run(run_id, case_id, source_revision, rule_version, model_version, " +
+                "input_digest, legal_source_digest, operation_id, requires_human_review, raw_json, created_at) VALUES (" +
+                "'" + runId + "', '" + id.Value.ToString("D") + "', 1, 'r1', 'm1', '" + new string('a', 64) +
+                "', NULL, NULL, 1, '{}', '2026-01-01T00:00:00.0000000+00:00')");
+            Execute(connection, $"""
+                INSERT INTO analysis_element(element_id, run_id, case_id, offense, element, support, against,
+                    status, inference, created_at, article_key, law_version_id, verification_status)
+                VALUES ('{elementId}', '{runId}', '{id.Value:D}', '詐欺', '要件', '', '', 'Unknown', 'AiInference',
+                    '2026-01-01T00:00:00.0000000+00:00', '刑法#339', 'v1', 'VERIFIED')
+                """);
+            // 降回 v16 外觀（舊 CHECK 僅 VERIFIED/LEGAL_SOURCE_UNVERIFIED）
+            Execute(connection, "ALTER TABLE analysis_element DROP COLUMN verification_status");
+            Execute(connection, """
+                ALTER TABLE analysis_element ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'LEGAL_SOURCE_UNVERIFIED'
+                    CHECK(verification_status IN ('VERIFIED', 'LEGAL_SOURCE_UNVERIFIED'))
+                """);
+            Execute(connection, $"UPDATE analysis_element SET verification_status = 'VERIFIED' WHERE element_id = '{elementId}'");
+            Execute(connection, "PRAGMA user_version = 16");
+        }
+
+        var reopened = SourceStore.OpenExisting(Pathname);
+
+        var element = Assert.Single(Assert.Single(reopened.ListAnalysisRuns(id)).Elements);
+        Assert.Equal(LegalVerificationStatus.Verified, element.VerificationStatus);
+        Assert.NotEmpty(Directory.GetFiles(directory, "*.migrate-v16-*.bak"));
     }
 }
