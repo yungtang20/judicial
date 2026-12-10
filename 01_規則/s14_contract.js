@@ -4,7 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { run } = require('./rule_engine.js');
+const { runFromData } = require('./rule_engine.js');
 const { runAllLayers } = require('./layers.js');
 const { mapToLegalRequirements, groupStateByRequirement, syllogism } = require('./laws_7_9.js');
 const { runCriminalForm } = require('./criminal_form.js');
@@ -43,8 +43,8 @@ function runS14(input) {
   const charges = JSON.parse(fs.readFileSync(path.join(chapterDir, 'charges.json'), 'utf-8'));
   const exclusions = JSON.parse(fs.readFileSync(path.join(chapterDir, 'exclusions.json'), 'utf-8'));
 
-  // 第 12、13 層：罪名浮現
-  const ruleResult = run(chapterDir, input.state_map || {}).s14_output;
+  // 第 12、13 層：罪名浮現（直接用已解析的三份資料，避免 run() 重複讀檔解析）
+  const ruleResult = runFromData(charges, elements, exclusions, input.state_map || {}).s14_output;
 
   // 前 15 層（P1/P2/1A/2A/2D/4B/R45/5/14/15）
   const layersResult = runAllLayers(input);

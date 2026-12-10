@@ -233,11 +233,16 @@ public sealed class WebMessageTrustBoundaryTests
     }
 
     [Fact]
-    public void RequestIdTrackingStopsAcceptingAtTheCap()
+    public void RequestIdWindowEvictsOldEntryAndKeepsAcceptingAtTheCap()
     {
+        // I-11 活性修正：視窗滿載時淘汰任一舊 id，fresh 請求仍被接受且集合維持上限；視窗內 id 仍被去重。
         var seen = new HashSet<Guid>();
         while (seen.Count < WebMessageTrustBoundary.MaxTrackedRequestIds) seen.Add(Guid.NewGuid());
-        Assert.Equal(WebMessageRejection.DuplicateRequest, Check(Message("case.list", Id()), seen));
+        Assert.Equal(WebMessageRejection.None, Check(Message("case.list", Id()), seen));
+        Assert.Equal(WebMessageTrustBoundary.MaxTrackedRequestIds, seen.Count);
+        Guid stillTracked = seen.First();
+        Assert.Equal(WebMessageRejection.DuplicateRequest,
+            Check(Message("case.list", stillTracked.ToString("D")), seen));
     }
 
     [Fact]

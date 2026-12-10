@@ -425,15 +425,16 @@ public sealed partial class SourceStore
                 lawVersionId ?? AnalysisElementInput.UnresolvedLawVersionId);
     }
 
-    /// <summary>讀回本案所有元素級分析 run，含元素／引文／缺口；IsStale 依案件目前修訂計算（來源前進即過期）。</summary>
+    /// <summary>讀回本案所有元素級分析 run，含元素／引文／缺口；IsStale 依案件目前修訂計算（來源前進即過期）。
+    /// 效能：固定次數批量查詢分組（impact／quotes／facts／elements／gaps），往返次數不隨 run／element 數成長；
+    /// 各層 ORDER BY rowid 保留逐筆讀取原順序（比照 ListEvidenceEvents 模式）。</summary>
     public IReadOnlyList<AnalysisRunView> ListAnalysisRuns(CaseId caseId)
     {
         if (caseId.Value == Guid.Empty) throw new ArgumentException("Case ID is required.", nameof(caseId));
         using var connection = Connect();
 
-        var runs = new List<AnalysisRunView>();
         long currentRevision = CurrentCaseRevision(connection, caseId);
-
+        var runRecords = new List<AnalysisRunRecord>();
         using (var runReader = connection.CreateCommand())
         {
             runReader.CommandText = """
@@ -445,26 +446,112 @@ public sealed partial class SourceStore
             using var reader = runReader.ExecuteReader();
             while (reader.Read())
             {
-                var run = new AnalysisRunRecord(
+                runRecords.Add(new AnalysisRunRecord(
                     Guid.Parse(reader.GetString(0)), caseId, reader.GetInt64(2),
                     reader.GetString(3), reader.GetString(4), reader.GetString(5),
                     reader.IsDBNull(6) ? null : reader.GetString(6),
                     reader.IsDBNull(7) ? null : reader.GetString(7),
-                    reader.GetInt64(8) == 1, reader.GetString(9), ParseO(reader.GetString(10)));
-                runs.Add(new AnalysisRunView(run, [], [],
-                    run.SourceRevision < currentRevision || HasEvidenceImpact(connection, run.RunId)));
+                    reader.GetInt64(8) == 1, reader.GetString(9), ParseO(reader.GetString(10))));
+            }
+        }
+        if (runRecords.Count == 0) return [];
+
+        const string caseRunIds = "SELECT run_id FROM analysis_run WHERE case_id = $case";
+        const string caseElementIds =
+            "SELECT element_id FROM analysis_element WHERE run_id IN (" + caseRunIds + ")";
+
+        var impactedRuns = new HashSet<Guid>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT DISTINCT run_id FROM evidence_impact WHERE run_id IN (" + caseRunIds + ")";
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read()) impactedRuns.Add(Guid.Parse(reader.GetString(0)));
+        }
+
+        var quotesByElement = new Dictionary<Guid, List<SourceReference>>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT element_id, source_id, revision, start, length
+                FROM analysis_element_quote WHERE element_id IN (__ELEMENTS__) ORDER BY rowid
+                """.Replace("__ELEMENTS__", caseElementIds);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                Guid elementId = Guid.Parse(reader.GetString(0));
+                if (!quotesByElement.TryGetValue(elementId, out var quotes))
+                    quotesByElement[elementId] = quotes = [];
+                quotes.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(1))), reader.GetInt64(2), reader.GetInt32(3), reader.GetInt32(4)));
             }
         }
 
-        for (int r = 0; r < runs.Count; r++)
+        var factsByElement = new Dictionary<Guid, List<FactId>>();
+        using (var command = connection.CreateCommand())
         {
-            var run = runs[r].Run;
-            var elements = ReadRunElements(connection, run.RunId, caseId);
-            var gaps = ReadRunGaps(connection, run.RunId, caseId);
-            runs[r] = runs[r] with { Elements = elements, Gaps = gaps };
+            command.CommandText = """
+                SELECT element_id, fact_id
+                FROM analysis_element_fact WHERE element_id IN (__ELEMENTS__) ORDER BY rowid
+                """.Replace("__ELEMENTS__", caseElementIds);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                Guid elementId = Guid.Parse(reader.GetString(0));
+                if (!factsByElement.TryGetValue(elementId, out var facts))
+                    factsByElement[elementId] = facts = [];
+                facts.Add(new FactId(Guid.Parse(reader.GetString(1))));
+            }
         }
 
-        return runs.AsReadOnly();
+        var elementsByRun = runRecords.ToDictionary(run => run.RunId, _ => new List<AnalysisElementRecord>());
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT element_id, run_id, offense, element, support, against, status, inference,
+                       article_key, law_version_id, verification_status
+                FROM analysis_element WHERE run_id IN (__RUNS__) ORDER BY rowid
+                """.Replace("__RUNS__", caseRunIds);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                Guid elementId = Guid.Parse(reader.GetString(0));
+                Guid runId = Guid.Parse(reader.GetString(1));
+                elementsByRun[runId].Add(new AnalysisElementRecord(
+                    elementId, runId, reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.GetString(5),
+                    (ElementStatus)Enum.Parse<ElementStatus>(reader.GetString(6)),
+                    (ElementInference)Enum.Parse<ElementInference>(reader.GetString(7)),
+                    quotesByElement.TryGetValue(elementId, out var quotes) ? quotes.AsReadOnly() : [],
+                    reader.GetString(8), reader.GetString(9),
+                    LegalVerificationStatusValues.ParseStorageValue(reader.GetString(10)),
+                    factsByElement.TryGetValue(elementId, out var facts) ? facts.AsReadOnly() : []));
+            }
+        }
+
+        var gapsByRun = runRecords.ToDictionary(run => run.RunId, _ => new List<AnalysisGapRecord>());
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT gap_id, run_id, category, description
+                FROM analysis_gap WHERE run_id IN (__RUNS__) ORDER BY rowid
+                """.Replace("__RUNS__", caseRunIds);
+            command.Parameters.AddWithValue("$case", caseId.Value.ToString("D"));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                Guid runId = Guid.Parse(reader.GetString(1));
+                gapsByRun[runId].Add(new AnalysisGapRecord(Guid.Parse(reader.GetString(0)), runId,
+                    (GapCategory)Enum.Parse<GapCategory>(reader.GetString(2)), reader.GetString(3)));
+            }
+        }
+
+        return runRecords.Select(run => new AnalysisRunView(
+            run,
+            elementsByRun[run.RunId].AsReadOnly(),
+            gapsByRun[run.RunId].AsReadOnly(),
+            run.SourceRevision < currentRevision || impactedRuns.Contains(run.RunId))).ToArray();
     }
 
     private static long CurrentCaseRevision(SqliteConnection connection, CaseId caseId)
@@ -474,78 +561,6 @@ public sealed partial class SourceStore
         command.Parameters.AddWithValue("$id", caseId.Value.ToString("D"));
         var scalar = command.ExecuteScalar();
         return scalar is null ? 0 : (long)scalar;
-    }
-
-    private static IReadOnlyList<AnalysisElementRecord> ReadRunElements(SqliteConnection connection, Guid runId, CaseId caseId)
-    {
-        var elements = new List<AnalysisElementRecord>();
-        using var elementReader = connection.CreateCommand();
-        elementReader.CommandText = """
-            SELECT element_id, offense, element, support, against, status, inference,
-                   article_key, law_version_id, verification_status
-            FROM analysis_element WHERE run_id = $run ORDER BY rowid
-            """;
-        elementReader.Parameters.AddWithValue("$run", runId.ToString("D"));
-        using var er = elementReader.ExecuteReader();
-        while (er.Read())
-        {
-            Guid elementId = Guid.Parse(er.GetString(0));
-            var quotes = ReadElementQuotes(connection, elementId, caseId);
-            var facts = ReadElementFacts(connection, elementId);
-            elements.Add(new AnalysisElementRecord(
-                elementId, runId, er.GetString(1), er.GetString(2), er.GetString(3), er.GetString(4),
-                (ElementStatus)Enum.Parse<ElementStatus>(er.GetString(5)),
-                (ElementInference)Enum.Parse<ElementInference>(er.GetString(6)), quotes,
-                er.GetString(7), er.GetString(8),
-                LegalVerificationStatusValues.ParseStorageValue(er.GetString(9)), facts));
-        }
-        return elements.AsReadOnly();
-    }
-
-    private static IReadOnlyList<FactId> ReadElementFacts(SqliteConnection connection, Guid elementId)
-    {
-        var facts = new List<FactId>();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT fact_id FROM analysis_element_fact WHERE element_id = $el ORDER BY rowid";
-        command.Parameters.AddWithValue("$el", elementId.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read()) facts.Add(new FactId(Guid.Parse(reader.GetString(0))));
-        return facts.AsReadOnly();
-    }
-
-    private static IReadOnlyList<SourceReference> ReadElementQuotes(SqliteConnection connection, Guid elementId, CaseId caseId)
-    {
-        var quotes = new List<SourceReference>();
-        using var command = connection.CreateCommand();
-        command.CommandText = """
-            SELECT source_id, revision, start, length
-            FROM analysis_element_quote WHERE element_id = $el ORDER BY rowid
-            """;
-        command.Parameters.AddWithValue("$el", elementId.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            quotes.Add(new SourceReference(new SourceId(Guid.Parse(reader.GetString(0))), reader.GetInt64(1), reader.GetInt32(2), reader.GetInt32(3)));
-        }
-        return quotes.AsReadOnly();
-    }
-
-    private static IReadOnlyList<AnalysisGapRecord> ReadRunGaps(SqliteConnection connection, Guid runId, CaseId caseId)
-    {
-        var gaps = new List<AnalysisGapRecord>();
-        using var command = connection.CreateCommand();
-        command.CommandText = """
-            SELECT gap_id, category, description
-            FROM analysis_gap WHERE run_id = $run ORDER BY rowid
-            """;
-        command.Parameters.AddWithValue("$run", runId.ToString("D"));
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            gaps.Add(new AnalysisGapRecord(Guid.Parse(reader.GetString(0)), runId,
-                (GapCategory)Enum.Parse<GapCategory>(reader.GetString(1)), reader.GetString(2)));
-        }
-        return gaps.AsReadOnly();
     }
 
     /// <summary>取出引文在來源原文中的實際文字（供落庫稽核；來源不存在時由同案 trigger 先中止）。</summary>

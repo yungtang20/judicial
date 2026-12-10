@@ -1,0 +1,57 @@
+# 隱含不變量登記表（2026-12-11）
+
+分類：✅ 可證明（限定版）／❌ 有反例／⚠️ 規格未定。每條給守衛證據與反例序列；
+反例均為靜態推導，未逐一執行（FsCheck 落地後以屬性測試鎖定）。
+
+| ID | 不變量 | 判定 | 關鍵證據 |
+|---|---|---|---|
+| I-01 | 來源推進必令依賴結果 STALE | ✅ 限定版；❌ 通用版 | `SourceStore.cs:466-522` 單交易 CAS＋四段 UPDATE；反例：無來源連結的手動問句（`ContentStore.cs:131` 允許 sources=[]）推進後仍 Confirmed |
+| I-02 | 外傳必經 Privacy Gateway＋一次性票據 | ✅ AiGateway 路徑；❌ 型別封裝 | `AiGateway.cs:196-241` 九欄比對＋`EgressTicket.cs:107-111` Interlocked 一次性；反例：`GeminiClient` public 建構子可直接 `new` 繞過（現行呼叫圖未破，屬紀律非型別強制） |
+| I-03 | 真實案件政策 fail-closed | ✅ Real 路徑；❌ synthetic 偽裝 | `ApprovalBaseline.cs:130-144` 逐項 Block；反例：`syntheticOnly:true` 建 Gateway 只查 provider 白名單（`:126-129`），傳真實文本即放行，與 `SECURITY.md:66` 牴觸 |
+| I-04 | 外傳副本去識別化完整 | ❌ 已破（設計自承） | `PrivacyGateway.cs:14-15,68-84` 只遮已登錄參與者姓名；未登錄電話/帳號/案號原文直出，靠人工預覽 |
+| I-05 | 拒絕回答不得視為已覆蓋 | ✅ FollowUp 引擎；❌ Coverage 寫入 | `FollowUpEngine.cs:97-103` 權利停止；反例：`SourceStore.Inquiry.cs:457-475` `AddPendingCheckCoverage(answered:true, sufficient:true)` 無存在性驗證即可寫入已覆蓋 |
+| I-06 | 備份/還原原子性 | ❌ 目標目錄未原子；✅ 原庫保全 | `CaseApplication.cs:159-166` 複製無 temp+rename，中途被殺留半成品；驗證失敗殘留 `-wal/-shm` 使目標永久非空被拒；舊版備份還原觸發就地遷移致 SHA 不符 |
+| I-07 | Schema 遷移冪等＋資料保全 | ⚠️ 大部分 ✅；❌ v17 資料遺失 | v16→v17 `SourceStore.Analysis.cs:567-569` DROP COLUMN 再 ADD 預設值，`VERIFIED/FAILED/OUTDATED` 全洗為 `LEGAL_SOURCE_UNVERIFIED` |
+| I-08 | 問句必連結要件/缺口/來源 | ❌ 通用版；✅ FollowUp/Planner 路徑 | 手動 `AddQuestion(sources=[])` 可成功（`ContentStore.cs:125-156`）；`question_meta` 三欄 nullable 無 FK（`Inquiry.cs:533-537`） |
+| I-09 | 永遠不輸出法律結論 | ⚠️ 欄位版 ✅；語意版規格未定 | 本地引擎硬編 WITHHELD（`FraudDebtAnalyzer.cs:215,234,238`）；AI 契約接受 `status:"true"` 逐字落庫（`AiContracts.cs:127-129`、`Analysis.cs:352`）——「candidate=true 算不算法律結論」未定義 |
+| I-10 | Append-only 與狀態轉移 | ✅ 問句/條陳/來源（trigger）；❌ analysis_draft/question_meta | DB trigger 強制（`SourceStore.cs:35-41,90-113`）；`analysis_draft` 僅 CHECK 無轉移 trigger，直連 SQL 可 Stale→Confirmed；`question_meta` upsert 可任意改寫 |
+| I-11 | 命令白名單=派送表＋通道活性 | ❌ 已破（活性已修） | 派送表含白名單外 10 命令（`Program.cs:132-134,158-159,190-192,201-202`），UI 未呼叫、測試未覆蓋，屬不可達死命令；活性：10,000 上限滿載永久拒絕——**本輪已修**（視窗淘汰＋測試更新） |
+| I-12 | AI 批次全有全無 | ✅ 單一方法；❌ 跨呼叫組合 | `ContentStore.cs:301-369` 單交易；`OfflineLegalResearchApplication.cs:83-114` 先後多次交易，第 k 題 meta 失敗留半套 |
+
+## 修復提案（依風險排序；刪除類不在此列）
+
+1. **I-05（P0，最小）**：`AddPendingCheckCoverage` 寫入前於同交易驗證 `answer_record` 存在且問句 Confirmed，
+   不符拒絕落庫。無 schema 變更，補 FsCheck 存在性屬性。
+2. **I-07（P0）**：新遷移改為保留資料的 COLUMN 重命名路徑（未來 v16→v17 不再遺失）；
+   已遷移 DB 的歷史值不可復原（除非遷移備份尚存），須於登記註記並通知受影響副本。
+   補「遷移→降 pragma→再遷移→比對列」迴歸測試鎖定。
+3. **I-11 死命令（P1 決策）**：白名單為權威。`participant.role.*`、`question.meta.*`、`field-mapping.*`、`legal-source.*`
+   處置二選一：補 UI＋契約，或刪除派送 handler（刪除待核准）。本輪不擴大暴露面。
+4. **I-02 封裝（P1）**：clients 改 `internal`（經 `InternalsVisibleTo` 供測試），建構限 Composition 層；
+   NetArchTest 加規則禁止非組裝層 new client。假票需 covered hash 全對才成立，風險中低，勿過度工程。
+5. **I-03 synthetic（P0 規格）**：`syntheticOnly` 應綁資料來源而非建構子 bool——由呼叫端宣告資料類別且
+   synthetic 分支同樣要求 baseline 存在；或在 Desktop 層強制，真實路徑已 fail-closed（`Program.cs:1953,2021`）。
+6. **I-06 還原（P1）**：複製改 temp 目錄＋驗證通過後 rename 換入；失敗清理含 `-wal/-shm`；
+   備份失敗清殘檔（`SourceStore.cs:611-625`）。
+7. **I-10 DB 層補強（P1）**：遷移 v21 給 `analysis_draft` 補狀態轉移 trigger（比照問句），
+   `question_meta` 補轉移約束或改 append-only 事件表（設計權衡，需 ADR）。
+8. **I-01/I-08（P1 規格）**：先由領域負責人定義「依賴」集合（無連結問句是否應 STALE）再改碼；
+   定義前僅能證明限定版。手動路徑要求 sources 非空屬行為變更，須產品確認。
+9. **I-04（已知限制）**：維持人工預覽揭露；自動遮蔽擴充（電話/帳號模式）屬 PRIV-005 路線，
+   屬性測試只能測已知模式召回率，不可宣稱不可再識別。
+10. **I-09（規格未定）**：先定義「candidate status=true 是否違反 WITHHELD」；定義前維持現況並登記，
+    不以 Gloss 代替裁示。另 `requires_human_review` CHECK 允許 0 與契約層強制 true 雙標，建議收緊 CHECK。
+11. **I-12（P1）**：`SaveQuestionMeta` 併入受理批次交易或改為可重跑的冪等補寫＋完成標記；勿宣稱跨呼叫原子。
+
+## 形式化工具選型（現實評估）
+
+- **FsCheck（C#，立即可用，本輪已導入 Privacy.Tests）**：純函數（PolicyEngine、RightsGuard/FollowUpEngine、
+  Pseudonymizer、FraudDebtAnalyzer 核心）、狀態序列（真 SQLite 隨機操作序列斷言限定版 I-01/I-10）、
+  遷移保全迴歸（I-07，對暫存庫）。
+- **TLA+/Alloy（只建小模型，不驗全程式）**：CAS 併發（I-01）、Claim/Ticket 一次性（I-02）、
+  copy-verify-crash（I-06）、交易間 crash（I-12）、狀態機封閉性列舉（I-10）。驗證對象是協定，
+  結果映射回程式不變量；Alloy 適合關聯孤兒（I-08）。
+- **Lean/Dafny（可選，僅三處純函數）**：PolicyEngine、RightsGuard+Classify、FraudDebtAnalyzer 核心。
+  SQLite/WinForms/HTTP 邊界無法進入證明，全專案 Lean 不現實，不建議。
+- 已有真守衛集中在三處（AppendSource 單交易述詞、AiGateway 票據管線、SQLite trigger），
+  限定版皆可證；上表修復即把「紀律」升級為「守衛」。

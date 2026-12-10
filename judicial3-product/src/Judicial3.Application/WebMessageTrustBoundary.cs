@@ -192,8 +192,13 @@ public static class WebMessageTrustBoundary
         if (!root.TryGetProperty("requestId", out var candidate) || candidate.ValueKind != JsonValueKind.String ||
             !Guid.TryParse(candidate.GetString(), out Guid requestId) || requestId == Guid.Empty)
             return Reject(WebMessageRejection.BadRequestId, Guid.Empty);
-        if (seenRequestIds.Count >= MaxTrackedRequestIds || !seenRequestIds.Add(requestId))
+        if (seenRequestIds.Contains(requestId))
             return Reject(WebMessageRejection.DuplicateRequest, requestId);
+        // 有界防重放視窗：達上限時淘汰任一舊 id 再登記新 id。舊行為（滿載直接拒絕所有新請求）
+        // 會使長工作階段在累積 10,000 則訊息後通道永久失效（I-11 活性缺陷）；淘汰以列舉順序任一筆取代。
+        if (seenRequestIds.Count >= MaxTrackedRequestIds)
+            seenRequestIds.Remove(seenRequestIds.First());
+        seenRequestIds.Add(requestId);
         if (!root.TryGetProperty("command", out var command) || command.ValueKind != JsonValueKind.String ||
             command.GetString() is not { } action || !Contracts.TryGetValue(action, out var contract))
             return Reject(WebMessageRejection.UnknownCommand, requestId);
