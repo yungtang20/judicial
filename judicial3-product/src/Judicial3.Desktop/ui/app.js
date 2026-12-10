@@ -327,53 +327,66 @@ async function selectAndOpenCase(caseItem) {
 // 重新整理案件細節與資料
 async function reloadCaseDetails(caseId) {
   try {
-    currentSources = await call('source.list', { caseId });
-    currentParticipants = await call('participant.list', { caseId });
-    currentFacts = await call('fact.list', { caseId });
-    try { currentReporterClaims = await call('reporter.list', { caseId }); }
-    catch { currentReporterClaims = []; }
-    try {
-      currentCandidates = await call('candidate.list', { caseId });
-      currentCandidateHistory = await call('candidate.history', { caseId });
-    } catch {
-      currentCandidates = [];
-      currentCandidateHistory = [];
-    }
-    currentAnalyses = await call('analysis.list', { caseId });
-    currentQuestions = await call('question.list', { caseId });
-    currentAnswers = await call('answer.list', { caseId });
-    currentBriefs = await call('brief.list', { caseId });
-    // 元素級分析 runs（票 02）；STALE 依來源修訂即時標示。端點缺失時不影響既有草稿流。
-    try {
-      const runs = await call('analysis.runs', { caseId });
-      currentAnalysisRuns = runs?.runs ?? [];
-    } catch {
-      currentAnalysisRuns = [];
-    }
-    try {
-      currentFollowUp = await call('followup.list', { caseId });
-    } catch {
-      currentFollowUp = { exists: false };
-    }
-    currentIssues = await call('issue.list', { caseId });
-    currentGaps = await call('gap.list', { caseId });
-    currentEvidenceEvents = await call('evidence.event.list', { caseId });
-    currentEvidenceElements = await call('evidence.element.list', { caseId });
-    // 每案欄位：受理日期／罪名／承辦人員（承辦人員未設定時帶入系統設定的全局承辦警員）
-    let globalOfficer = '';
-    try {
-      const officerTitleSetting = await call('settings.get', { key: 'officer_title' });
-      const officerNameSetting = await call('settings.get', { key: 'officer_name' });
-      globalOfficer = (officerNameSetting?.value || '') + (officerTitleSetting?.value ? '（' + officerTitleSetting.value + '）' : '');
-    } catch { globalOfficer = ''; }
+    // Top-1：各子項目讀取彼此獨立，改為並行發出（宿主訊息派送仍序列化，加速上限見
+    // docs/audit-20261211/BASELINE_AND_PERFORMANCE.md 第 9 節）。失敗語意與舊版一致：
+    // 必要呼叫任一失敗即 throw 至外層 catch 且不做部分指派；可選呼叫失敗以預設值取代。
+    const optional = async (produce, fallback) => {
+      try { return await produce(); } catch { return fallback; }
+    };
+    const fields = ['accept_date', 'offense', 'handler'];
+    const [
+      sources, participants, facts, reporterClaims, candidatePair,
+      analyses, questions, answers, briefs, analysisRuns, followUp,
+      issues, gaps, evidenceEvents, evidenceElements,
+      globalOfficerResult, fieldResults,
+    ] = await Promise.all([
+      call('source.list', { caseId }),
+      call('participant.list', { caseId }),
+      call('fact.list', { caseId }),
+      optional(() => call('reporter.list', { caseId }), []),
+      optional(async () => [
+        await call('candidate.list', { caseId }),
+        await call('candidate.history', { caseId }),
+      ], [[], []]),
+      call('analysis.list', { caseId }),
+      call('question.list', { caseId }),
+      call('answer.list', { caseId }),
+      call('brief.list', { caseId }),
+      // 元素級分析 runs（票 02）；STALE 依來源修訂即時標示。端點缺失時不影響既有草稿流。
+      optional(async () => (await call('analysis.runs', { caseId }))?.runs ?? [], []),
+      optional(() => call('followup.list', { caseId }), { exists: false }),
+      call('issue.list', { caseId }),
+      call('gap.list', { caseId }),
+      call('evidence.event.list', { caseId }),
+      call('evidence.element.list', { caseId }),
+      // 每案欄位：受理日期／罪名／承辦人員（承辦人員未設定時帶入系統設定的全局承辦警員）
+      optional(async () => {
+        const officerTitleSetting = await call('settings.get', { key: 'officer_title' });
+        const officerNameSetting = await call('settings.get', { key: 'officer_name' });
+        return (officerNameSetting?.value || '') + (officerTitleSetting?.value ? '（' + officerTitleSetting.value + '）' : '');
+      }, ''),
+      Promise.all(fields.map(field => optional(() => call('case.field.get', { caseId, field }), null))),
+    ]);
+    currentSources = sources;
+    currentParticipants = participants;
+    currentFacts = facts;
+    currentReporterClaims = reporterClaims;
+    [currentCandidates, currentCandidateHistory] = candidatePair;
+    currentAnalyses = analyses;
+    currentQuestions = questions;
+    currentAnswers = answers;
+    currentBriefs = briefs;
+    currentAnalysisRuns = analysisRuns;
+    currentFollowUp = followUp;
+    currentIssues = issues;
+    currentGaps = gaps;
+    currentEvidenceEvents = evidenceEvents;
+    currentEvidenceElements = evidenceElements;
     caseFields = {};
-    for (const field of ['accept_date', 'offense', 'handler']) {
-      try {
-        const rec = await call('case.field.get', { caseId, field });
-        caseFields[field] = rec.value ?? '';
-      } catch { caseFields[field] = ''; }
-    }
-    if (!caseFields.handler && globalOfficer) caseFields.handler = globalOfficer;
+    fields.forEach((field, index) => {
+      caseFields[field] = fieldResults[index]?.value ?? '';
+    });
+    if (!caseFields.handler && globalOfficerResult) caseFields.handler = globalOfficerResult;
 
     await renderBriefPreview();
     renderBriefOutput();

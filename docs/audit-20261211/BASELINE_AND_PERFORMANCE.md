@@ -93,3 +93,15 @@ SQLite 每交易 fsync（耐久性下限）——三者皆不可由本機最佳�
 - Top-4：`VerifySourceQuote` 改單查投影（不再全量載入本案來源逐筆呼叫）。
 - Top-10：`ListCandidateOffenses` 改 3 次批量查詢；`ListIssues`/`ListGaps` 改批量分組（主表＋子查詢），逐筆 helper 已刪；v21 補 `candidate_offense_source` 與 `issue_element_link` 索引。
 - 未做：Top-1 UI 重載路徑（需介面重構，另案）、Top-5 連線池化（刻意維持 Pooling=false：備份/測試檔案生命週期語意）。
+
+## 9. 第六階段追加：Top-1 UI 並行讀取（2026-12-11 續全數執行）
+
+- `reloadCaseDetails`（`ui/app.js`）約 17 筆獨立唯讀呼叫由逐筆 `await` 改 `Promise.all` 並行發出；
+  可選呼叫以 `optional()` 包裝維持舊版預設值語意（候選清單＋歷史一組、全域承辦警員一組）；
+  必要呼叫失敗語意不變且不做部分指派（舊版為漸進指派，渲染同樣不執行）。
+- `tests/reload-parallel.test.cjs` 以延遲回應的 bridge stub 驗證：同時在飛呼叫 ≥10 筆、
+  全部指派正確（含承辦人員 fallback）、必要呼叫失敗時舊狀態完整保留。
+- **誠實上限**：桌面宿主 `Program.Receive` 在 WinForms UI 執行緒同步派送訊息，
+  並行發出無法突破宿主序列化；JS 端省去的是逐筆等待的往返空隙。
+  要再提速需宿主改非同步派送（閱讀型命令走執行緒集區＋`Reply` 跨執行緒），屬另一案的風險變更，本輪刻意不做。
+  此前「Top-1 需介面重構」的結論，修正為「JS 並行已落地、宿主序列化為剩餘瓶頸」。

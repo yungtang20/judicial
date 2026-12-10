@@ -59,10 +59,33 @@ public sealed class PrivacyGatewayAutoMaskTests
     }
 
     [Fact]
+    public void AdministrativeDistrictAddressWithoutRoadIsMasked()
+    {
+        var gateway = Gateway();
+        string text = "嫌疑人住台中市西屯區附近，金額 5000 元。";
+        var (payload, context) = gateway.BuildPayload(text, []);
+        Assert.DoesNotContain("台中市西屯區", payload.Text);
+        Assert.Contains("5000", payload.Text); // 金額不受行政區 pattern 影響
+        Assert.Equal(text, gateway.Restore(payload.Text, context));
+    }
+
+    [Fact]
     public void LimitationsDiscloseAutoDetectionScope()
     {
         Assert.Contains("電話", EgressLimitations.RegisteredNamesOnly);
         Assert.Contains("自動偵測", EgressLimitations.RegisteredNamesOnly);
         Assert.Contains("不在自動遮蔽範圍", EgressLimitations.RegisteredNamesOnly);
+        Assert.Contains("行政區", EgressLimitations.RegisteredNamesOnly);
+    }
+
+    [Fact]
+    public void PrepareEgressPreviewCarriesResidualLimitationStatement()
+    {
+        var gateway = Gateway();
+        var scope = new EgressScope(EgressDataClasses.Analysis, EgressProviders.Gemini,
+            new HashSet<string>(StringComparer.Ordinal) { "案情" });
+        var (preview, _, _) = gateway.PrepareEgress("虛構案情：金額 5000 元。", [], scope);
+        Assert.Contains(preview.Limitations,
+            statement => statement.Contains("不在自動遮蔽範圍", StringComparison.Ordinal));
     }
 }

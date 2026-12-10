@@ -94,3 +94,13 @@
 | I-12 | ✅ 已修復（合併交易） | `CommitOfflineResearch` 單一交易（run＋操作＋問句＋meta），三核心抽取（InsertAnalysisRun/AddAiOperationCore/AcceptAiQuestionBatchCore）；失敗全回滾測試改寫（run=0、操作=0）；Application 移除 Discard 舊路徑 |
 | I-04 | 擴充召回（殘留明示） | 新增地址（含路名＋號）、上下文帳號、車牌、案號、長碼數字遮蔽；未登錄姓名/暱稱、無路名地址、無上下文短帳號仍不在範圍（聲明明示，靠逐次預覽） |
 | I-01 | 維持定義（不改碼） | F-03 規格：依賴以 question_source 連結定義，未連結手動問句不受來源推進影響（專屬測試鎖定） |
+
+## 第六階段執行狀態（2026-12-11 續全數執行）
+
+| 項 | 狀態 | 落地證據 |
+|---|---|---|
+| GAP-010 | ✅ 契約對齊 | `SyntheticEvidence.DisclosedTo`＋`TraceQuestion.PersonId`（init-only 保持建構相容）；`TraceGraph.Build` 未揭露即拋 `TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED`；`TraceGoldenFixture.json`＋`TraceDisclosureTests`。Python 實跑差分對照在外部 datasys 倉庫（本倉僅 fixture 對照） |
+| GAP-038 | ✅ 屬性化 | 金鑰守衛抽至 `Judicial3.Ai.ExternalAiKeyGuard`（純判定 `IsExternalAiKeyAllowed`＋環境讀取分離）；UiHarness 兩呼叫點改接；`ExternalAiKeyGuardPropertyTests` 窮舉旗標×禁用清單 |
+| Egress 一次性併發 | ✅ 可執行屬性（TLA+ NOT_VERIFIED） | `EgressConcurrencyPropertyTests`：Ticket Consume／Preview Claim 任意平行嘗試恰成功一次；TLA+ 小模型 `tla/EgressOnce.tla` 已寫，本機無 Java 未跑 TLC（見 `tla/README.md`） |
+| I-04 殘留擴充 | 擴充召回＋聲明釘住 | 新增行政區地址 pattern（無路名亦遮蔽）＋限制聲明同步；`PrepareEgress` 預覽攜帶限制聲明以測試鎖定。未登錄姓名/暱稱、無行政區與路名地址、無上下文短帳號仍為格式偵測定義邊界 |
+| Top-1 效能 | JS 並行落地（宿主序列化為上限） | `reloadCaseDetails` 改 `Promise.all`；`tests/reload-parallel.test.cjs` 驗證並行與失敗語意；宿主 `Receive` UI 執行緒同步派送未改（見 BASELINE §9） |

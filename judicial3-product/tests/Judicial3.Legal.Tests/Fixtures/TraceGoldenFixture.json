@@ -1,0 +1,31 @@
+{
+  "case_id": "GOLDEN-TRACE-001",
+  "fact": {
+    "id": "F1",
+    "person_id": "P1",
+    "text": "虛構：甲向乙借款並約定還款",
+    "element_ids": ["FRAUD_DECEPTION"]
+  },
+  "evidence": {
+    "id": "E1",
+    "description": "虛構證據：借據",
+    "fact_ids": ["F1"],
+    "disclosed_to": ["P1"]
+  },
+  "questions": [
+    {
+      "question_id": "Q-DISCLOSED",
+      "person_id": "P1",
+      "element_id": "FRAUD_DECEPTION",
+      "evidence_ids": ["E1"],
+      "expected": "REVIEWS_DISCLOSED_EVIDENCE"
+    },
+    {
+      "question_id": "Q-UNDISCLOSED",
+      "person_id": "P2",
+      "element_id": "FRAUD_DECEPTION",
+      "evidence_ids": ["E1"],
+      "expected": "TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED"
+    }
+  ]
+}

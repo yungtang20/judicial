@@ -14,18 +14,30 @@ function fixture(decision = 'AllowApproved', delayed = false) {
     decision, pendingApprovalFields: [], payloadSha256: 'payload', mappingSha256: 'mapping',
     dataClass: 'Analysis', egressContent: '虛構資料', systemPrompt: '虛構指令', tokens: [],
     limitations: ['未登錄的姓名、電話、地址及帳號可能仍留在載荷中。'] };
-  function el(id) {
-    if (!elements.has(id)) elements.set(id, {
-      id, value: '', textContent: '', hidden: true, checked: false, disabled: false,
-      style: {}, dataset: {}, handlers: {}, classList: { add() {}, remove() {}, toggle() {} },
+  // 最小 DOM stub：追蹤 children 以支援 lastElementChild（initializeResearchReviewForms 需要）。
+  function makeEl(tag = 'div') {
+    return {
+      __judicialEl: true, tagName: tag.toUpperCase(), id: '', value: '', textContent: '',
+      hidden: true, checked: false, disabled: false, style: {}, dataset: {}, handlers: {}, children: [],
+      classList: { add() {}, remove() {}, toggle() {} },
       addEventListener(type, fn) { this.handlers[type] = fn; },
-      replaceChildren() {}, append() {}, querySelectorAll() { return []; }
-    });
+      replaceChildren(...nodes) { this.children = [...nodes]; },
+      append(...nodes) { this.children.push(...nodes); },
+      appendChild(node) { this.children.push(node); },
+      querySelectorAll() { return []; }, querySelector() { return null; },
+      get lastElementChild() {
+        const els = this.children.filter(c => c && c.__judicialEl);
+        return els.length ? els[els.length - 1] : null;
+      },
+    };
+  }
+  function el(id) {
+    if (!elements.has(id)) { const node = makeEl(); node.id = id; elements.set(id, node); }
     return elements.get(id);
   }
   const context = vm.createContext({ console, setTimeout, clearTimeout, crypto: { randomUUID },
     document: { getElementById: el, addEventListener() {}, querySelectorAll: () => [], querySelector: () => null,
-      createElement: () => ({ textContent: '', style: {}, append() {} }) },
+      createElement: (tag) => makeEl(tag), createTextNode: (text) => ({ textContent: text }) },
     window: { addEventListener() {}, chrome: { webview: {
       addEventListener(_, fn) { incoming = fn; },
       postMessage(request) {

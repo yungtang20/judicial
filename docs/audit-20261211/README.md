@@ -59,3 +59,20 @@ lint_tw Hypothesis 四性質（`tools/test_lint_tw_property.py`，本地執行�
 磁碟 A1/A2 送回收桶；I-04 自動遮蔽、I-08 element 守衛、I-09 儲存層守衛、I-10 meta trigger 落地；
 EXPLAIN 全查詢走索引；BenchmarkDotNet 專案建立（`benchmarks/Judicial3.Storage.Benchmarks`）。
 I-01 經查為 F-03 規格定義行為（未連結問句不受影響），正名不改碼；I-12 跨交易殘留與 I-04 未涵蓋類別明示於各表。
+
+## 第六階段（2026-12-11 續）：契約對齊、守衛屬性、併發性質、Top-1 並行
+
+- GAP-010：`SyntheticEvidence.DisclosedTo`／`TraceQuestion.PersonId` init 屬性＋未揭露即
+  `TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED` fail-closed，與 Python `build_trace` 語意對齊；黃金 fixture
+  `TraceGoldenFixture.json`＋`TraceDisclosureTests`（Python 實跑對照在外部 datasys 倉庫，本倉以 fixture 對照）。
+- GAP-038：UiHarness 金鑰守衛抽至 `Judicial3.Ai.ExternalAiKeyGuard`（純判定＋環境讀取分離），
+  `ExternalAiKeyGuardPropertyTests` 窮舉允許旗標×禁用清單組合。
+- Egress 併發性質：`EgressConcurrencyPropertyTests`（Ticket Consume／Preview Claim 任意平行嘗試恰成功一次）；
+  TLA+ 小模型 `tla/EgressOnce.tla` 已寫但 **NOT_VERIFIED**（本機無 Java 未跑 TLC）。
+- I-04 追加：行政區地址 pattern（市/縣＋區/鄉/鎮/市，無路名亦遮蔽）＋限制聲明同步；
+  `PrepareEgress` 預覽攜帶殘留限制聲明以測試釘住。未登錄姓名/暱稱、無行政區與路名地址、
+  無上下文短帳號仍為定義邊界（靠逐次預覽檢視）。
+- Top-1：`app.js reloadCaseDetails` 改並行讀取（`Promise.all`，失敗語意不變：必要呼叫失敗不部分指派），
+  新增 `tests/reload-parallel.test.cjs`；宿主訊息派送仍在 UI 執行緒序列化，加速上限見 BASELINE §9。
+- 附帶修復：`tests/ai-preview-ui.test.cjs` 的 DOM stub 落後於 `app.js`（主樹既存失敗，
+  `createElement` 缺 `replaceChildren` 等），補最小 children 追蹤後 5/5 恢復通過（斷言未動）。

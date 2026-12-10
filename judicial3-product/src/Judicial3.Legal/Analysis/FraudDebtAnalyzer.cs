@@ -19,7 +19,11 @@ public sealed record SyntheticEvidence(
     string Id,
     string Description,
     IReadOnlyList<string> FactIds,
-    IReadOnlyDictionary<string, string> ElementDirections);
+    IReadOnlyDictionary<string, string> ElementDirections)
+{
+    /// <summary>GAP-010 契約對齊：此證據已揭露予哪些 person（空＝未揭露予任何人）。Init-only 保持既有位置建構相容。</summary>
+    public IReadOnlyList<string> DisclosedTo { get; init; } = [];
+}
 
 public sealed record SyntheticFraudDebtCase(
     string CaseId,

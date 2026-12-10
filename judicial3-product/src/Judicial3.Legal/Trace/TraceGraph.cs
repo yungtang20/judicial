@@ -18,7 +18,11 @@ public sealed record TraceQuestion(
     string ElementId,
     IReadOnlyList<string> EvidenceIds,
     IReadOnlyList<string> ProcedureSourceIds,
-    bool Retired = false);
+    bool Retired = false)
+{
+    /// <summary>GAP-010 契約對齊：提問對象 person；其所引證據須已揭露予此 person（見 DisclosedTo）。</summary>
+    public string PersonId { get; init; } = "";
+}
 
 /// <summary>
 /// Typed index over facts, evidence, elements, legal sources and drafted questions. Every edge
@@ -38,6 +42,7 @@ public static class TraceGraph
     public const string RetiredDraft = "RETIRED_DRAFT";
     public const string ProcedureUnverified = "PROCEDURE_APPLICABILITY_UNVERIFIED";
     public const string ReferenceNotFound = "TRACE_REFERENCE_NOT_FOUND";
+    public const string TraceQuestionEvidenceNotDisclosed = "TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED";
 
     public static TraceGraphResult Build(
         SyntheticFraudDebtCase input,
@@ -103,8 +108,14 @@ public static class TraceGraph
             string status = question.Retired ? RetiredDraft : ResearchLinkUnverified;
             Add(key, "element:" + question.ElementId, AsksAboutElement, status);
             foreach (string evidenceId in question.EvidenceIds)
+            {
+                // GAP-010：未揭露證據不得標為已揭露——person 不在 evidence.DisclosedTo 即 fail-closed（對齊 Python build_trace）。
+                var evidence = input.Evidence.FirstOrDefault(item => item.Id == evidenceId);
+                if (evidence is not null && !evidence.DisclosedTo.Contains(question.PersonId, StringComparer.Ordinal))
+                    throw new LegalAnalysisException(TraceQuestionEvidenceNotDisclosed);
                 Add(key, "evidence:" + evidenceId, ReviewsDisclosedEvidence,
                     question.Retired ? RetiredDraft : CallerAsserted);
+            }
             foreach (string sourceId in question.ProcedureSourceIds)
                 Add(key, "source:" + sourceId, ProcedureReference,
                     question.Retired ? RetiredDraft : ProcedureUnverified);

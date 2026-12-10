@@ -11,6 +11,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using Judicial3.Ai;
 using Microsoft.Data.Sqlite;
 
 namespace Judicial3.UiHarness;
@@ -63,7 +64,7 @@ internal static class Phase3E2E
         string model = Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_MODEL")
             ?? (provider == "NVIDIA" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "gemini-2.5-flash");
 
-        apiKey = GuardExternalAiKey(apiKey, provider, model);
+        apiKey = ExternalAiKeyGuard.GuardExternalAiKey(apiKey, provider, model);
 
         Console.WriteLine($"桌面程式：{exe}");
         Console.WriteLine($"證據目錄：{evidenceDir}");
@@ -1098,26 +1099,6 @@ internal static class Phase3E2E
 
     private static string Truncate(string value, int length) =>
         value.Length <= length ? value : value[..length] + "…";
-
-    /// <summary>
-    /// 只有明確設定 JUDICIAL3_E2E_AI_ALLOW_EXTERNAL=1 且模型不在中國大陸模型清單時，才允許使用環境金鑰。
-    /// 未授權或命中禁用模型時一律視為無 Key（NOT_RUNNABLE），避免測試工具自動外傳。
-    /// </summary>
-    internal static string? GuardExternalAiKey(string? apiKey, string provider, string model)
-    {
-        if (string.IsNullOrWhiteSpace(apiKey)) return null;
-        bool allowed = string.Equals(Environment.GetEnvironmentVariable("JUDICIAL3_E2E_AI_ALLOW_EXTERNAL"), "1", StringComparison.Ordinal);
-        string[] banned = ["z-ai", "glm", "qwen", "deepseek", "moonshot", "zhipu", "baidu", "alibaba", "tencent", "01.ai", "yi-"];
-        bool bannedHit = banned.Any(token =>
-            model.Contains(token, StringComparison.OrdinalIgnoreCase) ||
-            provider.Contains(token, StringComparison.OrdinalIgnoreCase));
-        if (!allowed || bannedHit)
-        {
-            Console.WriteLine("BLOCKED: 環境存在 AI Key，但未設定 JUDICIAL3_E2E_AI_ALLOW_EXTERNAL=1 或模型屬禁用清單；AI 步驟改標 NOT_RUNNABLE。");
-            return null;
-        }
-        return apiKey;
-    }
 
     internal static string ResolveDesktopExe(string[] args)
     {

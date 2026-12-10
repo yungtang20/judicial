@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Xml.Linq;
+using Judicial3.Ai;
 using Microsoft.Data.Sqlite;
 
 namespace Judicial3.UiHarness;
@@ -105,7 +106,7 @@ internal static class Phase4E2E
             AiState = apiKey is null || apiKey.Length == 0 ? "no-key" : $"key-available:{provider}/{model}",
         };
 
-        apiKey = Phase3E2E.GuardExternalAiKey(apiKey, provider, model);
+        apiKey = ExternalAiKeyGuard.GuardExternalAiKey(apiKey, provider, model);
 
         Console.WriteLine($"桌面程式：{exe}");
         Console.WriteLine($"證據目錄：{evidenceDir}");
