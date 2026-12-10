@@ -35,6 +35,18 @@ public sealed class PrivacyGatewayAutoMaskTests
     }
 
     [Fact]
+    public void PlateCaseNumberAndLongDigitFormatsAreMaskedAndRestorable()
+    {
+        var gateway = Gateway();
+        string text = "車牌 ABC-1234，案號 115年度偵字第1234號，帳號 123456789012 與他聯絡。";
+        var (payload, context) = gateway.BuildPayload(text, []);
+        Assert.DoesNotContain("ABC-1234", payload.Text);
+        Assert.DoesNotContain("115年度偵字第1234號", payload.Text);
+        Assert.DoesNotContain("123456789012", payload.Text);
+        Assert.Equal(text, gateway.Restore(payload.Text, context));
+    }
+
+    [Fact]
     public void LimitationsDiscloseAutoDetectionScope()
     {
         Assert.Contains("電話", EgressLimitations.RegisteredNamesOnly);

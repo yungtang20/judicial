@@ -105,14 +105,25 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             throw;
         }
         // I-12：中繼資料整批單一交易寫入，任一筆失敗整批回滾，不留半套 meta。
-        store.SaveQuestionMetaBatch(caseId, saved.Select((savedQuestion, index) =>
+        // 殘留窗口：run 與問句批次先前已各自交易落庫；meta 失敗不回滾前段（見 INVARIANT_REGISTRY I-12），
+        // 但 meta 為 upsert 冪等，可在錯誤訊息指引下以相同參數補寫。
+        try
         {
-            PlannedQuestion question = selected[index];
-            return new QuestionMetaWrite(savedQuestion.Id.Value, DraftState.Draft.ToString(), 1, null,
-                question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
-                ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
-                AnalysisElementInput.UnresolvedLawVersionId, false, recordedAt);
-        }).ToArray());
+            store.SaveQuestionMetaBatch(caseId, saved.Select((savedQuestion, index) =>
+            {
+                PlannedQuestion question = selected[index];
+                return new QuestionMetaWrite(savedQuestion.Id.Value, DraftState.Draft.ToString(), 1, null,
+                    question.ElementId, question.Purpose, string.Join(";", question.SourceIds),
+                    ArticleKeyForSource(question.SourceIds.FirstOrDefault(), catalog),
+                    AnalysisElementInput.UnresolvedLawVersionId, false, recordedAt);
+            }).ToArray());
+        }
+        catch (Exception error)
+        {
+            throw new InvalidOperationException(
+                "離線研究問句中繼資料寫入失敗：analysis run 與問句已落庫（各自單一交易），meta 未寫入；" +
+                "meta 為 upsert，以相同參數呼叫 SaveQuestionMetaBatch 可安全補寫。", error);
+        }
 
         return new OfflineLegalResearchResult(run, saved, sources, legalSourceDigest);
     }

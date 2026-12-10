@@ -80,7 +80,7 @@
 | I-01 | 依規格正名（不改行為） | F-03 矩陣與 `QuestionStaleTests.UnlinkedQuestionsAreNotMarkedStaleBySourceRevision` 明示：依賴以 question_source 連結定義，未連結之手動/程序問句不受來源推進影響係設計，非缺陷 |
 | I-04 | 部分修復 | PrivacyGateway 自動遮蔽手機/市話/Email/身分證字號格式（參與者 span 優先、去重疊）＋限制聲明更新＋3 測試；地址/帳號/車牌/案號/未登錄姓名仍不在範圍（聲明明示） |
 | I-08 | 部分修復 | `SaveQuestionMetaCore` 要求 element 非空；meta 欄位 nullable schema 未改（遷移成本與既有流程權衡） |
-| I-09 | 部分修復＋定義 | `AddAnalysisRun` 儲存層拒絕 `requiresHumanReview=false`；定義：candidate `status:true/false` 為 AI 草稿欄位，run 層法律結論仍恆 WITHHELD（`legalConclusion` 欄位版不變），不得以 candidate 狀態宣稱法律認定 |
+| I-09 | 修復＋定義 | `AddAnalysisRun` 儲存層拒絕 `requiresHumanReview=false`，且 v21 以 insert/update enforcement triggers 於 DB 層禁止 0 列（舊列遷移強制轉 1；不採改名重建表——實測 multi-statement 批次 DROP/RENAME 會中斷）；定義：candidate `status:true/false` 為 AI 草稿欄位，run 層法律結論仍恆 WITHHELD（`legalConclusion` 欄位版不變），不得以 candidate 狀態宣稱法律認定 |
 | I-10 | 修復（補） | v21 補 `question_meta_status_transition` trigger（允許終態→Stale 級聯，禁止終態互改與 Stale→其他） |
 
 附帶發現（屬性測試）：`SourceReference.ExtractFrom` 終點守衛在 `end == text.Length` 時漏判，

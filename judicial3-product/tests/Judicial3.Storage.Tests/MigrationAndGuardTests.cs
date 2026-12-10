@@ -238,6 +238,8 @@ public sealed class MigrationAndGuardTests : IDisposable
             Execute(connection, $"DROP INDEX IF EXISTS {index}");
         Execute(connection, "DROP TRIGGER IF EXISTS analysis_draft_state_transition");
         Execute(connection, "DROP TRIGGER IF EXISTS question_meta_status_transition");
+        Execute(connection, "DROP TRIGGER IF EXISTS analysis_run_requires_review_insert");
+        Execute(connection, "DROP TRIGGER IF EXISTS analysis_run_requires_review_update");
         Execute(connection, "PRAGMA user_version = 20");
         Assert.Equal(20L, ReadVersion(connection));
     }
@@ -252,6 +254,14 @@ public sealed class MigrationAndGuardTests : IDisposable
         var draft = store.AddAnalysisDraft(id, "虛構分析", 1);
         store.AppendSource(id, 1, "補充來源", DateTimeOffset.UtcNow); // draft 級聯為 Stale
         StripBackToVersionTwenty();
+        // I-09 種子：剝回 v20 外觀後插入舊版容許的 requires_human_review=0 列，遷移時應強制轉 1。
+        string legacyRunId = Guid.NewGuid().ToString("D");
+        using (var seed = OpenRaw())
+        {
+            Execute(seed,
+                "INSERT INTO analysis_run VALUES ('" + legacyRunId + "', '" + id.Value.ToString("D") +
+                "', 1, 'r1', 'm1', '" + new string('a', 64) + "', NULL, NULL, 0, '{}', '2026-01-01T00:00:00.0000000+00:00')");
+        }
 
         var reopened = SourceStore.OpenExisting(Pathname);
 
@@ -275,6 +285,13 @@ public sealed class MigrationAndGuardTests : IDisposable
         // Draft → Stale 合法
         var fresh = reopened.AddAnalysisDraft(id, "第二分析", 2);
         Execute(connection, $"UPDATE analysis_draft SET state = 'Stale' WHERE id = '{fresh.Id:D}'");
+        // I-09：舊列 0 已強制轉 1；新列 0 被 enforcement trigger 拒絕
+        using var coerced = connection.CreateCommand();
+        coerced.CommandText = $"SELECT requires_human_review FROM analysis_run WHERE run_id = '{legacyRunId}'";
+        Assert.Equal(1L, (long)coerced.ExecuteScalar()!);
+        Assert.Throws<SqliteException>(() => Execute(connection,
+            "INSERT INTO analysis_run VALUES ('" + Guid.NewGuid().ToString("D") + "', '" + id.Value.ToString("D") +
+            "', 2, 'r1', 'm1', '" + new string('b', 64) + "', NULL, NULL, 0, '{}', '2026-01-01T00:00:00.0000000+00:00')"));
     }
 
     [Fact]

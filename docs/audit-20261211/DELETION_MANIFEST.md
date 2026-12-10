@@ -23,12 +23,16 @@
 | A1 | `M1_diagnostics/rea/release/package/` | 2,398 檔／49.3 MB（`rea-agents-6.8.0.tgz` 保留） |
 | A2 | `product/rea/` | 562 檔／13.1 MB |
 
-## 未刪除（待後續裁示）
+## 第四階段追加執行（使用者明示全部執行）
 
-- A3 診斷殘留（`.scratch/`、`M2/M3/M0`，含明示保留的封存計畫）
-- A4 中文上游本體（溯源鏈）
-- C4 `Legal-Skills-Taiwan/skills/`（待併入 `legal-skill/` 後退役）
-- `evaluation/round0/runs/` 停損證據（政策保留）
+- C4 收斂：`Legal-Skills-Taiwan/{skills,evals,tools,docs}` 複製至 `legal-skill/` 對應目錄
+  （lint_tw/run_evals 以自身位置推導 ROOT，已實測 lint exit 0、evals 39/41 與遷移前一致；
+  NOTICE/AGENTS/CHANGELOG/MCP 文件複本併入 `legal-skill/docs/`），tw-lint workflow 移至 repo 根
+  `.github/workflows/tw-lint.yml` 並改 working-directory，原 `Legal-Skills-Taiwan/` 整目錄刪除
+- A4：`Legal-Skills-Chinese-main/` 整目錄刪除（溯源 NOTICE 已複本保留，見 `legal-skill/docs/UPSTREAM_NOTICE.md`）
+- `judicial3-product/evaluation/round0/runs/` 刪除（471 檔；GOLD/SCORING 鎖定檔保留）
+- A3 磁碟：`.scratch/`、`M0_check/`、`M2_research/`、`M3_observations/` 與
+  `judicial3-product/.scratch/`（保留 `surgical-refactor/`）送回收桶
 
 ## 第三階段追加執行（B 類＋I-11 handler）
 

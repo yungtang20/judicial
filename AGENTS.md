@@ -10,7 +10,7 @@
 |:--|:--|:--|
 | `judicial3-product/` | C#/.NET 10、WinForms、WebView2、SQLite 桌面產品（唯一主程式） | 動程式碼前先讀 `product/AGENTS.md` |
 | `legal-skill/` | 唯一 runtime 法律 skill（agent 入口）：公開法源快照、外部私有快取接口、modern-web-guidance vendor | 私有資料不得進 repo；只讀 `docs/architecture/` |
-| `Legal-Skills-Taiwan/` | 臺灣法域法律推理 Agent Skills（38 技能，上游 `Legal-Skills-Chinese-main` 的衍生改作） | local-only，不得推到 remote，見 `docs/adr/0002`；過渡期逐步併入 `legal-skill/` |
+| `legal-skill/skills/`、`legal-skill/tools/`、`legal-skill/evals/` | 臺灣法域法律推理 Agent Skills（38 技能，2026-12-11 自 `Legal-Skills-Taiwan/` 收斂併入；上游為 `Legal-Skills-Chinese-main` 衍生改作，NC-ND 授權見 `legal-skill/docs/UPSTREAM_NOTICE.md`） | 技能本體與 lint/evals 已併入 legal-skill；原 `Legal-Skills-Taiwan/` 已刪除 |
 | `Legal-Skills-Chinese-main/` | 中國大陸法域上游技能庫（English 鏡像已於 2026-12-11 刪除） | **唯讀參照，不改** |
 
 最深層 AGENTS.md 優先：越靠近工作區越優先，平行文件只連結，不另寫不同標準。
@@ -47,7 +47,7 @@ tools/                      建置、來源、備份還原、桌面驗證工具
 
 資料流：使用者輸入虛構案情 → 應用層持久化至 SQLite → AI 層產出候選罪名與構成要件分析（草稿）→ 介面顯示並標記待人工審查 → 來源變更後標記 STALE → 可備份/還原。每次 AI 外傳須重新使用者確認；不視自動化測試通過為法律品質驗收。
 
-`Legal-Skills-Taiwan/` 是獨立的 Python 工具鏈：`tools/lint_tw.py`（法域殘留、引用紀律 lint）與 `tools/run_evals.py`（離線案例回歸），在 CI（`.github/workflows/tw-lint.yml`）中於 `windows-latest` / Python 3.13 執行。
+`legal-skill/` 是獨立的 Python 工具鏈：`tools/lint_tw.py`（法域殘留、引用紀律 lint）與 `tools/run_evals.py`（離線案例回歸），在 CI（`.github/workflows/tw-lint.yml`）中於 `windows-latest` / Python 3.13 執行。
 
 # Key Directories
 
@@ -58,10 +58,10 @@ tools/                      建置、來源、備份還原、桌面驗證工具
 | `judicial3-product/tools/` | 建置、來源、備份還原及桌面驗證工具 |
 | `judicial3-product/evaluation/` | 虛構案例、評分資料與評測管線 |
 | `judicial3-product/templates/` | 範本（公文、筆錄） |
-| `Legal-Skills-Taiwan/skills/*/` | 各 Agent Skill 的 `SKILL.md`（維護依 `docs/CONVERSION-CONTRACT.md`） |
-| `Legal-Skills-Taiwan/tools/` | `lint_tw.py`、`run_evals.py` 與輔助腳本 |
-| `Legal-Skills-Taiwan/docs/` | `TW-LAW-SOURCES.md`（已查核法源表）、`TERM-MAP.md`、`JURISDICTION.md`、`CONVERSION-CONTRACT.md` |
-| `Legal-Skills-Taiwan/evals/cases/` | 39 筆離線案例 YAML（must_include / must_exclude / lint） |
+| `legal-skill/skills/*/` | 各 Agent Skill 的 `SKILL.md`（維護依 `docs/CONVERSION-CONTRACT.md`） |
+| `legal-skill/tools/` | `lint_tw.py`、`run_evals.py` 與輔助腳本 |
+| `legal-skill/docs/` | `TW-LAW-SOURCES.md`（已查核法源表）、`TERM-MAP.md`、`JURISDICTION.md`、`CONVERSION-CONTRACT.md` |
+| `legal-skill/evals/cases/` | 39 筆離線案例 YAML（must_include / must_exclude / lint） |
 | `product/` | 產品規格（SCOPE/ARCHITECTURE/TECHNICAL_DESIGN/DATA_MODEL/SECURITY/ACCEPTANCE…） |
 | `product/six-stage/` | V0 切片規格與 TICKET_INDEX（本地草稿，待核准後才發布 Issue） |
 | `docs/adr/`、`GLOSSARY.md` | ADR 與領域詞彙 |
@@ -80,7 +80,7 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 開發測試可用 `JUDICIAL3_DEV_DATA_DIRECTORY` 指定隔離資料夾；不得使用正式案件資料或正式密鑰。
 
-Taiwan 法域技能包（Python，從 `judicial/Legal-Skills-Taiwan/` 執行）：
+Taiwan 法域技能包（Python，從 `legal-skill/` 執行）：
 
 ```bash
 python tools/lint_tw.py            # 法域殘留、標頭、引用紀律、免責段（全部技能）
@@ -127,21 +127,21 @@ CI：GitHub Actions `tw-lint.yml`，`windows-latest`，Python 3.13，`pip instal
 | `legal-skill/AGENT_TASKS.json` | 法律 agent 的工作清單與邊界 |
 | `legal-skill/LEGAL_AGENT_PLAN.md` | 法律 agent 目標計畫書：G02 任務順序、法源紀律、驗收、停止條件、回報格式，以及 G03–G07／G10 法律審查工作包 |
 | `judicial3-product/DEAD_CODE_CANDIDATES.md` | 待移除程式碼候選 |
-| `Legal-Skills-Taiwan/AGENTS.md` | 技能包 Agent 行為準則（法域、選技、硬規則、優先序） |
-| `Legal-Skills-Taiwan/JURISDICTION.md` | 法域基線：位階、先例、程序期間、體例、保密 |
-| `Legal-Skills-Taiwan/docs/TW-LAW-SOURCES.md` | 已查核法源表（含來源 URL 與查核日）＋待核清單 |
-| `Legal-Skills-Taiwan/docs/TERM-MAP.md` | 大陸→臺灣用語與制度對照 |
-| `Legal-Skills-Taiwan/docs/CONVERSION-CONTRACT.md` | 技能改寫規則與完成定義（DoD） |
-| `Legal-Skills-Taiwan/tools/lint_tw.py` | 法域 lint 工具 |
-| `Legal-Skills-Taiwan/tools/run_evals.py` | 離線案例回歸工具 |
-| `Legal-Skills-Taiwan/.github/workflows/tw-lint.yml` | CI 工作流 |
+| `legal-skill/AGENTS.md` | 技能包 Agent 行為準則（法域、選技、硬規則、優先序） |
+| `legal-skill/JURISDICTION.md` | 法域基線：位階、先例、程序期間、體例、保密 |
+| `legal-skill/docs/TW-LAW-SOURCES.md` | 已查核法源表（含來源 URL 與查核日）＋待核清單 |
+| `legal-skill/docs/TERM-MAP.md` | 大陸→臺灣用語與制度對照 |
+| `legal-skill/docs/CONVERSION-CONTRACT.md` | 技能改寫規則與完成定義（DoD） |
+| `legal-skill/tools/lint_tw.py` | 法域 lint 工具 |
+| `legal-skill/tools/run_evals.py` | 離線案例回歸工具 |
+| `legal-skill/.github/workflows/tw-lint.yml` | CI 工作流 |
 | `opencode.json` | Opencode 權限設定（大部分動作預設 ask/deny） |
 
 # Runtime/Tooling Preferences
 
 - 產品：Windows，`.NET 10 SDK`，`WebView2 Runtime`；包管理：NuGet（`Directory.Packages.props`）。
 - 法域技能包：Python 3.13，套件 `pyyaml`、`zhconv`；無模型依賴，evals 為離線確定性執行。
-- 版本控制：Git；`Legal-Skills-Taiwan/` local-only，不得推 remote；`.gitignore` 排除建置輸出（`bin/`、`obj/`、`artifacts/`）、`node_modules/`、`.venv/`、`__pycache__/`、反向工程工作目錄（`M0_check/`…、`product/rea/`）。
+- 版本控制：Git；`legal-skill/` local-only，不得推 remote；`.gitignore` 排除建置輸出（`bin/`、`obj/`、`artifacts/`）、`node_modules/`、`.venv/`、`__pycache__/`、反向工程工作目錄（`M0_check/`…、`product/rea/`）。
 - `opencode.json`：大部分工具（read/edit/glob/grep/list/task/lsp/webfetch/websearch/question/external_directory）預設 `ask` 或 `deny`，`bash` 僅允許 `Get-Date*`，其餘 `ask`。
 
 # Testing & QA

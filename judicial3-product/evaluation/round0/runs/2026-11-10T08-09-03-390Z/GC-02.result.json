@@ -1,8 +1,0 @@
-{
- "caseId": "GC-02",
- "model": "agnes-2.5-flash",
- "inputSha": "a4075360e484f92b",
- "outputSha": "32fe2231c2d7e8fe",
- "latencyMs": 8647,
- "contractErrors": []
-}
