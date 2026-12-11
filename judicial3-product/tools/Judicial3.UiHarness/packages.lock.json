@@ -54,6 +54,26 @@
           "Judicial3.Privacy": "[1.0.0, )"
         }
       },
+      "judicial3.application": {
+        "type": "Project",
+        "dependencies": {
+          "Judicial3.Domain": "[1.0.0, )",
+          "Judicial3.Legal": "[1.0.0, )"
+        }
+      },
+      "judicial3.composition": {
+        "type": "Project",
+        "dependencies": {
+          "Judicial3.Ai": "[1.0.0, )",
+          "Judicial3.Application": "[1.0.0, )",
+          "Judicial3.Legal": "[1.0.0, )",
+          "Judicial3.Privacy": "[1.0.0, )",
+          "Judicial3.Storage": "[1.0.0, )"
+        }
+      },
+      "judicial3.domain": {
+        "type": "Project"
+      },
       "judicial3.legal": {
         "type": "Project",
         "dependencies": {
@@ -62,6 +82,14 @@
       },
       "judicial3.privacy": {
         "type": "Project"
+      },
+      "judicial3.storage": {
+        "type": "Project",
+        "dependencies": {
+          "Judicial3.Application": "[1.0.0, )",
+          "Judicial3.Domain": "[1.0.0, )",
+          "Microsoft.Data.Sqlite": "[10.0.14, )"
+        }
       }
     },
     "net10.0-windows7.0/win-x64": {

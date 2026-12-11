@@ -286,7 +286,7 @@ public sealed class LegalSourceOperationTests : IDisposable
         var store = SourceStore.CreateNew(Pathname);
         string sha = Sha("原件A");
         var source = store.AddLegalSource("中華民國刑法", "2026-07-22", "2026-07-22", sha, null, "RetrievedUnreviewed", null, At(8));
-        store.AddLegalSourceVerification(source.SourceId, sha, "2026-07-22", At(9), "審查者甲", "與 raw 快照逐字比對", "核定-001", "evaluation/legal-sources/raw", null);
+        store.AddLegalSourceVerification(source.SourceId, sha, "2026-07-22", At(9), "審查者甲", "與 raw 快照逐字比對", "核定-001", "provider:knowledge/public", null);
         store.UpdateLegalSource(source.SourceId, sourceStatus: "Verified", recordedAt: At(10));
         var verified = store.GetLegalSource(source.SourceId)!;
         Assert.Equal("Verified", verified.SourceStatus);

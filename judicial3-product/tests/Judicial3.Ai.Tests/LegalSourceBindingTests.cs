@@ -6,20 +6,42 @@ using Xunit;
 namespace Judicial3.Ai.Tests;
 
 /// <summary>
-/// T02：凍結法源 manifest 的解析、契約 <c>legalArticleKey</c> 格式邊界，以及 run 法源摘要。
+/// T02：法源目錄解析（provider 快照映射的合成快照語意）、契約
+/// <c>legalArticleKey</c> 格式邊界，以及 run 法源摘要。
 /// 解析不到快照不是契約錯誤；只有格式錯誤才整批拒收，且不得以模型字串冒充已核驗條號。
+/// 真實 provider 涵蓋由 Architecture Loop4/Provider 目錄測試負責。
 /// </summary>
 public sealed class LegalSourceBindingTests
 {
     private const string Sanitized = "虛構案情：甲在超商拿取貨品未結帳。";
 
+    private static readonly string[] Loop4Keys =
+    [
+        "中華民國刑法#23",
+        "中華民國刑法#310",
+        "中華民國刑法#311",
+        "毒品危害防制條例#2",
+        "毒品危害防制條例#11-1",
+        "刑事訴訟法#122",
+        "刑事訴訟法#131-1",
+        "刑事訴訟法#139",
+        "刑事訴訟法#152",
+    ];
+
+    private static LegalSourceCatalog SyntheticCatalog() => LegalSourceCatalog.FromSnapshots(
+    [
+        Snapshot("中華民國刑法#339", 1, "2026-11-20", new string('a', 64), "law-C0000001-LawSingle-339"),
+        Snapshot("洗錢防制法#19", null, "2024-07-31", new string('b', 64), "law-G0380131-LawSingle-19"),
+        Snapshot("中華民國刑法#337", null, "2026-01-01", new string('c', 64), "law-C0000001-LawSingle-337"),
+    ]);
+
     [Fact]
-    public void ManifestResolvesCanonicalKeyAndVersionForVerifiedArticle()
+    public void SyntheticCatalogResolvesCanonicalKeyAndVersionForVerifiedArticle()
     {
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = SyntheticCatalog();
 
         Assert.True(catalog.IsAvailable);
-        Assert.Equal(38, catalog.VerifiedArticleCount); // 2026-12-11 傷害家族擴充：+刑法271、283、284、287
+        Assert.Equal(3, catalog.VerifiedArticleCount);
 
         var citation = catalog.Resolve("中華民國刑法#339");
         Assert.True(citation.IsVerified);
@@ -45,9 +67,10 @@ public sealed class LegalSourceBindingTests
     [InlineData("刑事訴訟法#131-1")]
     [InlineData("刑事訴訟法#139")]
     [InlineData("刑事訴訟法#152")]
-    public void ManifestResolvesLoop4ResearchSources(string articleKey)
+    public void SyntheticCatalogResolvesLoop4ResearchSources(string articleKey)
     {
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = LegalSourceCatalog.FromSnapshots(
+            Loop4Keys.Select(key => Snapshot(key, null, "2026-01-01", new string('a', 64))));
 
         LegalCitation citation = catalog.Resolve(articleKey);
 
@@ -60,7 +83,7 @@ public sealed class LegalSourceBindingTests
     [Fact]
     public void ParagraphMismatchStaysUnverifiedAndKeepsTheClaim()
     {
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = SyntheticCatalog();
 
         var citation = catalog.Resolve("中華民國刑法#339#2");
 
@@ -76,7 +99,7 @@ public sealed class LegalSourceBindingTests
     [InlineData("中華民國刑法#337#1")]
     public void UnspecifiedSnapshotParagraphDoesNotVerifyClaimedParagraph(string claim)
     {
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = SyntheticCatalog();
 
         var citation = catalog.Resolve(claim);
 
@@ -89,7 +112,7 @@ public sealed class LegalSourceBindingTests
     [Fact]
     public void MatchingSnapshotParagraphRemainsVerified()
     {
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = SyntheticCatalog();
 
         var citation = catalog.Resolve("中華民國刑法#339#1");
 
@@ -99,20 +122,15 @@ public sealed class LegalSourceBindingTests
     }
 
     [Fact]
-    public void VerifiedManifestRequiresMatchingTextHash()
+    public void FromSnapshotsDuplicateKeyKeepsFirst()
     {
-        const string manifest = """
-            {"articles":[{"articleKey":"synthetic#1","lawName":"synthetic","articleNumber":"1","lawVersionDateISO":"2020-01-01","text":"synthetic","textSha256":"b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2","snapshotId":"synthetic","status":"VERIFIED"}]}
-            """;
+        var first = Snapshot("中華民國刑法#339", 1, "2026-11-20", new string('a', 64));
+        var duplicate = Snapshot("中華民國刑法#339", 1, "2020-01-01", new string('b', 64));
 
-        Assert.True(LegalSourceCatalog.Parse(manifest).Resolve("synthetic#1").IsVerified);
-        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
-            manifest.Replace("\"text\":\"synthetic\"", "\"text\":\"altered\"", StringComparison.Ordinal)));
-        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
-            manifest.Replace("b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
-                new string('0', 64), StringComparison.Ordinal)));
-        Assert.Throws<InvalidDataException>(() => LegalSourceCatalog.Parse(
-            manifest.Replace("\"text\":\"synthetic\",", "", StringComparison.Ordinal)));
+        var catalog = LegalSourceCatalog.FromSnapshots([first, duplicate]);
+
+        Assert.Equal(1, catalog.VerifiedArticleCount);
+        Assert.Equal(new string('a', 64), catalog.Resolve("中華民國刑法#339").Snapshot!.TextSha256);
     }
 
     [Fact]
@@ -120,7 +138,7 @@ public sealed class LegalSourceBindingTests
     {
         Assert.True(LegalSourceCatalog.IsWellFormedClaim("中華民國刑法#999"));
 
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        var catalog = SyntheticCatalog();
         var citation = catalog.Resolve("中華民國刑法#999");
 
         Assert.False(citation.IsVerified);
@@ -159,7 +177,7 @@ public sealed class LegalSourceBindingTests
         Assert.Null(missing.Candidates[0].Elements[0].LegalArticleKey);
 
         var explicitNull = AnalysisContract.Parse(
-            ElementJson(null).Replace("\"basisQuotes\":[]", "\"basisQuotes\":[],\"legalArticleKey\":null"),
+            ElementJson(null).Replace("\"basisQuotes\":[]", "\"basisQuotes\":[],\"legalArticleKey\":null", StringComparison.Ordinal),
             Sanitized);
         Assert.Null(explicitNull.Candidates[0].Elements[0].LegalArticleKey);
     }
@@ -196,8 +214,8 @@ public sealed class LegalSourceBindingTests
         Assert.NotEqual(emptyDigest, LegalSourceCatalog.ComputeDigest([first]));
     }
 
-    private static LegalArticleSnapshot Snapshot(string key, int? paragraph, string version, string textSha256) =>
-        new(key, "虛構法規", "999", paragraph, "虛構引用", version, textSha256, "虛構快照");
+    private static LegalArticleSnapshot Snapshot(string key, int? paragraph, string version, string textSha256, string snapshotId = "虛構快照") =>
+        new(key, "虛構法規", "999", paragraph, "虛構引用", version, textSha256, snapshotId);
 
     private static string ElementJson(string? legalArticleKey)
     {
@@ -205,16 +223,5 @@ public sealed class LegalSourceBindingTests
         return $$"""
             {"requiresHumanReview":true,"candidates":[{"offense":"竊盜罪（刑法第320條）","status":"unknown","elements":[{"element":"要件","status":"Unknown","inference":"SourceMissing","support":"","against":"","basisQuotes":[]{{key}}}]}],"evidenceGaps":[]}
             """;
-    }
-
-    private static string ManifestPath()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        for (int depth = 0; depth < 8 && directory is not null; depth++, directory = directory.Parent)
-        {
-            string candidate = Path.Combine(directory.FullName, "evaluation", "legal-sources", "manifest.json");
-            if (File.Exists(candidate)) return candidate;
-        }
-        throw new InvalidOperationException($"找不到法源 manifest（起點：{AppContext.BaseDirectory}）");
     }
 }

@@ -10,7 +10,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PRODUCT = join(HERE, "..", "..");
 const JUDICIAL = join(PRODUCT, "..");
 const CASES = join(HERE, "LOOP4_CASES_v1.0.json");
-const CURRENT_MANIFEST = join(PRODUCT, "evaluation", "legal-sources", "manifest.json");
+const CURRENT_CATALOG_DIR = join(PRODUCT, "tests", "Judicial3.Architecture.Tests", "Fixtures", "public-catalog");
 const outputIndex = process.argv.indexOf("--output");
 if (outputIndex < 0 || !process.argv[outputIndex + 1]) throw new Error("Usage: node run-ablation.mjs --output <directory>");
 const OUTPUT = process.argv[outputIndex + 1];
@@ -18,11 +18,10 @@ mkdirSync(OUTPUT, { recursive: true });
 const temp = mkdtempSync(join(tmpdir(), "judicial3-loop4-ablation-"));
 const runLogs = [];
 
-const ORIGINAL_ARTICLE_KEYS = new Set([
-  "中華民國刑法#339", "洗錢防制法#15", "中華民國刑法#320", "中華民國刑法#277",
-  "中華民國刑法#335", "中華民國刑法#337", "中華民國刑法#354", "中華民國刑法#309", "洗錢防制法#19"
+const ORIGINAL_SOURCE_IDS = new Set([
+  "C0000001:339", "G0380131:15", "C0000001:320", "C0000001:277",
+  "C0000001:335", "C0000001:337", "C0000001:354", "C0000001:309", "G0380131:19"
 ]);
-const ORIGINAL_LAW_NAMES = new Set(["中華民國刑法", "洗錢防制法"]);
 const NEW_CATALOGS = ["TheftCatalog.cs", "HarmCatalog.cs", "DefamationCatalog.cs", "DrugCatalog.cs", "SearchSeizureCatalog.cs"];
 const NEW_ID = /"(?:EMBEZZLEMENT|POSSESSION_AT_ACT_TIME|JUSTIFICATION|DAMAGE_|SERIOUS_HARM|INSULT_|DEFAMATION_|DRUG_|SEARCH_|SEIZURE_|THEFT_ATTEMPT)/;
 const ORIGINAL_HARM_THEFT = `
@@ -93,34 +92,27 @@ try {
   const planner = readFileSync(plannerPath, "utf8").split(/\r?\n/).filter(line => !NEW_ID.test(line)).join("\n");
   writeFileSync(plannerPath, planner);
 
-  const currentManifest = JSON.parse(readFileSync(CURRENT_MANIFEST, "utf8"));
-  const baselineManifest = {
-    ...currentManifest,
-    reconstructedBaseline: "由目前 manifest 過濾至變更前 9 個 articleKey；只用於 A/C 組對照，不冒充封存原檔。",
-    laws: currentManifest.laws.filter(law => ORIGINAL_LAW_NAMES.has(law.lawName)),
-    articles: currentManifest.articles.filter(article => ORIGINAL_ARTICLE_KEYS.has(article.articleKey)),
-    summary: {
-      ...currentManifest.summary,
-      verifiedArticles: 9,
-      laws: 2,
-      snapshots: 16,
-      outboundRequests: 16
-    }
-  };
-  if (baselineManifest.articles.length !== 9 || baselineManifest.laws.length !== 2)
-    throw new Error("Baseline manifest reconstruction failed.");
-  const baselineManifestPath = join(temp, "manifest-baseline.json");
-  writeFileSync(baselineManifestPath, JSON.stringify(baselineManifest, null, 2));
+  const baselineCatalogDir = join(temp, "baseline-catalog");
+  mkdirSync(baselineCatalogDir, { recursive: true });
+  let baselineCount = 0;
+  for (const fileName of ["criminal_public_sources.json", "money_laundering_public_sources.json"]) {
+    const doc = JSON.parse(readFileSync(join(CURRENT_CATALOG_DIR, fileName), "utf8"));
+    doc.sources = doc.sources.filter(source => ORIGINAL_SOURCE_IDS.has(source.id));
+    baselineCount += doc.sources.length;
+    writeFileSync(join(baselineCatalogDir, fileName), JSON.stringify(doc, null, 2));
+  }
+  if (baselineCount !== 9)
+    throw new Error("Baseline catalog reconstruction failed.");
 
   run("dotnet", ["build", "tools/Judicial3.UiHarness/Judicial3.UiHarness.csproj", "-c", "Release", "--nologo"], join(OUTPUT, "build-current.log"));
   const baselineProject = join(temp, "tools", "Judicial3.UiHarness", "Judicial3.UiHarness.csproj");
   run("dotnet", ["build", baselineProject, "-c", "Release", "--nologo"], join(OUTPUT, "build-baseline.log"));
 
   const variants = {
-    A: { project: baselineProject, manifest: baselineManifestPath },
-    B: { project: baselineProject, manifest: CURRENT_MANIFEST },
-    C: { project: join(PRODUCT, "tools", "Judicial3.UiHarness", "Judicial3.UiHarness.csproj"), manifest: baselineManifestPath },
-    H: { project: join(PRODUCT, "tools", "Judicial3.UiHarness", "Judicial3.UiHarness.csproj"), manifest: CURRENT_MANIFEST }
+    A: { project: baselineProject, catalogDir: baselineCatalogDir },
+    B: { project: baselineProject, catalogDir: CURRENT_CATALOG_DIR },
+    C: { project: join(PRODUCT, "tools", "Judicial3.UiHarness", "Judicial3.UiHarness.csproj"), catalogDir: baselineCatalogDir },
+    H: { project: join(PRODUCT, "tools", "Judicial3.UiHarness", "Judicial3.UiHarness.csproj"), catalogDir: CURRENT_CATALOG_DIR }
   };
   const groups = {};
   for (const [group, variant] of Object.entries(variants)) {
@@ -129,7 +121,7 @@ try {
       const directory = join(OUTPUT, group, `run${repetition}`);
       mkdirSync(directory, { recursive: true });
       const log = run("dotnet", ["run", "--project", variant.project, "-c", "Release", "--no-build", "--",
-        "--loop4-eval", "--input", CASES, "--manifest", variant.manifest,
+        "--loop4-eval", "--input", CASES, "--catalog-dir", variant.catalogDir,
         "--output-dir", directory, "--group", group, "--repetition", String(repetition)
       ], join(OUTPUT, group, `run${repetition}.log`));
       const result = JSON.parse(readFileSync(join(directory, "evaluation.json"), "utf8"));
@@ -151,7 +143,7 @@ try {
     schema: "judicial3-loop4-ablation-summary/v1",
     evaluationStatus: "ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW",
     methodology: "2x2：A 原始目錄/原始法源；B 原始目錄/擴充法源；C 擴充目錄/原始法源；H 擴充目錄/擴充法源。每組重跑 3 次。",
-    baselineReconstruction: "A/B 使用暫存目錄重建變更前 4 個 catalog 與原候選；A/C 使用從目前 manifest 過濾出的 9 個原始 articleKey。重建規則保存於 run-ablation.mjs，非舊 commit 實測。",
+    baselineReconstruction: "A/B 使用暫存目錄重建變更前 4 個 catalog 與原候選；A/C 使用從目前 provider 公開 catalog 過濾出的 9 條原始來源。重建規則保存於 run-ablation.mjs，非舊 commit 實測。",
     deterministic: true,
     statisticalSignificance: "NOT_CLAIMED",
     apiCost: 0,
@@ -168,7 +160,7 @@ try {
   const table = Object.entries(groups).map(([group, data]) =>
     `| ${group} | ${data.meanTotal.toFixed(4)} | ${data.minTotal.toFixed(4)}–${data.maxTotal.toFixed(4)} | ${data.stableAcrossThreeRuns ? "是" : "否"} |`
   ).join("\n");
-  const markdown = `# SKILL_BENCHMARK.md — Loop 4 工程契約消融結果\n\n**狀態**：ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW。此分數只衡量固定合成案件的工程覆蓋，不是人工法律正確性評分，不作統計顯著性宣稱。A/B 目錄與 A/C manifest 為暫存重建，方法見 \`evaluation/loop4/run-ablation.mjs\`。\n\n| 組別 | 三次平均 | 範圍 | 原始輸出雜湊一致 |\n|---|---:|---:|---|\n${table}\n\n| 比較 | 分數差異 |\n|---|---:|\n| B−A（法源擴充） | ${summary.comparisons.sourceEffectBMinusA.toFixed(4)} |\n| C−A（案類擴充） | ${summary.comparisons.catalogEffectCMinusA.toFixed(4)} |\n| H−A（合併） | ${summary.comparisons.combinedEffectHMinusA.toFixed(4)} |\n\n## 重現\n\n\`\`\`bash\nnode evaluation/loop4/run-ablation.mjs --output <輸出目錄>\n\`\`\`\n\n每組每次的 \`evaluation.json\` 保存模型、版本、輸入／法源／組件雜湊、耗時、原始輸出雜湊與逐案分數；\`raw-TEST-*.json\` 保存完整原始輸出。deterministic analyzer 不呼叫 AI，API 成本與 token 為 0／不適用。\n\n## 限制\n\n- 不是黃金案例法律審查；LEGAL_REVIEW 仍 PENDING。\n- 未隔離量測核心爭點 UI、反向複核或實際 LLM 品質。\n- 樣本為固定合成案件，不能外推實務正確率。\n`;
+  const markdown = `# SKILL_BENCHMARK.md — Loop 4 工程契約消融結果\n\n**狀態**：ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW。此分數只衡量固定合成案件的工程覆蓋，不是人工法律正確性評分，不作統計顯著性宣稱。A/B 目錄與 A/C 法源目錄為暫存重建，方法見 \`evaluation/loop4/run-ablation.mjs\`。\n\n| 組別 | 三次平均 | 範圍 | 原始輸出雜湊一致 |\n|---|---:|---:|---|\n${table}\n\n| 比較 | 分數差異 |\n|---|---:|\n| B−A（法源擴充） | ${summary.comparisons.sourceEffectBMinusA.toFixed(4)} |\n| C−A（案類擴充） | ${summary.comparisons.catalogEffectCMinusA.toFixed(4)} |\n| H−A（合併） | ${summary.comparisons.combinedEffectHMinusA.toFixed(4)} |\n\n## 重現\n\n\`\`\`bash\nnode evaluation/loop4/run-ablation.mjs --output <輸出目錄>\n\`\`\`\n\n每組每次的 \`evaluation.json\` 保存模型、版本、輸入／法源／組件雜湊、耗時、原始輸出雜湊與逐案分數；\`raw-TEST-*.json\` 保存完整原始輸出。deterministic analyzer 不呼叫 AI，API 成本與 token 為 0／不適用。\n\n## 限制\n\n- 不是黃金案例法律審查；LEGAL_REVIEW 仍 PENDING。\n- 未隔離量測核心爭點 UI、反向複核或實際 LLM 品質。\n- 樣本為固定合成案件，不能外推實務正確率。\n`;
   writeFileSync(join(JUDICIAL, "docs/audit/root-diagnosis/SKILL_BENCHMARK.md"), markdown);
   console.log(JSON.stringify(summary.comparisons));
   console.log(`Results: ${OUTPUT}`);

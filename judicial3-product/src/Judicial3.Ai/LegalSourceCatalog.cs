@@ -1,12 +1,11 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace Judicial3.Ai;
 
 /// <summary>
-/// 凍結法源 manifest 的單一條文快照。只承載已核驗條文；未核驗引用不得建立此物件。
+/// 單一條文快照（provider 公開 catalog 映射產出）。只承載已核驗條文；未核驗引用不得建立此物件。
 /// </summary>
 public sealed record LegalArticleSnapshot(
     string ArticleKey,
@@ -19,7 +18,7 @@ public sealed record LegalArticleSnapshot(
     string SnapshotId);
 
 /// <summary>
-/// 單一要件引用法源的解析結果。<see cref="Snapshot"/> 非 null 才代表已對上凍結快照；
+/// 單一要件引用法源的解析結果。<see cref="Snapshot"/> 非 null 才代表已對上快照；
 /// 解析失敗時 <see cref="ArticleKey"/> 保留模型原字串（可為 null），不得代填條號。
 /// </summary>
 public sealed record LegalCitation(string? ArticleKey, string? LawVersionId, LegalArticleSnapshot? Snapshot)
@@ -30,8 +29,8 @@ public sealed record LegalCitation(string? ArticleKey, string? LawVersionId, Leg
 /// <summary>
 /// 解析 AI 契約中的 <c>legalArticleKey</c> 並計算本次 run 的法源摘要。
 /// Runtime 目錄由 provider 公開 catalog 建立（<see cref="FromSnapshots"/>，ADR-0013
-/// 凍結 manifest 退役切換）；<see cref="Parse"/> 保留供評測/測試讀取凍結 manifest。
-/// 解析失敗不是契約錯誤：呼叫端只標 <c>LEGAL_SOURCE_UNVERIFIED</c>，不拒收整批。
+/// 凍結 manifest 已退役）；解析失敗不是契約錯誤，呼叫端只標
+/// <c>LEGAL_SOURCE_UNVERIFIED</c>，不拒收整批。
 /// </summary>
 public sealed class LegalSourceCatalog
 {
@@ -47,7 +46,7 @@ public sealed class LegalSourceCatalog
         IsAvailable = isAvailable;
     }
 
-    /// <summary>manifest 無法載入時的 fail-open 目錄：所有引用皆標未核驗，不阻斷本機作業。</summary>
+    /// <summary>來源無法載入時的 fail-open 目錄：所有引用皆標未核驗，不阻斷本機作業。</summary>
     public static LegalSourceCatalog Empty { get; } = new(new Dictionary<string, LegalArticleSnapshot>(StringComparer.Ordinal), false);
 
     public bool IsAvailable { get; }
@@ -57,46 +56,6 @@ public sealed class LegalSourceCatalog
     /// <summary>契約層格式檢查；格式錯誤由契約整批拒收，不進入解析。</summary>
     public static bool IsWellFormedClaim(string? key) =>
         !string.IsNullOrWhiteSpace(key) && key.Length <= 80 && ClaimPattern.IsMatch(key.Trim());
-
-    public static LegalSourceCatalog LoadFromFile(string path)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        return Parse(File.ReadAllText(path));
-    }
-
-    public static LegalSourceCatalog Parse(string json)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(json);
-        using var document = JsonDocument.Parse(json);
-        if (!document.RootElement.TryGetProperty("articles", out var articles) ||
-            articles.ValueKind != JsonValueKind.Array)
-            throw new InvalidDataException("Legal source manifest has no articles array.");
-
-        var catalog = new Dictionary<string, LegalArticleSnapshot>(StringComparer.Ordinal);
-        foreach (var article in articles.EnumerateArray())
-        {
-            if (article.ValueKind != JsonValueKind.Object) continue;
-            if (!article.TryGetProperty("status", out var status) || status.GetString() != "VERIFIED") continue;
-            string articleKey = RequiredString(article, "articleKey");
-            string lawName = RequiredString(article, "lawName");
-            string articleNumber = RequiredString(article, "articleNumber");
-            string? citedAs = OptionalString(article, "citedAs");
-            string version = RequiredString(article, "lawVersionDateISO");
-            string textSha256 = RequiredString(article, "textSha256");
-            string snapshotId = RequiredString(article, "snapshotId");
-            string text = RequiredString(article, "text");
-            string computedHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-            if (!string.Equals(computedHash, textSha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException($"Legal article '{articleKey}' has an invalid textSha256.");
-            int? paragraph = article.TryGetProperty("paragraph", out var p) && p.ValueKind == JsonValueKind.Number && p.TryGetInt32(out int value)
-                ? value
-                : null;
-            if (!catalog.TryAdd(articleKey, new LegalArticleSnapshot(
-                articleKey, lawName, articleNumber, paragraph, citedAs, version, textSha256, snapshotId)))
-                throw new InvalidDataException($"Duplicate legal article key '{articleKey}'.");
-        }
-        return new LegalSourceCatalog(catalog, true);
-    }
 
     /// <summary>
     /// 由已核驗快照集合建立目錄（provider 公開 catalog 映射用，ADR-0013 退役切換）。
@@ -155,19 +114,4 @@ public sealed class LegalSourceCatalog
 
     private static string CanonicalKey(LegalArticleSnapshot snapshot) =>
         snapshot.Paragraph is int paragraph ? $"{snapshot.ArticleKey}#{paragraph}" : snapshot.ArticleKey;
-
-    private static string RequiredString(JsonElement element, string name)
-    {
-        if (!element.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String ||
-            string.IsNullOrWhiteSpace(value.GetString()))
-            throw new InvalidDataException($"Legal source manifest is missing '{name}'.");
-        return value.GetString()!;
-    }
-
-    /// <summary>顯示用引用字串可為 null（例：洗錢防制法#19 的 citedAs 未填）；不得因此拒收已核驗條文。</summary>
-    private static string? OptionalString(JsonElement element, string name) =>
-        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String &&
-        !string.IsNullOrWhiteSpace(value.GetString())
-            ? value.GetString()
-            : null;
 }

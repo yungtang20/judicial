@@ -21,7 +21,6 @@
     <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
     <ProjectReference Include="../Judicial3.Composition/Judicial3.Composition.csproj" />
     <Content Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <!-- ADR-0013：凍結法源 manifest 已退役（runtime 改由本機 provider 公開 catalog 建立）；
-         evaluation/legal-sources/ 僅保留評測證據用途，不隨產品散布。 -->
+    <!-- ADR-0013：凍結法源 manifest 已退役並刪除（runtime 與評測皆改由 provider 公開 catalog）。 -->
   </ItemGroup>
 </Project>

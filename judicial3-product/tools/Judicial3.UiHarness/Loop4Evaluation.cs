@@ -3,7 +3,9 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Judicial3.Ai;
+using Judicial3.Composition;
 using Judicial3.Legal.Analysis;
+using Judicial3.Legal.Catalog;
 using Judicial3.Legal.Questions;
 
 namespace Judicial3.UiHarness;
@@ -28,17 +30,17 @@ internal static class Loop4Evaluation
     public static int Run(string[] args)
     {
         string inputPath = RequiredArg(args, "--input");
-        string manifestPath = RequiredArg(args, "--manifest");
+        string catalogDir = RequiredArg(args, "--catalog-dir");
         string outputDirectory = RequiredArg(args, "--output-dir");
         string group = RequiredArg(args, "--group");
         int repetition = int.Parse(RequiredArg(args, "--repetition"));
         Directory.CreateDirectory(outputDirectory);
 
         byte[] inputBytes = File.ReadAllBytes(inputPath);
-        byte[] manifestBytes = File.ReadAllBytes(manifestPath);
         var document = JsonSerializer.Deserialize<EvaluationDocument>(inputBytes, JsonOptions)
             ?? throw new InvalidDataException("Empty evaluation document.");
-        var catalog = LegalSourceCatalog.Parse(File.ReadAllText(manifestPath));
+        var catalog = ProviderLegalSourceCatalog.ToLegalSourceCatalog(
+            PublicSourceCatalog.LoadDirectory(catalogDir).Sources.Values);
         var caseResults = new List<object>();
         var totals = new List<double>();
         bool veto = false;
@@ -134,7 +136,7 @@ internal static class Loop4Evaluation
             promptVersion = "not-applicable-deterministic",
             skillAssemblySha256 = Sha256(File.ReadAllBytes(legalAssembly)),
             inputSha256 = Sha256(inputBytes),
-            manifestSha256 = Sha256(manifestBytes),
+            catalogSha256 = CatalogDigest(catalogDir),
             apiCost = 0,
             tokenUsage = (object?)null,
             independentVeto = veto,
@@ -162,6 +164,18 @@ internal static class Loop4Evaluation
         int index = Array.IndexOf(args, name);
         if (index < 0 || index + 1 >= args.Length) throw new ArgumentException($"Missing {name}");
         return args[index + 1];
+    }
+
+    private static string CatalogDigest(string catalogDir)
+    {
+        var builder = new System.Text.StringBuilder();
+        foreach (string path in Directory.EnumerateFiles(catalogDir, "*.json").OrderBy(p => p, StringComparer.Ordinal))
+        {
+            builder.Append(Path.GetFileName(path)).Append('\n');
+            builder.Append(Convert.ToBase64String(File.ReadAllBytes(path))).Append('\n');
+        }
+
+        return Sha256(builder.ToString());
     }
 
     private static string Sha256(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();

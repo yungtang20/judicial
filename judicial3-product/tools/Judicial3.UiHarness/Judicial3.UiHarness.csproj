@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Judicial3.Ai/Judicial3.Ai.csproj" />
     <ProjectReference Include="../../src/Judicial3.Legal/Judicial3.Legal.csproj" />
+    <ProjectReference Include="../../src/Judicial3.Composition/Judicial3.Composition.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- 票 06：Phase 3 E2E 以唯讀 SQLite 連線佐證資料鏈 -->
