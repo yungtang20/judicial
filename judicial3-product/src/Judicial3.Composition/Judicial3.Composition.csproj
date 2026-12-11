@@ -9,5 +9,6 @@
     <ProjectReference Include="../Judicial3.Storage/Judicial3.Storage.csproj" />
     <ProjectReference Include="../Judicial3.Ai/Judicial3.Ai.csproj" />
     <ProjectReference Include="../Judicial3.Privacy/Judicial3.Privacy.csproj" />
+    <ProjectReference Include="../Judicial3.Legal/Judicial3.Legal.csproj" />
   </ItemGroup>
 </Project>

@@ -75,6 +75,7 @@
         "dependencies": {
           "Judicial3.Ai": "[1.0.0, )",
           "Judicial3.Application": "[1.0.0, )",
+          "Judicial3.Legal": "[1.0.0, )",
           "Judicial3.Privacy": "[1.0.0, )",
           "Judicial3.Storage": "[1.0.0, )"
         }

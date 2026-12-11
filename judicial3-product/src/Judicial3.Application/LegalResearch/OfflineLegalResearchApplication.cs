@@ -26,7 +26,7 @@ public sealed record OfflineLegalResearchResult(
     string LegalSourceDigest);
 
 /// <summary>正式產品的離線詐欺／債務研究用例；不接觸 AI Provider 或網路。</summary>
-public sealed class OfflineLegalResearchApplication(ICaseStore store)
+public sealed class OfflineLegalResearchApplication(ICaseStore store, ILegalSkillClient? legalSkillClient = null)
 {
     public const string RuleVersion = "offline-legal-research-v1";
     public const string ModelVersion = "none-deterministic";
@@ -77,6 +77,10 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
                 .Select(_ => quote).Distinct().ToArray())).ToArray();
 
         var sources = ResolveSources(draft, catalog);
+        if (legalSkillClient is not null)
+        {
+            sources = VerifySourcesWithProvider(sources, catalog);
+        }
         string inputDigest = Digest(source.Text);
         string legalSourceDigest = ComputeSourceDigest(sources);
         string rawJson = JsonSerializer.Serialize(new { draft, sources }, JsonOptions);
@@ -141,6 +145,56 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store)
             (relation.Direction == direction || (includeUncertain && relation.Direction == FraudDebtAnalyzer.Uncertain)));
         return string.Join("；", relations.Select(relation =>
             $"未驗證 {relation.Direction} {relation.EvidenceId}"));
+    }
+
+    // ADR-0013 Phase 3.5：provider 可用時以 VerifySource 交叉驗證快照來源文字；
+    // Run 為既有同步 API，client 內部 await 均 ConfigureAwait(false)，阻塞等待不 deadlock。
+    // provider 例外直接上拋：驗證在 CommitOfflineResearch 之前，失敗即整批不落庫（fail closed）。
+    private IReadOnlyList<OfflineLegalResearchSource> VerifySourcesWithProvider(
+        IReadOnlyList<OfflineLegalResearchSource> sources, PublicSourceCatalog catalog)
+    {
+        var verified = new List<OfflineLegalResearchSource>(sources.Count);
+        foreach (OfflineLegalResearchSource source in sources)
+        {
+            if (!source.Found || legalSkillClient is null
+                || !catalog.TryGet(source.Id, out PublicSource publicSource)
+                || !TrySplitSourceId(source.Id, out string pcode, out string article))
+            {
+                verified.Add(source);
+                continue;
+            }
+
+            JsonElement payload = legalSkillClient.VerifySourceAsync(
+                source.Id, BuildVerifyResponse(publicSource, pcode, article)).GetAwaiter().GetResult();
+            bool matches = payload.ValueKind == JsonValueKind.Object
+                && payload.TryGetProperty("matches_catalog", out JsonElement flag)
+                && flag.ValueKind == JsonValueKind.True;
+            verified.Add(source with { IsVerified = matches });
+        }
+
+        return verified;
+    }
+
+    private static JsonElement BuildVerifyResponse(PublicSource source, string pcode, string article)
+    {
+        var response = new
+        {
+            success = true,
+            cached = false,
+            law = new { pcode, status = "現行法規" },
+            source_url = source.Url,
+            articles = new[] { new { number = article, content = source.Text } },
+        };
+        using JsonDocument document = JsonDocument.Parse(JsonSerializer.Serialize(response));
+        return document.RootElement.Clone();
+    }
+
+    private static bool TrySplitSourceId(string id, out string pcode, out string article)
+    {
+        int separator = id.IndexOf(':');
+        pcode = separator > 0 ? id[..separator] : string.Empty;
+        article = separator >= 0 && separator + 1 < id.Length ? id[(separator + 1)..] : string.Empty;
+        return pcode.Length > 0 && article.Length > 0;
     }
 
     private static IReadOnlyList<OfflineLegalResearchSource> ResolveSources(

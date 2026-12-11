@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using Judicial3.Application.FollowUp;
 using Judicial3.Application.LegalResearch;
 using Judicial3.Domain;
+using Judicial3.Legal;
 
 namespace Judicial3.Application;
 
@@ -136,20 +137,20 @@ public interface ICaseStoreFactory
     ICaseStore OpenExisting(string databasePath);
 }
 
-public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory, string databasePath)
+public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory, string databasePath, ILegalSkillClient? legalSkillClient = null)
 {
     private const string DatabaseFileName = "development.sqlite3";
     private readonly FollowUpApplication followUps = new(store);
-    private readonly OfflineLegalResearchApplication offlineResearch = new(store);
+    private readonly OfflineLegalResearchApplication offlineResearch = new(store, legalSkillClient);
     private readonly EvidenceApplication evidenceEvents = new(store);
 
-    public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory)
+    public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory, ILegalSkillClient? legalSkillClient = null)
     {
         ArgumentNullException.ThrowIfNull(factory);
         Directory.CreateDirectory(dataDirectory);
         string path = DatabasePathFor(dataDirectory);
         ICaseStore store = File.Exists(path) ? factory.OpenExisting(path) : factory.CreateNew(path);
-        return new CaseApplication(store, factory, path);
+        return new CaseApplication(store, factory, path, legalSkillClient);
     }
 
     public static string DatabasePathFor(string dataDirectory)

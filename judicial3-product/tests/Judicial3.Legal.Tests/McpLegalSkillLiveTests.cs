@@ -71,4 +71,29 @@ public sealed class McpLegalSkillLiveTests
             }
         }
     }
+
+    [Fact]
+    public async Task Analyze_ViaStartFactory_LivePythonProvider_ReturnsWithheldTheftPack()
+    {
+        string? file = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_FILE");
+        string? args = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_ARGS");
+        string? workDir = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_WORKDIR");
+        if (string.IsNullOrWhiteSpace(file) || string.IsNullOrWhiteSpace(args) || string.IsNullOrWhiteSpace(workDir))
+        {
+            return;
+        }
+
+        string fixturePath = Path.Combine(
+            AppContext.BaseDirectory, "Fixtures", "mcp-synthetic-theft-umbrella.json");
+        using JsonDocument caseDocument = JsonDocument.Parse(await File.ReadAllTextAsync(fixturePath));
+
+        using McpLegalSkillClient client = McpLegalSkillClient.Start(
+            file, workDir, args.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        JsonElement result = await client.AnalyzeAsync(caseDocument.RootElement);
+
+        Assert.Equal("WITHHELD", result.GetProperty("legal_conclusion").GetString());
+        Assert.Equal(
+            "THEFT_APPROPRIATION",
+            result.GetProperty("offense_activation").GetProperty("pack_id").GetString());
+    }
 }

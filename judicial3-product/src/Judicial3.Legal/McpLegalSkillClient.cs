@@ -42,7 +42,7 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
     }
 
     /// <summary>Starts the provider process with redirected stdio and connects to it.</summary>
-    public static McpLegalSkillClient Start(string fileName, params string[] arguments)
+    public static McpLegalSkillClient Start(string fileName, string? workingDirectory, params string[] arguments)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
         var startInfo = new ProcessStartInfo
@@ -57,6 +57,11 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
             StandardInputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
             StandardOutputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
         };
+        if (!string.IsNullOrWhiteSpace(workingDirectory))
+        {
+            startInfo.WorkingDirectory = workingDirectory;
+        }
+
         foreach (string argument in arguments)
         {
             startInfo.ArgumentList.Add(argument);
