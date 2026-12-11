@@ -27,4 +27,11 @@ public interface ILegalSkillClient
 
     /// <summary>Mirrors the provider <c>lst_verify_source</c> tool (CLI <c>verify-source</c>).</summary>
     Task<JsonElement> VerifySourceAsync(string sourceId, JsonElement response, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Mirrors the provider <c>lst_public_catalog</c> tool: the merged
+    /// <c>lst-public-research-sources/v1</c> envelope. Callers parse it with
+    /// <c>PublicSourceCatalog.Parse</c> so the same integrity contract applies.
+    /// </summary>
+    Task<JsonElement> PublicCatalogAsync(CancellationToken cancellationToken = default);
 }

@@ -96,4 +96,23 @@ public sealed class McpLegalSkillLiveTests
             "THEFT_APPROPRIATION",
             result.GetProperty("offense_activation").GetProperty("pack_id").GetString());
     }
+
+    [Fact]
+    public async Task PublicCatalog_ViaStartFactory_ReturnsMergedEnvelope()
+    {
+        string? file = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_FILE");
+        string? args = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_ARGS");
+        string? workDir = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_WORKDIR");
+        if (string.IsNullOrWhiteSpace(file) || string.IsNullOrWhiteSpace(args) || string.IsNullOrWhiteSpace(workDir))
+        {
+            return;
+        }
+
+        using McpLegalSkillClient client = McpLegalSkillClient.Start(
+            file, workDir, args.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        JsonElement result = await client.PublicCatalogAsync();
+
+        Assert.Equal("lst-public-research-sources/v1", result.GetProperty("schema").GetString());
+        Assert.True(result.GetProperty("sources").GetArrayLength() > 0);
+    }
 }

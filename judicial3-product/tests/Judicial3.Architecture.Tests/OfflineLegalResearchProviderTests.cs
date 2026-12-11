@@ -1,9 +1,11 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Judicial3.Application;
 using Judicial3.Application.LegalResearch;
 using Judicial3.Composition;
 using Judicial3.Domain;
 using Judicial3.Legal;
+using Judicial3.Legal.Catalog;
 using Xunit;
 
 namespace Judicial3.Architecture.Tests;
@@ -38,6 +40,27 @@ public sealed class OfflineLegalResearchProviderTests
         Assert.All(result.Sources, source => Assert.False(source.IsVerified));
     }
 
+    [Fact]
+    public void ProviderCatalogIsUsedInsteadOfDiskWhenClientPresent()
+    {
+        var stub = new StubLegalSkillClient(
+            matchesCatalog: true, StubLegalSkillClient.SyntheticCatalogEnvelope);
+        string directory = NewDirectory("provider-catalog");
+        string emptyRoot = NewDirectory("empty-skill-root");
+        var application = CaseHost.OpenOrCreate(directory, stub);
+        CaseSummary summary = application.CreateCase(At, "虛構詐欺債務離線研究（provider catalog）");
+        SourceRecord source = application.AppendSource(summary.Id, 0,
+            "虛構：甲向乙借款並約定還款；乙主張甲自始詐欺，雙方對借款當時意圖有爭議。", At);
+        Participant participant = application.AddParticipant(summary.Id, "虛構乙", ParticipantRole.Victim, []);
+
+        OfflineLegalResearchResult result = application.RunOfflineResearch(
+            summary.Id, source.Revision, participant.Id, At, emptyRoot);
+
+        Assert.True(stub.CatalogRequested);
+        Assert.Equal("WITHHELD", ReadLegalConclusion(result.Run.RawJson));
+        Assert.NotEmpty(result.LegalSourceDigest);
+    }
+
     private static OfflineLegalResearchResult RunWith(StubLegalSkillClient stub)
     {
         string directory = NewDirectory("provider");
@@ -59,7 +82,7 @@ public sealed class OfflineLegalResearchProviderTests
     private static string NewDirectory(string name) =>
         Path.Combine(Path.GetTempPath(), $"judicial3-provider35-{name}-" + Guid.NewGuid().ToString("N"));
 
-    private sealed class StubLegalSkillClient(bool matchesCatalog) : ILegalSkillClient
+    private sealed class StubLegalSkillClient(bool matchesCatalog, Func<JsonElement>? catalogFactory = null) : ILegalSkillClient
     {
         public List<string> VerifiedSourceIds { get; } = [];
 
@@ -78,6 +101,61 @@ public sealed class OfflineLegalResearchProviderTests
             using var document = JsonDocument.Parse(
                 matchesCatalog ? """{"matches_catalog":true}""" : """{"matches_catalog":false}""");
             return Task.FromResult(document.RootElement.Clone());
+        }
+
+        public bool CatalogRequested { get; private set; }
+
+        public Task<JsonElement> PublicCatalogAsync(CancellationToken cancellationToken = default)
+        {
+            CatalogRequested = true;
+            return Task.FromResult(catalogFactory?.Invoke() ?? RealCatalogEnvelope());
+        }
+
+        private static JsonElement RealCatalogEnvelope()
+        {
+            string publicDir = LegalSkillLayout.Resolve().PublicKnowledgeRoot;
+            JsonObject? header = null;
+            var sources = new JsonArray();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (string path in Directory.EnumerateFiles(publicDir, "*.json").OrderBy(p => p, StringComparer.Ordinal))
+            {
+                using JsonDocument document = JsonDocument.Parse(File.ReadAllText(path));
+                if (document.RootElement.GetProperty("schema").GetString() != PublicSourceCatalog.ExpectedSchema)
+                {
+                    continue;
+                }
+
+                header ??= JsonNode.Parse(document.RootElement.GetRawText())!.AsObject();
+                foreach (JsonElement entry in document.RootElement.GetProperty("sources").EnumerateArray())
+                {
+                    string id = entry.GetProperty("id").GetString()!;
+                    if (seen.Add(id))
+                    {
+                        sources.Add(JsonNode.Parse(entry.GetRawText()));
+                    }
+                }
+            }
+
+            header!["sources"] = sources;
+            return JsonDocument.Parse(header.ToJsonString()).RootElement.Clone();
+        }
+
+        public static JsonElement SyntheticCatalogEnvelope()
+        {
+            const string text = "行為人對於構成犯罪之事實，明知並有意使其發生者，為故意。";
+            string json = $$"""
+                {"schema":"lst-public-research-sources/v1","scope":"RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
+                "observed_at_local_date":"2026-12-11","catalog_updated_on":"2026-12-11",
+                "history_and_effective_dates":"NOT_VERIFIED","sources":[{
+                  "id":"C0000001:13","kind":"STATUTE","name":"中華民國刑法第13條",
+                  "url":"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=13",
+                  "text":"{{text}}","provenance":"SYNTHETIC_TEST",
+                  "text_sha256":"{{PublicSourceCatalog.ComputeTextSha256(text)}}",
+                  "event_date_applicability":"NOT_VERIFIED"
+                }]}
+                """;
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.Clone();
         }
     }
 }

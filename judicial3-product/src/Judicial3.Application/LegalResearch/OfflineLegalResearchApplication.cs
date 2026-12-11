@@ -63,8 +63,9 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store, ILegalSkil
         var allowedElementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
         PlannedQuestion[] selected = fullPlan.Questions
             .Where(question => allowedElementIds.Contains(question.ElementId)).Take(12).ToArray();
-        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(
-            LegalSkillLayout.Resolve(legalSkillRoot).PublicKnowledgeRoot);
+        PublicSourceCatalog catalog = legalSkillClient is null
+            ? PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve(legalSkillRoot).PublicKnowledgeRoot)
+            : LoadCatalogFromProvider();
         var quote = new SourceReference(source.Id, revision, 0, source.Text.Length);
         var elements = draft.Elements.Select(element => ToStorageElement(element, draft, quote, catalog)).ToArray();
         var gaps = draft.Gaps.Select(gap => new AnalysisGapInput(Enum.Parse<GapCategory>(gap.Category), gap.Text)).ToArray();
@@ -146,6 +147,13 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store, ILegalSkil
         return string.Join("；", relations.Select(relation =>
             $"未驗證 {relation.Direction} {relation.EvidenceId}"));
     }
+
+    // ADR-0013 Phase 3.6：provider 在場時 catalog 改由 MCP 取得（權威快照），
+    // 不讀本機 legal-skill 目錄；Parse 沿用同一 integrity 驗證（fail closed）。
+    private PublicSourceCatalog LoadCatalogFromProvider() =>
+        PublicSourceCatalog.Parse(
+            legalSkillClient!.PublicCatalogAsync().GetAwaiter().GetResult().GetRawText(),
+            "provider:lst_public_catalog");
 
     // ADR-0013 Phase 3.5：provider 可用時以 VerifySource 交叉驗證快照來源文字；
     // Run 為既有同步 API，client 內部 await 均 ConfigureAwait(false)，阻塞等待不 deadlock。

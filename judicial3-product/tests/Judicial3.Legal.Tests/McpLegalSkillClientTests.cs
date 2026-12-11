@@ -132,4 +132,18 @@ public sealed class McpLegalSkillClientTests
 
         Assert.Contains("provider unavailable", ex.Message);
     }
+
+    [Fact]
+    public async Task PublicCatalog_PerformsCallAndReturnsEnvelope()
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1),
+            ToolResponse(2, """{"schema":"lst-public-research-sources/v1","sources":[]}"""));
+        using var _ = client;
+
+        JsonElement result = await client.PublicCatalogAsync();
+
+        Assert.Equal("lst-public-research-sources/v1", result.GetProperty("schema").GetString());
+        Assert.Contains("\"name\":\"lst_public_catalog\"", writer.ToString());
+    }
 }

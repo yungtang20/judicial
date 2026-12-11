@@ -114,6 +114,9 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
         return CallAsync("lst_verify_source", arguments, cancellationToken);
     }
 
+    public Task<JsonElement> PublicCatalogAsync(CancellationToken cancellationToken = default) =>
+        CallAsync("lst_public_catalog", new JsonObject(), cancellationToken);
+
     private async Task<JsonElement> CallAsync(string toolName, JsonObject arguments, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
