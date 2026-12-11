@@ -117,6 +117,103 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
     public Task<JsonElement> PublicCatalogAsync(CancellationToken cancellationToken = default) =>
         CallAsync("lst_public_catalog", new JsonObject(), cancellationToken);
 
+    public Task<JsonElement> PoliceReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_police_review", input, cancellationToken);
+
+    public Task<JsonElement> PolicePowersReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_police_powers_review", input, cancellationToken);
+
+    public Task<JsonElement> FraudAmountReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_fraud_amount_review", input, cancellationToken);
+
+    public Task<JsonElement> FraudConfessionReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_fraud_confession_review", input, cancellationToken);
+
+    public Task<JsonElement> MoneyLaunderingReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_money_laundering_review", input, cancellationToken);
+
+    public Task<JsonElement> AccountProvisionReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_account_provision_review", input, cancellationToken);
+
+    public Task<JsonElement> FollowHarassmentReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_follow_harassment_review", input, cancellationToken);
+
+    public Task<JsonElement> DomesticViolenceOrderReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_domestic_violence_order_review", input, cancellationToken);
+
+    public Task<JsonElement> SexualHarassmentReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_sexual_harassment_review", input, cancellationToken);
+
+    public Task<JsonElement> DrugUseObservationReviewAsync(JsonElement input, CancellationToken cancellationToken = default) =>
+        CallWithInputAsync("lst_drug_use_observation_review", input, cancellationToken);
+
+    public Task<JsonElement> JudgmentVerifyAsync(string jid, string court, string quote, JsonElement response, JsonElement later = default, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(jid);
+        ArgumentException.ThrowIfNullOrWhiteSpace(court);
+        ArgumentException.ThrowIfNullOrWhiteSpace(quote);
+        if (response.ValueKind != JsonValueKind.Object)
+        {
+            throw new ArgumentException("response must be a JSON object.", nameof(response));
+        }
+
+        var arguments = new JsonObject
+        {
+            ["jid"] = jid,
+            ["court"] = court,
+            ["quote"] = quote,
+            ["response"] = JsonNode.Parse(response.GetRawText()),
+        };
+        if (later.ValueKind == JsonValueKind.Object)
+        {
+            arguments["later"] = JsonNode.Parse(later.GetRawText());
+        }
+
+        return CallAsync("lst_judgment_verify", arguments, cancellationToken);
+    }
+
+    public Task<JsonElement> LawHistoryAsync(string sourceId, JsonElement response, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceId);
+        if (response.ValueKind != JsonValueKind.Object)
+        {
+            throw new ArgumentException("response must be a JSON object.", nameof(response));
+        }
+
+        return CallAsync("lst_law_history", new JsonObject
+        {
+            ["source_id"] = sourceId,
+            ["response"] = JsonNode.Parse(response.GetRawText()),
+        }, cancellationToken);
+    }
+
+    public Task<JsonElement> LawHistoryCoverageAsync(string snapshot, string knowledge, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(snapshot);
+        ArgumentException.ThrowIfNullOrWhiteSpace(knowledge);
+        return CallAsync("lst_law_history_coverage", new JsonObject
+        {
+            ["snapshot"] = snapshot,
+            ["knowledge"] = knowledge,
+        }, cancellationToken);
+    }
+
+    public Task<JsonElement> PoliceCoverageAsync(CancellationToken cancellationToken = default) =>
+        CallAsync("lst_police_coverage", new JsonObject(), cancellationToken);
+
+    private Task<JsonElement> CallWithInputAsync(string toolName, JsonElement input, CancellationToken cancellationToken)
+    {
+        if (input.ValueKind != JsonValueKind.Object)
+        {
+            throw new ArgumentException("input must be a JSON object.", nameof(input));
+        }
+
+        return CallAsync(toolName, new JsonObject
+        {
+            ["input"] = JsonNode.Parse(input.GetRawText()),
+        }, cancellationToken);
+    }
+
     private async Task<JsonElement> CallAsync(string toolName, JsonObject arguments, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);

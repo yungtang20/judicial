@@ -215,4 +215,97 @@ public sealed class McpLegalSkillClientTests
         Assert.Contains("notifications/initialized", writer.ToString());
         Assert.Contains("\"method\":\"tools/call\"", writer.ToString());
     }
+
+    [Fact]
+    public async Task ReviewTools_SendInputUnderUniformToolNames()
+    {
+        (string ToolName, Func<McpLegalSkillClient, CancellationToken, Task<JsonElement>> Call)[] cases =
+        [
+            ("lst_police_review", (client, ct) => client.PoliceReviewAsync(Parse("{}"), ct)),
+            ("lst_police_powers_review", (client, ct) => client.PolicePowersReviewAsync(Parse("{}"), ct)),
+            ("lst_fraud_amount_review", (client, ct) => client.FraudAmountReviewAsync(Parse("{}"), ct)),
+            ("lst_fraud_confession_review", (client, ct) => client.FraudConfessionReviewAsync(Parse("{}"), ct)),
+            ("lst_money_laundering_review", (client, ct) => client.MoneyLaunderingReviewAsync(Parse("{}"), ct)),
+            ("lst_account_provision_review", (client, ct) => client.AccountProvisionReviewAsync(Parse("{}"), ct)),
+            ("lst_follow_harassment_review", (client, ct) => client.FollowHarassmentReviewAsync(Parse("{}"), ct)),
+            ("lst_domestic_violence_order_review", (client, ct) => client.DomesticViolenceOrderReviewAsync(Parse("{}"), ct)),
+            ("lst_sexual_harassment_review", (client, ct) => client.SexualHarassmentReviewAsync(Parse("{}"), ct)),
+            ("lst_drug_use_observation_review", (client, ct) => client.DrugUseObservationReviewAsync(Parse("{}"), ct)),
+        ];
+        foreach ((string toolName, Func<McpLegalSkillClient, CancellationToken, Task<JsonElement>> call) in cases)
+        {
+            (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+                InitializeResponse(1),
+                ToolResponse(2, """{"legal_conclusion":"WITHHELD"}"""));
+            using var _ = client;
+
+            JsonElement result = await call(client, CancellationToken.None);
+
+            Assert.Equal("WITHHELD", result.GetProperty("legal_conclusion").GetString());
+            string sent = writer.ToString();
+            Assert.Contains($"\"name\":\"{toolName}\"", sent);
+            Assert.Contains("\"input\":{}", sent);
+        }
+    }
+
+    [Fact]
+    public async Task JudgmentVerify_SendsStructuredArgumentsWithLater()
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1),
+            ToolResponse(2, """{"status":"TEXT_MATCH"}"""));
+        using var _ = client;
+
+        JsonElement result = await client.JudgmentVerifyAsync(
+            "TPDM,114,訴,1,20250201,1", "臺灣臺北地方法院", "合成理由",
+            Parse("""{"ok":true}"""), Parse("""{"LATER":{"x":1}}"""));
+
+        Assert.Equal("TEXT_MATCH", result.GetProperty("status").GetString());
+        string sent = writer.ToString();
+        Assert.Contains("\"name\":\"lst_judgment_verify\"", sent);
+        string callLine = sent.Split('\n').Last(line => line.Contains("lst_judgment_verify"));
+        using JsonDocument callDocument = JsonDocument.Parse(callLine);
+        JsonElement sentArguments = callDocument.RootElement
+            .GetProperty("params").GetProperty("arguments");
+        Assert.Equal("TPDM,114,訴,1,20250201,1", sentArguments.GetProperty("jid").GetString());
+        Assert.Equal("臺灣臺北地方法院", sentArguments.GetProperty("court").GetString());
+        Assert.Equal(1, sentArguments.GetProperty("later").GetProperty("LATER").GetProperty("x").GetInt32());
+    }
+
+    [Fact]
+    public async Task LawHistoryAndCoverage_SendPathAndSourceArguments()
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1),
+            ToolResponse(2, """{"status":"SOURCE_HISTORY_COMPLETENESS_UNVERIFIED"}"""),
+            ToolResponse(3, """{"status":"SNAPSHOT_IMPORTED_NOT_LEGALLY_REVIEWED"}"""));
+        using var _ = client;
+
+        JsonElement history = await client.LawHistoryAsync("C0000001:277", Parse("""{"ok":true}"""));
+        JsonElement coverage = await client.LawHistoryCoverageAsync("snap.sqlite3", "knowledge");
+
+        Assert.Equal("SOURCE_HISTORY_COMPLETENESS_UNVERIFIED", history.GetProperty("status").GetString());
+        Assert.Equal("SNAPSHOT_IMPORTED_NOT_LEGALLY_REVIEWED", coverage.GetProperty("status").GetString());
+        string sent = writer.ToString();
+        Assert.Contains("\"name\":\"lst_law_history\"", sent);
+        Assert.Contains("\"source_id\":\"C0000001:277\"", sent);
+        Assert.Contains("\"name\":\"lst_law_history_coverage\"", sent);
+        Assert.Contains("\"snapshot\":\"snap.sqlite3\"", sent);
+    }
+
+    [Fact]
+    public async Task PoliceCoverage_SendsEmptyArguments()
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1),
+            ToolResponse(2, """{"status":"INVENTORY_ONLY"}"""));
+        using var _ = client;
+
+        JsonElement result = await client.PoliceCoverageAsync();
+
+        Assert.Equal("INVENTORY_ONLY", result.GetProperty("status").GetString());
+        string sent = writer.ToString();
+        Assert.Contains("\"name\":\"lst_police_coverage\"", sent);
+        Assert.DoesNotContain("\"input\"", sent);
+    }
 }

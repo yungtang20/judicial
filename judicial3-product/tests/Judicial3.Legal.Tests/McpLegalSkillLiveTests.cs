@@ -161,4 +161,25 @@ public sealed class McpLegalSkillLiveTests
 
         Assert.Equal("SNAPSHOT_RECORD", result.GetProperty("status").GetString());
     }
+
+    [Fact]
+    public async Task PoliceReview_ViaStartFactory_LivePythonProvider_ReturnsCheckpoints()
+    {
+        string? file = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_FILE");
+        string? args = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_ARGS");
+        string? workDir = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_WORKDIR");
+        if (string.IsNullOrWhiteSpace(file) || string.IsNullOrWhiteSpace(args) || string.IsNullOrWhiteSpace(workDir))
+        {
+            return;
+        }
+
+        using JsonDocument inputDocument = JsonDocument.Parse(
+            """{"intake":"REPORT","intake_form":"ORAL","role":"VICTIM","role_change_pending":"NO","rights_expression":"NO","voluntary_material_received":"YES"}""");
+        using McpLegalSkillClient client = McpLegalSkillClient.Start(
+            file, workDir, args.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        JsonElement result = await client.PoliceReviewAsync(inputDocument.RootElement);
+
+        Assert.Equal("NOT_PERMITTED", result.GetProperty("field_use").GetString());
+        Assert.True(result.GetProperty("checkpoints").GetArrayLength() > 0);
+    }
 }
