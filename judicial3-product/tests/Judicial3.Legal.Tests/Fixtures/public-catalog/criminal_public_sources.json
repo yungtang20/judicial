@@ -1262,7 +1262,7 @@
     {
       "id": "C0000001:271",
       "kind": "STATUTE",
-      "name": "刑法第271條",
+      "name": "中華民國刑法第271條",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=271",
       "text": "殺人者，處死刑、無期徒刑或十年以上有期徒刑。前項之未遂犯罰之。預備犯第一項之罪者，處二年以下有期徒刑。",
       "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
@@ -1284,7 +1284,7 @@
     {
       "id": "C0000001:278",
       "kind": "STATUTE",
-      "name": "刑法第278條",
+      "name": "中華民國刑法第278條",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=278",
       "text": "使人受重傷者，處五年以上十二年以下有期徒刑。犯前項之罪因而致人於死者，處無期徒刑或十年以上有期徒刑。第一項之未遂犯罰之。",
       "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
@@ -1306,7 +1306,7 @@
     {
       "id": "C0000001:283",
       "kind": "STATUTE",
-      "name": "刑法第283條",
+      "name": "中華民國刑法第283條",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=283",
       "text": "聚眾鬥毆致人於死或重傷者，在場助勢之人，處五年以下有期徒刑。",
       "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
@@ -1328,7 +1328,7 @@
     {
       "id": "C0000001:284",
       "kind": "STATUTE",
-      "name": "刑法第284條",
+      "name": "中華民國刑法第284條",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=284",
       "text": "因過失傷害人者，處一年以下有期徒刑、拘役或十萬元以下罰金；致重傷者，處三年以下有期徒刑、拘役或三十萬元以下罰金。",
       "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
@@ -1350,7 +1350,7 @@
     {
       "id": "C0000001:287",
       "kind": "STATUTE",
-      "name": "刑法第287條",
+      "name": "中華民國刑法第287條",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=287",
       "text": "第二百七十七條第一項、第二百八十一條及第二百八十四條之罪，須告訴乃論。但公務員於執行職務時，犯第二百七十七條第一項之罪者，不在此限。",
       "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
@@ -1368,6 +1368,81 @@
       "related_workflows": [],
       "related_legal_elements": [],
       "supersedes": []
+    },
+    {
+      "id": "C0000001:335",
+      "kind": "STATUTE",
+      "name": "中華民國刑法第335條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=335",
+      "text": "意圖為自己或第三人不法之所有，而侵占自己持有他人之物者，處五年以下有期徒刑、拘役或科或併科三萬元以下罰金。\r\n前項之未遂犯罰之。",
+      "provenance": "OFFICIAL_MCP_20261209;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "0ba428d7d5fffc64343ed0c2ce20aecffc6e8e8e7f5ce2dc63eecd6ff3efc081",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000001:337",
+      "kind": "STATUTE",
+      "name": "中華民國刑法第337條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=337",
+      "text": "意圖為自己或第三人不法之所有，而侵占遺失物、漂流物或其他離本人所持有之物者，處一萬五千元以下罰金。",
+      "provenance": "OFFICIAL_MCP_20261209;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "e58dbfbdd963a3b62cda57e655e85dda33fea6b127182184544095c4992e4f24",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000001:354",
+      "kind": "STATUTE",
+      "name": "中華民國刑法第354條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=354",
+      "text": "毀棄、損壞前二條以外之他人之物或致令不堪用，足以生損害於公眾或他人者，處二年以下有期徒刑、拘役或一萬五千元以下罰金。",
+      "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
+      "text_sha256": "9d5f05b029a464ff74d6c32ffa1eeabc2859a5458883a68860cf59240a9975ea",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261211",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED",
+      "published_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-12-11T10:16:46+08:00",
+      "authority_level": "STATUTE",
+      "source_type": "STATUTE",
+      "valid_until": null
+    },
+    {
+      "id": "C0000001:10",
+      "kind": "STATUTE",
+      "name": "中華民國刑法第10條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=10",
+      "text": "稱以上、以下、以內者，俱連本數或本刑計算。\r\n稱公務員者，謂下列人員：\r\n一、依法令服務於國家、地方自治團體所屬機關而具有法定職務權限，以及其他依法令從事於公共事務，而具有法定職務權限者。\r\n二、受國家、地方自治團體所屬機關依法委託，從事與委託機關權限有關之公共事務者。\r\n稱公文書者，謂公務員職務上製作之文書。\r\n稱重傷者，謂下列傷害：\r\n一、毀敗或嚴重減損一目或二目之視能。\r\n二、毀敗或嚴重減損一耳或二耳之聽能。\r\n三、毀敗或嚴重減損語能、味能或嗅能。\r\n四、毀敗或嚴重減損一肢以上之機能。\r\n五、毀敗或嚴重減損生殖之機能。\r\n六、其他於身體或健康，有重大不治或難治之傷害。\r\n稱性交者，謂非基於正當目的所為之下列性侵入行為：\r\n一、以性器進入他人之性器、肛門或口腔，或使之接合之行為。\r\n二、以性器以外之其他身體部位或器物進入他人之性器、肛門，或使之接合之行為。\r\n稱電磁紀錄者，謂以電子、磁性、光學或其他相類之方式所製成，而供電腦處理之紀錄。\r\n稱凌虐者，謂以強暴、脅迫或其他違反人道之方法，對他人施以凌辱虐待行為。\r\n稱性影像者，謂內容有下列各款之一之影像或電磁紀錄：\r\n一、第五項第一款或第二款之行為。\r\n二、性器或客觀上足以引起性慾或羞恥之身體隱私部位。\r\n三、以身體或器物接觸前款部位，而客觀上足以引起性慾或羞恥之行為。\r\n四、其他與性相關而客觀上足以引起性慾或羞恥之行為。",
+      "provenance": "OFFICIAL_MCP_20261209;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "6770d2c8060d94ea17c2d152d41c1b59df990b224a408b621e40e5074f296b42",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000001:311",
+      "kind": "STATUTE",
+      "name": "中華民國刑法第311條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=311",
+      "text": "以善意發表言論，而有左列情形之一者，不罰：一、因自衛、自辯或保護合法之利益者。二、公務員因職務而報告者。三、對於可受公評之事，而為適當之評論者。四、對於中央及地方之會議或法院或公眾集會之記事，而為適當之載述者。",
+      "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
+      "text_sha256": "55d8aabb3cad7d1795191c68781566c580bd08061468e4100129fb59ecf29fdc",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261211",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED",
+      "published_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-12-11T10:16:46+08:00",
+      "authority_level": "STATUTE",
+      "source_type": "STATUTE",
+      "valid_until": null
     }
   ]
 }

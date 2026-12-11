@@ -20,7 +20,7 @@ public sealed class CatalogIntegrityTests
             .OrderBy(path => path, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(8, files.Length);
+        Assert.Equal(9, files.Length);
         int rows = files.Sum(CatalogIntegrity.VerifyFile);
         Assert.True(rows > 0);
     }

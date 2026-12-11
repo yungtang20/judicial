@@ -12,7 +12,7 @@ public sealed class ProvenanceIntegrityTests
         ProvenanceReport report = ProvenanceIntegrity.Verify(CreateFixtureSkillRoot());
 
         Assert.True(report.IsConsistent, Describe(report));
-        Assert.Equal(8, report.CatalogCount);
+        Assert.Equal(9, report.CatalogCount);
         Assert.True(report.SourceRows > 0);
     }
 

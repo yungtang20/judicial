@@ -2,7 +2,7 @@
   "schema": "lst-public-research-sources/v1",
   "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
   "observed_at_local_date": "2026-11-28",
-  "catalog_updated_on": "2026-11-28",
+  "catalog_updated_on": "2026-12-11",
   "history_and_effective_dates": "SELECTED_TWO_PUBLISHED_TEXTS_EVENT_TIME_APPLICABILITY_UNVERIFIED",
   "note": "版本化複本；與 fraud_debt_public_sources.json 的現行 G0380131 條文並存，id 以公布版本區分。",
   "sources": [
@@ -143,6 +143,24 @@
       "effective_date": "NOT_VERIFIED",
       "retrieved_at": "2026-11-28T00:00:00+08:00",
       "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G0380131:15",
+      "kind": "STATUTE",
+      "name": "洗錢防制法第15條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380131&flno=15",
+      "text": "海關查獲未依前條第一項或第二項規定申報或申報不實之物，應予扣留。但該扣留之物為前條第一項第一款之物者，其所有人、管領人或持有人得向海關申請提供足額之保證金，准予撤銷扣留後發還之。",
+      "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
+      "text_sha256": "4a059cb2c4236b5a5a56c66b6f227ad09e5389b9cddac75160c66ab98decdda8",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261211",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED",
+      "published_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-12-11T10:16:46+08:00",
+      "authority_level": "STATUTE",
+      "source_type": "STATUTE",
+      "valid_until": null
     }
   ]
 }

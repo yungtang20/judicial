@@ -1,0 +1,79 @@
+{
+  "schema": "lst-public-research-sources/v1",
+  "scope": "RESEARCH_ONLY_NOT_LEGAL_REVIEWED",
+  "observed_at_local_date": "2026-12-11",
+  "catalog_updated_on": "2026-12-11",
+  "history_and_effective_dates": "PARTIAL_NOT_SUFFICIENT_FOR_EVENT_TIME_APPLICABILITY",
+  "sources": [
+    {
+      "id": "C0000008:2",
+      "kind": "STATUTE",
+      "name": "毒品危害防制條例第2條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=2",
+      "text": "本條例所稱毒品，指具有成癮性、濫用性、對社會危害性之麻醉藥品與其製品及影響精神物質與其製品。毒品依其成癮性、濫用性及對社會危害性，分為四級，其品項如下：\r\n一、第一級  海洛因、嗎啡、鴉片、古柯鹼及其相類製品（如附表一）。\r\n二、第二級  罌粟、古柯、大麻、安非他命、配西汀、潘他唑新及其相類製品（如附表二）。\r\n三、第三級  西可巴比妥、異戊巴比妥、納洛芬及其相類製品（如附表三）。\r\n四、第四級  二丙烯基巴比妥、阿普唑他及其相類製品（如附表四）。\r\n前項毒品之分級及品項，由法務部會同衛生福利部組成審議委員會，每三個月定期檢討，審議委員會並得將具有成癮性、濫用性、對社會危害性之虞之麻醉藥品與其製品、影響精神物質與其製品及與該等藥品、物質或製品具有類似化學結構之物質進行審議，並經審議通過後，報由行政院公告調整、增減之，並送請立法院查照。\r\n醫藥及科學上需用之麻醉藥品與其製品及影響精神物質與其製品之管理，另以法律定之。",
+      "provenance": "OFFICIAL_MCP_20261210;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261210;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "95d5468b9608fedbba3a43d72e6e02c7b5b964973a96bae041882abef2a5ba67",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000008:4",
+      "kind": "STATUTE",
+      "name": "毒品危害防制條例第4條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=4",
+      "text": "製造、運輸、販賣第一級毒品者，處死刑或無期徒刑；處無期徒刑者，得併科新臺幣三千萬元以下罰金。製造、運輸、販賣第二級毒品者，處無期徒刑或十年以上有期徒刑，得併科新臺幣一千五百萬元以下罰金。製造、運輸、販賣第三級毒品者，處七年以上有期徒刑，得併科新臺幣一千萬元以下罰金。製造、運輸、販賣第四級毒品者，處五年以上十二年以下有期徒刑，得併科新臺幣五百萬元以下罰金。製造、運輸、販賣專供製造或施用毒品之器具者，處一年以上七年以下有期徒刑，得併科新臺幣一百五十萬元以下罰金。前五項之未遂犯罰之。",
+      "provenance": "OFFICIAL_LAW_SINGLE_PAGE_20261211",
+      "text_sha256": "ae57e8cdef74b9d2795a08b686d51b7f9d1fb557ebeabf09e39b6879e78a720e",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261211",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED",
+      "published_date": "NOT_VERIFIED",
+      "retrieved_at": "2026-12-11T10:16:46+08:00",
+      "authority_level": "STATUTE",
+      "source_type": "STATUTE",
+      "valid_until": null
+    },
+    {
+      "id": "C0000008:10",
+      "kind": "STATUTE",
+      "name": "毒品危害防制條例第10條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=10",
+      "text": "施用第一級毒品者，處六月以上五年以下有期徒刑。\r\n施用第二級毒品者，處三年以下有期徒刑。",
+      "provenance": "OFFICIAL_LAW_ZIP_SNAPSHOT_20261120;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "851e8f1add29064612a49c44da847d8738374ed9080e334cc12c7761d7179533",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000008:11",
+      "kind": "STATUTE",
+      "name": "毒品危害防制條例第11條",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=11",
+      "text": "持有第一級毒品者，處三年以下有期徒刑、拘役或新臺幣三十萬元以下罰金。\r\n持有第二級毒品者，處二年以下有期徒刑、拘役或新臺幣二十萬元以下罰金。\r\n持有第一級毒品純質淨重十公克以上者，處一年以上七年以下有期徒刑，得併科新臺幣一百萬元以下罰金。\r\n持有第二級毒品純質淨重二十公克以上者，處六月以上五年以下有期徒刑，得併科新臺幣七十萬元以下罰金。\r\n持有第三級毒品純質淨重五公克以上者，處二年以下有期徒刑，得併科新臺幣二十萬元以下罰金。\r\n持有第四級毒品純質淨重五公克以上者，處一年以下有期徒刑，得併科新臺幣十萬元以下罰金。\r\n持有專供製造或施用第一級、第二級毒品之器具者，處一年以下有期徒刑、拘役或新臺幣十萬元以下罰金。",
+      "provenance": "OFFICIAL_MCP_20261209;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "8809ee69c4276c6226054c18eb2f66998bba19f57b10fd41d25ea397cce823e2",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    },
+    {
+      "id": "C0000008:11-1",
+      "kind": "STATUTE",
+      "name": "毒品危害防制條例第11條之1",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=11-1",
+      "text": "第三級、第四級毒品及製造或施用毒品之器具，無正當理由，不得擅自持有。\r\n無正當理由持有或施用第三級或第四級毒品者，處新臺幣一萬元以上五萬元以下罰鍰，並應限期令其接受四小時以上八小時以下之毒品危害講習。\r\n少年施用第三級或第四級毒品者，應依少年事件處理法處理，不適用前項規定。\r\n第二項裁罰之基準及毒品危害講習之方式、內容、時機、時數、執行單位等事項之辦法，由法務部會同內政部、行政院衛生署定之。",
+      "provenance": "OFFICIAL_MCP_20261209;PROMOTED_PUBLIC_20261211",
+      "event_date_applicability": "NOT_VERIFIED",
+      "official_page_crosscheck": "TEXT_MATCH_NO_WHITESPACE_20261209;REVERIFIED_TEXT_MATCH_20261211",
+      "text_sha256": "27d9e70da6e4793435115f9cc41843efb27c34e6c67daeaeb15a19ae7d303181",
+      "verification_status": "TEXT_MATCH_OFFICIAL",
+      "effective_date": "NOT_VERIFIED"
+    }
+  ]
+}

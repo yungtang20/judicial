@@ -10,8 +10,8 @@
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "3113b87e89439a4ed7501c39121ab2bc10699bbf802ab4646acd5d80bbc6061a",
-      "sources": 62
+      "sha256": "fe42670d6b2d29e625cc5204b57bc0da0b48218bf0413390fa5d5b38286ef6e1",
+      "sources": 67
     },
     "sexual_harassment_public_sources.json": {
       "sha256": "37254b1e2381a799599f2e0503f37a8363199f918dec362c3e4c1ea7070e5af4",
@@ -22,12 +22,12 @@
       "sources": 23
     },
     "fraud_debt_public_sources.json": {
-      "sha256": "3c4cb1b83cf3f58b1d857c95d2823b4e7cc7c28cc58c7c90dab6926c1f56fc74",
+      "sha256": "78e2f87eec1a3813029999be06917fc11a72571d6babcddbe2ac158319e3f82e",
       "sources": 43
     },
     "money_laundering_public_sources.json": {
-      "sha256": "f00697d79f344674674411be08d5c2b05ab739a2bdf35fdc323a866a8a7f5c9b",
-      "sources": 6
+      "sha256": "9ef36d0402413505b6753881deb2855fcabc808d2a13646542ece487acab4342",
+      "sources": 7
     },
     "police_coverage_map.json": {
       "sha256": "5a49cd664f215fce947e1ccd746f6398937a8b50478eb50eae17bb56b4cdc424",
@@ -40,8 +40,12 @@
       "sources": 3
     },
     "police_procedure_public_sources.json": {
-      "sha256": "e199eca222b662a9147acdd4eaf28366f1745ec6cff6eed85266a58bdd1ebfd7",
-      "sources": 45
+      "sha256": "5cd5f3ac4021ef71f3dce1b692f515fcae5abcc3693086b052f1c9237f946357",
+      "sources": 55
+    },
+    "drug_public_sources.json": {
+      "sha256": "1a5d7151b37266f42ef67ee7f42a70d35a7ea970de1af1e5af69759fba9f788c",
+      "sources": 5
     }
   },
   "references": {
@@ -91,6 +95,8 @@
     "STATUTE-UPDATE-CIVIL-20261203: 民事目錄新增民法第226、227、227-1條；taiwan-legal-db 與官方單條頁文字一致，行為時適用性仍為 NOT_VERIFIED。",
     "STATUTE-UPDATE-AGENCY-20261203: 民事目錄新增民法第169條；taiwan-legal-db 與官方單條頁文字一致，連結代理研究問句，行為時適用性仍為 NOT_VERIFIED。",
     "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。",
-    "LEGAL-004 2026-12-11: criminal_public_sources.json 新增刑法第271、278、283、284、287條（傷害家族擴充批次），經 taiwan-legal-db query_regulation 與全國法規資料庫單條頁兩路比對 TEXT_MATCH（無空白差異），text_sha256 逐筆重算；catalog_updated_on 更新為 2026-12-11。event_date_applicability 維持 NOT_VERIFIED。"
+    "LEGAL-004 2026-12-11: criminal_public_sources.json 新增刑法第271、278、283、284、287條（傷害家族擴充批次），經 taiwan-legal-db query_regulation 與全國法規資料庫單條頁兩路比對 TEXT_MATCH（無空白差異），text_sha256 逐筆重算；catalog_updated_on 更新為 2026-12-11。event_date_applicability 維持 NOT_VERIFIED。",
+    "STATUTE-PROMOTE-20261211: 公開 catalog 補入 21 條（刑法335/337/354/10/311、毒品危害防制條例2/4/10/11/11-1（新增 drug_public_sources.json）、刑事訴訟法128/130/131/131-1/132/136/137/140/142/152、洗錢防制法15）；7 條自既有案類檔提升（theft/assault/drug packs，原文 OFFICIAL_MCP 雙路證據保留並於 2026-12-11 以 taiwan-legal-db query_regulation 與全國法規資料庫 LawSingle 單條頁重驗 TEXT_MATCH），14 條新抓取經兩路比對 TEXT_MATCH（無空白差異）後收錄，text_sha256 逐筆以存儲原文重算；event_date_applicability 維持 NOT_VERIFIED。",
+    "VERIFY-UPGRADE-20261211: fraud_debt_public_sources.json 5 筆（刑法339/13/23/25、洗錢防制法19）與 police_procedure_public_sources.json 3 筆（刑事訴訟法122/133/139）NOT_VERIFIED 來源，經 taiwan-legal-db query_regulation 與全國法規資料庫 LawSingle 單條頁雙路重驗 TEXT_MATCH（文本未變，與凍結 manifest VERIFIED 文本一致）後升級 TEXT_MATCH_OFFICIAL；criminal_public_sources.json 刑法271/278/283/284/287 名稱由「刑法」正名為「中華民國刑法」全稱。event_date_applicability 維持 NOT_VERIFIED。"
   ]
 }

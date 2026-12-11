@@ -1,5 +1,7 @@
 using Judicial3.Ai;
+using Judicial3.Composition;
 using Judicial3.Legal.Analysis;
+using Judicial3.Legal.Catalog;
 using Xunit;
 
 namespace Judicial3.Architecture.Tests;
@@ -15,7 +17,7 @@ public sealed class Loop4LegalSourceCoverageTests
         };
 
     [Fact]
-    public void EveryLoop4CatalogSourceResolvesToTheFrozenManifest()
+    public void EveryLoop4CatalogSourceResolvesToTheProviderCatalog()
     {
         string[] sourceIds =
         [
@@ -25,7 +27,8 @@ public sealed class Loop4LegalSourceCoverageTests
             .. DrugCatalog.All.SelectMany(element => element.SourceIds),
             .. SearchSeizureCatalog.All.SelectMany(element => element.SourceIds)
         ];
-        var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
+        LegalSourceCatalog catalog = ProviderLegalSourceCatalog.ToLegalSourceCatalog(
+            PublicSourceCatalog.LoadDirectory(FixtureDir()).Sources.Values);
 
         foreach (string sourceId in sourceIds.Distinct(StringComparer.Ordinal))
         {
@@ -37,14 +40,18 @@ public sealed class Loop4LegalSourceCoverageTests
         }
     }
 
-    private static string ManifestPath()
+    private static string FixtureDir()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         for (int depth = 0; depth < 8 && directory is not null; depth++, directory = directory.Parent)
         {
-            string candidate = Path.Combine(directory.FullName, "evaluation", "legal-sources", "manifest.json");
-            if (File.Exists(candidate)) return candidate;
+            string candidate = Path.Combine(directory.FullName, "Fixtures", "public-catalog");
+            if (Directory.Exists(candidate))
+            {
+                return candidate;
+            }
         }
-        throw new InvalidOperationException($"找不到法源 manifest（起點：{AppContext.BaseDirectory}）");
+
+        throw new InvalidOperationException($"找不到 public-catalog fixtures（起點：{AppContext.BaseDirectory}）");
     }
 }
