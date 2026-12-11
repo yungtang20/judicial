@@ -11,7 +11,7 @@ D 槽主工作樹全程未更動。本輪**未刪除任何檔案**；刪除候�
 |---|---|---|
 | 1. 提速 100 倍 | 靜態熱點盤點＋合成資料實測＋Amdahl 上限檢驗 | BenchmarkDotNet（待引入）、`EXPLAIN QUERY PLAN`、`dotnet-trace`、`node --cpu-prof`、`python -m cProfile`、benchmark-checklist 驗證紀律 |
 | 2. 刪一半程式碼庫 | 追蹤/磁碟雙口徑量測、引用圖核對（sln/csproj/grep）、MD5 重複複本分組 | `git ls-files`、PowerShell/Python 量測腳本、blast-radius 安全論證 |
-| 3. Bug→屬性測試 | `DEFECT_REGISTER.md`／`GAP_REGISTER.json`／`git log --grep=fix`（160 筆）逐筆對照現有測試行號 | FsCheck（C#，本輪已引入 PoC）、fast-check（JS，待引入）、Hypothesis（Python，待引入） |
+| 3. Bug→屬性測試 | `docs/audit/root-diagnosis/DEFECT_REGISTER.md`／`GAP_REGISTER.json`／`git log --grep=fix`（160 筆）逐筆對照現有測試行號 | FsCheck（C#，本輪已引入 PoC）、fast-check（JS，待引入）、Hypothesis（Python，待引入） |
 | 4. 隱含不變量 | 由 `CONTRACTS.md`／`DATA_MODEL.md`／`SECURITY.md` 與原始碼提煉 12 條，逐條給守衛證據與反例序列 | FsCheck 序列屬性、TLA+/Alloy 小模型（併發/原子性，待建）、SQLite trigger 盤點 |
 
 ## 文件索引

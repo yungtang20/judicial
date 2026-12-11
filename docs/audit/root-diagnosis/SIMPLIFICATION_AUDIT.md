@@ -70,7 +70,7 @@
 | `L0/` 可行性工具 | `L0/` | 公司端可行性檢查用途明確，與產品 UI 分離；保留但不擴充 |
 | `product/six-stage/SIX_STAGE_SPEC.md` | 規格 | 現行 V0 切片規格；保留為需求來源 |
 | `docs/adr/0001`、`0002` | ADR | 決策邊界；ADR 0002 要求 TW 技能包不進 remote，須維持 |
-| 機關範本檔（root 與 `1141211附件-下達版/`） | `.doc/.docx/.pdf/.xlsm` | 未來的全域「附件／常用／婦幼」內容來源；不得刪 |
+| 機關範本檔（root 與 `docs/reference-forms/1141211附件-下達版/`） | `.doc/.docx/.pdf/.xlsm` | 未來的全域「附件／常用／婦幼」內容來源；不得刪 |
 | 正式名稱「案件管理系統」 | 入口文件、UI 標題 | PR #62 已決；舊代號只保留技術識別字 |
 
 ---
@@ -97,7 +97,7 @@
 | 案件清單／搜尋 | `case.list`（回傳 `caseId/name/stage/updatedAt`） | 只有頂部 `<select id="case-selector">`；無左側清單、無可收合 | 案件多時難操作；與需求 4 不符 |
 | 人物管理 | `participant.list/add`、UI 區塊在「詢問與筆錄」內 | 無獨立「人物」頁籤 | 承辦人需先進詢問頁才看到人物；與需求 3 不符 |
 | 文件／證據來源 | `document.list`、`document.register_transfer`、`case.scan_files`、`case.open_folder`、`photo.scan`/`photo.export` | 分散在「來源與事實」「條陳匯出」「相片紀錄表」三頁籤 | 同一案件文件四處入口；與需求 3、13 不符 |
-| 附件（機關範本） | repo 已有 `1141211附件-下達版/` 與 root 範本 | **完全沒有 UI 入口**；無 command 可列出／開啟 | 需求 11 未實作；承辦人只能離開程式找檔 |
+| 附件（機關範本） | repo 已有 `docs/reference-forms/1141211附件-下達版/` 與 root 範本 | **完全沒有 UI 入口**；無 command 可列出／開啟 | 需求 11 未實作；承辦人只能離開程式找檔 |
 | 案件來源／案號／簡要案情 | 無 schema 欄位；`CaseFieldKeys` 只有 `accept_date, offense, handler, archived, photos` | 建案 modal 只有「案件名稱」 | UI-02 直接 BLOCKED；現在無法記錄需求 5 的最少必要資料 |
 | 案件流程動態呈現 | `stage` 由卷證掃描推導（Created/Accepted/Solved/Transferred） | 以固定四節點 stepper 呈現，視覺上像 Gate | 與需求 6 衝突；會誤導承辦人「必須照順序」 |
 | 法律分析頁的精簡整合 | `analysis.*`、`candidate.*`、法源 manifest、`review-items` | 功能存在但頁面仍是長表單＋多容器；法源引用未集中在同一頁籤 | 需求 9、10 的「候選罪名→法條→要件→缺口→待查」動線不完整；UI-04 待做 |
@@ -152,7 +152,7 @@ UI-06 Windows 11 實機 E2E（依 UI-01～05；GitHub Actions 帳務解除或本
 - **UI-01 不動 schema、不動 C# 命令。** 只重排既有 DOM、加 view 切換、加案件清單渲染；所有既有 `call()` 命令與參數不變。
 - **UI-02 被 schema 阻擋。** `CaseFieldKeys` 只有 5 個鍵，`case.create` 只收 `name`；若先做表單，資料會無處可存。必須先加欄位（migration + 測試），才做 UI。
 - **UI-03 需先確認場次模型。** 現有 `participant` 有角色，`question/answer` 有 target；若無「場次」實體，需先定義，否則雙欄只能做單場。
-- **UI-05 需先做範本分類清單。** root 與 `1141211附件-下達版/` 的檔案未標 常用/婦幼；未分類前不得做「附件」寫入。
+- **UI-05 需先做範本分類清單。** root 與 `docs/reference-forms/1141211附件-下達版/` 的檔案未標 常用/婦幼；未分類前不得做「附件」寫入。
 - **#53～#61 與 UI-01 的關係：** UI-01 只基於 `main`（`cd76100`），不 merge 任何 Draft PR；避免把未驗證的 SQLite v16／搬遷邏輯混進 UI 切片。若 #53 後續要落地，UI-01 的 DOM 變更需再 rebase 一次。
 
 ---

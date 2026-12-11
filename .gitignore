@@ -32,7 +32,6 @@ data/official-templates/files/*/
 # Local scratch, logs, and verification evidence
 **/.scratch/
 **/.audit/
-/.audit/
 *.log
 temp/
 tmp/
@@ -71,7 +70,6 @@ Thumbs.db
 
 # Reverse-engineering work dirs and browser profiles
 M0_check/
-M1_diagnostics/
 M2_research/
 M3_observations/
 product/rea/

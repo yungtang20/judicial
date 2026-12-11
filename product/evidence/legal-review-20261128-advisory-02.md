@@ -3,7 +3,7 @@ doc_id: EVID-LEGAL-REVIEW-ADVISORY-02-20261128
 title: 第二份 AI 複核處理紀錄（人工審核清單審查）
 status: ADVISORY_ONLY
 recorded_on: 2026-11-28
-subject: 人工審核清單-20261128.txt
+subject: docs/audit/root-diagnosis/人工審核清單-20261128.txt
 review_reported_duration: 19s
 legal_conclusions: WITHHELD
 event_date_applicability: NOT_VERIFIED
@@ -13,7 +13,7 @@ event_date_applicability: NOT_VERIFIED
 
 ## 1. 來源與性質
 
-2026-11-28 使用者貼入「Judicial3 人工審核報告」（處理時間 19s），審核標的為 `人工審核清單-20261128.txt`，性質為 AI 獨立書面複核（Advisory Review）。本檔案將其視為**審查輸入與建議**，不是具資格人員簽認，也不關閉任何 GATE。
+2026-11-28 使用者貼入「Judicial3 人工審核報告」（處理時間 19s），審核標的為 `docs/audit/root-diagnosis/人工審核清單-20261128.txt`，性質為 AI 獨立書面複核（Advisory Review）。本檔案將其視為**審查輸入與建議**，不是具資格人員簽認，也不關閉任何 GATE。
 
 ## 2. 方法與限制
 
@@ -42,7 +42,7 @@ event_date_applicability: NOT_VERIFIED
 - 更新 **GAP-021**：登錄保訓會 112公審決字第000502號為內容佐證；仍缺現行完整原文、文號與版本，維持 `OPEN`。
 - 更新 **GAP-019**：確認官方資料庫可取得 §232–237，缺口為目錄未收錄與 cross-check 例外。
 - 更新 **GAP-022**：併入八類日期欄位建議；仍待法律審查者核定 `temporal_rule`。
-- 產出 **人工審核清單-20261128-v2.txt**：補必填欄位、GATE-09 說明、工程前置區分與 advisory 附錄。
+- 產出 **docs/audit/root-diagnosis/人工審核清單-20261128-v2.txt**：補必填欄位、GATE-09 說明、工程前置區分與 advisory 附錄。
 - 未變更任何 GATE 狀態、`legal_basis`、`PROVIDED`／`PENDING` 判定或 `ACCEPTANCE_CRITERIA.json`。
 
 ## 5. 未確認事項

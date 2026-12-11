@@ -15,7 +15,7 @@
 | 工作分支 | `main` |
 | 實際檢查的 Git commit SHA | `5567553e81a247fa832f9f300da62c8908b094ce` (HEAD) |
 | 工作樹狀態 | **髒 (dirty)**：掃描時工作樹包含未提交修改，見下文 |
-| 未提交的修改 (git status --short) | `M GLOSSARY.md`、`M judicial3-product/src/Judicial3.Ai/EgressTicket.cs`、`M judicial3-product/src/Judicial3.Composition/CaseHost.cs`、`M judicial3-product/src/Judicial3.Desktop/ui/index.html`、`M product/ACCEPTANCE.md`、`M product/AGENTS.md`、`M product/Architecture.md`、`M product/CONSISTENCY_AUDIT.md`、`M product/DATA_MODEL.md`、`M product/README.md`、`M product/SCOPE.md`、`M product/SECURITY.md`、`M product/TECHNICAL_DESIGN.md`、`M product/process.md`、`M product/rule.md`、`M product/todo.md`；untracked：`.claude/`、`LightVelaClient.cs`、`CoreIssue.cs`、`LightVelaClientTests.cs`、`律定受理報案製作筆錄應詢及記錄事項.txt` |
+| 未提交的修改 (git status --short) | `M GLOSSARY.md`、`M judicial3-product/src/Judicial3.Ai/EgressTicket.cs`、`M judicial3-product/src/Judicial3.Composition/CaseHost.cs`、`M judicial3-product/src/Judicial3.Desktop/ui/index.html`、`M product/ACCEPTANCE.md`、`M product/AGENTS.md`、`M product/Architecture.md`、`M product/CONSISTENCY_AUDIT.md`、`M product/DATA_MODEL.md`、`M product/README.md`、`M product/SCOPE.md`、`M product/SECURITY.md`、`M product/TECHNICAL_DESIGN.md`、`M product/process.md`、`M product/rule.md`、`M product/todo.md`；untracked：`.claude/`、`LightVelaClient.cs`、`CoreIssue.cs`、`LightVelaClientTests.cs`、`docs/reference-forms/律定受理報案製作筆錄應詢及記錄事項.txt` |
 
 **重要**：掃描對象為工作樹實際內容，包含上述未提交的修改（其中 `index.html` 已異動）。本報告不覆蓋任何既有修改，亦未提交任何變更。
 

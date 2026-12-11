@@ -136,7 +136,7 @@
 | 案件內容不外洩政策 | `VERIFIED` (結構上) | `caseDataLeakCheck.violations: []`；payloadPolicy 僅送法源識別字 |
 | 明文 API Key 風險 | `RISK` | `opencode.json` 含明文 API Key，使用者 2026-11-28 決定暫不處理 |
 
-## 3. 主程式缺陷摘要 (完整列表見 DEFECT_REGISTER.md)
+## 3. 主程式缺陷摘要 (完整列表見 docs/audit/root-diagnosis/DEFECT_REGISTER.md)
 
 1. 無關係人/事實/來源刪除與編輯命令 (UI 對應按鈕亦缺)
 2. 無 DOCX/PDF 文件匯出；無法律文書產生模組

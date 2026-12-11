@@ -15,7 +15,7 @@
 | 工作分支 | `review/mwg-webui-audit-20261118` |
 | 實際檢查的 Git commit SHA | `34b24813b83229d342c33a123ed44e669d044bfa` (HEAD，父提交 `d619942`) |
 | 工作樹狀態 | 髒 (dirty)：見下文未提交修改，本報告不覆蓋任何既有修改 |
-| 未提交的修改 (git status --short) | `M GLOSSARY.md`、`M judicial3-product/src/Judicial3.Ai/EgressTicket.cs`、`M judicial3-product/src/Judicial3.Composition/CaseHost.cs`、`M judicial3-product/src/Judicial3.Desktop/ui/index.html`、`M product/*.md` (14 個)；untracked：`.claude/`、`LightVelaClient.cs`、`CoreIssue.cs`、`LightVelaClientTests.cs`、`律定受理報案製作筆錄應詢及記錄事項.txt` |
+| 未提交的修改 (git status --short) | `M GLOSSARY.md`、`M judicial3-product/src/Judicial3.Ai/EgressTicket.cs`、`M judicial3-product/src/Judicial3.Composition/CaseHost.cs`、`M judicial3-product/src/Judicial3.Desktop/ui/index.html`、`M product/*.md` (14 個)；untracked：`.claude/`、`LightVelaClient.cs`、`CoreIssue.cs`、`LightVelaClientTests.cs`、`docs/reference-forms/律定受理報案製作筆錄應詢及記錄事項.txt` |
 
 ### 產品 Web 前端檔案盤點
 

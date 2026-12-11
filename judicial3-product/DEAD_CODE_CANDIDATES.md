@@ -55,7 +55,7 @@
 | `current-ui-20261108.png`、`login_browser.log` | `D:/工作用/judicial/.audit/`、`D:/工作用/judicial/` | 一次性截圖／瀏覽器登入日誌 | 截圖為當時 UI 快照（歷史證據） | 待點頭 |
 | `sourcecheck-storage-repair-20261108-01.db`（＋`.db-shm`、`.db-wal`） | `D:/工作用/judicial/.audit/` | 2026-11-08 儲存修復的合成 DB，可重建 | 同上 | 待點頭 |
 | `artifacts/`、`.tools/.store/.stage/` | `judicial3-product/` | 建置輸出與工具快取（`.gitignore` 已排除） | 無 | 可隨時清除（重建成本低）；待點頭 |
-| `judicial3_新專案開發計畫書_v8_pstack_CSharp_NET_MVP.md`（42,716 bytes） | `D:/工作用/judicial/` | **與 `PLAN_v8_ORIGINAL.md` 位元組相同**（md5 皆 `f87d9e75ceffc4c3a10b018fa7b3f560`），已封存於 `.scratch/surgical-refactor/` | 該檔名是使用者慣用入口；刪除會少一個可讀位置 | 建議保留（或改為指向封存處的說明），交使用者決定 |
+| `docs/audit/root-diagnosis/judicial3_新專案開發計畫書_v8_pstack_CSharp_NET_MVP.md`（42,716 bytes） | `D:/工作用/judicial/` | **與 `PLAN_v8_ORIGINAL.md` 位元組相同**（md5 皆 `f87d9e75ceffc4c3a10b018fa7b3f560`），已封存於 `.scratch/surgical-refactor/` | 該檔名是使用者慣用入口；刪除會少一個可讀位置 | 建議保留（或改為指向封存處的說明），交使用者決定 |
 | `project-alignment.tsv` | `D:/工作用/judicial/.audit/` | PLAN_v8.1 修訂依據之一（已被引用） | 被引用即非死物 | **保留** |
 
 ## 5. 明確保留、不得刪（避免誤刪）

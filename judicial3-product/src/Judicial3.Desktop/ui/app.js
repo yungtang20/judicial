@@ -1233,7 +1233,7 @@ function renderAiSourcePreview() {
   preview.textContent = latest.text || '';
 }
 
-// 渲染條陳預覽（固定格式來源：D:\工作用\judicial\條陳.txt；禁止修改格式，除非使用者變更該檔）
+// 渲染條陳預覽（固定格式來源：D:\工作用\judicial\docs\reference-forms\條陳.txt；禁止修改格式，除非使用者變更該檔）
 async function renderBriefPreview() {
   const preview = document.getElementById('brief-preview');
   const saveBtn = document.getElementById('btn-save-brief');

@@ -1,6 +1,6 @@
 # Bug→屬性測試映射（摘要版，2026-12-11）
 
-來源：`DEFECT_REGISTER.md`（D-001～D-015 多為未修缺口，不列已修）、
+來源：`docs/audit/root-diagnosis/DEFECT_REGISTER.md`（D-001～D-015 多為未修缺口，不列已修）、
 `GAP_REGISTER.json` CLOSED 項、`git log --grep=fix`（HEAD 歷史 160 筆）。
 現況：全域零屬性測試框架（本輪前）；以下「屬性」欄皆為待建，本輪僅落地 Privacy 一組（見末）。
 

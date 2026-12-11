@@ -169,7 +169,7 @@ try {
     `| ${group} | ${data.meanTotal.toFixed(4)} | ${data.minTotal.toFixed(4)}–${data.maxTotal.toFixed(4)} | ${data.stableAcrossThreeRuns ? "是" : "否"} |`
   ).join("\n");
   const markdown = `# SKILL_BENCHMARK.md — Loop 4 工程契約消融結果\n\n**狀態**：ENGINEERING_CONTRACT_NOT_LEGAL_REVIEW。此分數只衡量固定合成案件的工程覆蓋，不是人工法律正確性評分，不作統計顯著性宣稱。A/B 目錄與 A/C manifest 為暫存重建，方法見 \`evaluation/loop4/run-ablation.mjs\`。\n\n| 組別 | 三次平均 | 範圍 | 原始輸出雜湊一致 |\n|---|---:|---:|---|\n${table}\n\n| 比較 | 分數差異 |\n|---|---:|\n| B−A（法源擴充） | ${summary.comparisons.sourceEffectBMinusA.toFixed(4)} |\n| C−A（案類擴充） | ${summary.comparisons.catalogEffectCMinusA.toFixed(4)} |\n| H−A（合併） | ${summary.comparisons.combinedEffectHMinusA.toFixed(4)} |\n\n## 重現\n\n\`\`\`bash\nnode evaluation/loop4/run-ablation.mjs --output <輸出目錄>\n\`\`\`\n\n每組每次的 \`evaluation.json\` 保存模型、版本、輸入／法源／組件雜湊、耗時、原始輸出雜湊與逐案分數；\`raw-TEST-*.json\` 保存完整原始輸出。deterministic analyzer 不呼叫 AI，API 成本與 token 為 0／不適用。\n\n## 限制\n\n- 不是黃金案例法律審查；LEGAL_REVIEW 仍 PENDING。\n- 未隔離量測核心爭點 UI、反向複核或實際 LLM 品質。\n- 樣本為固定合成案件，不能外推實務正確率。\n`;
-  writeFileSync(join(JUDICIAL, "SKILL_BENCHMARK.md"), markdown);
+  writeFileSync(join(JUDICIAL, "docs/audit/root-diagnosis/SKILL_BENCHMARK.md"), markdown);
   console.log(JSON.stringify(summary.comparisons));
   console.log(`Results: ${OUTPUT}`);
 } finally {

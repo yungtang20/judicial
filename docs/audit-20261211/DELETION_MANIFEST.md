@@ -44,6 +44,6 @@
 
 ## 文件追蹤已知殘留（歷史文獻不改寫）
 
-`product/` 歷史審計、`SIMPLIFICATION_AUDIT.md`、`DEAD_CODE_CANDIDATES.md` 等仍提及已刪路徑，
+`product/` 歷史審計、`docs/audit/root-diagnosis/SIMPLIFICATION_AUDIT.md`、`DEAD_CODE_CANDIDATES.md` 等仍提及已刪路徑，
 作為歷史紀錄保留；現行權威入口（根 `README.md`、`AGENTS.md`）已同步退役標記。
 D 槽 `STRUCTURE.md`（repo 外）待 Librarian 後續同步。

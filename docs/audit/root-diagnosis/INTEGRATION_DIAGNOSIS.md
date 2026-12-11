@@ -114,7 +114,7 @@
 
 **結論**：結構上不會將案件內容送出允許主機外；但 `opencode.json` 明文 Key 未處理，且 `syntheticOnly: true` 僅供測試，**不構成真實案件放行依據**。
 
-## 11. 整合缺陷摘要 (完整列表見 DEFECT_REGISTER.md)
+## 11. 整合缺陷摘要 (完整列表見 docs/audit/root-diagnosis/DEFECT_REGISTER.md)
 
 1. **不呼叫 Python legal-skill**：C# `Judicial3.Legal` 獨立 port，與 knowledge/public 脫節，無運行時版本一致性檢查
 2. **法源 manifest 極度不足**：2 法規 / 16 快照，絕大多數條號無法核驗

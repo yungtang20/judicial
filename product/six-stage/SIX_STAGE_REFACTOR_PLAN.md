@@ -2,7 +2,7 @@
 
 - 版本：v1.0 草案（待使用者核准；本輪不執行 `/implement`）
 - 日期：2026-11-16
-- 依據：`CURRENT_STATE_AUDIT.md`（同目錄）、`judicial3_新專案開發計畫書_v8_pstack_CSharp_NET_MVP.md`、`judicial3-product/CONTRACTS.md`、`product/gold/PLAN.md` v0.2、`evaluation/round0/`、`M0_check/`–`M3_observations/`、`product/rea/`
+- 依據：`CURRENT_STATE_AUDIT.md`（同目錄）、`docs/audit/root-diagnosis/judicial3_新專案開發計畫書_v8_pstack_CSharp_NET_MVP.md`、`judicial3-product/CONTRACTS.md`、`product/gold/PLAN.md` v0.2、`evaluation/round0/`、`M0_check/`–`M3_observations/`、`product/rea/`
 - 範圍：**只**完善既有六階段分析流程；不新增與此流程無直接關係的產品功能；不改動未提交變更；不重建競品原文
 
 ---
@@ -127,7 +127,7 @@ CaseId
 |---|---|---|---|
 | Q1 | 報案人主張提告罪名與 AI 候選罪名**分開** | 新增 `reporter_claimed_offense`（案件、陳述人、罪名文字、來源座標、時間）；UI 分欄顯示；AI 不得寫入此表 | 缺（M5／G12） |
 | Q2 | 依受詢問人**角色**產生不同問句 | `QuestionPrompt` 四角色規則＋`role_snapshot` 落庫 | 已實作（A8）；補角色快照 |
-| Q3 | 依既有**筆錄手冊**規定安排問題 | 手冊（`1150602-全文版-警察偵查犯罪手冊全文版.pdf`、署頒例稿）之順序規則需先人工核對成清單；可機器檢查者（例如開放式第一題優先）強制，其餘列人工檢核清單 | 部分（僅開放式第一題順序強制，A9） |
+| Q3 | 依既有**筆錄手冊**規定安排問題 | 手冊（`docs/reference-forms/1150602-全文版-警察偵查犯罪手冊全文版.pdf`、署頒例稿）之順序規則需先人工核對成清單；可機器檢查者（例如開放式第一題優先）強制，其餘列人工檢核清單 | 部分（僅開放式第一題順序強制，A9） |
 | Q4 | 使用者可**自行新增**問句 | `question.add`（`origin=Manual`） | 已實作 |
 | Q5 | 使用者可要求 **AI 重構**自行輸入的問句 | 新命令：以使用者原問句＋案件來源為輸入，產生**新草稿**（`origin=AiReframed`、`parent_question_id` 指向原問句）；原問句一字不動 | 缺（M7） |
 | Q6 | **尚未填入回答**的問句才能重新生成 | 重生命令之護欄：`SELECT COUNT(*) FROM answer_record WHERE question_id = ?` 必須為 0，否則拒絕；舊草稿標 `Superseded` 但保留 | 缺（M8） |
