@@ -174,7 +174,17 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
         JsonElement root = document.RootElement;
         EnsureNoProtocolError(root);
         EnsureId(root, id);
-        _ = root.GetProperty("result").GetProperty("serverInfo");
+        JsonElement serverInfo = root.GetProperty("result").GetProperty("serverInfo");
+        string? providerVersion = serverInfo.TryGetProperty("version", out JsonElement versionElement)
+            && versionElement.ValueKind == JsonValueKind.String
+            ? versionElement.GetString()
+            : null;
+        if (!IsCompatibleProviderVersion(providerVersion))
+        {
+            // ADR-0013 I2: fail closed before the initialized notification
+            // when the provider reports a missing or unsupported version.
+            throw new LegalSkillProviderVersionException(providerVersion);
+        }
 
         var notification = new JsonObject
         {
@@ -184,6 +194,44 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
         await _writer.WriteLineAsync(notification.ToJsonString().AsMemory(), cancellationToken).ConfigureAwait(false);
         await _writer.FlushAsync(cancellationToken).ConfigureAwait(false);
         _initialized = true;
+    }
+
+    private static bool IsCompatibleProviderVersion(string? version)
+    {
+        if (string.IsNullOrWhiteSpace(version))
+        {
+            return false;
+        }
+
+        string core = version.Trim().TrimStart('v', 'V');
+        int dash = core.IndexOf('-');
+        if (dash >= 0)
+        {
+            core = core[..dash];
+        }
+
+        int plus = core.IndexOf('+');
+        if (plus >= 0)
+        {
+            core = core[..plus];
+        }
+
+        string[] parts = core.Split('.');
+        return parts.Length >= 2
+            && TryParseLeadingInt(parts[0], out int major) && major == 0
+            && TryParseLeadingInt(parts[1], out int minor) && minor == 1;
+    }
+
+    private static bool TryParseLeadingInt(string part, out int value)
+    {
+        value = 0;
+        int length = 0;
+        while (length < part.Length && char.IsDigit(part[length]))
+        {
+            length++;
+        }
+
+        return length > 0 && int.TryParse(part[..length], out value);
     }
 
     private async Task<string> SendForLineAsync(JsonObject request, CancellationToken cancellationToken)

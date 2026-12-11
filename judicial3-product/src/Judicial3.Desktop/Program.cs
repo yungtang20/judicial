@@ -9,6 +9,7 @@ using Judicial3.Application;
 using Judicial3.Application.FollowUp;
 using Judicial3.Composition;
 using Judicial3.Domain;
+using Judicial3.Legal;
 using Judicial3.Legal.Analysis;
 using Judicial3.Legal.Police;
 using SourceReference = Judicial3.Domain.SourceReference;
@@ -216,6 +217,17 @@ internal sealed class Workbench : Form
         {
             // GAP-030：篩檢引擎 fail closed，輸入形狀不合回可讀訊息，不得以預設值冒充結果。
             Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
+        }
+        catch (LegalSkillProviderVersionException ex)
+        {
+            // ADR-0013 I2：provider 版本不相容時 fail closed，回可操作訊息（不以通用錯誤遮蔽）。
+            Reply(new
+            {
+                requestId,
+                ok = false,
+                code = LegalSkillProviderVersionException.ErrorCode,
+                error = $"本機法律技能 provider 版本不相容：主程式需要 0.1.x，provider 回報「{ex.ProviderVersion ?? "未回報"}」。請更新 legal-skills 至 0.1.x 後重啟，再重試離線研究。",
+            });
         }
         catch (InvalidOperationException ex) when (ex.Message == "LEGAL_SKILL_PROVIDER_NOT_CONFIGURED")
         {

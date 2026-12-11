@@ -13,21 +13,31 @@ namespace Judicial3.Legal.Tests;
 /// </summary>
 public sealed class McpLegalSkillClientTests
 {
-    private static string InitializeResponse(int id) => new JsonObject
+    private static string InitializeResponse(int id) => InitializeResponse(id, "0.1.0-rc.1");
+
+    private static string InitializeResponse(int id, string? version)
     {
-        ["jsonrpc"] = "2.0",
-        ["id"] = id,
-        ["result"] = new JsonObject
+        var serverInfo = new JsonObject
         {
-            ["protocolVersion"] = "2024-11-05",
-            ["capabilities"] = new JsonObject { ["tools"] = new JsonObject() },
-            ["serverInfo"] = new JsonObject
+            ["name"] = "legal-skills-taiwan",
+        };
+        if (version is not null)
+        {
+            serverInfo["version"] = version;
+        }
+
+        return new JsonObject
+        {
+            ["jsonrpc"] = "2.0",
+            ["id"] = id,
+            ["result"] = new JsonObject
             {
-                ["name"] = "legal-skills-taiwan",
-                ["version"] = "0.1.0-rc.1",
+                ["protocolVersion"] = "2024-11-05",
+                ["capabilities"] = new JsonObject { ["tools"] = new JsonObject() },
+                ["serverInfo"] = serverInfo,
             },
-        },
-    }.ToJsonString();
+        }.ToJsonString();
+    }
 
     private static string ToolResponse(int id, string payloadJson, bool isError = false) => new JsonObject
     {
@@ -145,5 +155,64 @@ public sealed class McpLegalSkillClientTests
 
         Assert.Equal("lst-public-research-sources/v1", result.GetProperty("schema").GetString());
         Assert.Contains("\"name\":\"lst_public_catalog\"", writer.ToString());
+    }
+
+    [Theory]
+    [InlineData("0.2.0")]
+    [InlineData("1.0.0")]
+    [InlineData("0.0.9")]
+    [InlineData("0.10.0")]
+    [InlineData("abc")]
+    [InlineData("")]
+    public async Task IncompatibleProviderVersion_ThrowsDedicatedErrorAndSkipsInitialized(string version)
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1, version),
+            ToolResponse(2, """{"legal_conclusion":"WITHHELD"}"""));
+        using var _ = client;
+
+        LegalSkillProviderVersionException ex = await Assert.ThrowsAsync<LegalSkillProviderVersionException>(
+            () => client.AnalyzeAsync(Parse("""{"case_id":"TEST-MCP-V1"}""")));
+
+        Assert.Equal(version, ex.ProviderVersion);
+        Assert.Equal("LEGAL_SKILL_PROVIDER_VERSION_INCOMPATIBLE", LegalSkillProviderVersionException.ErrorCode);
+        string sent = writer.ToString();
+        Assert.Contains("\"method\":\"initialize\"", sent);
+        Assert.DoesNotContain("notifications/initialized", sent);
+        Assert.DoesNotContain("tools/call", sent);
+    }
+
+    [Fact]
+    public async Task MissingProviderVersion_ThrowsDedicatedError()
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1, null),
+            ToolResponse(2, """{"legal_conclusion":"WITHHELD"}"""));
+        using var _ = client;
+
+        LegalSkillProviderVersionException ex = await Assert.ThrowsAsync<LegalSkillProviderVersionException>(
+            () => client.PublicCatalogAsync());
+
+        Assert.Null(ex.ProviderVersion);
+        Assert.DoesNotContain("notifications/initialized", writer.ToString());
+    }
+
+    [Theory]
+    [InlineData("0.1.0rc1")]
+    [InlineData("0.1.0")]
+    [InlineData("0.1.9")]
+    [InlineData("v0.1.2")]
+    public async Task CompatibleProviderVersion_ProceedsToToolCall(string version)
+    {
+        (McpLegalSkillClient client, StringWriter writer) = CreateClient(
+            InitializeResponse(1, version),
+            ToolResponse(2, """{"legal_conclusion":"WITHHELD","candidate_charges":[]}"""));
+        using var _ = client;
+
+        JsonElement result = await client.AnalyzeAsync(Parse("""{"case_id":"TEST-MCP-V2"}"""));
+
+        Assert.Equal("WITHHELD", result.GetProperty("legal_conclusion").GetString());
+        Assert.Contains("notifications/initialized", writer.ToString());
+        Assert.Contains("\"method\":\"tools/call\"", writer.ToString());
     }
 }
