@@ -6,7 +6,7 @@ namespace Judicial3.Legal.Tests;
 /// <summary>
 /// 傷害家族擴充批次（2026-12-11）：過失傷害（刑法284）、聚眾鬥毆（283）、
 /// 殺人故意區辨（271）與告訴乃論（287）要件進 HarmCatalog；
-/// 問句改寫自《傷害家族問句樣板》E3／E4／E5 模組與 V23–V25，錨點須能解析至凍結 manifest
+/// 問句改寫自《傷害家族問句樣板》E3／E4／E5 模組與 V23–V25（權威副本：sibling repo legal-skills/legal-skills-taiwan/references/傷害家族問句樣板.md，2026-12-11 匯入），錨點須能解析至凍結 manifest
 /// （解析驗證由 Architecture.Tests Loop4LegalSourceCoverageTests 涵蓋）。
 /// </summary>
 public sealed class HarmCatalogExpansionTests

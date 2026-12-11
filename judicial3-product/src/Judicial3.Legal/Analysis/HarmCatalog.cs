@@ -3,7 +3,8 @@ namespace Judicial3.Legal.Analysis;
 /// <summary>
 /// Research-only elements for bodily harm (incl. negligent harm, mob-fight presence and the
 /// killing-intent distinction), justification, complaint requirement and property damage.
-/// Question texts adapt 《傷害家族問句樣板》 modules E3/E4/E5 and V23–V25 (2026-12-11 expansion);
+/// Question texts adapt 《傷害家族問句樣板》 modules E3/E4/E5 and V23–V25 (2026-12-11 expansion;
+/// authoritative copy: sibling repo legal-skills/legal-skills-taiwan/references/傷害家族問句樣板.md, imported 2026-12-11);
 /// statute texts are anchored to the frozen manifest snapshot.
 /// </summary>
 public static class HarmCatalog
