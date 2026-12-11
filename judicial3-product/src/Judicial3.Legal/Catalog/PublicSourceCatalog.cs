@@ -12,7 +12,14 @@ public sealed record PublicSource(
     string Text,
     string Provenance,
     string TextSha256,
-    string EventDateApplicability);
+    string EventDateApplicability)
+{
+    /// <summary>Provider verification status (e.g. TEXT_MATCH_OFFICIAL); empty when absent.</summary>
+    public string VerificationStatus { get; init; } = "";
+
+    /// <summary>Provider effective_date (ISO date string); empty when absent.</summary>
+    public string EffectiveDate { get; init; } = "";
+}
 
 /// <summary>
 /// Loads the public official-source snapshot. Integrity is fail-closed: any text whose
@@ -153,7 +160,11 @@ public sealed class PublicSourceCatalog
                 text,
                 RequiredString(element, "provenance", origin),
                 declaredHash,
-                OptionalString(element, "event_date_applicability", origin) ?? "NOT_VERIFIED");
+                OptionalString(element, "event_date_applicability", origin) ?? "NOT_VERIFIED")
+            {
+                VerificationStatus = OptionalString(element, "verification_status", origin) ?? "",
+                EffectiveDate = OptionalString(element, "effective_date", origin) ?? "",
+            };
         }
     }
 

@@ -28,8 +28,9 @@ public sealed record LegalCitation(string? ArticleKey, string? LawVersionId, Leg
 }
 
 /// <summary>
-/// 以 <c>evaluation/legal-sources/manifest.json</c> 的 <c>articles[]</c> 為唯一來源，
 /// 解析 AI 契約中的 <c>legalArticleKey</c> 並計算本次 run 的法源摘要。
+/// Runtime 目錄由 provider 公開 catalog 建立（<see cref="FromSnapshots"/>，ADR-0013
+/// 凍結 manifest 退役切換）；<see cref="Parse"/> 保留供評測/測試讀取凍結 manifest。
 /// 解析失敗不是契約錯誤：呼叫端只標 <c>LEGAL_SOURCE_UNVERIFIED</c>，不拒收整批。
 /// </summary>
 public sealed class LegalSourceCatalog
@@ -94,6 +95,22 @@ public sealed class LegalSourceCatalog
                 articleKey, lawName, articleNumber, paragraph, citedAs, version, textSha256, snapshotId)))
                 throw new InvalidDataException($"Duplicate legal article key '{articleKey}'.");
         }
+        return new LegalSourceCatalog(catalog, true);
+    }
+
+    /// <summary>
+    /// 由已核驗快照集合建立目錄（provider 公開 catalog 映射用，ADR-0013 退役切換）。
+    /// 重複 ArticleKey 僅保留首筆；isAvailable 恆 true（呼叫端已確認來源載入成功）。
+    /// </summary>
+    public static LegalSourceCatalog FromSnapshots(IEnumerable<LegalArticleSnapshot> snapshots)
+    {
+        ArgumentNullException.ThrowIfNull(snapshots);
+        var catalog = new Dictionary<string, LegalArticleSnapshot>(StringComparer.Ordinal);
+        foreach (LegalArticleSnapshot snapshot in snapshots)
+        {
+            catalog.TryAdd(snapshot.ArticleKey, snapshot);
+        }
+
         return new LegalSourceCatalog(catalog, true);
     }
 

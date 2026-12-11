@@ -2015,18 +2015,24 @@ internal sealed class Workbench : Form
     }
 
     /// <summary>
-    /// 凍結 manifest 隨程式部署；載入失敗時 fail-open 成空目錄（所有引用標未核驗），
-    /// 依 S7 不阻斷本機作業，也不以程式內硬編條文代替。
+    /// 法源目錄改由本機 legal-skills provider 公開 catalog 建立（ADR-0013 凍結 manifest
+    /// 退役切換）；未設定 provider 時 fail-open 空目錄（所有引用標未核驗，依 S7 不阻斷
+    /// 本機作業）；已設定但版本不相容時例外上拋，由命令層回友善錯誤（I2 fail closed）。
     /// </summary>
     private LegalSourceCatalog CurrentLegalSourceCatalog()
     {
         if (legalSourceCatalog is not null) return legalSourceCatalog;
-        string path = Path.Combine(AppContext.BaseDirectory, "evaluation", "legal-sources", "manifest.json");
+        ILegalSkillClient? client = CaseHost.BuildLegalSkillClient();
+        using var owned = client as IDisposable;
         try
         {
-            legalSourceCatalog = File.Exists(path) ? LegalSourceCatalog.LoadFromFile(path) : LegalSourceCatalog.Empty;
+            legalSourceCatalog = ProviderLegalSourceCatalog.Load(client);
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        catch (LegalSkillProviderVersionException)
+        {
+            throw;
+        }
+        catch (Exception error) when (error is InvalidOperationException or JsonException)
         {
             legalSourceCatalog = LegalSourceCatalog.Empty;
         }
