@@ -196,6 +196,9 @@ internal sealed class Workbench : Form
                 "ai.cancel" => CancelEgress(root),
                 "analysis.runs" => AnalysisRuns(root),
                 "research.run" => RunOfflineResearch(root),
+                "research.analyze" => RunProviderAnalyze(root),
+                "research.interview-replay" => RunProviderReplay(root),
+                "research.law-lookup" => RunProviderLawLookup(root),
                 // I-11：legal-source.* 無契約且 UI 未呼叫，派送項與 handler 已一併刪除。
                 // GAP-030：程序檢查／警權篩檢為唯讀研究篩檢；不落庫、不外傳、不做個案法律結論。
                 "procedure.review" => RunProcedureReview(root),
@@ -227,6 +230,17 @@ internal sealed class Workbench : Form
                 ok = false,
                 code = LegalSkillProviderVersionException.ErrorCode,
                 error = $"本機法律技能 provider 版本不相容：主程式需要 0.1.x，provider 回報「{ex.ProviderVersion ?? "未回報"}」。請更新 legal-skills 至 0.1.x 後重啟，再重試離線研究。",
+            });
+        }
+        catch (InvalidOperationException ex) when (ex.Message == "LEGAL_SKILL_SNAPSHOT_NOT_CONFIGURED")
+        {
+            // ADR-0013 後續接線：條文查詢需先匯入 MOJ 快照並設定路徑，回可操作訊息。
+            Reply(new
+            {
+                requestId,
+                ok = false,
+                code = ex.Message,
+                error = "尚未設定法規快照：請先以 legal-skills law-import 匯入 MOJ 快照，並設定 JUDICIAL3_LEGAL_SNAPSHOT_FILE 環境變數後重啟，再重試條文查詢。",
             });
         }
         catch (InvalidOperationException ex) when (ex.Message == "LEGAL_SKILL_PROVIDER_NOT_CONFIGURED")
@@ -2144,6 +2158,78 @@ internal sealed class Workbench : Form
                 eventDateApplicability = source.EventDateApplicability,
                 isVerified = source.IsVerified
             }).ToArray()
+        };
+    }
+
+    private object RunProviderAnalyze(JsonElement root)
+    {
+        CaseId id = ReadCaseId(root);
+        if (!root.GetProperty("revision").TryGetInt64(out long revision) || revision <= 0)
+            throw new ArgumentException();
+        ParticipantId target = new(ReadRequiredGuid(root, "targetId"));
+        var result = cases!.AnalyzeWithProvider(id, revision, target);
+        return new
+        {
+            legalConclusion = result.LegalConclusion,
+            fieldUsePermitted = result.FieldUsePermitted,
+            packId = result.PackId,
+            candidateCharges = result.CandidateCharges.Select(charge => new
+            {
+                name = charge.Name,
+                legalConclusion = charge.LegalConclusion,
+                elementsSatisfied = charge.ElementsSatisfied,
+                elementsMissing = charge.ElementsMissing,
+                isChargeRecommended = charge.IsChargeRecommended,
+            }).ToArray(),
+            elementLinks = result.ElementLinksCount,
+            traceEdges = result.TraceEdgesCount,
+        };
+    }
+
+    private object RunProviderReplay(JsonElement root)
+    {
+        CaseId id = ReadCaseId(root);
+        if (!root.GetProperty("revision").TryGetInt64(out long revision) || revision <= 0)
+            throw new ArgumentException();
+        ParticipantId target = new(ReadRequiredGuid(root, "targetId"));
+        var result = cases!.ReplayWithProvider(id, revision, target);
+        return new
+        {
+            packId = result.PackId,
+            turnsApplied = result.TurnsApplied,
+            generatedQuestions = result.GeneratedQuestions,
+            answeredCount = result.AnsweredCount,
+            unpairedAnswers = result.UnpairedAnswers,
+            trackingStatuses = result.TrackingStatuses,
+            candidateCharges = result.CandidateChargesCount,
+            legalConclusion = "WITHHELD",
+        };
+    }
+
+    private object RunProviderLawLookup(JsonElement root)
+    {
+        string pcode = ReadText(root, "pcode", 20);
+        string? article = root.TryGetProperty("article", out JsonElement articleElement)
+            && articleElement.ValueKind == JsonValueKind.String
+            && !string.IsNullOrWhiteSpace(articleElement.GetString())
+            ? articleElement.GetString()!.Trim()
+            : null;
+        if (article is not null && article.Length > 12)
+            throw new ArgumentException();
+        string? snapshotPath = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_SNAPSHOT_FILE");
+        var result = cases!.LawLookupWithProvider(pcode, article, snapshotPath);
+        return new
+        {
+            status = result.Status,
+            pcode = result.Pcode,
+            lawName = result.LawName,
+            articles = result.Articles.Select(item => new
+            {
+                number = item.Number,
+                label = item.Label,
+                textSha256 = item.TextSha256,
+                content = item.Content,
+            }).ToArray(),
         };
     }
 

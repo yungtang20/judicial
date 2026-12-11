@@ -2301,6 +2301,53 @@ function initEventListeners() {
     }
   });
 
+  const providerResearchSelection = () => {
+    const revision = currentSources.at(-1)?.revision;
+    const targetId = document.getElementById('offline-research-target')?.value ?? '';
+    return revision && targetId ? { revision, targetId } : null;
+  };
+
+  document.getElementById('btn-provider-analyze')?.addEventListener('click', async () => {
+    if (!selectedCase) return;
+    const status = document.getElementById('offline-research-status');
+    const sel = providerResearchSelection();
+    if (!sel) { if (status) status.textContent = '請先保存案情並選擇問句對象。'; return; }
+    try {
+      const r = await call('research.analyze', { caseId: selectedCase.caseId, revision: sel.revision, targetId: sel.targetId });
+      const charges = (r.candidateCharges ?? []).map(c => `${c.name}（滿足 ${c.elementsSatisfied}／缺口 ${c.elementsMissing}）`).join('、');
+      if (status) status.textContent = `provider 分析（唯讀，未落庫）：結論 ${r.legalConclusion}｜包 ${r.packId ?? '—'}｜候選 ${charges || '無'}｜要件連結 ${r.elementLinks}｜追溯邊 ${r.traceEdges}`;
+    } catch (err) {
+      if (status) status.textContent = `provider 分析失敗：${err.message}`;
+    }
+  });
+
+  document.getElementById('btn-provider-replay')?.addEventListener('click', async () => {
+    if (!selectedCase) return;
+    const status = document.getElementById('offline-research-status');
+    const sel = providerResearchSelection();
+    if (!sel) { if (status) status.textContent = '請先保存案情並選擇問句對象。'; return; }
+    try {
+      const r = await call('research.interview-replay', { caseId: selectedCase.caseId, revision: sel.revision, targetId: sel.targetId });
+      if (status) status.textContent = `provider 問答重播（唯讀，未落庫）：包 ${r.packId ?? '—'}｜產生問句 ${r.generatedQuestions}｜已套用答案 ${r.answeredCount}｜未配對 ${r.unpairedAnswers}｜候選 ${r.candidateCharges}`;
+    } catch (err) {
+      if (status) status.textContent = `provider 重播失敗：${err.message}`;
+    }
+  });
+
+  document.getElementById('btn-law-lookup')?.addEventListener('click', async () => {
+    const status = document.getElementById('offline-research-status');
+    const pcode = document.getElementById('law-lookup-pcode')?.value.trim() ?? '';
+    const article = document.getElementById('law-lookup-article')?.value.trim() ?? '';
+    if (!pcode) { if (status) status.textContent = '請輸入法規代碼（如 C0000001）。'; return; }
+    try {
+      const r = await call('research.law-lookup', { pcode, article: article || null });
+      const first = r.articles?.[0];
+      if (status) status.textContent = `條文查詢：${r.status}｜${r.lawName ?? r.pcode}${first ? `｜第${first.number}條 ${first.content ?? ''}` : ''}`;
+    } catch (err) {
+      if (status) status.textContent = `條文查詢失敗：${err.message}`;
+    }
+  });
+
   document.getElementById('btn-ai-generate')?.addEventListener('click', () => { void prepareEgress('analysis'); });
   document.getElementById('btn-ai-generate-questions')?.addEventListener('click', () => { void prepareEgress('questions'); });
 

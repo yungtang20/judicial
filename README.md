@@ -51,6 +51,8 @@ sibling repo `legal-skills/`。未設定時 `research.run` 會回報
 主程式要求 provider 回報的 `serverInfo.version` 為 0.1.x；版本不相容或未回報版本時
 離線研究會 fail-closed 並回報 `LEGAL_SKILL_PROVIDER_VERSION_INCOMPATIBLE`，
 請更新 legal-skills 至 0.1.x 後重啟。
+條文查詢（`research.law-lookup`）另需先以 provider 的 `law-import` 匯入 MOJ 快照，
+並設定 `JUDICIAL3_LEGAL_SNAPSHOT_FILE` 指向快照檔後重啟。
 
 ```powershell
 # 1) 建立 provider 執行環境（Python 3.10+；先決條件：本機已有 legal-skills checkout，

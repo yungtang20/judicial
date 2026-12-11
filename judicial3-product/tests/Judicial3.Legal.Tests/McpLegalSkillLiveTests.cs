@@ -115,4 +115,50 @@ public sealed class McpLegalSkillLiveTests
         Assert.Equal("lst-public-research-sources/v1", result.GetProperty("schema").GetString());
         Assert.True(result.GetProperty("sources").GetArrayLength() > 0);
     }
+
+    [Fact]
+    public async Task InterviewReplay_ViaStartFactory_LivePythonProvider_ReturnsAskTurn()
+    {
+        string? file = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_FILE");
+        string? args = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_ARGS");
+        string? workDir = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_WORKDIR");
+        if (string.IsNullOrWhiteSpace(file) || string.IsNullOrWhiteSpace(args) || string.IsNullOrWhiteSpace(workDir))
+        {
+            return;
+        }
+
+        string fixturePath = Path.Combine(
+            AppContext.BaseDirectory, "Fixtures", "mcp-synthetic-theft-umbrella.json");
+        using JsonDocument caseDocument = JsonDocument.Parse(await File.ReadAllTextAsync(fixturePath));
+        string inputJson = "{\"case\":" + caseDocument.RootElement.GetRawText()
+            + ",\"turns\":[{\"action\":\"ASK\",\"person_id\":\"P-A\"}]}";
+        using JsonDocument inputDocument = JsonDocument.Parse(inputJson);
+
+        using McpLegalSkillClient client = McpLegalSkillClient.Start(
+            file, workDir, args.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        JsonElement result = await client.InterviewReplayAsync(inputDocument.RootElement);
+
+        Assert.Equal("WITHHELD", result.GetProperty("legal_conclusion").GetString());
+        Assert.True(result.GetProperty("turns").GetArrayLength() >= 1);
+    }
+
+    [Fact]
+    public async Task LawLookup_ViaStartFactory_LivePythonProvider_ReturnsSnapshotRecord()
+    {
+        string? file = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_FILE");
+        string? args = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_ARGS");
+        string? workDir = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_MCP_WORKDIR");
+        string? snapshot = Environment.GetEnvironmentVariable("JUDICIAL3_LEGAL_SNAPSHOT_FILE");
+        if (string.IsNullOrWhiteSpace(file) || string.IsNullOrWhiteSpace(args) || string.IsNullOrWhiteSpace(workDir)
+            || string.IsNullOrWhiteSpace(snapshot) || !File.Exists(snapshot))
+        {
+            return;
+        }
+
+        using McpLegalSkillClient client = McpLegalSkillClient.Start(
+            file, workDir, args.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        JsonElement result = await client.LawLookupAsync(snapshot, "C0000001", "277");
+
+        Assert.Equal("SNAPSHOT_RECORD", result.GetProperty("status").GetString());
+    }
 }

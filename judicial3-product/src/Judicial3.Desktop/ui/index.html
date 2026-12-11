@@ -206,6 +206,14 @@
               <label for="offline-research-target">問句對象</label>
               <select id="offline-research-target" name="targetId" class="form-control" required></select>
               <button type="submit" id="btn-offline-research" class="btn-secondary">產生離線研究草稿</button>
+              <button type="button" id="btn-provider-analyze" class="btn-secondary">provider 分析（唯讀）</button>
+              <button type="button" id="btn-provider-replay" class="btn-secondary">provider 問答重播（唯讀）</button>
+            </div>
+            <div class="input-row">
+              <label for="law-lookup-pcode">條文查詢</label>
+              <input id="law-lookup-pcode" class="form-control" value="C0000001" maxlength="20" />
+              <input id="law-lookup-article" class="form-control" value="277" maxlength="12" />
+              <button type="button" id="btn-law-lookup" class="btn-secondary">查詢條文</button>
             </div>
             <p id="offline-research-status" class="hint-text" role="status" aria-live="polite">候選與法律結論維持 WITHHELD；法源版本或項次不足時標為未核驗。</p>
           </form>

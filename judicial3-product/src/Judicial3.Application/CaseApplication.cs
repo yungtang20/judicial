@@ -142,6 +142,7 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     private const string DatabaseFileName = "development.sqlite3";
     private readonly FollowUpApplication followUps = new(store);
     private readonly OfflineLegalResearchApplication offlineResearch = new(store, legalSkillClient);
+    private readonly ProviderResearchApplication providerResearch = new(store, legalSkillClient);
     private readonly EvidenceApplication evidenceEvents = new(store);
 
     public static CaseApplication OpenOrCreate(ICaseStoreFactory factory, string dataDirectory, ILegalSkillClient? legalSkillClient = null)
@@ -302,6 +303,15 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
     public OfflineLegalResearchResult RunOfflineResearch(
         CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt) =>
         offlineResearch.Run(caseId, revision, target, recordedAt);
+
+    public ProviderAnalyzeResult AnalyzeWithProvider(CaseId caseId, long revision, ParticipantId target) =>
+        providerResearch.Analyze(caseId, revision, target);
+
+    public ProviderReplayResult ReplayWithProvider(CaseId caseId, long revision, ParticipantId target) =>
+        providerResearch.Replay(caseId, revision, target);
+
+    public ProviderLawLookupResult LawLookupWithProvider(string pcode, string? article, string? snapshotPath) =>
+        providerResearch.LawLookup(pcode, article, snapshotPath);
 
     public FollowUpSessionView? ReadFollowUp(CaseId caseId) => followUps.Read(caseId);
 
