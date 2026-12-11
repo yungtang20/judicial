@@ -1,2 +1,4 @@
-# Public source hashes require the exact checked-in bytes; do not normalize line endings.
-legal-skill/knowledge/public/*.json -text
+# Public catalog fixtures must byte-match provider snapshot hashes (PROVENANCE.json);
+# CRLF conversion on checkout would break sha256 verification.
+judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/public-catalog/** -text
+judicial3-product/tests/Judicial3.Architecture.Tests/Fixtures/public-catalog/** -text
