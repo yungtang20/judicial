@@ -79,3 +79,6 @@ product/rea/
 /legal-skill/knowledge/private/*
 !/legal-skill/knowledge/private/.gitignore
 !/legal-skill/knowledge/private/PRIVATE_SOURCE.json
+
+# Local LLM config (credential referenced via env var); never track
+/llm_config.json
