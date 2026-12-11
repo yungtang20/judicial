@@ -43,6 +43,27 @@ dotnet publish src/Judicial3.Desktop/Judicial3.Desktop.csproj -c Release -r win-
 
 開發測試可用 `JUDICIAL3_DEV_DATA_DIRECTORY` 指定隔離資料夾。不要使用正式案件資料或正式密鑰。
 
+### 本機法律技能 provider 設定（選用）
+
+離線研究需要本機啟動 provider（ADR-0013）：產品不內嵌法律技能，透過 MCP adapter 調用
+sibling repo `legal-skills/`。未設定時 `research.run` 會回報
+`LEGAL_SKILL_PROVIDER_NOT_CONFIGURED`，不會讀取其他法源目錄。
+
+```powershell
+# 1) 建立 provider 執行環境（Python 3.10+；先決條件：本機已有 legal-skills checkout，
+#    於 D:\工作用\legal-skills，junction：D:\工作用\datasys）
+python -m venv .local\dev-venv
+.\.local\dev-venv\Scripts\python.exe -m pip install -e ".\legal-skills-taiwan[test]"
+
+# 2) 設定使用者環境變數後完全重啟桌面程式
+setx JUDICIAL3_LEGAL_MCP_FILE "D:\工作用\legal-skills\.local\dev-venv\Scripts\python.exe"
+setx JUDICIAL3_LEGAL_MCP_ARGS "-m legal_skills_taiwan.cli mcp-serve"
+setx JUDICIAL3_LEGAL_MCP_WORKDIR "D:\工作用\legal-skills\legal-skills-taiwan"
+```
+
+注意：provider 含 NC-ND 技能內容，僅供本機限定使用，不得隨產品散布（ADR-0002）；
+法律結論仍為 `WITHHELD`，離線研究僅處理虛構合成資料。
+
 ## 事實→元件→罪名比對工具（已退役）
 
 JavaScript 規則引擎、罪章資料與靜態網站原型已於 2026-12-11 依稽核退役刪除

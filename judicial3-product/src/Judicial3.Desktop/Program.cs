@@ -217,6 +217,17 @@ internal sealed class Workbench : Form
             // GAP-030：篩檢引擎 fail closed，輸入形狀不合回可讀訊息，不得以預設值冒充結果。
             Reply(new { requestId, ok = false, error = ex.Message, code = ex.Code });
         }
+        catch (InvalidOperationException ex) when (ex.Message == "LEGAL_SKILL_PROVIDER_NOT_CONFIGURED")
+        {
+            // ADR-0013 本機自備部署：未設定 provider 時回可操作訊息，不以通用錯誤遮蔽原因。
+            Reply(new
+            {
+                requestId,
+                ok = false,
+                code = ex.Message,
+                error = "尚未設定本機法律技能 provider：請依 README「本機法律技能 provider 設定」安裝 legal-skills 並設定三個 JUDICIAL3_LEGAL_MCP_* 環境變數後重啟，再重試離線研究。",
+            });
+        }
         catch (AggregateException)
         {
             Reply(new { requestId, ok = false, error = "作業失敗，且操作狀態可能未能更新；請檢查本機資料後再繼續。" });
