@@ -46,7 +46,6 @@ public sealed class OfflineLegalResearchProviderTests
         var stub = new StubLegalSkillClient(
             matchesCatalog: true, StubLegalSkillClient.SyntheticCatalogEnvelope);
         string directory = NewDirectory("provider-catalog");
-        string emptyRoot = NewDirectory("empty-skill-root");
         var application = CaseHost.OpenOrCreate(directory, stub);
         CaseSummary summary = application.CreateCase(At, "虛構詐欺債務離線研究（provider catalog）");
         SourceRecord source = application.AppendSource(summary.Id, 0,
@@ -54,7 +53,7 @@ public sealed class OfflineLegalResearchProviderTests
         Participant participant = application.AddParticipant(summary.Id, "虛構乙", ParticipantRole.Victim, []);
 
         OfflineLegalResearchResult result = application.RunOfflineResearch(
-            summary.Id, source.Revision, participant.Id, At, emptyRoot);
+            summary.Id, source.Revision, participant.Id, At);
 
         Assert.True(stub.CatalogRequested);
         Assert.Equal("WITHHELD", ReadLegalConclusion(result.Run.RawJson));
@@ -113,7 +112,7 @@ public sealed class OfflineLegalResearchProviderTests
 
         private static JsonElement RealCatalogEnvelope()
         {
-            string publicDir = LegalSkillLayout.Resolve().PublicKnowledgeRoot;
+            string publicDir = Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
             JsonObject? header = null;
             var sources = new JsonArray();
             var seen = new HashSet<string>(StringComparer.Ordinal);

@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using Judicial3.Legal;
 using Judicial3.Legal.Catalog;
 using Xunit;
 
@@ -10,7 +9,7 @@ public sealed class ProvenanceIntegrityTests
     [Fact]
     public void Snapshot_provenance_is_consistent()
     {
-        ProvenanceReport report = ProvenanceIntegrity.Verify(LegalSkillLayout.Resolve().SkillRoot);
+        ProvenanceReport report = ProvenanceIntegrity.Verify(CreateFixtureSkillRoot());
 
         Assert.True(report.IsConsistent, Describe(report));
         Assert.Equal(8, report.CatalogCount);
@@ -71,6 +70,22 @@ public sealed class ProvenanceIntegrityTests
         Assert.False(report.IsConsistent);
         Assert.Contains(report.Mismatches, mismatch => mismatch.Path == "PROVENANCE.json");
     }
+
+    private static string CreateFixtureSkillRoot()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "lsk-prov-fixture-" + Guid.NewGuid().ToString("N"));
+        string publicDir = Path.Combine(root, "knowledge", "public");
+        Directory.CreateDirectory(publicDir);
+        foreach (string file in Directory.EnumerateFiles(FixturePublicDir()))
+        {
+            File.Copy(file, Path.Combine(publicDir, Path.GetFileName(file)));
+        }
+
+        return root;
+    }
+
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
 
     private static string Describe(ProvenanceReport report) =>
         string.Join("; ", report.Mismatches.Select(mismatch => $"{mismatch.Path}: {mismatch.Detail}"));

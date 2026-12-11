@@ -3,7 +3,6 @@ using System.Text;
 using Judicial3.Application;
 using Judicial3.Composition;
 using Judicial3.Domain;
-using Judicial3.Legal;
 using Judicial3.Legal.Analysis;
 using Judicial3.Legal.Police;
 using Judicial3.Legal.Questions;
@@ -13,7 +12,7 @@ namespace Judicial3.Architecture.Tests;
 
 /// <summary>
 /// GATE-09 介接：主程式以案件資料庫的虛構案件驅動 Legal 模組，並把研究草稿落庫；
-/// 同時確認產品內沒有第二份公開法源目錄，載入路徑只有 LegalSkillLayout 一處。
+/// 同時確認產品 repo 不含 legal-skill 目錄、src 內沒有第二份公開法源目錄（catalog 僅來自 provider）。
 /// </summary>
 public sealed class LegalSkillContractFlowTests
 {
@@ -85,15 +84,25 @@ public sealed class LegalSkillContractFlowTests
     [Fact]
     public void OnlyOnePublicSourceCatalogTreeExistsInsideTheProduct()
     {
-        LegalSkillLayout layout = LegalSkillLayout.Resolve();
-        string repositoryRoot = Directory.GetParent(layout.SkillRoot)!.FullName;
-        string productRoot = Path.Combine(repositoryRoot, "judicial3-product");
+        string repositoryRoot = FindRepositoryRoot();
+        Assert.False(Directory.Exists(Path.Combine(repositoryRoot, "legal-skill")));
 
+        string sourceRoot = Path.Combine(repositoryRoot, "judicial3-product", "src");
         string[] copies = Directory
-            .EnumerateFiles(productRoot, "*_public_sources.json", SearchOption.AllDirectories)
-            .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal) &&
-                           !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .EnumerateFiles(sourceRoot, "*_public_sources.json", SearchOption.AllDirectories)
             .ToArray();
         Assert.Empty(copies);
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        DirectoryInfo? current = new(AppContext.BaseDirectory);
+        while (current is not null && !File.Exists(Path.Combine(current.FullName, ".git")) && !Directory.Exists(Path.Combine(current.FullName, ".git")))
+        {
+            current = current.Parent;
+        }
+
+        Assert.NotNull(current);
+        return current!.FullName;
     }
 }

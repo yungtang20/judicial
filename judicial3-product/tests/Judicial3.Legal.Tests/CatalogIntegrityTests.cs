@@ -9,12 +9,14 @@ namespace Judicial3.Legal.Tests;
 
 public sealed class CatalogIntegrityTests
 {
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
     [Fact]
     public void All_public_catalogs_pass_integrity_rules()
     {
-        LegalSkillLayout layout = LegalSkillLayout.Resolve();
+
         string[] files = Directory
-            .EnumerateFiles(layout.PublicKnowledgeRoot, "*_public_sources.json", SearchOption.TopDirectoryOnly)
+            .EnumerateFiles(FixturePublicDir(), "*_public_sources.json", SearchOption.TopDirectoryOnly)
             .OrderBy(path => path, StringComparer.Ordinal)
             .ToArray();
 
@@ -26,12 +28,12 @@ public sealed class CatalogIntegrityTests
     [Fact]
     public void Cross_catalog_ids_have_consistent_kind_and_text()
     {
-        LegalSkillLayout layout = LegalSkillLayout.Resolve();
+
         var seen = new Dictionary<string, (string Kind, string Text)>(StringComparer.Ordinal);
         int rows = 0;
 
         foreach (string path in Directory.EnumerateFiles(
-                     layout.PublicKnowledgeRoot, "*_public_sources.json", SearchOption.TopDirectoryOnly))
+                     FixturePublicDir(), "*_public_sources.json", SearchOption.TopDirectoryOnly))
         {
             using JsonDocument document = JsonDocument.Parse(File.ReadAllText(path));
             foreach (JsonElement source in document.RootElement.GetProperty("sources").EnumerateArray())

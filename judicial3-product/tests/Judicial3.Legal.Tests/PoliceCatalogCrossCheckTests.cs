@@ -15,11 +15,12 @@ namespace Judicial3.Legal.Tests;
 /// </summary>
 public sealed class PoliceCatalogCrossCheckTests
 {
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
     private static Dictionary<string, string> LoadTexts(string fileName)
     {
-        LegalSkillLayout layout = LegalSkillLayout.Resolve();
         using JsonDocument document = JsonDocument.Parse(
-            File.ReadAllText(Path.Combine(layout.PublicKnowledgeRoot, fileName)));
+            File.ReadAllText(Path.Combine(FixturePublicDir(), fileName)));
         return document.RootElement.GetProperty("sources").EnumerateArray()
             .ToDictionary(
                 source => source.GetProperty("id").GetString()!,

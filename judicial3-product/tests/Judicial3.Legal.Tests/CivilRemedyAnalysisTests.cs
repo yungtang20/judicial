@@ -8,6 +8,8 @@ namespace Judicial3.Legal.Tests;
 
 public sealed class CivilRemedyAnalysisTests
 {
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
     private static SyntheticFraudDebtCase CompleteCase()
     {
         var facts = CivilRemedyCatalog.All.Select((element, index) =>
@@ -37,7 +39,7 @@ public sealed class CivilRemedyAnalysisTests
         Assert.All(analysis.Draft.CandidateOffenses, candidate => Assert.Equal("WITHHELD", candidate.Status));
 
         PublicSourceCatalog sources = PublicSourceCatalog.LoadDirectory(
-            LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+            FixturePublicDir());
         foreach (string sourceId in CivilRemedyCatalog.All.SelectMany(element => element.SourceIds).Distinct())
             Assert.True(sources.TryGet(sourceId, out _), $"Missing public source: {sourceId}");
 

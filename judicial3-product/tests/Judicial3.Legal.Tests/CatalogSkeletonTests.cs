@@ -7,12 +7,25 @@ namespace Judicial3.Legal.Tests;
 
 public sealed class CatalogSkeletonTests
 {
-    private static LegalSkillLayout Layout() => LegalSkillLayout.Resolve();
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
+
+    private static string FindRepositoryRoot()
+    {
+        DirectoryInfo? current = new(AppContext.BaseDirectory);
+        while (current is not null && !File.Exists(Path.Combine(current.FullName, ".git")) && !Directory.Exists(Path.Combine(current.FullName, ".git")))
+        {
+            current = current.Parent;
+        }
+
+        Assert.NotNull(current);
+        return current!.FullName;
+    }
 
     [Fact]
     public void Public_snapshot_loads_and_all_hashes_verify()
     {
-        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(Layout().PublicKnowledgeRoot);
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(FixturePublicDir());
 
         Assert.True(catalog.Count > 0);
         Assert.True(catalog.TryGet("C0010001:230", out PublicSource source));
@@ -23,10 +36,9 @@ public sealed class CatalogSkeletonTests
     [Fact]
     public void Coverage_map_is_consistent_with_public_sources()
     {
-        LegalSkillLayout layout = Layout();
-        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(layout.PublicKnowledgeRoot);
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(FixturePublicDir());
         PoliceCoverageMap map = PoliceCoverageMap.LoadFromFile(
-            Path.Combine(layout.PublicKnowledgeRoot, "police_coverage_map.json"));
+            Path.Combine(FixturePublicDir(), "police_coverage_map.json"));
 
         CoverageSummary summary = map.Summarize();
 
@@ -44,10 +56,9 @@ public sealed class CatalogSkeletonTests
     [Fact]
     public void Additional_area_basis_resolves_against_public_sources()
     {
-        LegalSkillLayout layout = Layout();
-        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(layout.PublicKnowledgeRoot);
+        PublicSourceCatalog catalog = PublicSourceCatalog.LoadDirectory(FixturePublicDir());
         PoliceCoverageMap map = PoliceCoverageMap.LoadFromFile(
-            Path.Combine(layout.PublicKnowledgeRoot, "police_coverage_map.json"));
+            Path.Combine(FixturePublicDir(), "police_coverage_map.json"));
 
         CoverageItem powers = map.AdditionalAreas["POLICE_POWERS"];
 
@@ -157,13 +168,11 @@ public sealed class CatalogSkeletonTests
     }
 
     [Fact]
-    public void Private_knowledge_folder_contains_no_data_files()
+    public void Repository_contains_no_legal_skill_directory()
     {
-        string privateRoot = Layout().PrivateKnowledgeRoot;
-        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".gitignore", "PRIVATE_SOURCE.json" };
+        string repositoryRoot = FindRepositoryRoot();
 
-        foreach (string file in Directory.EnumerateFiles(privateRoot, "*", SearchOption.AllDirectories))
-            Assert.Contains(Path.GetFileName(file), allowed);
+        Assert.False(Directory.Exists(Path.Combine(repositoryRoot, "legal-skill")));
     }
 
     private static string CreateTempCatalogDirectory()

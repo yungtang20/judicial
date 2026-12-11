@@ -8,6 +8,8 @@ namespace Judicial3.Legal.Tests;
 
 public sealed class HarassmentAnalysisTests
 {
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
     private static SyntheticFraudDebtCase CompleteCase()
     {
         var facts = HarassmentCatalog.All.Select((element, index) =>
@@ -43,7 +45,7 @@ public sealed class HarassmentAnalysisTests
         Assert.All(analysis.Draft.Elements, element => Assert.Equal("NOT_DETERMINED", element.ElementStatus));
 
         PublicSourceCatalog sources = PublicSourceCatalog.LoadDirectory(
-            LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+            FixturePublicDir());
         foreach (string sourceId in HarassmentCatalog.All.SelectMany(element => element.SourceIds).Distinct())
             Assert.True(sources.TryGet(sourceId, out _), $"Missing public source: {sourceId}");
 

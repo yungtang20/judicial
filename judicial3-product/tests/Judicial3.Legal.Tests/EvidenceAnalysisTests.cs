@@ -8,6 +8,8 @@ namespace Judicial3.Legal.Tests;
 
 public sealed class EvidenceAnalysisTests
 {
+    private static string FixturePublicDir() =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", "public-catalog");
     [Fact]
     public void Evidence_rules_have_verified_sources_and_neutral_questions()
     {
@@ -27,7 +29,7 @@ public sealed class EvidenceAnalysisTests
             candidate => candidate.ElementIds.Any(id => id.StartsWith("EVIDENCE_", StringComparison.Ordinal)));
 
         PublicSourceCatalog sources = PublicSourceCatalog.LoadDirectory(
-            LegalSkillLayout.Resolve().PublicKnowledgeRoot);
+            FixturePublicDir());
         foreach (string sourceId in EvidenceCatalog.All.SelectMany(element => element.SourceIds).Distinct())
             Assert.True(sources.TryGet(sourceId, out _), $"Missing public source: {sourceId}");
 

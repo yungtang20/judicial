@@ -37,7 +37,7 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store, ILegalSkil
         ["FRAUD_DECEPTION", "FRAUD_DISPOSITION", "CIVIL_OBLIGATION", "CIVIL_NON_PERFORMANCE"];
 
     public OfflineLegalResearchResult Run(
-        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null)
+        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt)
     {
         SourceRecord source = store.ReadSources(caseId).SingleOrDefault(item => item.Revision == revision)
             ?? throw new InvalidOperationException("RESEARCH_SOURCE_NOT_FOUND");
@@ -63,9 +63,12 @@ public sealed class OfflineLegalResearchApplication(ICaseStore store, ILegalSkil
         var allowedElementIds = FraudDebtCatalog.All.Select(element => element.Id).ToHashSet(StringComparer.Ordinal);
         PlannedQuestion[] selected = fullPlan.Questions
             .Where(question => allowedElementIds.Contains(question.ElementId)).Take(12).ToArray();
-        PublicSourceCatalog catalog = legalSkillClient is null
-            ? PublicSourceCatalog.LoadDirectory(LegalSkillLayout.Resolve(legalSkillRoot).PublicKnowledgeRoot)
-            : LoadCatalogFromProvider();
+        if (legalSkillClient is null)
+        {
+            throw new InvalidOperationException("LEGAL_SKILL_PROVIDER_NOT_CONFIGURED");
+        }
+
+        PublicSourceCatalog catalog = LoadCatalogFromProvider();
         var quote = new SourceReference(source.Id, revision, 0, source.Text.Length);
         var elements = draft.Elements.Select(element => ToStorageElement(element, draft, quote, catalog)).ToArray();
         var gaps = draft.Gaps.Select(gap => new AnalysisGapInput(Enum.Parse<GapCategory>(gap.Category), gap.Text)).ToArray();

@@ -1,0 +1,96 @@
+{
+  "schema": "lsk-public-knowledge-provenance/v1",
+  "snapshot_date": "2026-11-30",
+  "scope": "PUBLIC_OFFICIAL_TEXTS_ONLY",
+  "authority": "legal-skill/knowledge/public is the working authority from 2026-11-28; the datasys snapshot is a frozen read-only reference (no sync back)",
+  "source_root": "D:/工作用/_refs/datasys/legal-skills-taiwan/knowledge",
+  "files": {
+    "civil_public_sources.json": {
+      "sha256": "5f67a67f3de422557112731c45bdf6fa324eefb82d80a62f1a3d6fb9c6440e79",
+      "sources": 23
+    },
+    "criminal_public_sources.json": {
+      "sha256": "3113b87e89439a4ed7501c39121ab2bc10699bbf802ab4646acd5d80bbc6061a",
+      "sources": 62
+    },
+    "sexual_harassment_public_sources.json": {
+      "sha256": "37254b1e2381a799599f2e0503f37a8363199f918dec362c3e4c1ea7070e5af4",
+      "sources": 34
+    },
+    "follow_harassment_public_sources.json": {
+      "sha256": "408ef5b9288400117d5e31148c2d227484c2e5822e48d195b259292fc486539d",
+      "sources": 23
+    },
+    "fraud_debt_public_sources.json": {
+      "sha256": "3c4cb1b83cf3f58b1d857c95d2823b4e7cc7c28cc58c7c90dab6926c1f56fc74",
+      "sources": 43
+    },
+    "money_laundering_public_sources.json": {
+      "sha256": "f00697d79f344674674411be08d5c2b05ab739a2bdf35fdc323a866a8a7f5c9b",
+      "sources": 6
+    },
+    "police_coverage_map.json": {
+      "sha256": "5a49cd664f215fce947e1ccd746f6398937a8b50478eb50eae17bb56b4cdc424",
+      "items": 12,
+      "provided": 10,
+      "pending": 2
+    },
+    "police_powers_public_sources.json": {
+      "sha256": "7d679143b594154f3da944dc773c9c1ad494235f683ef3cfe8190cf4be69e1a9",
+      "sources": 3
+    },
+    "police_procedure_public_sources.json": {
+      "sha256": "e199eca222b662a9147acdd4eaf28366f1745ec6cff6eed85266a58bdd1ebfd7",
+      "sources": 45
+    }
+  },
+  "references": {
+    "references/sources.md": {
+      "sha256": "83d0bb8109c8b52709346ebcbe67fa66d579edf2bb353148ac758b94fd50eca6"
+    },
+    "references/police-procedure.md": {
+      "sha256": "393e1f578f7e474db229c4e622f931ed3e2d863247687a9637ef87c12bda2c40"
+    },
+    "references/complaint-procedure.md": {
+      "sha256": "8897b9269ed90e4f30573d5592929d5643ce2845d3944b7f01f64d0ab8c38f10"
+    },
+    "references/sexual-harassment.md": {
+      "sha256": "ae40a32d2cfe6022c4ecb289a94c2ed46d878737692fbe79ebbd2cf3284f4361"
+    },
+    "references/civil-remedies.md": {
+      "sha256": "9d1df56a7731cda39887909c97732306dedd8619844b5cd2e2c527e95ffc6f2f"
+    },
+    "references/theft.md": {
+      "sha256": "f9246cf8445e5878e725a354aff01b64a681f862a949001984b1a771e596bbaf"
+    },
+    "references/stalking-harassment.md": {
+      "sha256": "dc96d1dde09a12bb53cb7f70db37a3c9a3817a1875afc7bf41e620913cd0b10a"
+    }
+  },
+  "notes": [
+    "text_sha256 covers each source text field and is revalidated by Judicial3.Legal on load.",
+    "Event-date applicability remains NOT_VERIFIED in all sources.",
+    "Cross-file duplicate ids are collapsed only when URL and whitespace-normalized text are identical; conflicting text rejects the load.",
+    "No private research cache content is copied into this snapshot.",
+    "LEGAL-000 2026-11-28: added GOAL §6 additive fields (source_type, authority_level, issuing_authority, published_date, effective_date, valid_until, retrieved_at, verification_status, related_workflows, related_legal_elements, supersedes); unknown values NOT_VERIFIED / [] / null; existing text, url, id, kind, name, provenance, text_sha256, event_date_applicability unchanged.",
+    "LEGAL-001 2026-11-28: 新增 6 筆候選來源（C0010011:3-1, D0080079:19, D0050071:18, D0080211:4, C0000008:32-1, C0000013:11）於 police_procedure_public_sources.json，均來自官方單條頁，text_sha256 與官方原文嚴格對應；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING，legal_basis 為空，候選條文與判定寫入 open_questions。catalog_crosscheck 第一輪 20/20 TEXT_MATCH。",
+    "LEGAL-002 2026-11-28: 獨立重查 17 筆現有 PROVIDED 來源（刑事訴訟法 12 筆、犯罪被害人權益保障法 2 筆、警察職權行使法 3 筆），官方單條頁兩輪 TEXT_MATCH 全部通過，text 與 text_sha256 未變，已補寫 official_page_crosscheck = TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128；保持 PROVIDED。",
+    "LEGAL-003 2026-11-28: 更正 police_coverage_map.json 對毒品危害防制條例第32-1條與組織犯罪防制條例第11條的描述文字（僅 open_questions 描述；未改 status、legal_basis、text、text_sha256、event_date_applicability）。依全國法規資料庫官方單條頁（pcode=C0000008&flno=32-1、pcode=C0000013&flno=11）第二輪逐字比對，與目錄既有 text 相符（32-1 sha 0bd67ccb…、11 sha 424cc572…）。",
+    "LEGAL-004 2026-11-28: 更正 references 兩筆 sha256。原登錄值與磁碟實際內容不符（sources.md 舊登錄值 c98a5547… 實為 police-procedure.md 現值；police-procedure.md 舊登錄值 870eb49e… 無對應檔案），且 sources.md 於快照後有內容更新。本次以實際內容重算（sources.md 83d0bb81…、police-procedure.md c98a5547…），未修改任何 references 文字；六個 public JSON 雜湊與計數不受影響。",
+    "LEGAL-000-R1 2026-11-29: 所有檔案完成官方單條頁兩輪 catalogue_crosscheck TEXT_MATCH，problems []；--write 日期 20261128 已寫入 official_page_crosscheck 標記；fraud_debt 移除 6 筆（2 筆裁判資料 TPSM/PTDM、4 筆跨目錄重複 ID），35→29 筆；無跨目錄重複 ID；PROVENANCE sha256 與 sources 已同步。",
+    "LEGAL-001-R1 2026-11-29: 補充公開法源：毒品危害防制條例第25條、採驗尿液實施辦法第1條、刑事訴訟法第205條之2至之4、少年事件處理法第3條之2、第18條、第18條之1至之7。所有新來源來自全國法規資料庫官方單條頁，catalog_crosscheck 兩輪 TEXT_MATCH，problems []；SHA-256 與官方原文嚴格對應；event_date_applicability 維持 NOT_VERIFIED。",
+    "GAP-019 2026-11-29: 新增刑事訴訟法第232、233、234、235、236、236-1、236-2、237條，共8筆；文字先由 taiwan-legal-db 官方資料查詢，再由全國法規資料庫 LawSingle 單條頁獨立取得並逐字核對，text_sha256 以原字串計算。LEGAL_CHARACTERIZATION 已連結這8筆來源；個案告訴權、期間起算及行為時適用性仍未審查，event_date_applicability 維持 NOT_VERIFIED。",
+    "GAP-019-A 2026-11-29: 相鄰程序補入刑事訴訟法第238、239、240、241條，共4筆；文字由 taiwan-legal-db 與全國法規資料庫 LawSingle 單條頁兩種官方途徑核對一致。第238、239條連結 LEGAL_CHARACTERIZATION，第240、241條連結 CASE_INTAKE；擴充後32筆目錄兩輪 catalog_crosscheck 均 TEXT_MATCH、problems=[]；個案撤回效力、共犯認定、告發義務與版本適用仍未審查。",
+    "GAP-021 2026-11-29: CASE_DIVERSION open_questions 補記鐵路警察局刑事警察大隊《受理案件標準作業流程》（113-05-30）官方網頁與JSON查證結果；僅為特定機關地方流程線索，不是警政署現行通用要點，不列 legal_basis，CASE_DIVERSION 維持 PENDING。",
+    "CASE-RESEARCH-COMPLAINT-001 2026-11-29: 新增 references/complaint-procedure.md，以6則地方法院公開判決拆解告訴權人、期間、撤回與共犯效力；MCP 與司法院原始 HTML 雙重核對，13段引文全部逐字相符，1則候選因上級審撤銷發回而排除。僅作研究與正反例素材，不是黃金案例、法律審查或通案結論。",
+    "CASE-RESEARCH-COMPLAINT-002 2026-11-29: 擴充6則地方法院公開判決，補上公務員告發、職權告發、筆錄漏作／漏記、撤回後再告訴與附條件撤回；累計12則、21段引文全部逐字相符。新北訴字第353號另有命補上訴理由裁定，已註記程序未定，未宣稱確定。",
+    "STATUTE-UPDATE-20261130: 新增 criminal_public_sources.json（中華民國刑法57筆）與 sexual_harassment_public_sources.json（性騷擾防治法34筆），並將 follow_harassment_public_sources.json 補齊為跟蹤騷擾防制法23條。全部以 taiwan-legal-db 與全國法規資料庫 LawSingle 單條頁核對一致；不納入警察職權行使法更新，event_date_applicability 維持 NOT_VERIFIED。",
+    "CASE-RESEARCH-HARASSMENT-20261130: 新增 sexual-harassment.md 與 stalking-harassment.md，分別以3則及5則公開裁判拆解乘機性騷擾、強制猥褻、跟騷定義、反覆、畏怖與保護令。主程式新增 OffenseCatalog／HarassmentCatalog，統一候選罪名、要件、問句、追溯與證據失效解析；警察職權行使法不納入本次更新或問句。",
+    "STATUTE-UPDATE-PROCEDURE-20261130: police_procedure_public_sources.json 補入刑事訴訟法第155、157、158、159、160、161、161-1、161-2、253-1、349、406、449、455-2條，共13筆，補強傳聞、自白、證明力、補強、緩起訴與上訴程序法源；MCP 與 LawSingle 核對一致。",
+    "STATUTE-UPDATE-CIVIL-20261130: 新增 civil_public_sources.json 共19筆，涵蓋侵權、共同侵權、人格法益、與有過失、不可歸責、違約金、不當得利、代理與連帶債務；MCP 與 LawSingle 核對一致。",
+    "STATUTE-UPDATE-CIVIL-20261203: 民事目錄新增民法第226、227、227-1條；taiwan-legal-db 與官方單條頁文字一致，行為時適用性仍為 NOT_VERIFIED。",
+    "STATUTE-UPDATE-AGENCY-20261203: 民事目錄新增民法第169條；taiwan-legal-db 與官方單條頁文字一致，連結代理研究問句，行為時適用性仍為 NOT_VERIFIED。",
+    "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。",
+    "LEGAL-004 2026-12-11: criminal_public_sources.json 新增刑法第271、278、283、284、287條（傷害家族擴充批次），經 taiwan-legal-db query_regulation 與全國法規資料庫單條頁兩路比對 TEXT_MATCH（無空白差異），text_sha256 逐筆重算；catalog_updated_on 更新為 2026-12-11。event_date_applicability 維持 NOT_VERIFIED。"
+  ]
+}

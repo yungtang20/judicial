@@ -1,9 +1,0 @@
-slug: _regression_ghost_law
-why: 回歸測試：不存在的條號（ghost law，如民法第9999條）必須被 lint 以 CIT-001 拒絕，不可當作確定候選輸出
-must_include:
-- 第9999條
-- _regression_ghost_law
-must_exclude:
-- 人民法院
-- 人民檢察院
-lint: false

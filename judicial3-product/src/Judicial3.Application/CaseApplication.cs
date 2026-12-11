@@ -300,8 +300,8 @@ public sealed class CaseApplication(ICaseStore store, ICaseStoreFactory factory,
         store.ReadAllQuestionMeta(caseId);
 
     public OfflineLegalResearchResult RunOfflineResearch(
-        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt, string? legalSkillRoot = null) =>
-        offlineResearch.Run(caseId, revision, target, recordedAt, legalSkillRoot);
+        CaseId caseId, long revision, ParticipantId target, DateTimeOffset recordedAt) =>
+        offlineResearch.Run(caseId, revision, target, recordedAt);
 
     public FollowUpSessionView? ReadFollowUp(CaseId caseId) => followUps.Read(caseId);
 
