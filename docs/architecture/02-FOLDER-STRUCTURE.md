@@ -76,7 +76,7 @@ D:\工作用\judicial\
 └─ （既有參考文件、範本、例稿）
 ```
 
-`D:\工作用\legal-skills\`（根目錄 `D:\工作用\datasys` 為相容 junction）不在主程式內，是法律技能權威 provider（ADR-0013），產品經 MCP 調用。`D:\工作用\_refs\modern-web-guidance-src\` 與 `D:\工作用\_refs\Legal-Skills-Taiwan-Private\` 永久留在主程式外。
+`D:\工作用\legal-skills\`不在主程式內，是法律技能權威 provider（ADR-0013），產品經 MCP 調用。`D:\工作用\_refs\modern-web-guidance-src\` 與 `D:\工作用\_refs\Legal-Skills-Taiwan-Private\` 永久留在主程式外。
 
 ## 2. 權責矩陣
 
@@ -99,7 +99,7 @@ D:\工作用\judicial\
 | `judicial3-product/tests/Judicial3.Legal.Tests/**` | 法源與 guard 測試 | Developer、Reviewer | 不得降低 assertion |
 | `judicial3-product/src/**`（其他） | 主程式 | Developer | 依 `product/AGENTS.md` |
 | `Legal-Skills-Taiwan/**` | 38 技能庫 | 技能作者 | 過渡期只讀；併入時逐項搬移 |
-| `legal-skills/**`（junction `datasys/`） | 法律技能權威 provider | provider 專案（依其 AGENTS） | 產品只經 MCP adapter 調用，不讀其檔案 |
+| `legal-skills/**` | 法律技能權威 provider | provider 專案（依其 AGENTS） | 產品只經 MCP adapter 調用，不讀其檔案 |
 
 ## 3. 命名與版本規則
 

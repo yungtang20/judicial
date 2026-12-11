@@ -89,7 +89,7 @@ dotnet test tests\Judicial3.Legal.Tests\Judicial3.Legal.Tests.csproj --filter "F
 Python 對照（只在需要產生 fixture 時）：
 
 ```powershell
-cd D:\工作用\_refs\datasys\legal-skills-taiwan
+cd D:\工作用\legal-skills\legal-skills-taiwan
 ..\.local\dev-venv\Scripts\python.exe -m pytest tests -q
 ```
 
@@ -141,5 +141,5 @@ cd D:\工作用\_refs\datasys\legal-skills-taiwan
 | 把 fail closed 改成預設值 | 會把未知事實當已證實 |
 | 直接改測試讓它過 | 掩蓋缺陷 |
 | 把私有快取放進 repo「方便測試」 | 違反 H3，且無法撤回 |
-| 整包複製 datasys 或 mwg | 產生第二份權威內容，後續無法同步 |
+| 整包複製 legal-skills 或 mwg | 產生第二份權威內容，後續無法同步 |
 | 在 `Judicial3.Legal` 直接連網 | 繞過 Privacy Gateway 與逐次確認 |

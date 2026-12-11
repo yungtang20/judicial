@@ -12,9 +12,9 @@ namespace Judicial3.Legal.Tests;
 /// Env-gated by design (xUnit v2 has no Assert.Skip): without the three
 /// JUDICIAL3_LEGAL_MCP_* variables this test is an intentional no-op so
 /// the default suite stays green; set them to run it for real, e.g.
-///   JUDICIAL3_LEGAL_MCP_FILE      = &lt;datasys dev-venv python.exe&gt;
+///   JUDICIAL3_LEGAL_MCP_FILE      = &lt;legal-skills dev-venv python.exe&gt;
 ///   JUDICIAL3_LEGAL_MCP_ARGS      = -m legal_skills_taiwan.cli mcp-serve
-///   JUDICIAL3_LEGAL_MCP_WORKDIR   = &lt;datasys legal-skills-taiwan dir&gt;
+///   JUDICIAL3_LEGAL_MCP_WORKDIR   = &lt;legal-skills-taiwan dir&gt;
 /// </summary>
 [Trait("Category", "LiveMcp")]
 public sealed class McpLegalSkillLiveTests

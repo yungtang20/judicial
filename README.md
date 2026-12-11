@@ -56,7 +56,7 @@ sibling repo `legal-skills/`。未設定時 `research.run` 會回報
 
 ```powershell
 # 1) 建立 provider 執行環境（Python 3.10+；先決條件：本機已有 legal-skills checkout，
-#    於 D:\工作用\legal-skills，junction：D:\工作用\datasys）
+#    於 D:\工作用\legal-skills）
 python -m venv .local\dev-venv
 .\.local\dev-venv\Scripts\python.exe -m pip install -e ".\legal-skills-taiwan[test]"
 

@@ -4,7 +4,7 @@ namespace Judicial3.Legal;
 
 /// <summary>
 /// Contract for calling the standalone legal-skill provider (ADR-0013).
-/// The provider (datasys) is the single authority for legal rules and
+/// The provider (legal-skills) is the single authority for legal rules and
 /// catalogs; this product only consumes its results through this interface.
 /// Implementations MUST fail closed: provider errors propagate to the
 /// caller and are never replaced with locally invented results.

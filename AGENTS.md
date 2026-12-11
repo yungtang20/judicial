@@ -9,7 +9,7 @@
 | 路徑 | 角色 | 限制 |
 |:--|:--|:--|
 | `judicial3-product/` | C#/.NET 10、WinForms、WebView2、SQLite 桌面產品（唯一主程式） | 動程式碼前先讀 `product/AGENTS.md` |
-| `legal-skills/`（sibling repo，經 junction `datasys/` 亦可達） | 唯一法律技能權威 provider：MCP server、公開法源快照、技能資料夾；本 repo 不再內嵌副本（ADR-0013） | 私有資料不得進 git；NC-ND 內容本地限定 |
+| `legal-skills/`（sibling repo） | 唯一法律技能權威 provider：MCP server、公開法源快照、技能資料夾；本 repo 不再內嵌副本（ADR-0013） | 私有資料不得進 git；NC-ND 內容本地限定 |
 | `legal-skills/legal-skills-taiwan/skills/`、`legal-skills/legal-skills-taiwan/tools/`、`legal-skills/legal-skills-taiwan/evals/` | 臺灣法域法律推理 Agent Skills（38 技能，2026-12-11 自 `Legal-Skills-Taiwan/` 收斂併入；上游為 `Legal-Skills-Chinese-main` 衍生改作，NC-ND 授權見 `legal-skills/legal-skills-taiwan/docs/UPSTREAM_NOTICE.md`） | 技能本體與 lint/evals 已匯入 provider（`legal-skills/`）；原 `Legal-Skills-Taiwan/` 已刪除 |
 | `Legal-Skills-Chinese-main/` | 中國大陸法域上游技能庫（English 鏡像已於 2026-12-11 刪除） | **唯讀參照，不改** |
 
