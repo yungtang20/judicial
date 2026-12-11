@@ -1,13 +1,13 @@
 # 04 資料治理
 
 狀態：ACCEPTED
-適用：`legal-skill/`、`Judicial3.Legal`、`Judicial3.Ai`、`Judicial3.Privacy`
+適用：`legal-skills/`（provider）、`Judicial3.Legal`、`Judicial3.Ai`、`Judicial3.Privacy`
 
 ## 1. 資料分級
 
 | 等級 | 定義 | 存放位置 | Git | 外送 |
 |:--|:--|:--|:--|:--|
-| PUBLIC | 官方公開法規、公開裁判理由、公開函釋 | `legal-skill/knowledge/public` | 可 | 可（只送抽象關鍵詞） |
+| PUBLIC | 官方公開法規、公開裁判理由、公開函釋 | `legal-skills/legal-skills-taiwan/knowledge/public` | 可 | 可（只送抽象關鍵詞） |
 | INTERNAL | 專案文件、規格、虛構測試案例 | repo 文件、`evaluation/` | 可 | 需政策允許 |
 | PRIVATE_RESEARCH | 私有研究快取、判決全文副本、MCP 快取 | 外部 `LST_PRIVATE_KNOWLEDGE` | **禁止** | **禁止** |
 | REAL_CASE | 真實案件、筆錄、個資、未公開偵查資料 | 不得進入本專案 | **禁止** | **禁止** |
@@ -18,7 +18,7 @@
 1. 每筆來源至少必須有：`id = pcode:條號`、`kind`、`name`、`url`、`text`、`provenance`、`text_sha256`、`event_date_applicability`。`GOAL.md` §6 的 `source_type`、`issuing_authority`、日期、`verification_status`、關聯流程／要件與 `supersedes` 採 additive 補齊；未知值標 `NOT_VERIFIED` 或空陣列。現況缺口見 `GAP_REGISTER.json` GAP-002。
 2. `text_sha256` 由 `SHA256(UTF8(text))` 計算；`Judicial3.Legal` 載入時逐筆重算，任一不符即拒絕整檔。
 3. `event_date_applicability` 一律 `NOT_VERIFIED`，除非具資格人員完成行為時法審查。
-4. `PROVENANCE.json` 記錄：來源路徑、快照日期、每個檔案的 SHA256 與筆數、權威位置（自 2026-11-28 起為 `legal-skill/knowledge/public`；datasys 快照凍結為唯讀對照，不回寫）。
+4. `PROVENANCE.json` 記錄：來源路徑、快照日期、每個檔案的 SHA256 與筆數、權威位置（自 2026-12-11 起為 `legal-skills/legal-skills-taiwan/knowledge/public`，ADR-0013；舊 judicial 內嵌副本已刪除）。
 5. 每次修改公開檔，必須同步更新 `PROVENANCE.json`；Reviewer 以雜湊核對。
 
 ## 3. 私有研究快取（PRIVATE_RESEARCH）
@@ -28,10 +28,10 @@
 
 本專案的接口：
 
-- `legal-skill/knowledge/private/PRIVATE_SOURCE.json` 只存 descriptor，`contents_in_repo: false`。
+- 私有快取不在任何 repo 內（舊 `legal-skill/knowledge/private` descriptor 已隨目錄刪除）；實際資料只以 `LST_PRIVATE_KNOWLEDGE` 外部路徑接入。
 - 實際資料路徑由 `LST_PRIVATE_KNOWLEDGE` 指定；未設定時研究功能停用。
 - `Judicial3.Legal` 不得在一般案件流程自動載入私有資料。
-- 不得把私有資料複製到 `legal-skill`、`evaluation`、測試 fixture 或任何 Git 追蹤路徑。
+- 不得把私有資料複製到 `legal-skills`、`evaluation`、測試 fixture 或任何 Git 追蹤路徑。
 - 使用紀錄只記日期、用途、撤下重查結果，不記內容。
 
 執行順序：
@@ -40,7 +40,7 @@
 2. 確認 `LST_PRIVATE_KNOWLEDGE` 指向授權本機路徑。
 3. 重查司法院是否撤下相關裁判。
 4. 只在研究模式使用；不得進入正式外送或正式筆錄。
-5. 使用後在回報記錄 LEGAL-004 的日期與檢查結果，由程式 agent 同步 `AGENT_TASKS.json`。
+5. 使用後在回報記錄 LEGAL-004 的日期與檢查結果，由程式 agent 同步 provider 的 `docs/AGENT_TASKS.json`。
 
 ## 4. 真實案件（REAL_CASE）
 
@@ -70,7 +70,7 @@
 2. 不得為了測試而複製私有資料；需要時用合成資料或公開資料。
 3. 不得建立含個資的 fixture；測試資料一律虛構。
 4. 發現敏感資料進入 Git：停止、回報、移除追蹤、評估歷史清理；不得只刪檔後宣稱完成。
-5. 不得把 `legal-skill/vendor/modern-web-guidance` 用於法律推論；它只處理網頁/UI。
+5. 不得把 `legal-skills/legal-skills-taiwan/vendor/modern-web-guidance` 用於法律推論；它只處理網頁/UI。
 
 ## 7. 保留與銷毀
 

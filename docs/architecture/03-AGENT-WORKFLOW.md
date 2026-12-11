@@ -1,7 +1,7 @@
 # 03 Agent 工作流程（與 agent 無關）
 
 狀態：ACCEPTED
-適用：任何接手 `judicial`、`datasys`、`legal-skill` 的 agent 或人員
+適用：任何接手 `judicial`、`legal-skills` 的 agent 或人員
 
 ## 1. 開工前讀取順序
 
@@ -11,9 +11,9 @@
 4. `00-INTEGRATION-CHARTER.md` 與 `01-ARCHITECTURE.md`
 5. `02-FOLDER-STRUCTURE.md`（確認可修改範圍）
 6. `PROGRESS.json`、`GAP_REGISTER.json`、`ACCEPTANCE_CRITERIA.json`（選工與判定）
-7. `legal-skill/MIGRATION.json` 與 `legal-skill/AGENT_TASKS.json`（明細工作）
+7. `legal-skills/legal-skills-taiwan/docs/MIGRATION.json` 與 `legal-skills/legal-skills-taiwan/docs/AGENT_TASKS.json`（明細工作，封存參照）
 8. 若動程式：`judicial3-product/CONTRACTS.md` 與 `product/AGENTS.md`
-9. 若動法律內容：`legal-skill/SKILL.md`、`04-DATA-GOVERNANCE.md`、`legal-skill/LEGAL_AGENT_PLAN.md`
+9. 若動法律內容：`legal-skills/legal-skills-taiwan/SKILL.md`、`04-DATA-GOVERNANCE.md`、`legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md`
 
 ## 2. 開工檢查（必做）
 
@@ -21,7 +21,7 @@
 git -C D:/工作用/judicial branch --show-current
 git -C D:/工作用/judicial status --porcelain
 git -C D:/工作用/judicial rev-parse HEAD
-git -C D:/工作用/_refs/datasys status --porcelain
+git -C D:/工作用/legal-skills status --porcelain
 ```
 
 - 有未提交變更：保留不動，不回滾、不提交、不 stash。
@@ -35,7 +35,7 @@ git -C D:/工作用/_refs/datasys status --porcelain
 1. `PROGRESS.json` 的 `next_units` 中 priority 最小且未被阻擋者。
 2. `GAP_REGISTER.json` 的 P0／P1 缺口。
 3. `AGENT_TASKS.json` 中 priority 最小的 `PENDING`（法律內容）。
-4. `MIGRATION.json` 中當前階段的 `PENDING` 模組（程式移植）。
+4. `MIGRATION.json` 中當前階段的 `PENDING` 模組（封存參照；移植已廢止，改見 ADR-0013）。
 5. 文件或驗證缺口。
 
 一次只做一個單元。禁止順手重構、格式化無關檔案、修改其他開發線。若單元被授權或人工審查阻擋，標 `BLOCKED`，改做下一個未被阻擋的單元。
@@ -53,7 +53,7 @@ git -C D:/工作用/_refs/datasys status --porcelain
 
 ### 4.2 法律內容（Legal Skill Agent）
 
-1. 只改 `legal-skill/knowledge/public`、`references`、`SKILL.md` 法律段落。
+1. 只改 `legal-skills/legal-skills-taiwan/knowledge/public`、`references`、`SKILL.md` 法律段落（provider repo）。
 2. 每個條文都取得官方全文與 URL；完成「首次取得 → 獨立重查」兩輪。
 3. 寫入 `pcode:條號`，計算 `text_sha256`。
 4. 更新 `police_coverage_map.json` 與 `PROVENANCE.json`。

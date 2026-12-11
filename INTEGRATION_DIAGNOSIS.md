@@ -1,5 +1,7 @@
 # INTEGRATION_DIAGNOSIS.md — 整合介面診斷
 
+> **後續註記（2026-12-11，ADR-0013 Phase 1–3）**：本文「不呼叫 Python legal-skill」結論已改版——主程式現經 MCP adapter 調用 `legal-skills/` provider（catalog 載入與來源驗證），內嵌 `legal-skill/` 目錄已刪除。本文其餘診斷保留為歷史紀錄。
+
 **診斷對象**：主程式 `judicial3-product/` 與法律 Skill / AI Provider 之間的資料流  
 **追蹤路徑**：使用者輸入 → 主程式 (WebView2 app.js → Program.Receive) → 資料驗證 → 法律 Skill (C# Judicial3.Legal / OffenseCatalog) → AI 或本地分析 (AiGateway → PrivacyGateway → IAiClient) → 結果驗證 (AnalysisContract.Parse + QuoteLocator) → 主程式 → UI → 文件輸出  
 **整體狀態**：`NOT_VERIFIED` / `BLOCKED` — 整合管線程式碼層完整，但「法律 Skill」為 C# 獨立 port (不呼叫 Python legal-skill)、AI 出站受 API Key 與兩步確認阻礙、GATE-10/11/12 未執行

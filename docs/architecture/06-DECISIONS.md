@@ -89,12 +89,21 @@
 - 驗證：搬移前後檔案數一致（private 272、mwg 11902、OfficeCLI 1302、ego-lite 287、opencode-system 7）；`datasys` 未提交變更 40 筆保留；dev-venv 與 `legal-skills-taiwan.exe` 經 junction 與新路徑皆可執行。
 - 回滾：將 `_refs/*`、`_tools/*` 移回根目錄並移除 junction；文件路徑同步還原。
 
+## DEC-011 法律技能權威改由獨立 provider 經 MCP 調用（ADR-0013）
+
+- 日期：2026-12-11
+- 狀態：ACCEPTED（使用者決策，見 `docs/adr/0013-legal-skill-provider-mcp-separation.md`）
+- 背景：DEC-002/DEC-003 的「legal-skill 單一 runtime 內嵌＋Python→C# 移植」路線長期未收斂，權威分散於 judicial、datasys 與 _archive 三處。
+- 決策：`legal-skills/`（原 datasys）為唯一法律技能權威（Python 規則＋MCP server＋技能資料夾＋catalog）；`judicial/` 只保留主程式與 MCP adapter，內嵌 `legal-skill/` 已刪除；移植路線廢止。
+- 後果：所有新功能仍進 judicial（DEC-001 不變）；法律內容只在 provider 更新；NC-ND 內容本地限定不推遠端（ADR-0002 不變）。
+- 驗證：Phase 1–3 雙跑對照 62/62、Legal 171/171、Architecture 28/28（2026-12-11 實測）。
+
 ## 待決事項
 
 | 編號 | 問題 | 目前傾向 | 狀態 |
 |:--|:--|:--|:--|
-| OD-1 | 38 技能如何併入 `legal-skill/` | 依案類逐項搬移，每項有 eval | PROPOSED |
+| OD-1 | 38 技能如何併入 `legal-skill/` | 已併入 provider（DEC-011），每項有 eval | ACCEPTED（DEC-011）|
 | OD-2 | mwg 是否納入更多 guides | 目前只 vendor SKILL.md；需要時再擴 | PROPOSED |
 | OD-3 | `Judicial3.Legal` 與 `Judicial3.Ai` 的邊界 | Legal 不連網；AI 只產結構化草稿 | ACCEPTED（暫定） |
-| OD-4 | datasys 封存時點與 remote 去留 | P4 驗收後封存，不刪歷史 | PROPOSED |
+| OD-4 | datasys 封存時點與 remote 去留 | 已改由 DEC-011 定案為 provider 權威（不封存）；remote 僅本地限定不推送 | ACCEPTED（DEC-011）|
 | OD-5 | 38 技能與 `legal-skill` 的 SKILL.md frontmatter 是否統一 | 併入時統一為 `legal-skills-taiwan` 命名 | PROPOSED |

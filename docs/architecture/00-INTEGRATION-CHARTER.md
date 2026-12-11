@@ -1,13 +1,15 @@
 # 00 整合憲章
 
-狀態：ACCEPTED（2026-11-28，使用者決策）
-適用範圍：`D:\工作用\judicial`、`D:\工作用\_refs\datasys`、`D:\工作用\_refs\Legal-Skills-Taiwan-Private`、`D:\工作用\_refs\modern-web-guidance-src`
+狀態：ACCEPTED（2026-11-28，使用者決策；移植方向由 ADR-0013 修訂）
+適用範圍：`D:\工作用\judicial`、`D:\工作用\legal-skills`、`D:\工作用\_refs\Legal-Skills-Taiwan-Private`、`D:\工作用\_refs\modern-web-guidance-src`
+
+> **ADR-0013 修訂（2026-12-11）**：§1 第 2、3 點的「Python→C# 移植、單一 runtime 於 `legal-skill/`」已被廢止。現行架構為 judicial（唯一主程式）經 MCP adapter 調用 `legal-skills/` 權威 provider（原 datasys）；其餘硬規則（H1–H10）不變。決策全文見 `docs/adr/0013-legal-skill-provider-mcp-separation.md`。
 
 ## 1. 目標
 
 1. 以「案件管理系統」（`judicial3-product/`）為唯一主程式。
-2. 將 datasys 的 Python 法律能力逐階段移植為 C#，最終不再需要 Python 執行期。
-3. 將公開法源、私有研究快取與現代網頁技能整合成單一 runtime 法律 skill（`legal-skill/`），供任何 agent 載入。
+2. ~~將 datasys 的 Python 法律能力逐階段移植為 C#，最終不再需要 Python 執行期。~~（已由 ADR-0013 改為 MCP provider 調用）
+3. ~~將公開法源、私有研究快取與現代網頁技能整合成單一 runtime 法律 skill（`legal-skill/`），供任何 agent 載入。~~（已由 ADR-0013 改由 `legal-skills/` provider 承載，agent 與產品共用同一權威）
 4. 建立一套與 agent 無關的架構、流程與目錄規範；換 agent 不需重新定義做法。
 5. 依 `GOAL.md` 自主、持續完善法律 skill，最終交付可運作、可移植、可維護、可追溯、可驗證的產品，而不是研究報告。
 
@@ -33,7 +35,7 @@
 | CEO | 核准範圍、風險、不可逆變更、發布 | 不決定技術實作細節 |
 | Architect | 分層、契約、目錄結構、ADR、跨模組介面 | 不直接改業務邏輯細節 |
 | Developer / Program Agent | `judicial3-product/src`、`tests`、`tools` | 不改公開法源內容、不自行下法律結論 |
-| Legal Skill Agent | `legal-skill/knowledge/public`、`references`、SKILL.md 法律段落 | 不改程式、測試、私有資料內容 |
+| Legal Skill Agent | `legal-skills/legal-skills-taiwan/knowledge/public`、`references`、SKILL.md 法律段落（provider repo） | 不改程式、測試、私有資料內容 |
 | Reviewer | 獨立驗證 diff、測試、雜湊、隱私邊界、驗收條件 | 不與開發者共用同一假設；不改碼 |
 | Librarian | ADR、provenance、索引、交接紀錄、文件新鮮度 | 不改業務規則 |
 
@@ -44,7 +46,7 @@
 1. `dotnet build Judicial3.sln` 與 `dotnet test Judicial3.sln` 全綠。
 2. `Judicial3.Legal` 的法源目錄與涵蓋圖測試通過，且私有資料 guard 測試通過。
 3. 每個 Python 模組在 `MIGRATION.json` 有對應 C# 目標、階段、對照測試；未移植者 fail closed。
-4. 法律 agent 可只靠 `legal-skill/` 與 `AGENT_TASKS.json` 完成一項法源工作，不需讀程式。
+4. 法律 agent 可只靠 `legal-skills/` provider 內容與 `docs/AGENT_TASKS.json` 完成一項法源工作，不需讀程式。
 5. 任一 agent 依 `03-AGENT-WORKFLOW.md` 可在不詢問架構問題的情況下推進一個可驗證單元。
 6. `GOAL.md` 的 GATE-01–12 在工程、法律審查與正式勤務核准三層分別取得證據；工程測試不得替代法律或勤務驗收。
 
@@ -52,13 +54,13 @@
 
 - 變更分層、契約、資料邊界、目錄權責：必須新增 ADR 於 `06-DECISIONS.md`，狀態至少 `PROPOSED`，經 Reviewer 後改 `ACCEPTED`。
 - 變更法律內容：依 `AGENT_TASKS.json`，更新 `PROVENANCE.json` 雜湊，並通過 C# 法源測試。
-- 變更移植階段或順序：更新 `05-MIGRATION-PLAN.md` 與 `legal-skill/MIGRATION.json`，兩者不得互相矛盾。
+- 變更移植階段或順序：更新 `05-MIGRATION-PLAN.md`（已廢止）前須先新增 ADR；`MIGRATION.json` 封存於 provider `docs/`，不得與現行架構矛盾。
 - 文件與程式衝突時：以 `AGENTS.md` 與本目錄的 ACCEPTED 文件為準；程式若不同，視為缺陷。
 
 ## 6. 與既有文件的關係
 
 - `AGENTS.md`：最高規範，本目錄不與其衝突。
 - `product/AGENTS.md`、`judicial3-product/CONTRACTS.md`：產品開發契約，仍有效。
-- `Legal-Skills-Taiwan/`：38 技能內容庫，過渡期保留；逐步併入 `legal-skill/`，不得平行新增相同內容。
-- `datasys/`：移植期唯讀對照來源，不再新增功能；C# 對照通過後封存。
-- `modern-web-guidance-src/`：上游來源，已以 Apache-2.0 vendor 於 `legal-skill/vendor/modern-web-guidance/`，不整包複製。
+- `Legal-Skills-Taiwan/`：38 技能內容庫已刪除，內容已匯入 `legal-skills/` provider，不得平行新增相同內容。
+- `legal-skills/`（原 `datasys/`）：法律技能權威 provider，法律內容的唯一權威位置；產品經 MCP 調用。
+- `modern-web-guidance-src/`：上游來源，已以 Apache-2.0 vendor 於 `legal-skills/legal-skills-taiwan/vendor/modern-web-guidance/`，不整包複製。

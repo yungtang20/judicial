@@ -19,8 +19,8 @@
    "title": "警察流程涵蓋圖仍有 2 個 PENDING 項目",
    "detail": "官方檢索（2026-11-28）確認多項先前遺漏或誤述的法源：刑訴 §229–231、§242（司法警察官／司法警察職權、調查義務、受理）及 §232–242（告訴／告發，另列 GAP-019）；少年事件處理法 §3、§3-1、§18 與《少年法院與相關機關處理少年事件聯繫辦法》（C0010034）為少年事件分流依據；行政程序法 §3 第 3 項第 3 款排除刑事偵查，§17／§18 僅於行政行為適用；毒品 §25 與《採驗尿液實施辦法》（I0030029）為警察採尿程序；毒品 §32-1 主體包含刑訴 §229 之司法警察官（GAP-020 已於 2026-11-28 更正描述）；組織犯罪防制條例 §11 為檢舉人保密程序；證人保護法為證人保護依據；《警察機關受理刑事案件報案單一窗口實施要點》全國法規資料庫查無。以上均未完成兩輪 TEXT_MATCH／雜湊／PROVENANCE，CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 維持 PENDING。",
    "evidence": [
-    "legal-skill/knowledge/public/police_coverage_map.json",
-    "legal-skill/LEGAL_AGENT_PLAN.md §5",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md §5",
     "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-gap-020-correction-20261128.md"
@@ -38,12 +38,12 @@
    "title": "公開法源紀錄缺少 GOAL 要求的必要欄位",
    "detail": "LEGAL-000 已完成：6 個來源目錄補加 11 個 additive 欄位（source_type、authority_level、issuing_authority、published_date、effective_date、valid_until、retrieved_at、verification_status、related_workflows、related_legal_elements、supersedes）；未知值填 NOT_VERIFIED 或空陣列；未改 text、url、id、kind、name、provenance、text_sha256、event_date_applicability；PROVENANCE.json 已同步。",
    "evidence": [
-    "legal-skill/knowledge/public/fraud_debt_public_sources.json",
-    "legal-skill/knowledge/public/police_procedure_public_sources.json",
-    "legal-skill/knowledge/public/police_powers_public_sources.json",
-    "legal-skill/knowledge/public/follow_harassment_public_sources.json",
-    "legal-skill/knowledge/public/money_laundering_public_sources.json",
-    "legal-skill/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/fraud_debt_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_procedure_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_powers_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/follow_harassment_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/money_laundering_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-agent-phase1-report-20261128.md"
    ],
    "impact": "可逐筆區分效力層級、公布／施行日與關聯流程；GATE-01 逐欄位滿足。",
@@ -94,8 +94,8 @@
    "title": "references/sources.md 使用舊的扁平路徑",
    "detail": "已修正 references/sources.md 第 11 行，將 knowledge/fraud_debt_public_sources.json 改為 knowledge/public/fraud_debt_public_sources.json；保留來源紀律。",
    "evidence": [
-    "legal-skill/references/sources.md:11",
-    "legal-skill/knowledge/public/fraud_debt_public_sources.json"
+    "legal-skills/legal-skills-taiwan/references/judicial/sources.md:11",
+    "legal-skills/legal-skills-taiwan/knowledge/public/fraud_debt_public_sources.json"
    ],
    "impact": "讀者不會改錯位置或找不到來源；不影響 runtime 載入。",
    "next_action": "無；與法律內容變更已分開處理。",
@@ -110,7 +110,7 @@
    "title": "P0 移植對照的 C# 型別與實際程式不一致",
    "detail": "已新增 Judicial3.Legal.Catalog.CatalogIntegrity（Python verify_catalog 對照）與 ProvenanceIntegrity；MIGRATION.json 的型別名稱改為實際類別 PoliceCoverageMap，並載入 additional_areas。",
    "evidence": [
-    "legal-skill/MIGRATION.json",
+    "legal-skills/legal-skills-taiwan/docs/MIGRATION.json",
     "judicial3-product/src/Judicial3.Legal/Catalog/CatalogIntegrity.cs",
     "judicial3-product/src/Judicial3.Legal/Catalog/ProvenanceIntegrity.cs",
     "judicial3-product/src/Judicial3.Legal/Coverage/PoliceCoverageMap.cs",
@@ -130,9 +130,9 @@
    "title": "既有 11 個 PROVIDED 項目已完成獨立兩輪重查",
    "detail": "LEGAL-002 已完成：17 筆現有 PROVIDED 來源（刑事訴訟法 12 筆、犯罪被害人權益保障法 2 筆、警察職權行使法 3 筆）官方單條頁兩輪 TEXT_MATCH 全部通過，text 與 text_sha256 未變，已補寫 official_page_crosscheck = TEXT_MATCH_OFFICIAL_SINGLE_PAGE_20261128；保持 PROVIDED。",
    "evidence": [
-    "legal-skill/AGENT_TASKS.json LEGAL-002",
-    "legal-skill/LEGAL_AGENT_PLAN.md §6.2",
-    "legal-skill/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/docs/AGENT_TASKS.json LEGAL-002",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md §6.2",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-agent-phase1-report-20261128.md"
    ],
    "impact": "GATE-01 的『重查』證據已完成本輪獨立核對；不一致者無，未降回 PENDING。",
@@ -186,7 +186,7 @@
    "title": "分析／追溯已移植，尚缺 Python golden fixture 對照",
    "detail": "fraud_debt_analysis、fraud_debt_questions（初始問句）、traceability 已移植為 FraudDebtAnalyzer、QuestionPlanner、TraceGraph，並有行為測試；MIGRATION fixture_policy 要求的 JSON golden fixture 尚未建立，故不得標 DONE。Python build_trace 對問句引用證據會檢查 person_id 是否在 disclosed_to：合成資料實跑，未揭露回傳 TRACE_QUESTION_EVIDENCE_NOT_DISCLOSED，已揭露建立 REVIEWS_DISCLOSED_EVIDENCE。C# TraceQuestion 不包含 person_id，SyntheticEvidence 不包含 disclosed_to；以先前建置的 Release 組件實跑合成輸入，在無法指定揭露狀態時建立 REVIEWS_DISCLOSED_EVIDENCE，狀態為 CALLER_ASSERTED_UNVERIFIED。兩者輸入契約不同，尚非同一 fixture 逐欄對照；實際消費路徑未驗證。",
    "evidence": [
-    "legal-skill/MIGRATION.json",
+    "legal-skills/legal-skills-taiwan/docs/MIGRATION.json",
     "judicial3-product/src/Judicial3.Legal/Analysis/",
     "judicial3-product/src/Judicial3.Legal/Trace/TraceGraph.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs"
@@ -242,7 +242,7 @@
    "evidence": [
     "judicial3-product/src/Judicial3.Ai/AiGateway.cs",
     "judicial3-product/src/Judicial3.Ai/GeminiClient.cs",
-    "legal-skill/MIGRATION.json tools/provider_live_synthetic_probe.py"
+    "legal-skills/legal-skills-taiwan/docs/MIGRATION.json tools/provider_live_synthetic_probe.py"
    ],
    "impact": "GATE-02 未通過；不得以 mock 或單元測試宣稱模型可用。",
    "next_action": "取得授權後，以合成資料執行 Provider／Base URL／Key／Model 探針，保存請求與回應證據；失敗則 fail closed。",
@@ -339,8 +339,8 @@
    "title": "所有來源的行為時適用性均為 NOT_VERIFIED",
    "detail": "目前 catalog 的 event_date_applicability 一致標 NOT_VERIFIED；沒有足以判斷行為時法的公布／施行／沿革資料。 官方沿革（2026-11-28 查得）：洗錢防制法現行 §19 為 113-07-31 公布、除 §6、§11 外自公布日施行（§6、§11 定自 113-11-30）；105-12-28 版 §14 為當時一般洗錢罪；刑訴 §205-2 於 114-11-11 修正、§205-3／§205-4 同日增訂，施行日未明定；111 年憲判字第 16 號公告日 111-10-14。以上僅為版本事實，不構成行為時法適用判斷。 第二份 AI 複核指出：需以實際案例日期與法規版本對照驗證，不能只以 NOT_VERIFIED 結案；未取得對照前維持現狀。",
    "evidence": [
-    "legal-skill/knowledge/public/*.json",
-    "legal-skill/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/*.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-review-20261128-advisory-02.md"
    ],
@@ -362,9 +362,9 @@
    "evidence": [
     "judicial3-product/src/Judicial3.Legal/Police/ProcedureReview.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/PoliceCatalogCrossCheckTests.cs",
-    "legal-skill/knowledge/public/police_coverage_map.json",
-    "legal-skill/knowledge/public/police_procedure_public_sources.json",
-    "legal-skill/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_procedure_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-gap-019-correction-20261129.md",
     "product/evidence/legal-review-20261128-advisory.md"
    ],
@@ -381,8 +381,8 @@
    "title": "NEW-01：法源規範主體辨識錯誤（毒品 §32-1、組織 §11）",
    "detail": "官方條文核對（2026-11-28）顯示 police_coverage_map.json:96 兩處描述不完整：毒品危害防制條例 §32-1 主體為「檢察官或刑事訴訟法第229條之司法警察官」，非僅檢察官；組織犯罪防制條例 §11 直接規範檢警對檢舉人身分資料之封存與保密，不能稱「不涵蓋警察處理程序」。此為規範主體辨識錯誤，非單純漏列法源。 2026-11-28 已更正：僅改 open_questions 描述，官方單條頁第二輪 TEXT_MATCH 相符（text_sha256 未變），status/legal_basis 未變；PROVENANCE 更新、完整性 RESULT PASS、Legal 99 項測試通過。",
    "evidence": [
-    "legal-skill/knowledge/public/police_coverage_map.json",
-    "legal-skill/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
     "product/evidence/legal-gap-020-correction-20261128.md",
     "product/evidence/legal-review-20261128-advisory.md"
    ],
@@ -399,7 +399,7 @@
    "title": "NEW-02：報案受理與管轄權混淆風險（單一窗口要點未取得）",
    "detail": "刑事訴訟法 §5、8–10 為法院管轄，不等於警察報案受理權限；《警察機關受理刑事案件報案單一窗口實施要點》在全國法規資料庫以「報案單一窗口」查詢為 0 筆，尚未取得現行原文、發文機關、文號與版本。 2026-11-28 第二份 AI 複核提出官方佐證線索；已以 taiwan-legal-db 取得公務人員保障暨培訓委員會 112公審決字第000502號復審決定書（2023-08-22）全文，理由二逐字引用該要點第2點（受理窗口：110報案電話、全國各級警察機關及其所屬單位）與第4點（非本轄案件：立即通報、24小時內陳報、2日內於案件管理系統移轉）。此可佐證要點存在與部分內容，但仍非現行完整原文、發文文號與版本。2026-11-29 另以網頁與官方 JSON 兩種途徑核得鐵路警察局刑事警察大隊《受理案件標準作業流程》（113-05-30），內容包含本轄／非本轄單一窗口作業、24小時陳報及他轄案卷24小時函送；其僅為特定機關SOP，不能視為警政署現行通用要點，也不得與決定書所引2日內系統移轉混用，維持 OPEN。",
    "evidence": [
-    "legal-skill/knowledge/public/police_coverage_map.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json",
     "product/evidence/legal-gap-021-research-20261129.md",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-review-20261128-advisory-02.md"
@@ -418,7 +418,7 @@
    "detail": "現行僅有 event_date_applicability；未區分 event_date（涉嫌行為時）、procedure_date（詢問、採驗、搜索等程序實施時）與 analysis_date（系統分析時）。實體刑法與程序法之過渡規則不同，不能共用同一日期。 第二份 AI 複核建議至少區分：event_date、knowledge_date、complaint_date、procedure_date、decision_date、law_effective_from、law_effective_to、source_retrieved_at；不同實體法、程序法、告訴期間與過渡條款分別選擇基準，驗收須涵蓋跨修法日期、日期不明與期間屆滿邊界。",
    "evidence": [
     "product/evidence/legal-review-20261128-advisory.md",
-    "legal-skill/LEGAL_AGENT_PLAN.md §14",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md §14",
     "product/evidence/legal-review-20261128-advisory-02.md"
    ],
    "impact": "強制處分權限與新舊法比較可能套錯版本；正式勤務前必須阻擋。",
@@ -496,8 +496,8 @@
    "evidence": [
     "judicial3-product/tests/Judicial3.Legal.Tests/FraudDebtAnalysisTests.cs",
     "judicial3-product/evaluation/round0/THEFT_CASES_v0.1.json",
-    "legal-skill/references/complaint-procedure.md",
-    "legal-skill/references/theft.md",
+    "legal-skills/legal-skills-taiwan/references/complaint-procedure.md",
+    "legal-skills/legal-skills-taiwan/references/theft.md",
     "judicial3-product/tests/Judicial3.Legal.Tests/HarassmentAnalysisTests.cs",
     "product/evidence/harassment-engine-20261130.md",
     "product/evidence/legal-complaint-case-research-20261129.md",
@@ -768,14 +768,14 @@
    "title": "法源核對標記未區分原文字元與去空白比對",
    "detail": "公開目錄中 162 筆 verification_status 為 TEXT_MATCH_OFFICIAL，但 official_page_crosscheck 標記為 TEXT_MATCH_NO_WHITESPACE：civil 23、criminal 57、sexual_harassment 34、follow_harassment 23、police_procedure 25。LEGAL-002 報告亦明載去空白後比對；參考工具 catalog_crosscheck.py 的 normalize 會移除所有空白，比對前即正規化。LEGAL_AGENT_PLAN.md §C 要求 text 保留官方標點、款項與換行且不做空白正規化；§D 只要求兩輪工具 TEXT_MATCH，因此兩輪結果本身不足以證明符合 §C 的原字串要求。PublicSourceCatalog.ReadSources 僅取出 provenance 與 text 等欄位，其 PublicSource 未保留 verification_status 或 official_page_crosscheck，經此載入器的消費者無法從該物件區分比對精度。抽查 B0000001:184 官方 HTML 以兩個獨立 div 呈現條文，目錄 text 連成單行。另在五個目錄各抽一條，以官網 HTML 條文行去除各段首尾空白後用換行連接：B0000001:169、D0080211:1 與目錄相同；C0000001:27、D0050074:1、C0010001:155 的段落表達不同，五條去空白後均相同。C0000001:27 三源深入比對（2026-12-03）：目錄 text 的 UTF-8 SHA-256 與登錄 text_sha256 相符；官方 LawSingle HTML 兩個 div、MCP query_regulation 與 include_history 的現行條文三種途徑，去除空白後與目錄文字一致，但官方 HTML 段首尾去空白後以換行連接的結果與目錄單行文字不同（目錄無換行）。此為單輪抽樣與單條深入，不是全部來源查核；純文字段落規則、其餘證據與標記定義待核，不因此推定文字內容有誤。",
    "evidence": [
-    "legal-skill/knowledge/public/PROVENANCE.json",
-    "legal-skill/LEGAL_AGENT_PLAN.md §C–D",
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md §C–D",
     "judicial3-product/src/Judicial3.Legal/Catalog/PublicSourceCatalog.cs",
-    "legal-skill/knowledge/public/civil_public_sources.json",
-    "legal-skill/knowledge/public/criminal_public_sources.json",
-    "legal-skill/knowledge/public/sexual_harassment_public_sources.json",
-    "legal-skill/knowledge/public/follow_harassment_public_sources.json",
-    "legal-skill/knowledge/public/police_procedure_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/civil_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/criminal_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/sexual_harassment_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/follow_harassment_public_sources.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_procedure_public_sources.json",
     "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=184",
     "product/evidence/legal-agent-phase1-report-20261128.md",
     "D:/工作用/_refs/datasys/legal-skills-taiwan/tools/catalog_crosscheck.py",

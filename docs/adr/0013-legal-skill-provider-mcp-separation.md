@@ -1,7 +1,7 @@
 # ADR-0013：法律技能權威獨立於主程式，產品經 MCP adapter 調用
 
 - 日期：2026-12-11
-- 狀態：PROPOSED（分支 `agent/arch-redo-0013`，待 human_signoff 合併後生效）
+- 狀態：ACCEPTED（2026-12-11 合併並實施完成，見文末後續狀態）
 - 關聯：`legal-skill/MIGRATION.json`（P0–P3 移植路線）、ADR-0002（臺灣化技能包本地限定）、ADR-0011（分離產品限制與法律評估）、`GOAL.md` GATE、hub `STRUCTURE.md`
 
 ## 背景
@@ -46,3 +46,8 @@
 - Phase 0：本 ADR 經 human_signoff 合併至 main 後，Phase 1 方可開始。
 - 盤點證據（2026-12-11 實測）：技能資料夾 44 個、datasys CLI 子命令 24 個、`Judicial3.Legal` 39 個 `.cs` 檔案、`LegalSkillLayout.cs` 路徑搜尋載入。
 - Phase 1 另定驗收：首批四個 MCP 工具與 CLI 輸出逐欄一致（合成案例）；adapter 契約測試通過。
+
+## 後續狀態（2026-12-11 Phase 3 完成）
+
+- Phase 1–3 已實施並合併至本機 main：MCP adapter 與接線（judicial `da792134`/`0af97d73`）、權威 repo 移至 `legal-skills/` 並匯入 44 技能與 R28（`e9adc31`）、catalog 載入取代（`d1aa6d55`/`813495c`）、刪除 `judicial/legal-skill/`（`d3e577e8`），judicial 已於同日 push 至 origin。
+- 本 ADR 狀態已更新為 ACCEPTED；決策由 `06-DECISIONS.md` DEC-011 追認生效。

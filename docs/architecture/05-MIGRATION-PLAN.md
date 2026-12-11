@@ -1,7 +1,9 @@
 # 05 移植計畫（Python → C#）
 
-狀態：ACTIVE（P0 骨架；P1 起待執行）
-權威機器可讀清單：`legal-skill/MIGRATION.json`
+> **SUPERSEDED（2026-12-11，ADR-0013）**：Python→C# 移植路線已廢止。現行架構為 judicial 經 MCP adapter 調用 `legal-skills/` 權威 provider；本文件僅存歷史計畫，`MIGRATION.json` 封存於 provider `docs/`。
+
+狀態：SUPERSEDED（原 ACTIVE）
+權威機器可讀清單：`legal-skills/legal-skills-taiwan/docs/MIGRATION.json`（封存參照）
 上位目標與關卡：`GOAL.md`、`ACCEPTANCE_CRITERIA.json`；目前狀態見 `PROGRESS.json`。本文件的階段完成不得單獨宣告 `GATE-09` 或產品完成。
 
 ## 1. 原則
@@ -18,7 +20,7 @@
 
 交付：
 
-- `Judicial3.Legal` 專案與 `LegalSkillLayout`。
+- `Judicial3.Legal` 專案（`LegalSkillLayout` 已於 ADR-0013 Phase 3 刪除）。
 - `PublicSourceCatalog`：schema 驗證、重複 ID 拒絕、SHA256 fail closed。
 - `CatalogIntegrity`：Python `verify_catalog` 對照（scope、kind 白名單、URL host、pcode、hash、事件日適用性）。
 - `ProvenanceIntegrity`：PROVENANCE 檔案雜湊、來源計數、涵蓋圖統計與 basis 解析。
@@ -95,7 +97,7 @@ dotnet test tests\Judicial3.Legal.Tests\Judicial3.Legal.Tests.csproj -c Release
 
 ## 3. 對照 fixture 政策
 
-- 產生器：`D:\工作用\_refs\datasys\.local\dev-venv\Scripts\python.exe`。
+- 產生器：`D:\工作用\legal-skills\.local\dev-venv\Scripts\python.exe`。
 - 格式：`judicial3-product/tests/Judicial3.Legal.Tests/Fixtures/<module>/*.json`。
 - 內容只含虛構資料；不得含真實案件、私有快取、Provider 原始輸出。
 - fixture 必須附 `PROVENANCE.json`：Python 版本、指令、日期、輸入雜湊。

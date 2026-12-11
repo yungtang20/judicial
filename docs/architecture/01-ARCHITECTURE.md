@@ -1,7 +1,7 @@
 # 01 系統架構
 
 狀態：ACCEPTED（P0 骨架）
-範圍：`judicial3-product/` 與 `legal-skill/`
+範圍：`judicial3-product/` 與 `legal-skills/` provider
 
 ## 1. 架構總覽
 
@@ -23,7 +23,7 @@
 └───────┬──────────────┘      └─────────┬─────────────────────────┘
         │                               │
 ┌───────▼──────────────┐      ┌─────────▼─────────────────────────┐
-│ Storage（SQLite）     │      │ legal-skill/（檔案型資料）          │
+│ Storage（SQLite）     │      │ legal-skills provider（MCP）          │
 │ 單人本機、來源只追加   │      │ knowledge/public｜private(外部)   │
 └──────────────────────┘      └───────────────────────────────────┘
         │
@@ -64,8 +64,8 @@
 ### 3.2 法源載入
 
 ```
-legal-skill/knowledge/public/*.json
-→ PublicSourceCatalog.LoadDirectory()
+legal-skills provider MCP（lst_public_catalog）
+→ PublicSourceCatalog.Parse()（同一 envelope 與 integrity 驗證，fail closed）
 → 每筆 text_sha256 驗證（不符即整檔拒絕）
 → PoliceCoverageMap.Validate(catalog)
 → 提供 analysis/interview 使用
@@ -104,11 +104,11 @@ Application → Privacy（分類、假名化、預覽、政策）→ 使用者�
 | 法規快照 | `Judicial3.Legal.Sources.LawSnapshot` | 官方 law/order ZIP；pcode 與 URL 白名單、重複 JSON 鍵、條號正規化、160MiB 上限、`CreateNew` 不覆寫；結果固定 `IMPORTED_NOT_LEGALLY_REVIEWED` |
 | 法規快照比對 | `Judicial3.Legal.Sources.SnapshotDiff`／`LawImpact` | 只列變更與受影響研究目標，`DIFF_NOT_LEGALLY_REVIEWED`／`IMPACT_SCREEN_NOT_LEGAL_REVIEW`、`rules_changed=false`；目標映射須隨各模組移植核對 |
 | 候選更新 | `Judicial3.Legal.Sources.LawRefresh` | 注入 `HttpClient`；拒絕非 200／重導向、64MiB／90 秒預算、空檔；baseline 不覆寫，候選已存在即拒絕 |
-| skill 路徑 | `Judicial3.Legal.LegalSkillLayout` | 明確設定或向上尋找 `legal-skill/`；不從案件資料推斷 |
+| skill 呼叫 | `Judicial3.Legal.ILegalSkillClient`（MCP adapter） | 經 stdio MCP 調用 `legal-skills/` provider；未設定即 fail closed，不從案件資料推斷路徑 |
 | 整體目標 | `GOAL.md`、`ACCEPTANCE_CRITERIA.json` | G01–G12 與 GATE-01–12；工程／法律／勤務三層分離 |
 | 目標狀態 | `PROGRESS.json`、`GAP_REGISTER.json` | 狀態以證據更新；缺口不得隱藏 |
-| Python 對照 | `legal-skill/MIGRATION.json` | 每個模組對應 C# 型別、階段、對照測試 |
-| 法律工作 | `legal-skill/AGENT_TASKS.json` | 法律 agent 唯一工作入口；G02 步驟與後續法律審查工作包見 `LEGAL_AGENT_PLAN.md` |
+| Python 對照 | `legal-skills/legal-skills-taiwan/docs/MIGRATION.json`（封存參照） | 對照關係已隨 ADR-0013 結束；provider 為運行時權威 |
+| 法律工作 | `legal-skills/legal-skills-taiwan/docs/AGENT_TASKS.json` | 法律 agent 工作入口已移至 provider；G02 步驟與後續法律審查工作包見同目錄 `LEGAL_AGENT_PLAN.md` |
 
 契約變更必須新增 ADR 並更新 `CONTRACTS.md`（若涉及跨層）。
 
@@ -127,18 +127,18 @@ Application → Privacy（分類、假名化、預覽、政策）→ 使用者�
 
 | 項目 | 路徑 |
 |:--|:--|
-| skill root | `judicial/legal-skill`（可用 `JUDICIAL3_LEGAL_SKILL_ROOT` 覆寫） |
-| 公開法源 | `legal-skill/knowledge/public` |
+| skill 呼叫 | MCP adapter（`JUDICIAL3_LEGAL_MCP_FILE`/`_ARGS`/`_WORKDIR`，未設定即 fail closed） |
+| 公開法源 | `legal-skills/legal-skills-taiwan/knowledge/public`（經 MCP catalog 載入） |
 | 私有資料 | `LST_PRIVATE_KNOWLEDGE`（預設 `D:/工作用/_refs/Legal-Skills-Taiwan-Private/private_knowledge`） |
 | 產品資料 | `JUDICIAL3_DEV_DATA_DIRECTORY` 或使用者本機 SQLite |
-| vendor skill | `legal-skill/vendor/modern-web-guidance`（僅網頁/UI） |
+| vendor skill | `legal-skills/legal-skills-taiwan/vendor/modern-web-guidance`（僅網頁/UI，provider 側） |
 
 ## 7. 與舊資產的關係
 
 | 資產 | 定位 | 終局 |
 |:--|:--|:--|
-| `_refs/datasys/` | Python 研究原型、移植對照 | P4 後封存，不成為執行期依賴 |
-| `judicial/Legal-Skills-Taiwan/` | 38 技能內容庫 | 逐項併入 `legal-skill/` 後轉為唯讀歷史 |
+| `legal-skills/`（原 `_refs/datasys/`） | 法律技能權威 provider（MCP server＋技能＋catalog） | 執行期依賴（經 MCP）；NC-ND 內容本地限定 |
+| `judicial/Legal-Skills-Taiwan/` | 38 技能內容庫（已刪除） | 內容已匯入 `legal-skills/` provider |
 | `judicial/Legal-Skills-Chinese-main/` | 上游參照 | 唯讀，永不修改 |
 | `_refs/modern-web-guidance-src/` | 上游網頁技能 | 只 vendor 必要檔案，不整包複製 |
 | `_refs/Legal-Skills-Taiwan-Private/` | 私有研究快取 | 永久外部、本機、授權人員專用 |

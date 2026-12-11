@@ -1,5 +1,7 @@
 # SYSTEM_DIAGNOSIS.md — Judicial 全系統診斷報告
 
+> **後續註記（2026-12-11，ADR-0013）**：法律技能權威已改由 `legal-skills/` provider 經 MCP 提供，內嵌 `legal-skill/` 已刪除；本文為 2026-12-03 診斷快照，整合介面相關結論以現行 `docs/adr/0013-legal-skill-provider-mcp-separation.md` 為準。
+
 **產品**：案件管理系統 (judicial / Judicial3)，C# .NET 10，WinForms + WebView2，SQLite  
 **診斷日期**：2026-12-03  
 **環境**：Windows 10，dotnet SDK 10.0.403，Microsoft.WindowsDesktop.App 10.0.14，WebView2 Runtime 158.x  

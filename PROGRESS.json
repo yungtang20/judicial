@@ -39,7 +39,7 @@
    "note": "工作樹有未提交變更；不是 clean checkout 驗收，也不代表法律或正式勤務驗收。"
   },
   "data_integrity": {
-   "command": "plan §9.1 integrity script in legal-skill/knowledge/public",
+   "command": "plan §9.1 integrity script in legal-skills/legal-skills-taiwan/knowledge/public",
    "result": "PASS",
    "catalogs": 5,
    "source_rows": 60,
@@ -194,9 +194,9 @@
     "product/evidence/legal-agent-phase1-report-20261128.md",
     "product/evidence/legal-gap-019-correction-20261129.md",
     "product/evidence/legal-gap-021-research-20261129.md",
-    "legal-skill/knowledge/public/",
-    "legal-skill/LEGAL_AGENT_PLAN.md",
-    "legal-skill/AGENT_TASKS.json",
+    "legal-skills/legal-skills-taiwan/knowledge/public/",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md",
+    "legal-skills/legal-skills-taiwan/docs/AGENT_TASKS.json",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-review-20261128-advisory-02.md"
    ],
@@ -213,13 +213,13 @@
     "product/evidence/legal-complaint-case-research-20261129.md",
     "product/evidence/harassment-engine-20261130.md",
     "product/evidence/civil-remedy-research-20261203.md",
-    "legal-skill/references/complaint-procedure.md",
-    "legal-skill/references/sexual-harassment.md",
-    "legal-skill/references/stalking-harassment.md",
-    "legal-skill/references/civil-remedies.md",
-    "legal-skill/references/theft.md",
+    "legal-skills/legal-skills-taiwan/references/complaint-procedure.md",
+    "legal-skills/legal-skills-taiwan/references/sexual-harassment.md",
+    "legal-skills/legal-skills-taiwan/references/stalking-harassment.md",
+    "legal-skills/legal-skills-taiwan/references/civil-remedies.md",
+    "legal-skills/legal-skills-taiwan/references/theft.md",
     "judicial3-product/tests/Judicial3.Legal.Tests/CivilRemedyAnalysisTests.cs",
-    "legal-skill/MIGRATION.json"
+    "legal-skills/legal-skills-taiwan/docs/MIGRATION.json"
    ],
    "next": "由法律審查者依 ACC-G3-* 檢視要件目錄、缺口分類與追溯狀態用語。"
   },
@@ -272,7 +272,7 @@
     "judicial3-product/src/Judicial3.Legal/Police/",
     "judicial3-product/tests/Judicial3.Legal.Tests/PoliceReviewTests.cs",
     "judicial3-product/tests/Judicial3.Legal.Tests/PoliceCatalogCrossCheckTests.cs",
-    "legal-skill/knowledge/public/police_powers_public_sources.json"
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_powers_public_sources.json"
    ],
    "next": "獨立法律審查程序檢查點與警權界線；CASE_DIVERSION／SPECIAL_CASE_PROCEDURES 維持 PENDING（GAP-001）。"
   },
@@ -540,8 +540,8 @@
    "title": "CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 仍為 PENDING",
    "detail": "官方檢索（2026-11-28）確認多項先前遺漏或誤述的法源：刑訴 §229–231、§242（司法警察官／司法警察職權、調查義務、受理）及 §232–242（告訴／告發，另列 GAP-019）；少年事件處理法 §3、§3-1、§18 與《少年法院與相關機關處理少年事件聯繫辦法》（C0010034）為少年事件分流依據；行政程序法 §3 第 3 項第 3 款排除刑事偵查，§17／§18 僅於行政行為適用；毒品 §25 與《採驗尿液實施辦法》（I0030029）為警察採尿程序；毒品 §32-1 主體包含刑訴 §229 之司法警察官（GAP-020 已於 2026-11-28 更正描述）；組織犯罪防制條例 §11 為檢舉人保密程序；證人保護法為證人保護依據；《警察機關受理刑事案件報案單一窗口實施要點》全國法規資料庫查無。刑訴 §232–242 已於 2026-11-29 補入目錄並完成兩輪 TEXT_MATCH／雜湊／PROVENANCE（GAP-019 已關閉）；CASE_DIVERSION 與 SPECIAL_CASE_PROCEDURES 其餘分流及特別程序法源仍未補齊，維持 PENDING。",
    "evidence": [
-    "legal-skill/knowledge/public/police_coverage_map.json",
-    "legal-skill/LEGAL_AGENT_PLAN.md §5",
+    "legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json",
+    "legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md §5",
     "product/evidence/legal-skill-goal-baseline-20261128.integrity.log",
     "product/evidence/legal-review-20261128-advisory.md",
     "product/evidence/legal-gap-020-correction-20261128.md"
@@ -559,7 +559,7 @@
    "title": "所有來源的行為時適用性均為 NOT_VERIFIED",
    "detail": "所有來源 event_date_applicability 均為 NOT_VERIFIED；不得對特定行為日宣稱版本適用。",
    "evidence": [
-    "legal-skill/knowledge/public/PROVENANCE.json"
+    "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json"
    ],
    "impact": "GATE-01 日期條件與 GATE-03 舊法案例受限。",
    "next_action": "待具資格人員完成行為時法審查；無法確認者維持 NOT_VERIFIED。",

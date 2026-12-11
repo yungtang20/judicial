@@ -53,8 +53,8 @@
         "PROVENANCE 雜湊、筆數與涵蓋統計一致，完整性腳本 RESULT PASS。"
       ],
       "evidence": [
-        "legal-skill/knowledge/public/*.json",
-        "legal-skill/knowledge/public/PROVENANCE.json",
+        "legal-skills/legal-skills-taiwan/knowledge/public/*.json",
+        "legal-skills/legal-skills-taiwan/knowledge/public/PROVENANCE.json",
         "product/evidence/ 的完整性與兩輪比對紀錄"
       ],
       "existing_mapping": ["ACC-G1-01", "ACC-G1-02", "ACC-G1-03", "ACC-G1-04", "ACC-G1-05", "ACC-G1-06"],
@@ -153,7 +153,7 @@
         "程序檢查不代替承辦人決定；權利告知、時間、管轄與移送邊界有審查。",
         "程序審查者完成指定案例審查；正式勤務核准另由有權人員簽認。"
       ],
-      "evidence": ["legal-skill/knowledge/public/police_coverage_map.json", "legal-skill/references/police-procedure.md", "程序案例與審查紀錄"],
+      "evidence": ["legal-skills/legal-skills-taiwan/knowledge/public/police_coverage_map.json", "legal-skills/legal-skills-taiwan/references/judicial/police-procedure.md", "程序案例與審查紀錄"],
       "existing_mapping": ["ACC-G1-01", "ACC-G1-03", "ACC-B0-06"],
       "not_proven_by": ["手冊存在", "內部慣例", "表單連結可開"]
     },

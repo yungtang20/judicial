@@ -1,5 +1,7 @@
 # LEGAL_SKILL_DIAGNOSIS.md — 法律 Skill 獨立診斷
 
+> **後續註記（2026-12-11，ADR-0013）**：`legal-skill/` 已遷移至 `legal-skills/` provider 並經 MCP 供主程式調用，C# port 路線廢止；本文保留為診斷當時快照。
+
 **診斷對象**：`legal-skill/` (Python research skill) 與 `Judicial3.Legal` (C# port)  
 **診斷原則**：僅讀本機程式碼與知識庫；不以 Mock/Fixture/Stub 視為正式功能；法律結論固定 `WITHHELD`，等待法律審查  
 **整體狀態**：`LEGAL_REVIEW_PENDING`，不得宣稱法律驗收通過

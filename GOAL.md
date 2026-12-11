@@ -4,12 +4,12 @@
 - 版本：1.0
 - 日期：2026-11-28
 - 適用：`judicial` repo 內所有 agent 與人員
-- 上位依據：`AGENTS.md`、`docs/architecture/00`–`06`、`legal-skill/SKILL.md`、`product/ACCEPTANCE.md`
+- 上位依據：`AGENTS.md`、`docs/architecture/00`–`06`、`legal-skills/legal-skills-taiwan/SKILL.md`、`product/ACCEPTANCE.md`
 - 文件性質：目標、邊界與完成定義；不是法律意見，也不取代驗收證據。
 
 ## 0. 一句話目標
 
-> 自主、持續地盤點、開發、修正、測試及完善 `legal-skill`，使其成為一套可獨立運作、可移植、可維護、可追溯、可驗證的臺灣法律 AI Skill；以官方法源為基礎，完整建立法律分析、構成要件、智慧問句、動態追問、證據分析、勤務程序、法規更新、模型介接及安全控管，並能與 `judicial3-product` 主程式整合。
+> 自主、持續地盤點、開發、修正、測試及完善 `legal-skills` provider，使其成為一套可獨立運作、可移植、可維護、可追溯、可驗證的臺灣法律 AI Skill；以官方法源為基礎，完整建立法律分析、構成要件、智慧問句、動態追問、證據分析、勤務程序、法規更新、模型介接及安全控管，並能與 `judicial3-product` 主程式整合。
 
 限制句：
 
@@ -55,7 +55,7 @@
 - 所有 runtime 與涵蓋圖使用的法源，都能追溯到官方網站、條號、版本與取得時間。
 - 每筆來源具備 `GOAL.md` §6 的紀錄欄位；文字與官方頁逐字相符；未知日期標 `NOT_VERIFIED`。
 - `PROVIDED` 的每個 basis 都可解析；`PENDING` 有已查範圍、缺口、下一步與是否需人工。
-- 本目標的執行計畫是 `legal-skill/LEGAL_AGENT_PLAN.md`；不追求窮舉全臺法規。
+- 本目標的執行計畫是 `legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md`；不追求窮舉全臺法規。
 - 完成條件：`GATE-01` 通過；新增或重查來源有兩輪官方比對；完整性腳本 `RESULT PASS`。
 
 ### G03 法律分析引擎
@@ -286,9 +286,9 @@
 | `PROGRESS.json` | 目標層目前狀態、下一單元、阻擋 | Program Agent 依證據更新 |
 | `GAP_REGISTER.json` | 已知缺口、影響、下一步、阻擋 | Program Agent；法律缺口由 Legal Skill Agent 回報 |
 | `ACCEPTANCE_CRITERIA.json` | GATE-01–12 的通過條件與分層 | Architect／Reviewer |
-| `legal-skill/MIGRATION.json` | Python→C# 單元狀態 | Program Agent |
-| `legal-skill/AGENT_TASKS.json` | 法律內容工作與邊界 | Architect 定義；Program Agent 依回報同步狀態 |
-| `legal-skill/LEGAL_AGENT_PLAN.md` | G02 的執行步驟與停止條件；G03–G07、G10 的法律審查工作包 | Architect |
+| `legal-skills/legal-skills-taiwan/docs/MIGRATION.json` | Python→C# 單元狀態 | Program Agent |
+| `legal-skills/legal-skills-taiwan/docs/AGENT_TASKS.json` | 法律內容工作與邊界 | Architect 定義；Program Agent 依回報同步狀態 |
+| `legal-skills/legal-skills-taiwan/docs/LEGAL_AGENT_PLAN.md` | G02 的執行步驟與停止條件；G03–G07、G10 的法律審查工作包 | Architect |
 | `product/ACCEPTANCE.md` | 既有驗收／證據框架（ACC-*、L0/G0/G1/B0/M0） | 驗收負責人 |
 | `product/evidence/` | 每次執行的原始證據與 manifest | 執行者 |
 
