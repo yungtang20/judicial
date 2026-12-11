@@ -1,0 +1,19 @@
+{
+  "case_id": "TEST-THEFT-UMBRELLA-001",
+  "narrative": "合成美食街雨傘案例：客人暫時離開購物，雨傘留在座位附近，另一人拿走後稱以為是忘記的物品。",
+  "participants": [
+    {"id": "P-A", "role": "SUSPECT"},
+    {"id": "P-V", "role": "VICTIM"},
+    {"id": "P-W", "role": "WITNESS"}
+  ],
+  "facts": [
+    {"id": "F-PROPERTY", "text": "涉案物品為他人所有的雨傘。", "person_id": "P-V", "element_ids": ["PROPERTY_OTHER_MOVABLE"]},
+    {"id": "F-LOCATION", "text": "雨傘放在客人剛才使用的座位旁，客人暫時離開購物。", "person_id": "P-W", "element_ids": ["OBJECTIVE_POSSESSION"]},
+    {"id": "F-TAKING", "text": "另一人將雨傘拿離座位。", "person_id": "P-W", "element_ids": ["TAKING_CONTROL"]},
+    {"id": "F-BELIEF", "text": "拿取者稱當時以為是別人忘記帶走的雨傘。", "person_id": "P-A", "element_ids": ["SUBJECTIVE_RECOGNITION"]}
+  ],
+  "evidence": [
+    {"id": "E-CCTV", "description": "合成監視畫面顯示客人暫時離開後雨傘被拿離，實際時間與可視範圍待核。", "fact_ids": ["F-LOCATION", "F-TAKING"], "element_directions": {"OBJECTIVE_POSSESSION": "SUPPORTED", "TAKING_CONTROL": "SUPPORTED"}, "disclosed_to": ["P-V"]}
+  ],
+  "data_class": "SYNTHETIC"
+}

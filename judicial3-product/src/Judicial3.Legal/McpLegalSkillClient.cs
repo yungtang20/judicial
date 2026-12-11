@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -51,6 +52,10 @@ public sealed class McpLegalSkillClient : ILegalSkillClient, IDisposable
             RedirectStandardOutput = true,
             RedirectStandardError = false,
             UseShellExecute = false,
+            // Wire format is UTF-8 JSON lines; never inherit the legacy
+            // console codepage, which corrupts multibyte payloads.
+            StandardInputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+            StandardOutputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
         };
         foreach (string argument in arguments)
         {
