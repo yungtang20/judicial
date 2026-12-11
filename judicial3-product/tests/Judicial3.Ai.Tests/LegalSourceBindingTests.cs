@@ -19,7 +19,7 @@ public sealed class LegalSourceBindingTests
         var catalog = LegalSourceCatalog.LoadFromFile(ManifestPath());
 
         Assert.True(catalog.IsAvailable);
-        Assert.Equal(34, catalog.VerifiedArticleCount);
+        Assert.Equal(38, catalog.VerifiedArticleCount); // 2026-12-11 傷害家族擴充：+刑法271、283、284、287
 
         var citation = catalog.Resolve("中華民國刑法#339");
         Assert.True(citation.IsVerified);

@@ -10,8 +10,8 @@
       "sources": 23
     },
     "criminal_public_sources.json": {
-      "sha256": "dac07917885d59df8044aed66424eae2dd3de4e86b0a46d30b347f4127d3fc4c",
-      "sources": 57
+      "sha256": "3113b87e89439a4ed7501c39121ab2bc10699bbf802ab4646acd5d80bbc6061a",
+      "sources": 62
     },
     "sexual_harassment_public_sources.json": {
       "sha256": "37254b1e2381a799599f2e0503f37a8363199f918dec362c3e4c1ea7070e5af4",
@@ -90,6 +90,7 @@
     "STATUTE-UPDATE-CIVIL-20261130: 新增 civil_public_sources.json 共19筆，涵蓋侵權、共同侵權、人格法益、與有過失、不可歸責、違約金、不當得利、代理與連帶債務；MCP 與 LawSingle 核對一致。",
     "STATUTE-UPDATE-CIVIL-20261203: 民事目錄新增民法第226、227、227-1條；taiwan-legal-db 與官方單條頁文字一致，行為時適用性仍為 NOT_VERIFIED。",
     "STATUTE-UPDATE-AGENCY-20261203: 民事目錄新增民法第169條；taiwan-legal-db 與官方單條頁文字一致，連結代理研究問句，行為時適用性仍為 NOT_VERIFIED。",
-    "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。"
+    "CASE-RESEARCH-THEFT-20261203: 竊盜公開裁判研究擴充為2則，分別記錄移置後棄置及事後返還的個案；司法院原文核對引文，歷審清單為空不代表確定。僅供研究，不代表完成評分或法律審查。",
+    "LEGAL-004 2026-12-11: criminal_public_sources.json 新增刑法第271、278、283、284、287條（傷害家族擴充批次），經 taiwan-legal-db query_regulation 與全國法規資料庫單條頁兩路比對 TEXT_MATCH（無空白差異），text_sha256 逐筆重算；catalog_updated_on 更新為 2026-12-11。event_date_applicability 維持 NOT_VERIFIED。"
   ]
 }
